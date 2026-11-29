@@ -8,7 +8,7 @@
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&nav.classList.contains("open")){ set(false); btn.focus(); } });
   document.addEventListener("click",function(e){ if(nav.classList.contains("open")&&!e.target.closest(".site-head")) set(false); });
   var p=location.pathname;
-  [["/tools/","/tools/"],["/concert/","/concert/"],["/2027/chunjie/","/2027/chunjie/"]].forEach(function(r){
+  [["/tools/","/tools/"],["/news/","/news/"],["/concert/","/concert/"],["/2027/chunjie/","/2027/chunjie/"]].forEach(function(r){
     if(p.indexOf(r[0])===0){ var a=nav.querySelector('a[href="'+r[1]+'"]'); if(a) a.setAttribute("aria-current","page"); }
   });
 })();
