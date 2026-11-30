@@ -5,8 +5,8 @@ import fs from "node:fs";
 const HEADER = fs.readFileSync(new URL("./header.html", import.meta.url), "utf8").trim(); // 與首頁一致的共用 Header
 const SITE = "https://fangjiatw.com";
 const TODAY = "2026-11-01";
-const UPDATED = "2026-11-07";
-const UPDATED_ZH = "2026 年 11 月 7 日";
+const UPDATED = "2026-11-30";
+const UPDATED_ZH = "2026 年 11 月 30 日";
 const TODAY_ZH = "2026 年 11 月 1 日";
 
 // 各住宿區的代表飯店（2026-11-07 查證：飯店官網、訂房平台與媒體報導）。只列查得到地址或交通資訊的飯店；
@@ -313,18 +313,13 @@ ${v.zones.map(z=>`    <article class="zone">
   </section>
 
   <section>
-    <h2>演唱會訂房攻略：什麼時候訂房最適合？</h2>
-    ${STEPS}
-  </section>
-
-  <section>
     <h2>常見問題</h2>
 ${faq.map(([q,a])=>`    <details><summary>${q}</summary><p>${a}</p></details>`).join("\n")}
   </section>
 
   <section>
     <h2>開始規劃你的演唱會行程</h2>
-    <p>搶票前先把住宿卡位，搶到票再確認就好。演唱會剛好接在連假前後？到<a href="/#calendar">全年行事曆</a>看看，順便把請假一起排好。</p>
+    <p>什麼時候訂房、搶到票後要確認什麼，可以看<a href="/concert/#booking">演唱會訂房時間表</a>。演唱會剛好接在連假前後？到<a href="/#calendar">全年行事曆</a>看看，順便把請假一起排好。</p>
   </section>
 
   <section>
@@ -406,7 +401,7 @@ ${soon.map(v=>`      <div class="venue soon"><span class="badge">即將推出</s
     <div class="helper" data-helper></div>
   </section>
 
-  <section>
+  <section id="booking">
     <h2>演唱會訂房攻略：什麼時候訂房最適合？</h2>
     ${STEPS}
   </section>
