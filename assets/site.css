@@ -67,6 +67,8 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}
 th,td{padding:10px 12px;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap}
 th{font-size:.8rem;color:var(--muted);font-weight:500;letter-spacing:.04em}
 tr:last-child td{border-bottom:0}
+/* 手機：3 欄以內的表格允許換行；4 欄以上維持橫向捲動 */
+@media (max-width:480px){table:not(:has(tr>:nth-child(4))) :is(th,td){white-space:normal;padding:9px 10px}table:not(:has(tr>:nth-child(4))) :is(th,td):first-child{min-width:4.5em}}
 td.off{color:var(--red);font-weight:700}
 td.mk{color:var(--makeup);font-weight:700}
 td.work{color:var(--muted)}

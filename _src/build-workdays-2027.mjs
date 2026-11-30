@@ -111,7 +111,7 @@ ${faq.map(([q, a]) => `    <details><summary>${q}</summary><p>${a}</p></details>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=9">
+<link rel="stylesheet" href="/assets/site.css?v=10">
 <link rel="stylesheet" href="/assets/tools/tools.css?v=11">
 <style>.wd-sum{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:0}.wd-sum>div{background:var(--leave-soft);border-radius:10px;padding:10px 12px}.wd-sum dt{font-size:.8rem;color:var(--muted);font-weight:700}.wd-sum dd{margin:2px 0 0;font-weight:700;font-variant-numeric:tabular-nums}.wd-sum dd b{font-size:1.6rem;color:var(--leave)}.wd-calc{font-variant-numeric:tabular-nums}.mnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.mnav a{flex:1 1 140px;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);text-decoration:none;font-weight:700;padding:8px 12px}.mnav a:hover{border-color:var(--leave);color:var(--leave)}.mlist{display:flex;flex-wrap:wrap;gap:6px}.mlist a{min-width:52px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);text-decoration:none;font-size:.9rem;padding:0 10px}.mlist a[aria-current="page"]{background:var(--leave);border-color:var(--leave);color:var(--on-brand,#fff);font-weight:700}</style>
 <script type="application/ld+json">
