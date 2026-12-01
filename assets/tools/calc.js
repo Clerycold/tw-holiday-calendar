@@ -5,7 +5,7 @@
   const TAX115 = {
     exempt:101000, exemptHigh:151500, stdSingle:136000, stdMarried:272000,
     salary:227000, disabled:227000, preschool1:150000, preschool2:225000, ltc:180000, rent:180000,
-    basicLiving:213000, // 115 年度金額公告前，暫用 114 年度 21.3 萬
+    basicLiving:220000, // 115 年度每人基本生活所需費用，財政部 115/12/1（2026-12-01）公告
     brackets:[[610000,.05,0],[1380000,.12,42700],[2770000,.20,153100],[5190000,.30,430100],[Infinity,.40,949100]]
   };
   const bracketOf = net => TAX115.brackets.find(b => net <= b[0]);

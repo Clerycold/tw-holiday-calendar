@@ -70,8 +70,8 @@ ${path === "/tools/" ? "" : related(path)}
 </main>
 
 <footer><a href="/about/">關於我們</a> · <a href="/privacy/">隱私權政策</a> · <a href="/disclosure/">聯盟連結揭露</a><br>放假日曆｜台灣生活資訊與免費試算工具。<br>${disclaimer || "本站試算結果僅供參考，實際金額以主管機關規定、公司制度及官方系統計算為準。"}</footer>
-${scripts ? `<script src="/assets/tools/calc.js?v=12"></script>
-<script src="/assets/tools/ui.js?v=23"></script>` : ""}
+${scripts ? `<script src="/assets/tools/calc.js?v=13"></script>
+<script src="/assets/tools/ui.js?v=24"></script>` : ""}
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -246,14 +246,15 @@ const taxFaq = [
   ["115 年度免稅額是多少？", "每人 10.1 萬元；本人、配偶或受扶養直系尊親屬年滿 70 歲為 15.15 萬元。另依 2026 年 8 月三讀的所得稅法修正，扶養未成年子女的免稅額也提高為每人 15.15 萬元。"],
   ["單身上班族年薪多少以下不用繳稅？", "單身、只有薪資所得、用標準扣除額時，年薪 46.4 萬元以下不用繳稅；如果是全家無自有房屋的租屋族，還可以減除實際支付的房租（最多 18 萬元），年房租達 18 萬元時，年薪 64.4 萬元以下不用繳稅。"],
   ["夫妻要合併還是分開計稅？", "夫妻要合併申報，但稅額可以選擇薪資分開計稅或各類所得分開計稅。報稅系統會自動比較，幫你選最省的方式；本試算也會比較這幾種方式，顯示最省的結果。"],
-  ["試算結果和實際報稅不一樣？", "本試算只計算薪資、其他所得和常見的免稅額、扣除額，沒有包含股利、儲蓄投資特別扣除額、教育學費、最低稅負制等項目；基本生活費也暫用 114 年度金額。實際稅額請以財政部報稅系統為準。"],
+  ["試算結果和實際報稅不一樣？", "本試算只計算薪資、其他所得和常見的免稅額、扣除額，沒有包含股利、儲蓄投資特別扣除額、教育學費、最低稅負制等項目。實際稅額請以財政部報稅系統為準。"],
+  ["116 年度（2028 年報稅）免稅額會調整嗎？", "不會。財政部 2026 年 12 月 1 日公告，116 年度物價累計上漲 1.87%，未達所得稅法規定的 3%，免稅額、標準扣除額、薪資和身心障礙特別扣除額、課稅級距都維持 115 年度的金額。"],
 ];
 const tax = page({
   path: "/tools/income-tax/", crumb: "所得稅試算",
   title: "2027 報稅試算｜5 月申報時間、115 年度免稅額、扣除額、級距一覽",
   h1: "2027 報稅試算<br>免稅額、扣除額、<span style=\"white-space:nowrap\">級距一覽</span>",
   desc: "依最新所得稅免稅額、標準／列舉扣除額與稅率級距試算應納稅額或退稅金額，報稅季前快速掌握全年稅負。",
-  faq: taxFaq, app: "115 年度綜所稅試算", updated: "2026-11-21",
+  faq: taxFaq, app: "115 年度綜所稅試算", updated: "2026-12-01",
   body: `
   <div class="answer">2027 年報稅時間是 <b>5 月 1 日～5 月 31 日</b>，申報的是 <b>115 年度（2026 年）</b>所得。免稅額 <b>10.1 萬</b>、標準扣除額 <b>13.6 萬</b>、薪資特別扣除額 <b>22.7 萬</b>，未成年子女免稅額提高到 <b>15.15 萬</b>；單身租屋族年薪 <b>64.4 萬</b>以下不用繳稅。</div>
 
@@ -295,7 +296,7 @@ const tax = page({
       </fieldset>
       <div class="result" id="taxOut" aria-live="polite"></div>
     </form>
-    <p class="note" style="margin-top:8px">本試算未包含股利、儲蓄投資、教育學費、最低稅負制等項目。<b>基本生活費 115 年度金額尚未公告</b>，暫以 114 年度每人 21.3 萬元計算，只會影響扶養人數多、扣除額少的家庭（詳見下方說明）。計算都在你的瀏覽器裡完成，輸入的數字不會傳到本站。</p>
+    <p class="note" style="margin-top:8px">本試算未包含股利、儲蓄投資、教育學費、最低稅負制等項目。基本生活費依財政部公告的 115 年度每人 22 萬元計算，只會影響扶養人數多、扣除額少的家庭（詳見下方說明）。計算都在你的瀏覽器裡完成，輸入的數字不會傳到本站。</p>
   </section>
 
 
@@ -325,9 +326,11 @@ const tax = page({
       <tbody>
         <tr><td class="num">2025/11/27</td><td>財政部公告 115 年度免稅額、標準扣除額、薪資及身障特別扣除額、課稅級距調高（物價上漲 4.13%）</td><td>115 年度</td></tr>
         <tr><td class="num">2026/8/21</td><td>所得稅法修正三讀：受扶養未成年子女免稅額提高 50% 為 151,500 元；勞保、農保等社會保險費不再受每人 2.4 萬元保險費列舉扣除上限限制</td><td>115 年度起</td></tr>
+        <tr><td class="num">2026/12/1</td><td>財政部公告 115 年度每人基本生活所需費用 220,000 元（較 114 年度增加 7,000 元）</td><td>115 年度</td></tr>
+        <tr><td class="num">2026/12/1</td><td>財政部公告 116 年度免稅額、扣除額及課稅級距不調整（物價累計上漲 1.87%，未達 3%）</td><td>116 年度</td></tr>
       </tbody>
     </table></div>
-    <p class="note" style="margin-top:8px">官方來源：<a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=34b463dc8f1b49f29d440d92a6fd5139" rel="nofollow">財政部 115 年度公告</a>、<a href="https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg031224/ch04/type3/gov30/num12/Eg.htm" rel="nofollow">行政院公報</a>。本站在規定更新後同步修正試算與 Excel 範本。</p>
+    <p class="note" style="margin-top:8px">官方來源：<a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=34b463dc8f1b49f29d440d92a6fd5139" rel="nofollow">財政部 115 年度公告</a>、<a href="https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg031224/ch04/type3/gov30/num12/Eg.htm" rel="nofollow">行政院公報</a>、<a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=eaa048b49f3e42b6a31f9851fc907866" rel="nofollow">115 年度基本生活費公告</a>、<a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=96d53b8c8d8b4d16954e5d2ffb460107" rel="nofollow">116 年度金額公告</a>。本站在規定更新後同步修正試算與 Excel 範本。</p>
   </section>
 
   <section>
@@ -340,7 +343,8 @@ const tax = page({
   <section>
     <h2>基本生活費差額是什麼？會影響我嗎？</h2>
     <p>政府每年公告「每人基本生活所需費用」。如果全家人數 × 基本生活費，比免稅額、一般扣除額和部分特別扣除額的合計還多，差額可以再從所得中減除。</p>
-    <p><b>115 年度的金額目前尚未公告</b>（通常在年底前後公告），本試算暫用 114 年度的每人 21.3 萬元。多數單身或雙薪小家庭用不到這項；<b>扶養人數多、扣除額少的家庭</b>才會受影響。正式金額若調高，實際稅額可能比本試算低一些，公告後我們會更新。</p>
+    <p>財政部 2026 年 12 月 1 日公告，<b>115 年度每人基本生活費為 22 萬元</b>，比 114 年度多 7,000 元，2027 年 5 月申報 115 年度所得稅時適用。比較時不算薪資所得特別扣除額和財產交易損失。</p>
+    <p>舉例：夫妻加 2 個已上小學的孩子、用標準扣除額。基本生活費 4 × 22 萬 = 88 萬；免稅額 10.1 萬 × 2 + 15.15 萬 × 2 = 50.5 萬，加標準扣除額 27.2 萬，合計 77.7 萬。差額 <b>10.3 萬元</b>可以再從所得中減除。多數單身或雙薪小家庭用不到這項，<b>扶養人數多、扣除額少的家庭</b>才會受影響。</p>
   </section>
 
   <section>

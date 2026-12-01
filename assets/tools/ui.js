@@ -59,7 +59,7 @@
         </dl>
         ${married ? `<div class="tbl"><table><thead><tr><th>計稅方式</th><th>應納稅額</th></tr></thead><tbody>${r.options.map(o => `<tr${o.tax === r.tax ? ' style="background:var(--leave-soft)"' : ""}><td>${o.sepWho === null ? "全部合併計稅" : (o.sepWho === 0 ? "本人" : "配偶") + (o.sepAll ? "各類所得分開計稅" : "薪資所得分開計稅")}</td><td class="num">${money(o.tax)}</td></tr>`).join("")}</tbody></table></div>
         <div class="note">報稅系統會自動比較這幾種方式，選最省的；綠底就是最省的方式${r.tax < r.combinedTax ? `，比全部合併省 ${money(r.combinedTax - r.tax)} 元` : ""}。</div>` : ""}
-        ${r.bl ? `<div class="note">這次試算用到了「基本生活費差額」。115 年度每人基本生活費尚未公告，暫以 114 年度 213,000 元計算；正式金額若調高，你的稅額會再低一些。</div>` : ""}
+        ${r.bl ? `<div class="note">這次試算用到了「基本生活費差額」：全家人數 × 每人 220,000 元（115 年度），超過免稅額和扣除額合計的部分，可以再從所得中減除。</div>` : ""}
         ${r.capped ? `<div class="warn">適用稅率達 20%，依規定不能減除幼兒學前、長期照顧及房屋租金支出特別扣除額。</div>` : ""}`;
       save("taxForm", {married, v:[...tax.querySelectorAll("input")].map(i => i.type === "checkbox" ? i.checked : i.value)});
     }
