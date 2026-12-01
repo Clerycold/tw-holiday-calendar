@@ -126,13 +126,14 @@ const ART = {
   severance: ["/news/severance-eligibility/", "離職拿得到資遣費嗎", "被資遣、自請離職、約滿、被解僱一次看"],
   unemployment: ["/news/unemployment-benefit/", "失業給付怎麼領", "資格、每月 60%、申請流程與提早就業獎助"],
   laborPension: ["/news/labor-pension-rules/", "勞退新制怎麼算", "雇主提繳 6%、自提省稅、60 歲月退或一次領"],
+  laborOldAge: ["/news/labor-insurance-old-age/", "勞保老年年金怎麼算", "請領年齡、A 式 B 式、提前或延後領差多少"],
   minWage: ["/news/2027-minimum-wage/", "2027 最低工資調漲重點", "月薪 30,900、時薪 205，哪些錢可以算進去"],
 };
 const TOOL_ART = {
   "/tools/annual-leave/": ["qingjia", "chunjie"], "/tools/overtime/": ["minWage", "chunjie", "qingjia"], "/tools/workdays/": ["workdays2027", "qingjia"],
   "/tools/income-tax/": ["landTax"], "/tools/take-home-pay/": ["minWage", "landTax"], "/tools/year-end-bonus/": ["chunjie", "minWage"], "/tools/insurance/": ["minWage"], "/tools/loan/": ["landTax"], "/tools/unit/": ["landTax"],
   "/tools/currency/": ["qingjia", "chunjie"], "/tools/severance/": ["severance", "unemployment"],
-  "/tools/pension/": ["laborPension"], "/tools/labor-insurance-pension/": ["laborPension"],
+  "/tools/pension/": ["laborPension", "laborOldAge"], "/tools/labor-insurance-pension/": ["laborOldAge", "laborPension"],
 };
 function related(path) {
   const arts = (TOOL_ART[path] || []).map(k => ART[k]);
