@@ -123,12 +123,14 @@ const ART = {
   chunjie: ["/2027/chunjie/", "2027 春節連假攻略", "請 5 天休 16 天，勞工補假與加班費"],
   landTax: ["/2026/land-value-tax/", "2026 地價稅試算與繳納", "公告地價、自用住宅 2‰、持分面積"],
   workdays2027: ["/2027/workdays/", "2027 每月工作天數", "1～12 月上班天數、標準工時、國定假日一覽"],
+  severance: ["/news/severance-eligibility/", "離職拿得到資遣費嗎", "被資遣、自請離職、約滿、被解僱一次看"],
+  unemployment: ["/news/unemployment-benefit/", "失業給付怎麼領", "資格、每月 60%、申請流程與提早就業獎助"],
   minWage: ["/news/2027-minimum-wage/", "2027 最低工資調漲重點", "月薪 30,900、時薪 205，哪些錢可以算進去"],
 };
 const TOOL_ART = {
   "/tools/annual-leave/": ["qingjia", "chunjie"], "/tools/overtime/": ["minWage", "chunjie", "qingjia"], "/tools/workdays/": ["workdays2027", "qingjia"],
   "/tools/income-tax/": ["landTax"], "/tools/take-home-pay/": ["minWage", "landTax"], "/tools/year-end-bonus/": ["chunjie", "minWage"], "/tools/insurance/": ["minWage"], "/tools/loan/": ["landTax"], "/tools/unit/": ["landTax"],
-  "/tools/currency/": ["qingjia", "chunjie"],
+  "/tools/currency/": ["qingjia", "chunjie"], "/tools/severance/": ["severance", "unemployment"],
 };
 function related(path) {
   const arts = (TOOL_ART[path] || []).map(k => ART[k]);
