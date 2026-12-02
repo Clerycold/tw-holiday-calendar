@@ -1,0 +1,34 @@
+---
+title: 版型測試文章｜這是 /travel/ 產生器的範例，不會上線
+short: 版型測試文章（不會上線）
+desc: 這是一篇只用來檢查 /travel/ 文章版型的測試文章，放在 drafts 資料夾，只有加 --drafts 參數時才會產生，正式 build 不會輸出，也不會進 sitemap。
+cat: 連假規劃
+published: 2026-12-02
+verified: 2026-12-02
+answer: 這是結論框。正式文章在這裡<b>先講答案</b>，例如哪幾天出發、建議住哪一區、什麼時候訂房。本篇只是版型測試，內容不是真的建議。
+sources:
+  - 放假日曆首頁（版型測試用連結） | https://fangjiatw.com/
+faq:
+  - 這篇文章會上線嗎？ | 不會。它放在 _src/travel/drafts/，只有本機加 --drafts 預覽時才會產生。
+  - FAQ 的答案可以用粗體嗎？ | 可以，例如 <b>這樣</b>。結構化資料會自動拿掉 HTML 標籤。
+related: /2027/chunjie/, /2027/chunjie-stay/, /concert/
+---
+  <section>
+    <h2>第一個小標題</h2>
+    <p>這是一段內文，用來看行距、字級與段落間距。正式文章每段只講一件事，數字一定要有出處。</p>
+    <p>第二段內文。手機寬度 375px 時，這段文字應該正常換行，不會超出畫面。</p>
+  </section>
+
+  <section>
+    <h2>表格範例</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>區域</th><th>交通</th><th>適合誰</th></tr></thead>
+        <tbody>
+          <tr><td>範例 A 區</td><td>捷運直達</td><td>第一次去的人</td></tr>
+          <tr><td>範例 B 區</td><td>步行 10 分鐘</td><td>想省錢的人</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">這是 .note 樣式的補充說明。</p>
+  </section>
