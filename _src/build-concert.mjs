@@ -5,8 +5,8 @@ import fs from "node:fs";
 const HEADER = fs.readFileSync(new URL("./header.html", import.meta.url), "utf8").trim(); // 與首頁一致的共用 Header
 const SITE = "https://fangjiatw.com";
 const TODAY = "2026-11-01";
-const UPDATED = "2026-11-30";
-const UPDATED_ZH = "2026 年 11 月 30 日";
+const UPDATED = "2026-12-02";
+const UPDATED_ZH = "2026 年 12 月 2 日";
 const TODAY_ZH = "2026 年 11 月 1 日";
 // 2026-12-02 AdSense 補強：場館頁內容補強前先 noindex（/concert/ 總覽不受影響）。
 // true：場館頁加 <meta name="robots" content="noindex, follow">，從 sitemap.xml 移除場館網址，/concert/ 總覽也不連到場館頁（卡片改成不可點的場館資訊）。
@@ -340,8 +340,16 @@ ${others.map(o=>`      <a href="/concert/${o.slug}/">${S(o.short)}住宿推薦<s
 
 function hubPage(){
   const path = "/concert/";
-  const title = "演唱會住宿攻略｜各大場館周邊飯店推薦、交通與散場動線";
-  const desc = "整理台灣各大演唱會場館周邊住宿區域、捷運與接駁交通、散場回程動線建議，幫你看演出挑出位置順、預算合理的飯店。";
+  // 場館頁暫停期間（NOINDEX_VENUES）這頁沒有飯店清單，標題改成交通與散場指南，避免標題和內容不符
+  const title = NOINDEX_VENUES
+    ? "演唱會交通與散場指南｜全台場館位置、住宿區域怎麼選、訂房時機"
+    : "演唱會住宿攻略｜各大場館周邊飯店推薦、交通與散場動線";
+  const desc = NOINDEX_VENUES
+    ? "整理台灣各大演唱會場館的位置、容納人數與最近捷運站，散場回程怎麼避開人潮、住宿區域怎麼選，以及熱門場次什麼時候訂房。"
+    : "整理台灣各大演唱會場館周邊住宿區域、捷運與接駁交通、散場回程動線建議，幫你看演出挑出位置順、預算合理的飯店。";
+  const h1 = NOINDEX_VENUES
+    ? "演唱會交通與散場指南<br>全台場館位置、住宿區域與訂房時機"
+    : "演唱會住宿攻略<br>全台場館周邊飯店、交通與散場指南";
   const ld = {"@context":"https://schema.org","@graph":[
     {"@type":"CollectionPage","name":title,"url":SITE+path,"inLanguage":"zh-Hant-TW"},
     {"@type":"BreadcrumbList","itemListElement":[
@@ -353,12 +361,12 @@ function hubPage(){
 <main class="article">
   <div>
     <div class="crumb"><a href="/">放假日曆</a> › 演唱會住宿</div>
-    <h1>演唱會住宿攻略<br>全台場館周邊飯店、交通與散場指南</h1>
+    <h1>${h1}</h1>
     <div class="meta">更新日期：${UPDATED_ZH}</div>
   </div>
 
   <div class="answer">搶到演唱會門票，接下來就是安排一趟輕鬆的追星之旅！</div>
-  <p>不論你要去台北大巨蛋、高雄世運主場館，還是其他演唱會場地，都能快速查詢周邊住宿、交通方式、步行距離與散場建議。</p>
+  <p>${NOINDEX_VENUES ? "不論你要去台北大巨蛋、高雄世運主場館，還是其他演唱會場地，都能先查好場館位置、最近的捷運站、散場回程技巧與住宿區域怎麼選。" : "不論你要去台北大巨蛋、高雄世運主場館，還是其他演唱會場地，都能快速查詢周邊住宿、交通方式、步行距離與散場建議。"}</p>
   <p>訂好住宿，規劃好交通，看完演唱會就能安心回飯店，不必再為末班車煩惱。</p>
 
   <section>
