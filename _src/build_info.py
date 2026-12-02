@@ -126,7 +126,7 @@ for page, title, leave, want in PLANS:
     print(page, f"{a}~{b}", days, (w, h))
 
 # 其他文章沿用同一張圖：(文章, 圖檔名, 插在這段文字之前)
-REUSE = [("2027/chunjie-stay", "2027-chunjie", "<p><b>最推薦「請 2 休 11」</b>")]
+REUSE = []  # 2026-12-02 住宿頁已去重，不再插春節圖解
 for page, name, anchor in REUSE:
     f = page + "/index.html"; s = io.open(f, encoding="utf-8", newline="").read()
     w, h = Image.open(f"assets/info/{name}.png").size

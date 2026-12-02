@@ -79,8 +79,8 @@ ${scripts ? `<script src="/assets/tools/calc.js?v=13"></script>
 }
 
 const TOOLS = [
-  { path: "/tools/income-tax/", name: "所得稅試算", sub: "115 年度綜所稅，明年 5 月報稅用", pill: "報稅",
-    ask: "想知道明年報稅要繳多少？", cta: "115 年度綜所稅試算",
+  { path: "/tools/income-tax/", name: "所得稅試算", sub: "115 年度綜所稅，2027 年 5 月報稅用", pill: "報稅",
+    ask: "想知道 2027 年 5 月報稅要繳多少？", cta: "115 年度綜所稅試算",
     xls: "fangjiatw-income-tax-115.xlsx", xlsName: "115年度綜所稅試算", xlsFor: "個人、家庭估算稅額與退補稅" },
   { path: "/tools/annual-leave/", name: "特休計算機", sub: "輸入到職日，算出今年有幾天特休", pill: "勞工",
     ask: "到職多久了？今年可以休幾天？", cta: "計算可休特休天數",
@@ -127,11 +127,13 @@ const ART = {
   unemployment: ["/news/unemployment-benefit/", "失業給付怎麼領", "資格、每月 60%、申請流程與提早就業獎助"],
   laborPension: ["/news/labor-pension-rules/", "勞退新制怎麼算", "雇主提繳 6%、自提省稅、60 歲月退或一次領"],
   laborOldAge: ["/news/labor-insurance-old-age/", "勞保老年年金怎麼算", "請領年齡、A 式 B 式、提前或延後領差多少"],
+  yearEndRules: ["/news/year-end-bonus-rules/", "年終獎金是法定的嗎", "沒做滿一年、發放前離職、扣稅與補充保費"],
+  yearEndCalc: ["/tools/year-end-bonus/", "年終獎金計算機", "預扣 5% 所得稅、二代健保補充保費，算年終實拿多少"],
   minWage: ["/news/2027-minimum-wage/", "2027 最低工資調漲重點", "月薪 30,900、時薪 205，哪些錢可以算進去"],
 };
 const TOOL_ART = {
   "/tools/annual-leave/": ["qingjia", "chunjie"], "/tools/overtime/": ["minWage", "chunjie", "qingjia"], "/tools/workdays/": ["workdays2027", "qingjia"],
-  "/tools/income-tax/": ["landTax"], "/tools/take-home-pay/": ["minWage", "landTax"], "/tools/year-end-bonus/": ["chunjie", "minWage"], "/tools/insurance/": ["minWage"], "/tools/loan/": ["landTax"], "/tools/unit/": ["landTax"],
+  "/tools/income-tax/": ["yearEndCalc", "yearEndRules", "landTax"], "/tools/take-home-pay/": ["yearEndRules", "minWage", "landTax"], "/tools/year-end-bonus/": ["yearEndRules", "chunjie", "minWage"], "/tools/insurance/": ["minWage"], "/tools/loan/": ["landTax"], "/tools/unit/": ["landTax"],
   "/tools/currency/": ["qingjia", "chunjie"], "/tools/severance/": ["severance", "unemployment"],
   "/tools/pension/": ["laborPension", "laborOldAge"], "/tools/labor-insurance-pension/": ["laborOldAge", "laborPension"],
 };
@@ -259,7 +261,7 @@ const tax = page({
   title: "2027 報稅試算｜5 月申報時間、115 年度免稅額、扣除額、級距一覽",
   h1: "2027 報稅試算<br>免稅額、扣除額、<span style=\"white-space:nowrap\">級距一覽</span>",
   desc: "依最新所得稅免稅額、標準／列舉扣除額與稅率級距試算應納稅額或退稅金額，報稅季前快速掌握全年稅負。",
-  faq: taxFaq, app: "115 年度綜所稅試算", updated: "2026-12-01",
+  faq: taxFaq, app: "115 年度綜所稅試算", updated: "2026-12-02",
   body: `
   <div class="answer">2027 年報稅時間是 <b>5 月 1 日～5 月 31 日</b>，申報的是 <b>115 年度（2026 年）</b>所得。免稅額 <b>10.1 萬</b>、標準扣除額 <b>13.6 萬</b>、薪資特別扣除額 <b>22.7 萬</b>，未成年子女免稅額提高到 <b>15.15 萬</b>；單身租屋族年薪 <b>64.4 萬</b>以下不用繳稅。</div>
 
@@ -375,7 +377,7 @@ const tax = page({
     <p style="margin-top:12px"><b>原理</b>：公式同時用 5 個級距去算「淨額 × 稅率 − 累進差額」，正確的那一級一定是最大值，所以取 MAX 就好，不用寫一長串 IF。</p>
     <p>綜合所得淨額可以這樣算（單身、標準扣除額，薪資在 B2）：</p>
     ${formula("netFormula", "=MAX(B2-101000-136000-MIN(B2,227000),0)")}
-    <p style="margin-top:12px">有房子的人，11 月還有地價稅要繳，可以看<a href="/2026/land-value-tax/">2026 地價稅怎麼算</a>。</p>
+    <p style="margin-top:12px">年終獎金被預扣的 5% 所得稅，也會在報稅時一起結算，可以先用<a href="/tools/year-end-bonus/">年終獎金計算機</a>算預扣多少；每月實際入帳看<a href="/tools/take-home-pay/">薪資實領計算</a>。</p>
   </section>`,
 });
 
@@ -775,14 +777,14 @@ const payFaq = [
   ["薪水多少才會被預扣所得稅？", "有填免稅額申報表、按扣繳稅額表扣繳時，2026 年月薪 90,501 元以上（無配偶及受扶養親屬）才開始預扣，扶養人數越多起扣點越高。選擇按 5% 扣繳時，5% 稅額超過 2,000 元，也就是月薪超過約 4 萬元就會扣。"],
   ["年終獎金會被扣稅嗎？", "單次發放達 90,501 元以上，公司要先預扣 5% 所得稅；未達就不扣。另外，今年獎金累計超過健保投保金額 4 倍的部分，還要扣 2.11% 二代健保補充保費。"],
   ["加班費要扣稅嗎？", "依法給付的加班費，每月 46 小時以內免稅，不會預扣所得稅，也不用計入勞健保投保薪資。"],
-  ["預扣的所得稅可以退嗎？", "可以。預扣只是先繳，明年 5 月申報綜所稅時會和實際應納稅額比較，扣多了就退稅、扣少了就補稅。"],
+  ["預扣的所得稅可以退嗎？", "可以。預扣只是先繳，隔年 5 月申報綜所稅時（2026 年扣的稅在 2027 年 5 月申報）會和實際應納稅額比較，扣多了就退稅、扣少了就補稅。"],
 ];
 const takeHome = page({
   path: "/tools/take-home-pay/", crumb: "薪資實領計算",
   title: "薪資實領計算機｜月薪扣勞健保、所得稅實際入帳試算",
   h1: "薪資實領計算<br>月薪扣完之後，實際入帳多少？",
   desc: "輸入月薪與扶養條件，快速試算扣掉勞保、健保、勞退與所得稅後的每月實領薪資，幫你掌握實際入帳金額與薪資結構。",
-  faq: payFaq, app: "薪資實領計算機",
+  faq: payFaq, app: "薪資實領計算機", updated: "2026-12-02",
   body: `
   <div class="answer">實領 ＝ 月薪＋加班費＋獎金 −（勞保＋就保＋健保＋勞退自提）− 所得稅預扣 − 補充保費。月薪 4 萬、沒有眷屬，<b>每月約實領 ${ex40.net.toLocaleString()} 元</b>；月薪未達 <b>90,501 元</b>，通常不會預扣所得稅。</div>
 
@@ -884,7 +886,7 @@ const bonusFaq = [
   ["年終獎金會算進平均工資嗎？", "不會。勞基法施行細則第 10 條把年終獎金列為非經常性給與，不算工資，所以計算資遣費、退休金的平均工資時不包括年終。"],
 ];
 const bonusPage = page({
-  path: "/tools/year-end-bonus/", crumb: "年終獎金計算", updated: "2026-11-25",
+  path: "/tools/year-end-bonus/", crumb: "年終獎金計算", updated: "2026-12-02",
   title: "年終獎金計算機｜扣稅 5%、二代健保補充保費實拿試算",
   h1: "年終獎金計算機<br>扣稅與二代健保，<span style=\"white-space:nowrap\">實拿試算</span>",
   desc: "年終獎金實拿多少？輸入年終金額與薪資條件，試算所得稅扣繳、補充保費與實際入帳金額，年底領獎金前先算清楚。",
@@ -969,7 +971,7 @@ ${bonusRows}
   <section>
     <h2>公司一定要發年終嗎？未滿一年怎麼算？</h2>
     <p>勞基法第 29 條規定，事業單位在營業年度結算<b>有盈餘</b>時，對全年工作沒有過失的勞工，應給獎金或分配紅利。法律沒有規定要發幾個月，也沒有規定未滿一年怎麼算。</p>
-    <p>實務上常見的做法是依當年在職月數按比例發放，例如年中到職、做了 6 個月，年終 2 個月就發 1 個月。實際怎麼算，請看勞動契約、工作規則或公司過去的慣例。</p>
+    <p>實務上常見的做法是依當年在職月數按比例發放，例如年中到職、做了 6 個月，年終 2 個月就發 1 個月。實際怎麼算，請看勞動契約、工作規則或公司過去的慣例。法律細節看<a href="/news/year-end-bonus-rules/">年終獎金是法定的嗎？</a></p>
     <p>年終獎金依勞基法施行細則第 10 條屬於非經常性給與，<b>不算進平均工資</b>，計算<a href="/tools/severance/">資遣費</a>或退休金時不包括年終。</p>
   </section>
 

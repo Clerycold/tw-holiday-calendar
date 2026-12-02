@@ -31,7 +31,7 @@
    "name": "2027 報稅試算｜5 月申報時間、115 年度免稅額、扣除額、級距一覽",
    "url": "https://fangjiatw.com/tools/income-tax/",
    "inLanguage": "zh-Hant-TW",
-   "dateModified": "2026-12-01",
+   "dateModified": "2026-12-02",
    "publisher": {
     "@type": "Organization",
     "name": "放假日曆",
@@ -150,7 +150,7 @@
   <div>
     <div class="crumb"><a href="/">放假日曆</a> › <a href="/tools/">試算工具</a> › 所得稅試算</div>
     <h1>2027 報稅試算<br>免稅額、扣除額、<span style="white-space:nowrap">級距一覽</span></h1>
-    <div class="meta">更新日期：2026 年 12 月 1 日</div>
+    <div class="meta">更新日期：2026 年 12 月 2 日</div>
   </div>
 
   <div class="answer">2027 年報稅時間是 <b>5 月 1 日～5 月 31 日</b>，申報的是 <b>115 年度（2026 年）</b>所得。免稅額 <b>10.1 萬</b>、標準扣除額 <b>13.6 萬</b>、薪資特別扣除額 <b>22.7 萬</b>，未成年子女免稅額提高到 <b>15.15 萬</b>；單身租屋族年薪 <b>64.4 萬</b>以下不用繳稅。</div>
@@ -267,7 +267,7 @@
     <p style="margin-top:12px"><b>原理</b>：公式同時用 5 個級距去算「淨額 × 稅率 − 累進差額」，正確的那一級一定是最大值，所以取 MAX 就好，不用寫一長串 IF。</p>
     <p>綜合所得淨額可以這樣算（單身、標準扣除額，薪資在 B2）：</p>
     <div class="formula"><code id="netFormula">=MAX(B2-101000-136000-MIN(B2,227000),0)</code><button type="button" class="copy" data-copy="netFormula">複製</button></div>
-    <p style="margin-top:12px">有房子的人，11 月還有地價稅要繳，可以看<a href="/2026/land-value-tax/">2026 地價稅怎麼算</a>。</p>
+    <p style="margin-top:12px">年終獎金被預扣的 5% 所得稅，也會在報稅時一起結算，可以先用<a href="/tools/year-end-bonus/">年終獎金計算機</a>算預扣多少；每月實際入帳看<a href="/tools/take-home-pay/">薪資實領計算</a>。</p>
   </section>
   <section class="faq">
     <h2>常見問題</h2>
@@ -282,6 +282,8 @@
   <section>
     <h2>相關文章</h2>
     <div class="related">
+      <a href="/tools/year-end-bonus/">年終獎金計算機<small>預扣 5% 所得稅、二代健保補充保費，算年終實拿多少</small></a>
+      <a href="/news/year-end-bonus-rules/">年終獎金是法定的嗎<small>沒做滿一年、發放前離職、扣稅與補充保費</small></a>
       <a href="/2026/land-value-tax/">2026 地價稅試算與繳納<small>公告地價、自用住宅 2‰、持分面積</small></a>
     </div>
   </section>
