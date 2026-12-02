@@ -133,10 +133,19 @@ const ART = {
   civilYearEnd: ["/news/2027-civil-servant-year-end-bonus/", "115 年軍公教年終 1.5 個月", "2027/1/27 發，未滿一年和曠職怎麼算"],
   yearEndRefund: ["/news/year-end-bonus-tax-refund/", "年終被扣 5% 稅，報稅會退嗎", "預扣怎麼抵、扣繳憑單何時拿、補充保費能不能抵"],
   minWage: ["/news/2027-minimum-wage/", "2027 最低工資調漲重點", "月薪 30,900、時薪 205，哪些錢可以算進去"],
+  leaveRules: ["/news/leave-rules/", "病假事假婚假天數與工資", "病假未住院一年 30 日、事假 14 日、婚假增為 14 日"],
+  leaveYearEnd: ["/news/annual-leave-year-end/", "特休沒休完怎麼辦", "年底結算、遞延與未休工資怎麼算"],
+  restDay: ["/news/regular-leave-rest-day/", "例假和休息日差在哪", "一例一休規定，休息日上班工資怎麼加給"],
+  overtimeComp: ["/news/overtime-comp-time/", "加班上限與補休規定", "一個月不得超過 46 小時，補休沒休完要換成加班費"],
+  wagePayment: ["/news/wage-payment-rules/", "薪水晚發、亂扣怎麼辦", "發薪日、薪資明細與扣薪規定"],
+  studentWork: ["/news/student-part-time-work/", "寒假打工注意事項", "2027 年時薪不得低於 205 元，勞保勞退與未成年工作限制"],
+  laborInsRate: ["/news/2027-labor-insurance-rate/", "2027 勞保費率 13%", "分級表剩 10 級，勞工、雇主每月保費怎麼分攤"],
+  parentalLeave: ["/news/2027-parental-leave-reform/", "2027 產假 14 週、陪產假 14 天", "育兒留停放寬到子女滿 9 歲前，新舊制怎麼銜接"],
+  electionDay: ["/news/2026-election-day-leave/", "投票日放假嗎", "勞工放假規定與出勤工資怎麼算"],
 };
 const TOOL_ART = {
-  "/tools/annual-leave/": ["qingjia", "chunjie"], "/tools/overtime/": ["minWage", "chunjie", "qingjia"], "/tools/workdays/": ["workdays2027", "qingjia"],
-  "/tools/income-tax/": ["taxChanges", "yearEndRefund", "yearEndCalc", "yearEndRules"], "/tools/take-home-pay/": ["taxChanges", "civilYearEnd", "yearEndRules", "minWage"], "/tools/year-end-bonus/": ["yearEndRefund", "civilYearEnd", "yearEndRules", "chunjie"], "/tools/insurance/": ["minWage"], "/tools/loan/": ["landTax"], "/tools/unit/": ["landTax"],
+  "/tools/annual-leave/": ["leaveYearEnd", "leaveRules", "qingjia", "chunjie", "parentalLeave"], "/tools/overtime/": ["overtimeComp", "restDay", "minWage", "chunjie"], "/tools/workdays/": ["workdays2027", "qingjia", "electionDay"],
+  "/tools/income-tax/": ["taxChanges", "yearEndRefund", "yearEndCalc", "yearEndRules"], "/tools/take-home-pay/": ["wagePayment", "studentWork", "minWage", "taxChanges", "yearEndRules"], "/tools/year-end-bonus/": ["yearEndRefund", "civilYearEnd", "yearEndRules", "chunjie"], "/tools/insurance/": ["laborInsRate", "parentalLeave", "minWage", "studentWork"], "/tools/loan/": ["landTax"], "/tools/unit/": ["landTax"],
   "/tools/currency/": ["qingjia", "chunjie"], "/tools/severance/": ["severance", "unemployment"],
   "/tools/pension/": ["laborPension", "laborOldAge"], "/tools/labor-insurance-pension/": ["laborOldAge", "laborPension"],
 };
@@ -207,7 +216,7 @@ const hub = page({
   h1: "生活計算工具<br>報稅、薪資、房貸、匯率一次搞定",
   desc: "不用下載軟體、不用自己研究公式：綜所稅、特休、加班費、薪資實領、勞健保、資遣費、勞退與勞保年金、房貸、存款利息、匯率與單位換算。每項工具附計算說明與 Excel 公式。",
   body: `
-  <div class="answer">不用下載軟體、不用自己研究公式，<b>輸入資料就能快速算出結果</b>。每項工具都附計算說明、Excel 公式及<b>免費 Excel 範本</b>。</div>
+  <div class="answer">不用下載軟體、不用自己研究公式，<b>輸入資料就能快速算出結果</b>。每項工具都附計算說明與 Excel 公式，其中 9 項另提供<b>免費 Excel 範本</b>下載。</div>
 
   <section>
     <h2>你想算什麼？</h2>

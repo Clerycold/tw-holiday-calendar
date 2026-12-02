@@ -8,6 +8,10 @@ const TODAY = "2026-11-01";
 const UPDATED = "2026-11-30";
 const UPDATED_ZH = "2026 年 11 月 30 日";
 const TODAY_ZH = "2026 年 11 月 1 日";
+// 2026-12-02 AdSense 補強：場館頁內容補強前先 noindex（/concert/ 總覽不受影響）。
+// true：場館頁加 <meta name="robots" content="noindex, follow">，並從 sitemap.xml 移除場館網址。
+// 補強完改成 false 重跑，就會拿掉 noindex，並把場館網址加回 sitemap（接在 /concert/ 後面，lastmod＝UPDATED）。
+const NOINDEX_VENUES = true;
 
 // 各住宿區的代表飯店（2026-11-07 查證：飯店官網、訂房平台與媒體報導）。只列查得到地址或交通資訊的飯店；
 // 步行時間為一般速度估算。不是業配，之後若放聯盟連結，連結本身要在頁面標示。
@@ -194,13 +198,13 @@ const VENUES = [
 ];
 
 const S = t => /[A-Za-z]$/.test(t) ? t+" " : t;
-const head = (title, desc, path, ld) => `<!doctype html>
+const head = (title, desc, path, ld, noindex = false) => `<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
 <meta name="google-adsense-account" content="ca-pub-1876699539464325">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${title}｜放假日曆</title>
+${noindex ? `<meta name="robots" content="noindex, follow">\n` : ""}<title>${title}｜放假日曆</title>
 <meta name="description" content="${desc}">
 <link rel="canonical" href="${SITE}${path}">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -256,7 +260,7 @@ function venuePage(v){
   ]};
   const others = VENUES.filter(o=>o.page && o.slug!==v.slug);
   // seoTitle：搜尋結果用的短標題（選填），H1 仍用 title
-  return head(p.seoTitle || p.title, p.desc, path, ld) + `
+  return head(p.seoTitle || p.title, p.desc, path, ld, NOINDEX_VENUES) + `
 <main class="article">
   <div>
     <div class="crumb"><a href="/">放假日曆</a> › <a href="/concert/">演唱會住宿</a> › ${S(v.short)}</div>
@@ -424,3 +428,20 @@ for(const v of VENUES.filter(v=>v.page)){
   fs.writeFileSync(`concert/${v.slug}/index.html`, venuePage(v));
 }
 console.log("built:", ["concert/", ...VENUES.filter(v=>v.page).map(v=>`concert/${v.slug}/`)].join(", "));
+
+// sitemap.xml：只增刪場館網址的 <url> 區塊，其他區段原封不動。
+if(fs.existsSync("sitemap.xml")){
+  let sm = fs.readFileSync("sitemap.xml", "utf8");
+  const before = sm;
+  const venueUrls = VENUES.filter(v=>v.page).map(v=>`${SITE}/concert/${v.slug}/`);
+  const block = u => `  <url>\n    <loc>${u}</loc>\n    <lastmod>${UPDATED}</lastmod>\n  </url>\n`;
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  if(NOINDEX_VENUES){
+    for(const u of venueUrls) sm = sm.replace(new RegExp(`  <url>\\s*<loc>${esc(u)}</loc>[\\s\\S]*?</url>\\n`), "");
+  } else {
+    const missing = venueUrls.filter(u => !sm.includes(`<loc>${u}</loc>`));
+    const hub = new RegExp(`(  <url>\\s*<loc>${esc(SITE)}/concert/</loc>[\\s\\S]*?</url>\\n)`);
+    if(missing.length) sm = hub.test(sm) ? sm.replace(hub, `$1${missing.map(block).join("")}`) : sm.replace("</urlset>", missing.map(block).join("") + "</urlset>");
+  }
+  if(sm !== before){ fs.writeFileSync("sitemap.xml", sm); console.log(`sitemap.xml: 場館網址${NOINDEX_VENUES ? "已移除" : "已加回"}`); }
+}
