@@ -22,16 +22,49 @@ IMGS = {
     "facts": [("trend", "連續第 11 年調漲"), ("bill", "月薪首度超過 3 萬"), ("people", "約 261 萬名勞工受惠")],
     "source": "資料來源：勞動部、行政院　查證 2026/11/11",
   },
+  "2027-tax-filing-changes": {
+    "kicker": "生活時事整理",
+    "title": "2027 年 5 月報稅新制",
+    "badge": "115 年度所得適用",
+    "cards": [
+      ("每人基本生活費", "21.3 萬", "22 萬", "", "＋7,000 元", "coins"),
+      ("未成年子女免稅額", "101,000", "151,500", "", "＋50%（＋50,500 元）", "people"),
+    ],
+    "facts": [("bill", "勞保費列舉不受 24,000 元上限"), ("clock", "116 年度金額不調整")],
+    "source": "資料來源：財政部、賦稅署　查證 2026/12/2",
+  },
+  "2027-civil-servant-year-end-bonus": {
+    "kicker": "生活時事整理",
+    "title": "115 年軍公教年終獎金",
+    "badge": "2027/1/27 發放",
+    "cards": [   # 舊值留空 = 不畫舊值和箭頭
+      ("年終工作獎金", "", "1.5", "個月", "以 12 月份待遇計算", "coins"),
+      ("累積曠職 3 日，年終發", "", "2/3", "", "曠職 4 日發 1/3", "clock"),
+    ],
+    "facts": [("people", "1/31 前到職、12/1 仍在職領全額"), ("bill", "考績丙等以下不發")],
+    "source": "資料來源：行政院人事行政總處　查證 2026/12/2",
+  },
+  "year-end-bonus-tax-refund": {
+    "kicker": "生活時事整理",
+    "title": "年終被扣 5%，報稅會退嗎？",
+    "badge": "5 月報稅多退少補",
+    "cards": [
+      ("年終預扣所得稅", "", "5%", "", "單次達 90,501 元（115 年度）", "coins"),
+      ("二代健保補充保費", "", "2.11%", "", "健保費，報稅不能抵", "bill"),
+    ],
+    "facts": [("clock", "2/10 前拿扣繳憑單"), ("people", "所得低也要申報才退得到")],
+    "source": "資料來源：財政部、健保署　查證 2026/12/2",
+  },
 }
 
 # ---- 圖示：在 4 倍大的透明畫布上畫，再縮小貼上（PIL 本身不做反鋸齒）----
 GOLD, GOLD_DARK = "#E9B44C", "#B9832A"
 
-def icon(name, size):
+def icon(name, size, bg=False):
     S = size * 4; im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     u = S / 100   # 以 0～100 的座標作畫
     R = lambda *a: [v * u for v in a]
-    if name in ("coins", "clock"):   # 卡片右上角的大圖示：淺綠圓底
+    if bg or name in ("coins", "clock"):   # 卡片右上角的大圖示：淺綠圓底
         d.ellipse(R(0, 0, 100, 100), fill=BRAND_SOFT)
     if name == "coins":
         for k, y in enumerate((62, 50, 38)):
@@ -95,7 +128,7 @@ def draw(spec, out):
     # 每張卡的大數字用同一個字級：取所有卡都放得下的最大值，單位「元」不能超出卡片
     uf, of = F("Bold", 34), F("Medium", 34)
     def fits(size):
-        return all(36 + d.textlength(old, font=of) + 18 + 66 + d.textlength(new, font=F("Black", size)) + 8
+        return all(36 + (d.textlength(old, font=of) + 18 + 66 if old else 0) + d.textlength(new, font=F("Black", size)) + 8
                    + d.textlength(unit, font=uf) <= cw - 32 for _, old, new, unit, *_ in spec["cards"])
     size = next((s for s in (84, 78, 72, 66, 60) if fits(s)), 60)
     for i, (name, old, new, unit, inc, ic) in enumerate(spec["cards"]):
@@ -105,13 +138,16 @@ def draw(spec, out):
         d.rounded_rectangle([x0, top, x1, top + 12], radius=6, fill=BRAND)
         d.rectangle([x0, top + 6, x1, top + 12], fill=BRAND)
         d.text((x0 + 36, top + 62), name, font=F("Bold", 32), fill=INK, anchor="ls")
-        paste(im, icon(ic, 72), x1 - 36 - 72, top + 24)
-        # 舊值與刪除線
-        ow = d.textlength(old, font=of)
-        d.text((x0 + 36, top + 150), old, font=of, fill=MUTED, anchor="ls")
-        d.line([x0 + 34, top + 138, x0 + 38 + ow, top + 138], fill=MUTED, width=3)
-        ax = x0 + 36 + ow + 18
-        arrow(d, ax, top + 138, ACCENT)
+        paste(im, icon(ic, 72, bg=True), x1 - 36 - 72, top + 24)
+        # 舊值與刪除線（舊值留空就不畫，新值靠左）
+        if old:
+            ow = d.textlength(old, font=of)
+            d.text((x0 + 36, top + 150), old, font=of, fill=MUTED, anchor="ls")
+            d.line([x0 + 34, top + 138, x0 + 38 + ow, top + 138], fill=MUTED, width=3)
+            ax = x0 + 36 + ow + 18
+            arrow(d, ax, top + 138, ACCENT)
+        else:
+            ax = x0 + 36 - 66
         nf = F("Black", size)
         d.text((ax + 66, top + 168), new, font=nf, fill=BRAND, anchor="ls")
         d.text((ax + 66 + d.textlength(new, font=nf) + 8, top + 168), unit, font=uf, fill=BRAND, anchor="ls")
