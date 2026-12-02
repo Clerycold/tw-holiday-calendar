@@ -129,11 +129,14 @@ const ART = {
   laborOldAge: ["/news/labor-insurance-old-age/", "勞保老年年金怎麼算", "請領年齡、A 式 B 式、提前或延後領差多少"],
   yearEndRules: ["/news/year-end-bonus-rules/", "年終獎金是法定的嗎", "沒做滿一年、發放前離職、扣稅與補充保費"],
   yearEndCalc: ["/tools/year-end-bonus/", "年終獎金計算機", "預扣 5% 所得稅、二代健保補充保費，算年終實拿多少"],
+  taxChanges: ["/news/2027-tax-filing-changes/", "2027 報稅新制", "基本生活費 22 萬、未成年子女免稅額加 5 成、勞保費列舉不設上限"],
+  civilYearEnd: ["/news/2027-civil-servant-year-end-bonus/", "115 年軍公教年終 1.5 個月", "2027/1/27 發，未滿一年和曠職怎麼算"],
+  yearEndRefund: ["/news/year-end-bonus-tax-refund/", "年終被扣 5% 稅，報稅會退嗎", "預扣怎麼抵、扣繳憑單何時拿、補充保費能不能抵"],
   minWage: ["/news/2027-minimum-wage/", "2027 最低工資調漲重點", "月薪 30,900、時薪 205，哪些錢可以算進去"],
 };
 const TOOL_ART = {
   "/tools/annual-leave/": ["qingjia", "chunjie"], "/tools/overtime/": ["minWage", "chunjie", "qingjia"], "/tools/workdays/": ["workdays2027", "qingjia"],
-  "/tools/income-tax/": ["yearEndCalc", "yearEndRules", "landTax"], "/tools/take-home-pay/": ["yearEndRules", "minWage", "landTax"], "/tools/year-end-bonus/": ["yearEndRules", "chunjie", "minWage"], "/tools/insurance/": ["minWage"], "/tools/loan/": ["landTax"], "/tools/unit/": ["landTax"],
+  "/tools/income-tax/": ["taxChanges", "yearEndRefund", "yearEndCalc", "yearEndRules"], "/tools/take-home-pay/": ["taxChanges", "civilYearEnd", "yearEndRules", "minWage"], "/tools/year-end-bonus/": ["yearEndRefund", "civilYearEnd", "yearEndRules", "chunjie"], "/tools/insurance/": ["minWage"], "/tools/loan/": ["landTax"], "/tools/unit/": ["landTax"],
   "/tools/currency/": ["qingjia", "chunjie"], "/tools/severance/": ["severance", "unemployment"],
   "/tools/pension/": ["laborPension", "laborOldAge"], "/tools/labor-insurance-pension/": ["laborOldAge", "laborPension"],
 };
