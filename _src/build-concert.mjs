@@ -9,7 +9,7 @@ const UPDATED = "2026-11-30";
 const UPDATED_ZH = "2026 年 11 月 30 日";
 const TODAY_ZH = "2026 年 11 月 1 日";
 // 2026-12-02 AdSense 補強：場館頁內容補強前先 noindex（/concert/ 總覽不受影響）。
-// true：場館頁加 <meta name="robots" content="noindex, follow">，並從 sitemap.xml 移除場館網址。
+// true：場館頁加 <meta name="robots" content="noindex, follow">，從 sitemap.xml 移除場館網址，/concert/ 總覽也不連到場館頁（卡片改成不可點的場館資訊）。
 // 補強完改成 false 重跑，就會拿掉 noindex，並把場館網址加回 sitemap（接在 /concert/ 後面，lastmod＝UPDATED）。
 const NOINDEX_VENUES = true;
 
@@ -363,9 +363,11 @@ function hubPage(){
 
   <section>
     <h2>你要去哪個場館看演唱會？</h2>
-    <p>每個演唱會場館周邊的住宿與交通方式都不一樣。選擇你的演唱會場地，快速找到附近住宿區域、交通資訊，以及散場後最方便的回程方式。</p>
+    <p>${NOINDEX_VENUES ? "每個演唱會場館周邊的住宿與交通方式都不一樣。下面整理全台主要場館的位置、容納人數與最近的交通方式，訂房前先確認場館在哪一區，再對照下方的住宿區域選法。" : "每個演唱會場館周邊的住宿與交通方式都不一樣。選擇你的演唱會場地，快速找到附近住宿區域、交通資訊，以及散場後最方便的回程方式。"}</p>
     <div class="venues">
-${ready.map(v=>`      <a class="venue" href="/concert/${v.slug}/"><span class="city">${v.district}</span><span class="nm">${v.name}</span><small>${v.cap}</small><span class="cta">查看住宿攻略 →</span></a>`).join("\n")}
+${ready.map(v=> NOINDEX_VENUES
+  ? `      <div class="venue"><span class="city">${v.district}</span><span class="nm">${v.name}</span><small>${v.cap}</small><small>交通：${v.mrt}</small></div>`
+  : `      <a class="venue" href="/concert/${v.slug}/"><span class="city">${v.district}</span><span class="nm">${v.name}</span><small>${v.cap}</small><span class="cta">查看住宿攻略 →</span></a>`).join("\n")}
     </div>
 ${soon.length ? `    <h3 class="group-h">即將推出</h3>
     <div class="venues">
@@ -400,7 +402,7 @@ ${soon.map(v=>`      <div class="venue soon"><span class="badge">即將推出</s
 
   <section>
     <h2>演唱會結束太晚？幫你找出最適合的住宿方式</h2>
-    <p>外縣市看演唱會，最怕的就是散場人潮、末班車，以及拖著疲憊的身體趕車。不確定該不該住一晚？回答兩個簡單問題，幫你評估是否需要住宿；需要的話，再到上面的場館頁看推薦的住宿區域。</p>
+    <p>外縣市看演唱會，最怕的就是散場人潮、末班車，以及拖著疲憊的身體趕車。不確定該不該住一晚？回答兩個簡單問題，幫你評估是否需要住宿；${NOINDEX_VENUES ? "需要的話，再對照上面的住宿區域選法。" : "需要的話，再到上面的場館頁看推薦的住宿區域。"}</p>
     <h3 class="group-h">看完演唱會，你打算怎麼回家？</h3>
     <div class="helper" data-helper></div>
   </section>
@@ -413,7 +415,7 @@ ${soon.map(v=>`      <div class="venue soon"><span class="badge">即將推出</s
   <section>
     <h2>延伸閱讀</h2>
     <div class="related">
-${ready.map(v=>`      <a href="/concert/${v.slug}/">${S(v.short)}住宿攻略<small>${v.name}</small></a>`).join("\n")}
+${NOINDEX_VENUES ? `      <a href="/2027/qingjia/">2027 全年請假攻略<small>9 個連假、特休怎麼排</small></a>` : ready.map(v=>`      <a href="/concert/${v.slug}/">${S(v.short)}住宿攻略<small>${v.name}</small></a>`).join("\n")}
       <a href="/#calendar">2027 全年行事曆<small>演唱會接連假，一次排好</small></a>
     </div>
   </section>
