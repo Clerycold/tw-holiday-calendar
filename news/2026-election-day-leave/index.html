@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=11">
 <style>
 .news-tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px;margin-right:6px}
 .sources{padding-left:1.2em;margin:0}
@@ -32,6 +32,11 @@
 .news-item small{color:var(--muted);font-size:.85rem}
 .faq-list details{border-bottom:1px solid var(--rule)}
 .faq-list summary{cursor:pointer;font-weight:700}
+.news-quick{display:grid;gap:8px}
+.news-quick details{margin:0}
+.news-quick ol{margin:0 0 12px;padding-left:1.5em}
+.news-quick li a{display:inline-flex;align-items:center;padding:4px 0;min-height:36px}
+.news-action{justify-self:start;background:var(--brand);color:var(--on-brand);padding:8px 14px;min-height:44px;border-radius:6px;text-decoration:none;font-weight:700}
 </style>
 <script type="application/ld+json">
 {
@@ -150,9 +155,23 @@
   </div>
 
   <div class="answer">勞動部已指定<b>公職人員選舉投票日</b>和<b>公民投票日</b>為《勞動基準法》第 37 條的放假日。<b>具投票權、而且當天原本要上班的勞工</b>，雇主要讓你放假一日、工資照給；當天原本就是休息日或例假的人<b>不另外給假</b>，投票日也不能和其他工作日對調。</div>
+  <nav class="news-quick" aria-label="本文導覽">
+    <a class="news-action" href="/tools/overtime/">加班費計算機</a>
+    <details>
+      <summary>本文目錄</summary>
+      <ol>
+        <li><a href="#section-1">投票日誰放假、誰不放？</a></li>
+        <li><a href="#section-2">投票日上班，出勤工資怎麼算？</a></li>
+        <li><a href="#section-3">舉例試算：月薪 36,000 元</a></li>
+        <li><a href="#section-4">回顧：2026 年 11 月 28 日地方選舉</a></li>
+        <li><a href="#faq">常見問題</a></li>
+        <li><a href="#sources">資料來源</a></li>
+      </ol>
+    </details>
+  </nav>
 
 <section>
-    <h2>投票日誰放假、誰不放？</h2>
+    <h2 id="section-1">投票日誰放假、誰不放？</h2>
     <p>這個規則適用每一次的<b>公職人員選舉投票日</b>（總統、立委、地方選舉）和<b>公民投票日</b>，看的是兩件事：你有沒有投票權，以及投票日那天原本是不是你的工作日。</p>
     <div class="tbl"><table>
       <thead><tr><th>投票日當天原本是</th><th>具投票權</th><th>結果</th></tr></thead>
@@ -167,14 +186,14 @@
   </section>
 
   <section>
-    <h2>投票日上班，出勤工資怎麼算？</h2>
+    <h2 id="section-2">投票日上班，出勤工資怎麼算？</h2>
     <p>雇主要先徵得具投票權勞工的同意，而且不能妨礙投票。出勤工資分兩種：</p>
     <p><b>一、當天原本是工作日</b>：出勤時段的工資要加倍發給。勞動部舉例，原本約定上班 8 小時，勞工外出投票 2 小時、回來工作 6 小時，雇主要加給 6 小時的工資。</p>
     <p><b>二、當天原本是休息日</b>：依《勞動基準法》第 24 條第 2 項計算。前 2 小時按平日每小時工資額另再加給 1⅓ 以上，第 3 小時起另再加給 1⅔ 以上。</p>
   </section>
 
   <section>
-    <h2>舉例試算：月薪 36,000 元</h2>
+    <h2 id="section-3">舉例試算：月薪 36,000 元</h2>
     <p>月薪制勞工的平日每小時工資額，依勞委會 90 年及 96 年函釋，原約定月薪相當於 240 小時者，可以用<b>月薪 ÷ 30 ÷ 8（也就是 ÷ 240）</b>推算：36,000 ÷ 30 ÷ 8 ＝ 150 元。</p>
     <p class="note">函釋也說明，平日每小時工資額要看勞動契約內容；勞資雙方已經就工資總額和計算內涵重新約定的，依新約定推算。所以 ÷ 240 是月薪制常用的推算方式，不是所有情況都固定適用。</p>
     <div class="tbl"><table>
@@ -189,7 +208,7 @@
   </section>
 
   <section>
-    <h2>回顧：2026 年 11 月 28 日地方選舉</h2>
+    <h2 id="section-4">回顧：2026 年 11 月 28 日地方選舉</h2>
     <p>2026 年 11 月 28 日（星期六）是地方公職人員選舉和全國性公民投票日。勞動部在 11 月 13 日發布新聞稿說明：當天具投票權、原本要上班的勞工放假一日；一般週一到週五上班的人，星期六本來就是休息日或例假，所以沒有另外給假。</p>
     <p>那次投票日落在週六，受影響的主要是週六原本要上班的人，例如服務業、零售業、製造業的輪班人員。如果你那天原本要上班、經同意後照常出勤，可以用上面的算法核對當月薪資有沒有加給。</p>
     <p>以後的投票日如果落在平日，影響的人會多很多，大部分上班族當天都會放假。</p>
@@ -204,7 +223,7 @@
     </div>
   </section>
 
-  <section class="faq-list">
+  <section class="faq-list" id="faq">
     <h2>常見問題</h2>
     <details><summary>投票日是國定假日嗎？</summary><p>不是一般的國定假日。勞動部指定公職人員選舉投票日和公民投票日為勞基法第 37 條的放假日，但只有「具投票權、當天原本是工作日」的勞工放假一日。</p></details>
     <details><summary>投票日在週六，週休二日的上班族可以改成週五放嗎？</summary><p>不行。勞動部說明投票權只能在投票當天行使，投票日不得與其他工作日對調。當天原本就是休息日或例假的人，本來就能去投票，不另外給假。</p></details>
@@ -213,7 +232,7 @@
     <details><summary>沒有投票權的人也放假嗎？</summary><p>勞動部的說明是「具投票權」的勞工才放假一日，沒有投票權的人照原本的出勤安排。</p></details>
   </section>
 
-  <section>
+  <section id="sources">
     <h2>資料來源</h2>
     <ul class="sources">
       <li><a href="https://www.mol.gov.tw/1607/1632/1633/100094/post" rel="noopener">勞動部新聞稿：115 年 11 月 28 日（星期六）為地方公職人員選舉及全國性公民投票日，具投票權且該日原屬工作日之勞工，依法放假一日（2026/11/13）</a></li>
@@ -226,12 +245,11 @@
   </section>
 
   <section>
-    <h2>其他生活時事</h2>
+    <h2>相關文章</h2>
     <div class="related">
-      <a href="/news/2027-civil-servant-year-end-bonus/">115 年軍公教年終獎金<small>職場勞工 · 2026/12/02</small></a>
-      <a href="/news/2027-tax-filing-changes/">2027 年 5 月報稅新制<small>財稅理財 · 2026/12/02</small></a>
-      <a href="/news/year-end-bonus-tax-refund/">年終預扣稅報稅時會退嗎<small>財稅理財 · 2026/12/02</small></a>
-      <a href="/news/labor-insurance-old-age/">勞保老年年金怎麼算<small>職場勞工 · 2026/12/01</small></a>
+      <a href="/news/regular-leave-rest-day/">例假與休息日（一例一休）<small>職場勞工 · 2026/11/30</small></a>
+      <a href="/news/overtime-comp-time/">加班上限與補休規定<small>職場勞工 · 2026/11/29</small></a>
+      <a href="/news/2027-labor-national-holidays/">2027 勞工國定假日與補假<small>職場勞工 · 2026/11/29</small></a>
     </div>
   </section>
 </main>

@@ -9,8 +9,25 @@ const UPDATED = "2026-11-01";
 const HEADER = readFileSync(new URL("./header.html", import.meta.url), "utf8").trim(); // 與首頁一致的共用 Header
 const esc = s => s.replace(/"/g, "&quot;");
 
+const pageJumps = {
+  "/tools/income-tax/": ["綜所稅試算", "2027 報稅免稅額、扣除額一覽（115 年度）"],
+  "/tools/take-home-pay/": ["薪資實領試算", "薪水會被扣哪些錢？"],
+  "/tools/year-end-bonus/": ["年終獎金試算", "計算依據、資料來源與更新紀錄"],
+  "/tools/severance/": ["資遣費試算", "月平均工資怎麼算？"],
+  "/tools/pension/": ["勞退退休金試算", "計算依據與資料來源"],
+  "/tools/labor-insurance-pension/": ["勞保老年年金試算", "計算依據與資料來源"],
+};
+
 function page({ path, title, h1, desc, crumb, faq = [], body, scripts = true, app, updated = UPDATED, disclaimer }) {
   const url = SITE + path;
+  if (pageJumps[path]) {
+    const [calculator, guide] = pageJumps[path];
+    body = body.replace(`<h2>${calculator}</h2>`, `<h2 id="calculator">${calculator}</h2>`)
+      .replace(`<h2>${guide}</h2>`, `<h2 id="calculation-guide">${guide}</h2>`);
+    if (!body.includes('id="calculator"') || !body.includes('id="calculation-guide"')) {
+      throw new Error(`找不到 ${path} 的試算或說明標題`);
+    }
+  }
   const graph = [
     { "@type": "WebPage", name: title, url, inLanguage: "zh-Hant-TW", dateModified: updated,
       publisher: { "@type": "Organization", name: "放假日曆", url: SITE + "/" } },
@@ -50,8 +67,8 @@ ${faq.map(([q, a], i) => `    <details${i === 0 ? " open" : ""}><summary>${q}</s
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=10">
-<link rel="stylesheet" href="/assets/tools/tools.css?v=11">
+<link rel="stylesheet" href="/assets/site.css?v=11">
+<link rel="stylesheet" href="/assets/tools/tools.css?v=12">
 <script type="application/ld+json">
 ${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 1)}
 </script>
@@ -64,14 +81,15 @@ ${HEADER}
     <div class="crumb"><a href="/">放假日曆</a> › ${path === "/tools/" ? "試算工具" : `<a href="/tools/">試算工具</a> › ${crumb}`}</div>
     <h1>${h1}</h1>
     <div class="meta">更新日期：${(([y, m, d]) => `${+y} 年 ${+m} 月 ${+d} 日`)(updated.split("-"))}</div>
-  </div>
+  </div>${pageJumps[path] ? `
+  <nav class="jump-links" aria-label="本頁導覽"><a href="#calculator">開始試算</a><a href="#calculation-guide">計算說明</a><a href="#related-reading">相關文章</a></nav>` : ""}
 ${body}${faqHtml}
 ${path === "/tools/" ? "" : related(path)}
 </main>
 
 <footer><a href="/about/">關於我們</a> · <a href="/privacy/">隱私權政策</a> · <a href="/disclosure/">聯盟連結揭露</a><br>放假日曆｜台灣生活資訊與免費試算工具。<br>${disclaimer || "本站試算結果僅供參考，實際金額以主管機關規定、公司制度及官方系統計算為準。"}</footer>
-${scripts ? `<script src="/assets/tools/calc.js?v=13"></script>
-<script src="/assets/tools/ui.js?v=24"></script>` : ""}
+${scripts ? `<script src="/assets/tools/calc.js?v=14"></script>
+<script src="/assets/tools/ui.js?v=25"></script>` : ""}
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -153,7 +171,7 @@ function related(path) {
   const arts = (TOOL_ART[path] || []).map(k => ART[k]);
   return (arts.length ? `
   <section>
-    <h2>相關文章</h2>
+    <h2${pageJumps[path] ? ' id="related-reading"' : ""}>相關文章</h2>
     <div class="related">
 ${arts.map(([u, n, d]) => `      <a href="${u}">${n}<small>${d}</small></a>`).join("\n")}
     </div>
@@ -212,7 +230,7 @@ const formula = (id, text) => `<div class="formula"><code id="${id}">${text}</co
 // ---------------- 試算工具總覽 ----------------
 const hub = page({
   path: "/tools/", crumb: "試算工具",
-  title: "生活計算工具｜報稅、薪資、退休金、房貸、利息、匯率一次搞定", updated: "2026-11-03",
+  title: "生活計算工具｜報稅、薪資、退休金、房貸、利息、匯率一次搞定", updated: "2026-12-04",
   h1: "生活計算工具<br>報稅、薪資、房貸、匯率一次搞定",
   desc: "不用下載軟體、不用自己研究公式：綜所稅、特休、加班費、薪資實領、勞健保、資遣費、勞退與勞保年金、房貸、存款利息、匯率與單位換算。每項工具附計算說明與 Excel 公式。",
   body: `
@@ -220,12 +238,20 @@ const hub = page({
 
   <section>
     <h2>你想算什麼？</h2>
-    <div class="toolgrid">
-${TOOLS.map(t => `      <a href="${t.path}"><span class="pill">${t.pill}</span><b>${t.ask}</b><small>${t.sub}</small><span class="go">${t.cta} →</span></a>`).join("\n")}
-    </div>
+    <nav class="jump-links" aria-label="工具分類">
+${TOOL_GROUPS.map(([title], i) => `      <a href="#tool-group-${i + 1}">${title}</a>`).join("\n")}
+      <a href="#excel-downloads">Excel 範本</a>
+    </nav>
   </section>
 
-  <section>
+${TOOL_GROUPS.map(([title, paths], i) => `  <section id="tool-group-${i + 1}">
+    <h2>${title}</h2>
+    <div class="toolgrid">
+${paths.map(path => TOOLS.find(t => t.path === path)).filter(Boolean).map(t => `      <a href="${t.path}"><span class="pill">${t.pill}</span><b>${t.ask}</b><small>${t.sub}</small><span class="go">${t.cta} →</span></a>`).join("\n")}
+    </div>
+  </section>`).join("\n")}
+
+  <section id="excel-downloads">
     <h2>免費 Excel 試算範本，下載即可使用</h2>
     <p>公式都已經寫好，黃底格子填數字、綠底格子自動計算。適合人資、會計或需要一次算很多筆的人。</p>
     <div class="tbl"><table>
@@ -273,7 +299,7 @@ const tax = page({
   title: "2027 報稅試算｜5 月申報時間、115 年度免稅額、扣除額、級距一覽",
   h1: "2027 報稅試算<br>免稅額、扣除額、<span style=\"white-space:nowrap\">級距一覽</span>",
   desc: "依最新所得稅免稅額、標準／列舉扣除額與稅率級距試算應納稅額或退稅金額，報稅季前快速掌握全年稅負。",
-  faq: taxFaq, app: "115 年度綜所稅試算", updated: "2026-12-02",
+  faq: taxFaq, app: "115 年度綜所稅試算", updated: "2026-12-04",
   body: `
   <div class="answer">2027 年報稅時間是 <b>5 月 1 日～5 月 31 日</b>，申報的是 <b>115 年度（2026 年）</b>所得。免稅額 <b>10.1 萬</b>、標準扣除額 <b>13.6 萬</b>、薪資特別扣除額 <b>22.7 萬</b>，未成年子女免稅額提高到 <b>15.15 萬</b>；單身租屋族年薪 <b>64.4 萬</b>以下不用繳稅。</div>
 
@@ -335,7 +361,7 @@ const tax = page({
         <tr><td>房屋租金支出特別扣除額</td><td class="num">實際房租，每戶上限 180,000</td><td class="num">同左</td></tr>
       </tbody>
     </table></div>
-    <p class="note" style="margin-top:8px">幼兒學前、長期照顧及房屋租金支出特別扣除額，適用稅率 20% 以上、選擇股利按 28% 分開計稅，或基本所得額超過 750 萬元者不適用。</p>
+    <p class="note" style="margin-top:8px">幼兒學前特別扣除額已取消排富。長期照顧與房屋租金支出特別扣除額仍有排富條件，包括適用稅率 20% 以上、選擇股利按 28% 分開計稅，或基本所得額超過 750 萬元；本工具只判斷稅率條件。</p>
   </section>
 
   <section>
@@ -349,7 +375,7 @@ const tax = page({
         <tr><td class="num">2026/12/1</td><td>財政部公告 116 年度免稅額、扣除額及課稅級距不調整（物價累計上漲 1.87%，未達 3%）</td><td>116 年度</td></tr>
       </tbody>
     </table></div>
-    <p class="note" style="margin-top:8px">官方來源：<a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=34b463dc8f1b49f29d440d92a6fd5139" rel="nofollow">財政部 115 年度公告</a>、<a href="https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg031224/ch04/type3/gov30/num12/Eg.htm" rel="nofollow">行政院公報</a>、<a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=eaa048b49f3e42b6a31f9851fc907866" rel="nofollow">115 年度基本生活費公告</a>、<a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=96d53b8c8d8b4d16954e5d2ffb460107" rel="nofollow">116 年度金額公告</a>。本站在規定更新後同步修正試算與 Excel 範本。</p>
+    <p class="note" style="margin-top:8px">官方來源：<a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=34b463dc8f1b49f29d440d92a6fd5139" rel="nofollow">財政部 115 年度公告</a>、<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0340003&amp;flno=17">所得稅法第 17 條</a>、<a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=eaa048b49f3e42b6a31f9851fc907866" rel="nofollow">115 年度基本生活費公告</a>、<a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=96d53b8c8d8b4d16954e5d2ffb460107" rel="nofollow">116 年度金額公告</a>。</p>
   </section>
 
   <section>
@@ -796,9 +822,9 @@ const takeHome = page({
   title: "薪資實領計算機｜月薪扣勞健保、所得稅實際入帳試算",
   h1: "薪資實領計算<br>月薪扣完之後，實際入帳多少？",
   desc: "輸入月薪與扶養條件，快速試算扣掉勞保、健保、勞退與所得稅後的每月實領薪資，幫你掌握實際入帳金額與薪資結構。",
-  faq: payFaq, app: "薪資實領計算機", updated: "2026-12-02",
+  faq: payFaq, app: "薪資實領計算機", updated: "2026-12-04",
   body: `
-  <div class="answer">實領 ＝ 月薪＋加班費＋獎金 −（勞保＋就保＋健保＋勞退自提）− 所得稅預扣 − 補充保費。月薪 4 萬、沒有眷屬，<b>每月約實領 ${ex40.net.toLocaleString()} 元</b>；月薪未達 <b>90,501 元</b>，通常不會預扣所得稅。</div>
+  <div class="answer">實領 ＝ 月薪＋加班費＋獎金 −（勞保＋就保＋健保＋勞退自提）− 所得稅預扣 − 補充保費。月薪 4 萬、沒有眷屬，<b>每月約實領 ${ex40.net.toLocaleString()} 元</b>；這個例子採 <b>115 年一般全職受僱者</b>的保險級距，並假設依扣繳稅額表估算。</div>
 
   <section>
     <h2>薪資實領試算</h2>
@@ -822,7 +848,7 @@ ${scen("pay", [["新鮮人月薪 3.5 萬", {"overtime": "", "bonus": "", "bonusY
           <span id="taxManualWrap" hidden>${field("taxManual", "薪資單上的所得稅（元）")}</span>
           ${field("other", "其他扣款（福利金、伙食費等）")}
         </div>
-        <label class="check"><input type="checkbox" name="noEI">不適用就業保險（例如年滿 65 歲、外籍人士）</label>
+        <label class="check"><input type="checkbox" name="noEI">不適用就業保險（例如超過 65 歲或不符就保資格）</label>
       </fieldset>
       <div class="result" id="payOut" aria-live="polite"></div>
     </form>
@@ -833,7 +859,8 @@ ${scen("pay", [["新鮮人月薪 3.5 萬", {"overtime": "", "bonus": "", "bonusY
 
   <section>
     <h2>常見月薪實領對照表</h2>
-    <div class="tbl"><table>
+    <p class="note table-scroll-note">左右滑動查看完整表格。</p>
+    <div class="tbl" tabindex="0" role="region" aria-label="常見月薪實領對照表"><table>
       <thead><tr><th>月薪</th><th>勞保＋就保</th><th>健保（本人）</th><th>實領</th></tr></thead>
       <tbody>
 ${payRows}
@@ -861,12 +888,12 @@ ${payRows}
     <h2>所得稅預扣：稅額表和 5% 差在哪？</h2>
     <p><b>依扣繳稅額表</b>：到職時有填「免稅額申報表」的人適用，大多數上班族屬於這種。2026 年無配偶及受扶養親屬者，<b>月薪 90,501 元以上</b>才開始預扣；扶養人數越多，起扣點越高。實際金額請看薪資單或財政部公告的扣繳稅額表。</p>
     <p><b>按 5% 扣繳</b>：沒填免稅額申報表，或自己選擇時適用，按月薪的 5% 預扣；算出來不超過 2,000 元就免扣，所以<b>月薪約 4 萬元以下不會扣</b>。</p>
-    <p>兩種都只是「預扣」。如果每月被扣太多，明年報稅可以退回來；如果太少，報稅時要補繳。</p>
+    <p>兩種都只是「預扣」。如果每月被扣太多，發放年度的隔年申報時可退回差額；如果太少，報稅時要補繳。</p>
   </section>
 
   <section>
     <h2>年終獎金會扣多少？</h2>
-    <p>以月薪 45,000 元（健保投保金額 45,800 元）、年終 20 萬元為例：</p>
+    <p>以月薪 45,000 元（健保投保金額 45,800 元）、當年第一筆獎金為年終 20 萬元為例：</p>
     <p><b>所得稅預扣</b>：20 萬 ≥ 90,501 元，扣 5% ＝ <b>10,000 元</b>。</p>
     <p><b>二代健保補充保費</b>：投保金額 4 倍 ＝ 183,200 元，超過的 16,800 元 × 2.11% ＝ <b>354 元</b>。</p>
     <p>所以年終入帳約 189,646 元。上方工具填入「本月獎金」就能自動算；只想算年終，可以用<a href="/tools/year-end-bonus/">年終獎金計算機</a>，還能依月數、在職月數換算。</p>
@@ -885,8 +912,10 @@ ${payRows}
 // ---------------- 年終獎金 ----------------
 const bonusSal = [30000, 35000, 40000, 45000, 50000, 60000, 80000];
 const bonusRows = bonusSal.map(s => {
-  const c = m => { const r = INS.yearEndBonus({ salary: s, months: m }); return `${r.net.toLocaleString()}${r.tax + r.supp ? `<br><small>扣 ${(r.tax + r.supp).toLocaleString()}</small>` : ""}`; };
-  const td = m => `<td class="num yb-pick" data-months="${m}" tabindex="0" role="button" aria-label="帶入月薪 ${s.toLocaleString()}、年終 ${m} 個月">${c(m)}</td>`;
+  const td = m => {
+    const { net, tax, supp } = INS.yearEndBonus({ salary: s, months: m });
+    return `<td class="num"><button type="button" class="yb-pick" data-months="${m}" aria-label="帶入月薪 ${s.toLocaleString()}、年終 ${m} 個月，實拿 ${net.toLocaleString()} 元">${net.toLocaleString()}${tax + supp ? `<br><small>扣 ${(tax + supp).toLocaleString()}</small>` : ""}</button></td>`;
+  };
   return `        <tr data-salary="${s}"><td class="num">${s.toLocaleString()}</td>${td(2)}${td(2.5)}${td(3)}</tr>`;
 }).join("\n");
 const yb45 = INS.yearEndBonus({ salary: 45000, amount: 200000 });
@@ -895,16 +924,16 @@ const bonusFaq = [
   ["年終獎金要扣二代健保嗎？", "今年（發放當年 1 月到 12 月）領的獎金累計超過健保投保金額 4 倍的部分，要扣 2.11% 補充保費。例如投保金額 45,800 元，4 倍是 183,200 元，年終 20 萬元要對超過的 16,800 元扣 354 元。"],
   ["年終拆成兩次發，可以少扣嗎？", "所得稅：每次未達 90,501 元就不會預扣，但這只是不先扣，報稅時年終一樣算進全年所得，該繳的稅不會變少。補充保費：看的是全年累計，拆開發也一樣會扣。"],
   ["公司一定要發年終獎金嗎？", "勞基法第 29 條只規定事業單位有盈餘時，對全年工作無過失的勞工應給獎金或分配紅利，沒有規定金額或月數。發多少、未滿一年怎麼算，看勞動契約、工作規則或公司慣例。"],
-  ["年終獎金會算進平均工資嗎？", "不會。勞基法施行細則第 10 條把年終獎金列為非經常性給與，不算工資，所以計算資遣費、退休金的平均工資時不包括年終。"],
+  ["年終獎金會算進平均工資嗎？", "要看給付性質。福利性質的獎金通常不列入平均工資，屬於勞務報酬的獎金則可能列入。"],
 ];
 const bonusPage = page({
-  path: "/tools/year-end-bonus/", crumb: "年終獎金計算", updated: "2026-12-02",
+  path: "/tools/year-end-bonus/", crumb: "年終獎金計算", updated: "2026-12-04",
   title: "年終獎金計算機｜扣稅 5%、二代健保補充保費實拿試算",
   h1: "年終獎金計算機<br>扣稅與二代健保，<span style=\"white-space:nowrap\">實拿試算</span>",
   desc: "年終獎金實拿多少？輸入年終金額與薪資條件，試算所得稅扣繳、補充保費與實際入帳金額，年底領獎金前先算清楚。",
   faq: bonusFaq, app: "年終獎金計算機",
   body: `
-  <div class="answer">年終獎金會被扣兩筆：單次發放達 <b>90,501 元</b>，先預扣 <b>5% 所得稅</b>；今年獎金累計超過<b>健保投保金額 4 倍</b>的部分，再扣 <b>2.11% 補充保費</b>。月薪 45,000 元、年終 20 萬元，扣 ${(yb45.tax + yb45.supp).toLocaleString()} 元，<b>實拿 ${yb45.net.toLocaleString()} 元</b>。</div>
+  <div class="answer">本工具依 <b>115 年度</b>規定試算。單次發放達 <b>90,501 元</b>會預扣 <b>5% 所得稅</b>。當年獎金累計超過<b>健保投保金額 4 倍</b>的部分，會扣 <b>2.11% 補充保費</b>。例如月薪 45,000 元、當年第一筆獎金為年終 20 萬元，<b>實拿 ${yb45.net.toLocaleString()} 元</b>。</div>
 
   <section>
     <h2>年終獎金試算</h2>
@@ -947,7 +976,8 @@ ${scen("bonus", [["年終 1 個月（月薪 4.5 萬基準）", {"worked": "12", 
 
   <section>
     <h2>年終實拿對照表</h2>
-    <div class="tbl"><table id="ybRefTable">
+    <p class="note table-scroll-note">左右滑動查看完整表格。</p>
+    <div class="tbl" tabindex="0" role="region" aria-label="年終實拿對照表"><table id="ybRefTable">
       <thead><tr><th>月薪</th><th>2 個月</th><th>2.5 個月</th><th>3 個月</th></tr></thead>
       <tbody>
 ${bonusRows}
@@ -984,7 +1014,7 @@ ${bonusRows}
     <h2>公司一定要發年終嗎？未滿一年怎麼算？</h2>
     <p>勞基法第 29 條規定，事業單位在營業年度結算<b>有盈餘</b>時，對全年工作沒有過失的勞工，應給獎金或分配紅利。法律沒有規定要發幾個月，也沒有規定未滿一年怎麼算。</p>
     <p>實務上常見的做法是依當年在職月數按比例發放，例如年中到職、做了 6 個月，年終 2 個月就發 1 個月。實際怎麼算，請看勞動契約、工作規則或公司過去的慣例。法律細節看<a href="/news/year-end-bonus-rules/">年終獎金是法定的嗎？</a></p>
-    <p>年終獎金依勞基法施行細則第 10 條屬於非經常性給與，<b>不算進平均工資</b>，計算<a href="/tools/severance/">資遣費</a>或退休金時不包括年終。</p>
+    <p>福利性質的年終獎金通常不列入平均工資。若發放辦法約定的是勞務報酬，仍可能影響<a href="/tools/severance/">資遣費</a>。可先核對契約與薪資明細。</p>
   </section>
 
   <section>
@@ -1033,7 +1063,7 @@ const sevFaq = [
   ["被資遣可以領失業給付嗎？", "可以。被資遣屬於非自願離職，請公司開立非自願離職證明，到就業服務站辦理求職登記，符合加保年資等條件就能申請失業給付。"],
 ];
 const severancePage = page({
-  path: "/tools/severance/", crumb: "資遣費計算",
+  path: "/tools/severance/", crumb: "資遣費計算", updated: "2026-12-04",
   title: "資遣費計算機｜新制、舊制資遣費怎麼算（2026）",
   h1: "資遣費計算<br>被資遣了，可以拿多少？",
   desc: "2026 資遣費計算機：輸入到職日、離職日與月平均工資，依勞基法及勞工退休金條例算出新制、舊制或新舊制併用的資遣費，附預告期間、退職所得免稅額與 Excel 範本。",
@@ -1051,7 +1081,11 @@ const severancePage = page({
         <label class="field">適用制度<select name="scheme"><option value="new">新制（2005/7/1 後到職，或選新制且結清舊年資）</option><option value="mixed">新舊制併用（選新制並保留舊制年資）</option><option value="old">舊制（一直沒有改選新制）</option></select></label>
         <span id="switchWrap" hidden><label class="field">改選新制的日期<input type="date" name="switchDate" value="2005-07-01" min="2005-07-01"></label></span>
       </div>
-      <label class="check"><input type="checkbox" name="noNotice">公司沒有提前預告（一併計算預告期間工資）</label>
+      <label class="check"><input type="checkbox" name="noNotice">公司當天才預告資遣（一併估算預告工資）</label>
+      <div id="noticeWrap" hidden>
+        ${field("noticeDaily", "最近一個月正常工時換算的日薪", 'placeholder="月薪制可用正常工時月薪 ÷ 30"')}
+        <p class="note">試算會和日平均工資比較，採較高者。若已提前預告幾天，只需補不足的天數。</p>
+      </div>
       <div class="result" id="sevOut" aria-live="polite"></div>
     </form>
     <p class="note" style="margin-top:8px">依勞動基準法第 16、17 條及勞工退休金條例第 11、12 條計算，年資算到離職日當天。計算都在你的瀏覽器裡完成。</p>
@@ -1093,7 +1127,7 @@ ${sevRows}
 
   <section>
     <h2>月平均工資怎麼算？</h2>
-    <p>平均工資是離職前 <b>6 個月內</b>拿到的工資總額平均，實務上常用「6 個月工資總額 ÷ 6」。要算進去的是經常性給與：本薪、固定津貼、加班費、全勤獎金等；<b>年終獎金、三節獎金</b>這類非經常性給與不算。</p>
+    <p>月平均工資可用離職前 <b>6 個月</b>的工資總額除以 6 估算。可列入的包括本薪、固定津貼、加班費等因工作獲得的報酬。獎金是否列入，要看實際給付性質，詳見<a href="/news/year-end-bonus-rules/">年終獎金與平均工資</a>。</p>
     <p>例如 6 個月本薪各 40,000 元，其中 2 個月各有 3,000 元加班費：(240,000 + 6,000) ÷ 6 ＝ 41,000 元。</p>
   </section>
 
@@ -1108,7 +1142,7 @@ ${sevRows}
         <tr><td>3 年以上</td><td>30 天</td></tr>
       </tbody>
     </table></div>
-    <p style="margin-top:12px">公司沒有預告就資遣，要另外給付預告期間的工資。預告期間內，勞工可以請<b>謀職假</b>去找工作，每星期不超過 2 天，工資照給。</p>
+    <p style="margin-top:12px">公司未依法預告，要補足不足天數的預告工資。依<a href="https://www.mol.gov.tw/1607/28690/2282/2326/2288/82265/post">勞動部說明</a>，應比較最近一個月正常工時換算的 1 日工資與日平均工資，取較高者。預告期間內可請有薪謀職假，每星期不超過 2 日的工作時間。</p>
   </section>
 
   <section>
@@ -1146,13 +1180,13 @@ const g40 = INS.laborIns({ salary: 40000 }).pen.grade, self40 = Math.round(g40 *
 const penFaq = [
   ["勞退幾歲可以領？", "年滿 60 歲才可以請領。年滿 60 歲且提繳年資滿 15 年，可以選月退休金或一次領；未滿 15 年只能一次領。也可以延後請領，專戶會繼續累積收益。"],
   ["勞退月退休金可以領多久？", "勞退月退休金不是終身俸，是用專戶金額依平均餘命分期發給，專戶領完就停止。例如 60 歲請領，依平均餘命估算給付期間約 23 年；65 歲請領約 19 年。這只是估算，並非保證領到幾歲，利率調整時月退金額也會重新計算。如果提早過世，專戶剩下的錢由遺屬或指定請領人領回。"],
-  ["勞退自提划算嗎？", "自提的錢可以從當年度薪資所得中全額減除，稅率越高省越多；專戶收益也有最低保證，不低於當地銀行 2 年期定存利率。缺點是錢要到 60 歲才能領，短期需要用錢的人要考慮。"],
+  ["勞退自提划算嗎？", "自提的錢可以從當年度薪資所得中全額減除，稅率越高省越多；專戶收益也有最低保證，不低於當地銀行 2 年期定存利率。缺點是原則上年滿 60 歲才能請領，短期需要用錢的人要考慮。"],
   ["公司可以拒絕我自提嗎？", "2026 年 8 月 1 日起，勞工申請自提或停止自提，雇主不得拒絕；雇主不配合時，勞工可以直接向勞保局申請。"],
   ["勞退和勞保老年年金一樣嗎？", "不一樣。勞退是雇主每月提繳到你個人專戶的錢，領完就沒有；勞保老年年金是勞保給付，可以領到終身。退休後兩筆可以同時領。"],
   ["怎麼查自己的勞退專戶有多少錢？", "可以用勞保局 e 化服務系統、勞動保障卡，或勞保局的行動 App 查詢個人專戶累積金額。查到後填入上方工具，試算會更準確。"],
 ];
 const pensionPage = page({
-  path: "/tools/pension/", crumb: "勞退退休金試算",
+  path: "/tools/pension/", crumb: "勞退退休金試算", updated: "2026-12-04",
   title: "勞退退休金試算｜退休時專戶有多少、月領多少（2026）",
   h1: "勞退退休金試算<br>退休時勞退專戶有多少錢？",
   desc: "2026 勞退新制退休金試算：輸入年齡、月薪與自提比例，估算 60～70 歲請領時個人專戶累積金額與月退休金，依勞保局公告的平均餘命與年金現值公式計算，附 Excel 範本。",
@@ -1212,7 +1246,8 @@ ${penRows}
     <p><b>平均餘命</b>：依內政部 111 年全國簡易生命表，請領年齡對應的平均餘命，四捨五入到整數年。</p>
     <p><b>利率</b>：1.1473%，是勞退新制基金 110～112 年平均保證收益率。</p>
     <p>勞保局範例：60 歲請領、專戶 200 萬元，因子 20.239737682，月退休金 2,000,000 ÷ 20.239737682 ÷ 12 ≈ <b>8,235 元</b>。本工具用同一公式計算。</p>
-    <div class="tbl"><table>
+    <p class="note table-scroll-note">左右滑動查看完整表格。</p>
+    <div class="tbl" tabindex="0" role="region" aria-label="各年齡月退休金比較"><table>
       <thead><tr><th>請領年齡</th><th>平均餘命（預計給付期間）</th><th>期初年金現值因子</th><th>專戶每 100 萬月領</th></tr></thead>
       <tbody>
 ${lifeRows}
@@ -1240,9 +1275,9 @@ ${lifeRows}
 
   <section>
     <h2>勞退自提划算嗎？</h2>
-    <p><b>節稅</b>：自提的錢可以從當年度薪資所得中全額減除。月薪 4 萬（月提繳工資 ${g40.toLocaleString()} 元）自提 6%，一年 ${self40.toLocaleString()} 元可以從薪資所得中減除；如果適用稅率 12%，大約少繳 ${Math.round(self40 * 0.12).toLocaleString()} 元。實際節稅效果取決於你的所得和適用稅率，免稅或稅率 5% 的人省得比較少。</p>
+    <p><b>節稅</b>：自提的錢可以從當年度薪資所得中全額減除。月薪 4 萬（月提繳工資 ${g40.toLocaleString()} 元）自提 6%，一年 ${self40.toLocaleString()} 元可以從薪資所得中減除；如果原本有應納稅額、減除前後都在 12% 級距，大約少繳 ${Math.round(self40 * 0.12).toLocaleString()} 元。實際節稅效果取決於你的所得和適用稅率，免稅或稅率 5% 的人省得比較少。</p>
     <p><b>保證收益</b>：專戶收益不低於當地銀行 2 年期定存利率，不足的部分由國庫補足。</p>
-    <p><b>缺點</b>：自提的錢要到 60 歲才能領，中途不能提出來。</p>
+    <p><b>缺點</b>：自提的原則上年滿 60 歲才能請領，中途不能提出來。</p>
     <p><b>2026 年 8 月 1 日起，勞工申請自提或停止自提，雇主不得拒絕</b>；雇主不配合時可以直接向勞保局申請。每月自提會從薪水扣，可以用<a href="/tools/take-home-pay/">薪資實領計算</a>看實際入帳的變化。</p>
   </section>
 
@@ -1296,8 +1331,8 @@ const loSampleRows = [[29500, 15], [36300, 20], [40100, 25], [45800, 30], [45800
   const r = LO({ birth: 51, age: 65, years: y, avg: g, claimAge: 65 });
   return `        <tr><td class="num">${g.toLocaleString()}</td><td class="num">${y} 年</td><td class="num">${r.A.toLocaleString()}</td><td class="num">${r.B.toLocaleString()}</td><td class="num"><b>${r.monthly.toLocaleString()}</b></td></tr>`;
 }).join("\n");
-const loOne = LO({ birth: 54, age: 65, years: 35, avg: 45800, claimAge: 65, pre98: true });
-const loOneAt60 = LO({ birth: 54, age: 60, years: 30, avg: 45800, claimAge: 60, pre98: true });
+const loOne = LO({ birth: 54, age: 65, years: 35, avg: 45800, oneAvg: 45800, after60: 5, claimAge: 65, pre98: true });
+const loOneAt60 = LO({ birth: 54, age: 60, years: 30, avg: 45800, oneAvg: 45800, claimAge: 60, pre98: true });
 const loLump = LO({ birth: 51, age: 65, years: 10, avg: 40100, claimAge: 65 });
 const loPen = INS.pension({ age: 35, claimAge: 65, salary: 45000, growth: 1.44, ret: 3 });
 const loMix = LO({ birth: 80, age: 35, years: 10, salary: 45000, claimAge: 65, working: true });
@@ -1310,7 +1345,7 @@ const loFaq = [
   ["勞保年金會隨物價調整嗎？", "會。依勞工保險條例第 65-4 條，消費者物價指數累計成長率達正負 5% 時，年金給付金額依成長率調整。本工具算的是依公式計算的金額，不含日後的物價調整。"],
 ];
 const laborInsPensionPage = page({
-  path: "/tools/labor-insurance-pension/", crumb: "勞保老年年金試算",
+  path: "/tools/labor-insurance-pension/", crumb: "勞保老年年金試算", updated: "2026-12-04",
   title: "勞保老年年金試算｜幾歲可以領、月領多少、加上勞退退休月收入（2026）",
   h1: "勞保老年年金試算<br>退休後勞保每月可以領多少？",
   desc: "2026 勞保老年年金試算：輸入出生年次、勞保年資與投保薪資，依勞工保險條例 A、B 式擇優計算月領金額，含提前減給、延後增給、老年一次金與一次請領比較，再加上勞退月退休金估算退休後每月收入，附 Excel 範本。",
@@ -1330,10 +1365,17 @@ const laborInsPensionPage = page({
           <label class="field">目前勞保年資（年）<input name="years" inputmode="decimal" placeholder="例如 12.5"></label>
           ${field("salary", "目前月薪", 'placeholder="例如 45000"')}
           ${field("avg", "平均月投保薪資（選填）", 'placeholder="不知道就留空"')}
-          <label class="field">預計請領年齡<select name="claimAge">${Array.from({ length: 16 }, (_, i) => 55 + i).map(v => `<option value="${v}"${v === 65 ? " selected" : ""}>${v} 歲</option>`).join("")}</select></label>
+          <label class="field">預計請領年齡<select name="claimAge">${Array.from({ length: 21 }, (_, i) => 50 + i).map(v => `<option value="${v}"${v === 65 ? " selected" : ""}>${v} 歲</option>`).join("")}</select></label>
         </div>
         <label class="check"><input type="checkbox" name="working" checked> 會持續工作、加保到請領年齡（年資會一路累積）</label>
-        <label class="check"><input type="checkbox" name="pre98"> 民國 97 年 7 月 17 日以前就有勞保年資（可以比較一次請領）</label>
+        <label class="check"><input type="checkbox" name="pre98"> 民國 98 年 1 月 1 日前已有勞保年資</label>
+        <div id="loOnceInputs" hidden>
+          <div class="fields">
+            ${field("oneAvg", "一次請領用的平均月投保薪資", 'placeholder="退保當月起前 3 年平均"')}
+            <label class="field">目前已累積的逾 60 歲勞保年資（年）<input name="after60" inputmode="decimal" placeholder="沒有可留空"></label>
+          </div>
+          <p class="note">工具試算一般一次請領的年齡與總年資條件。女性年滿 55 歲退職、同一投保單位年資或特殊工作等其他資格，請查<a href="https://www.bli.gov.tw/0004856.html">勞保局請領資格</a>。</p>
+        </div>
         <details><summary>平均月投保薪資是什麼？不知道怎麼填？</summary>
           <p class="note">勞保年金用的是「加保期間最高 60 個月的月投保薪資平均」，不是實際月薪。留空的話，本工具用目前月薪對照 115 年勞保投保薪資分級表推算，月薪 43,901 元以上都以最高 45,800 元計。如果年輕時投保薪資比較低、最近 5 年才調高，這樣推算會接近實際；可以登入勞保局 e 化服務系統查詢投保紀錄後自行填入。</p>
         </details>
@@ -1372,7 +1414,8 @@ ${loAgeRows}
     <p><b>A 式</b>：平均月投保薪資 × 年資 × 0.775% ＋ 3,000 元</p>
     <p><b>B 式</b>：平均月投保薪資 × 年資 × 1.55%</p>
     <p>兩式在「平均月投保薪資 × 年資」約 387,097 元時打平，低於這個數字 A 式較高。現在最低投保薪資 29,500 元、年資 15 年就有 442,500 元，所以<b>大多數人是 B 式比較高</b>；投保薪資偏低的部分工時者，或早年投保薪資低的人，才可能適用 A 式。</p>
-    <div class="tbl"><table>
+    <p class="note table-scroll-note">左右滑動查看完整表格。</p>
+    <div class="tbl" tabindex="0" role="region" aria-label="勞保老年年金怎麼算？A 式和 B 式"><table>
       <thead><tr><th>平均月投保薪資</th><th>年資</th><th>A 式</th><th>B 式</th><th>每月領</th></tr></thead>
       <tbody>
 ${loSampleRows}
@@ -1384,7 +1427,8 @@ ${loSampleRows}
   <section>
     <h2>提前領還是延後領？差多少</h2>
     <p>以 51 年次、法定請領年齡 65 歲為例，提前或延後請領的增減比例<b>會跟著你一輩子</b>，不是只有前幾年：</p>
-    <div class="tbl"><table>
+    <p class="note table-scroll-note">左右滑動查看完整表格。</p>
+    <div class="tbl" tabindex="0" role="region" aria-label="提前及延後請領年金比較"><table>
       <thead><tr><th>請領年齡</th><th>增減給</th><th>投保 45,800・年資 30 年</th><th>投保 36,300・年資 25 年</th></tr></thead>
       <tbody>
 ${loAdjRows}
@@ -1396,14 +1440,15 @@ ${loAdjRows}
 
   <section>
     <h2>年資未滿 15 年：老年一次金</h2>
-    <p>勞保年資未滿 15 年，不能領年金，到了法定請領年齡可以請領<b>老年一次金</b>：平均月投保薪資 × 年資，每滿 1 年給 1 個月。例如投保 40,100 元、年資 10 年，約 <b>${loLump.lump.toLocaleString()} 元</b>。老年一次金不能提前請領。</p>
-    <p>如果年資只差幾年就滿 15 年，可以考慮繼續工作加保，或用國民年金年資合併計算，達到 15 年就能改領終身年金。</p>
+    <p>勞保年資未滿 15 年、也無法併計國保年資請領年金者，到了法定請領年齡可以請領<b>老年一次金</b>：平均月投保薪資 × 年資，每滿 1 年給 1 個月。例如投保 40,100 元、年資 10 年，約 <b>${loLump.lump.toLocaleString()} 元</b>。老年一次金不能提前請領。</p>
+    <p>如果勞保年資未滿 15 年，但併計國保年資後滿 15 年，年滿 65 歲時也能請領勞保老年年金，兩種保險按各自的年資計算。本站工具只用勞保年資試算。</p>
   </section>
 
   <section>
-    <h2>月領還是一次領？（97 年以前就有勞保年資的人）</h2>
-    <p>民國 97 年 7 月 17 日以前就有勞保年資的人，除了月領年金，也可以選擇<b>一次請領老年給付</b>：年資前 15 年每年 1 個月，超過 15 年的部分每年 2 個月，最高 45 個月；60 歲以後的年資最多再算 5 年，合計最高 50 個月。一次請領的平均月投保薪資取退保前 3 年平均。</p>
-    <div class="tbl"><table>
+    <h2>月領還是一次領？（民國 98 年 1 月 1 日前已有勞保年資）</h2>
+    <p>民國 98 年 1 月 1 日制度施行前已有勞保年資、符合<a href="https://www.bli.gov.tw/0004856.html">勞保局退職年齡或年資條件</a>的人，可以選擇<b>一次請領老年給付</b>：年資前 15 年每年 1 個月，超過 15 年的部分每年 2 個月，最高 45 個月；60 歲以後的年資最多再算 5 年，合計最高 50 個月。一次請領的平均月投保薪資取退保當月起前 3 年平均。</p>
+    <p class="note table-scroll-note">左右滑動查看完整表格。</p>
+    <div class="tbl" tabindex="0" role="region" aria-label="月領還是一次領？（民國 98 年 1 月 1 日前已有勞保年資）"><table>
       <thead><tr><th>例子：54 年次、投保 45,800 元</th><th>月領年金</th><th>一次請領</th><th>回本年數</th></tr></thead>
       <tbody>
         <tr><td>60 歲退休、年資 30 年</td><td class="num">${loOneAt60.monthly.toLocaleString()}<br><small>提前 5 年，減給 20%</small></td><td class="num">${(loOneAt60.oneTime / 10000).toLocaleString()} 萬<br><small>${loOneAt60.months} 個月</small></td><td class="num">約 ${loOneAt60.breakEven.toFixed(1)} 年</td></tr>
@@ -1436,7 +1481,7 @@ ${loAdjRows}
         <tr><td>錢從哪裡來</td><td>勞保保費（勞工、雇主、政府分擔）</td><td>雇主每月提繳 6%，加上個人自提</td></tr>
         <tr><td>幾歲可以領</td><td>依出生年次 60～65 歲，可提前 5 年</td><td>60 歲</td></tr>
         <tr><td>月領條件</td><td>勞保年資滿 15 年</td><td>提繳年資滿 15 年</td></tr>
-        <tr><td>金額怎麼決定</td><td>平均月投保薪資 × 年資 × 1.55%</td><td>個人專戶累積的本金和收益</td></tr>
+        <tr><td>金額怎麼決定</td><td>平均月投保薪資與勞保年資，依 A 式、B 式擇優</td><td>個人專戶累積的本金和收益</td></tr>
         <tr><td>領多久</td><td>終身</td><td>專戶領完為止</td></tr>
         <tr><td>物價調整</td><td>物價指數累計漲跌 5% 時調整</td><td>無</td></tr>
       </tbody>
@@ -1469,7 +1514,7 @@ ${loAdjRows}
 
   <section>
     <h2>用 Excel 試算勞保年金</h2>
-    ${dl("fangjiatw-labor-insurance-pension.xlsx", "勞保老年年金試算表_放假日曆.xlsx", "填入出生年次、年資、平均月投保薪資和請領年齡，自動算出 A、B 式、提前或延後增減給、老年一次金，以及一次請領金額和回本年數。")}
+    ${dl("fangjiatw-labor-insurance-pension.xlsx", "勞保老年年金試算表_放假日曆.xlsx", "可比較 A、B 式、提前或延後領、老年一次金。試算一次請領時，另填退保當月起前 3 年平均。")}
     <p>平均月投保薪資在 B2、年資在 B3、增減給比例在 B4（提前 2 年填 -8%，延後 1 年填 4%），每月年金：</p>
     ${formula("loFormula", "=ROUND(MAX(B2*B3*0.775%+3000,B2*B3*1.55%)*(1+B4),0)")}
     <p style="margin-top:12px">例如 B2 填 45800、B3 填 30、B4 填 0，會得到 ${loEx.monthly.toLocaleString()} 元。</p>

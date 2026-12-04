@@ -10,6 +10,7 @@
 .check{display:flex;gap:8px;align-items:center;font-size:.9rem}
 .seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
 .seg button{font:inherit;font-size:.9rem;border:0;background:var(--sheet);color:var(--muted);padding:8px 14px;cursor:pointer}
+.tool button,.seg button,.copy,.yb-presets button{min-height:44px}
 .seg button[aria-pressed="true"]{background:var(--leave);color:var(--on-brand,#fff)}
 .result{border-top:1px solid var(--rule);padding-top:14px;display:grid;gap:10px}
 .result .big{font-family:var(--f-num);font-size:2rem;font-weight:700;color:var(--leave);line-height:1.1}
@@ -59,8 +60,11 @@
 .yb-badge{display:inline-block;font-size:.76rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--leave-soft);color:var(--leave)}
 .yb-badge.is-warn{background:color-mix(in srgb,var(--makeup) 14%,transparent);color:var(--makeup)}
 .yb-callout{margin:12px 0;padding:12px 14px;border-radius:8px;border:1px solid var(--makeup);background:color-mix(in srgb,var(--makeup) 8%,transparent)}
-#ybRefTable .yb-pick{cursor:pointer}
-#ybRefTable .yb-pick:hover,#ybRefTable .yb-pick:focus-visible{background:var(--leave-soft);outline:none}
+#ybRefTable{min-width:22rem}
+#ybRefTable td:has(.yb-pick){padding:0}
+#ybRefTable .yb-pick{width:100%;min-height:44px;padding:6px 10px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#ybRefTable .yb-pick:hover,#ybRefTable .yb-pick:focus-visible{background:var(--leave-soft)}
+#ybRefTable .yb-pick:focus-visible{outline-offset:-3px}
 @media (min-width:720px){
   .yb-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}
   .yb-side{position:sticky;top:84px}

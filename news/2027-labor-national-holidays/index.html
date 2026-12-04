@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=11">
 <style>
 .news-tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px;margin-right:6px}
 .sources{padding-left:1.2em;margin:0}
@@ -32,6 +32,11 @@
 .news-item small{color:var(--muted);font-size:.85rem}
 .faq-list details{border-bottom:1px solid var(--rule)}
 .faq-list summary{cursor:pointer;font-weight:700}
+.news-quick{display:grid;gap:8px}
+.news-quick details{margin:0}
+.news-quick ol{margin:0 0 12px;padding-left:1.5em}
+.news-quick li a{display:inline-flex;align-items:center;padding:4px 0;min-height:36px}
+.news-action{justify-self:start;background:var(--brand);color:var(--on-brand);padding:8px 14px;min-height:44px;border-radius:6px;text-decoration:none;font-weight:700}
 </style>
 <script type="application/ld+json">
 {
@@ -158,9 +163,25 @@
   </div>
 
   <div class="answer">2027 年勞工有 <b>16 天國定假日</b>。其中春節初一、初二、和平紀念日、兒童節、勞動節、國慶日、行憲紀念日這 <b>7 天落在週六或週日</b>，週休二日的勞工應該在其他工作日<b>另外補假</b>；補假日期<b>由勞雇雙方協商</b>，不一定和政府機關的補假日一樣。國定假日經勞工同意上班，工資要<b>加倍發給</b>。</div>
+  <nav class="news-quick" aria-label="本文導覽">
+    <a class="news-action" href="/tools/overtime/">加班費計算機</a>
+    <details>
+      <summary>本文目錄</summary>
+      <ol>
+        <li><a href="#section-1">2027 年勞工的 16 天國定假日</a></li>
+        <li><a href="#section-2">遇到週末：勞工補假和政府補假不一樣</a></li>
+        <li><a href="#section-3">國定假日可以換到別天放嗎？（調移）</a></li>
+        <li><a href="#section-4">國定假日上班，工資怎麼算？</a></li>
+        <li><a href="#section-5">不是國定假日的日子</a></li>
+        <li><a href="#section-6">2027 年怎麼搭配國定假日請假？</a></li>
+        <li><a href="#faq">常見問題</a></li>
+        <li><a href="#sources">資料來源</a></li>
+      </ol>
+    </details>
+  </nav>
 
 <section>
-    <h2>2027 年勞工的 16 天國定假日</h2>
+    <h2 id="section-1">2027 年勞工的 16 天國定假日</h2>
     <p>2025 年 5 月《紀念日及節日實施條例》公布後，勞動部說明勞工每年有 <b>16 天國定假日</b>。依勞動基準法第 37 條，這些日子勞工都應該放假，當天的工資照給（第 39 條）。2027 年的日期如下：</p>
     <div class="tbl"><table>
       <thead><tr><th>國定假日</th><th>2027 年日期</th><th>週休二日補假</th></tr></thead>
@@ -189,7 +210,7 @@
   </section>
 
   <section>
-    <h2>遇到週末：勞工補假和政府補假不一樣</h2>
+    <h2 id="section-2">遇到週末：勞工補假和政府補假不一樣</h2>
     <p>勞動基準法施行細則第 23 條之 1 規定，國定假日遇到勞工的例假或休息日，<b>應予補假</b>，補假日期<b>由勞雇雙方協商排定</b>。勞動部也說明，約定好的補假日，性質就是國定假日。</p>
     <p>政府機關則是照人事行政總處的辦公日曆表補假。2027 年政府的 7 個補假日如下，很多公司會直接跟著放，但這不是法律規定：</p>
     <div class="tbl"><table>
@@ -208,7 +229,7 @@
   </section>
 
   <section>
-    <h2>國定假日可以換到別天放嗎？（調移）</h2>
+    <h2 id="section-3">國定假日可以換到別天放嗎？（調移）</h2>
     <p>可以，勞動部稱為「調移」，但有幾個條件：</p>
     <ul>
       <li>一定要經過<b>勞工本人</b>同意，不能只靠公司公告。</li>
@@ -220,7 +241,7 @@
   </section>
 
   <section>
-    <h2>國定假日上班，工資怎麼算？</h2>
+    <h2 id="section-4">國定假日上班，工資怎麼算？</h2>
     <p>勞動基準法第 39 條規定，雇主經<b>勞工同意</b>在國定假日（休假日）上班，<b>工資應加倍發給</b>；因為季節性趕工，經勞工或工會同意照常工作的，也一樣。補假日的性質就是國定假日，補假日上班同樣加倍。</p>
     <p>月薪制的人，當天的工資本來就包含在月薪裡，「加倍」就是在月薪之外<b>再加發 1 日工資</b>。一日工資用月薪除以 30 計算：</p>
     <div class="tbl"><table>
@@ -237,7 +258,7 @@
   </section>
 
   <section>
-    <h2>不是國定假日的日子</h2>
+    <h2 id="section-5">不是國定假日的日子</h2>
     <ul>
       <li><b>選舉、公投投票日</b>：勞動部指定為應放假日，但只有具投票權、當天原本要上班的人放假，遇到週末<b>不補假</b>。詳見<a href="/news/2026-election-day-leave/">投票日放假規定</a>。</li>
       <li><b>政府的補假日、彈性放假</b>：辦公日曆表只適用政府機關。民間企業的補假日照上面說的協商方式排定。</li>
@@ -246,7 +267,7 @@
   </section>
 
   <section>
-    <h2>2027 年怎麼搭配國定假日請假？</h2>
+    <h2 id="section-6">2027 年怎麼搭配國定假日請假？</h2>
     <p>國定假日加上補假，2027 年有好幾個可以拉長的連假。想知道每個連假請幾天最划算，可以看 <a href="/2027/qingjia/">2027 全年請假攻略</a>，或用首頁的<a href="/#planner">請假計算器</a>直接排。公司補假日和政府不同時，請用公司的日期重新算一次。</p>
   </section>
 
@@ -258,7 +279,7 @@
     </div>
   </section>
 
-  <section class="faq-list">
+  <section class="faq-list" id="faq">
     <h2>常見問題</h2>
     <details><summary>2027 年勞工有幾天國定假日？</summary><p>16 天：元旦、小年夜、除夕、春節初一到初三、和平紀念日、兒童節、清明節、勞動節、端午節、中秋節、教師節、國慶日、臺灣光復節、行憲紀念日。</p></details>
     <details><summary>政府補假的日子，公司也一定要放嗎？</summary><p>不一定。政府的補假日是依辦公日曆表，只適用政府機關。勞工的國定假日遇到例假或休息日，雇主要在其他工作日補假，日期由勞雇雙方協商，可能和政府同一天，也可能不同。</p></details>
@@ -268,7 +289,7 @@
     <details><summary>投票日遇到週末也要補假嗎？</summary><p>不用。勞動部說明，選舉、罷免投票日和公民投票日是指定應放假日，投票權只能在當天行使，遇到例假或休息日不另外補假。</p></details>
   </section>
 
-  <section>
+  <section id="sources">
     <h2>資料來源</h2>
     <ul class="sources">
       <li><a href="https://www.mol.gov.tw/1607/28162/28166/28218/28226/81488/" rel="noopener">勞動部：國定假日及補假（2026/05/06 更新）</a></li>
@@ -282,12 +303,11 @@
   </section>
 
   <section>
-    <h2>其他生活時事</h2>
+    <h2>相關文章</h2>
     <div class="related">
-      <a href="/news/2027-civil-servant-year-end-bonus/">115 年軍公教年終獎金<small>職場勞工 · 2026/12/02</small></a>
-      <a href="/news/2027-tax-filing-changes/">2027 年 5 月報稅新制<small>財稅理財 · 2026/12/02</small></a>
-      <a href="/news/year-end-bonus-tax-refund/">年終預扣稅報稅時會退嗎<small>財稅理財 · 2026/12/02</small></a>
-      <a href="/news/labor-insurance-old-age/">勞保老年年金怎麼算<small>職場勞工 · 2026/12/01</small></a>
+      <a href="/news/regular-leave-rest-day/">例假與休息日（一例一休）<small>職場勞工 · 2026/11/30</small></a>
+      <a href="/news/overtime-comp-time/">加班上限與補休規定<small>職場勞工 · 2026/11/29</small></a>
+      <a href="/news/2026-election-day-leave/">投票日放假規定與出勤工資<small>職場勞工 · 2026/11/16</small></a>
     </div>
   </section>
 </main>

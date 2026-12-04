@@ -20,9 +20,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=10">
-<link rel="stylesheet" href="/assets/tools/tools.css?v=11">
-<style>.wd-sum{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:0}.wd-sum>div{background:var(--leave-soft);border-radius:10px;padding:10px 12px}.wd-sum dt{font-size:.8rem;color:var(--muted);font-weight:700}.wd-sum dd{margin:2px 0 0;font-weight:700;font-variant-numeric:tabular-nums}.wd-sum dd b{font-size:1.6rem;color:var(--leave)}.wd-calc{font-variant-numeric:tabular-nums}.mnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.mnav a{flex:1 1 140px;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);text-decoration:none;font-weight:700;padding:8px 12px}.mnav a:hover{border-color:var(--leave);color:var(--leave)}.mlist{display:flex;flex-wrap:wrap;gap:6px}.mlist a{min-width:52px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);text-decoration:none;font-size:.9rem;padding:0 10px}.mlist a[aria-current="page"]{background:var(--leave);border-color:var(--leave);color:var(--on-brand,#fff);font-weight:700}</style>
+<link rel="stylesheet" href="/assets/site.css?v=11">
+<link rel="stylesheet" href="/assets/tools/tools.css?v=12">
+<style>.wd-sum{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:0}.wd-sum>div{background:var(--leave-soft);border-radius:10px;padding:10px 12px}.wd-sum dt{font-size:.8rem;color:var(--muted);font-weight:700}.wd-sum dd{margin:2px 0 0;font-weight:700;font-variant-numeric:tabular-nums}.wd-sum dd b{font-size:1.6rem;color:var(--leave)}.wd-calc{font-variant-numeric:tabular-nums}.mnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.mnav a{flex:1 1 140px;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);text-decoration:none;font-weight:700;padding:8px 12px}.mnav a:hover{border-color:var(--leave);color:var(--leave)}.mlist{display:flex;flex-wrap:wrap;gap:6px}.mlist a{min-width:52px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);text-decoration:none;font-size:.9rem;padding:0 10px}.mlist a[aria-current="page"]{background:var(--leave);border-color:var(--leave);color:var(--on-brand,#fff);font-weight:700}</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -33,7 +33,7 @@
    "url": "https://fangjiatw.com/2027/workdays/09/",
    "description": "2027 年 9 月共 30 天，扣掉 8 天週末與 2 天平日國定假日（中秋節、教師節），實際上班 20 天、標準工時 160 小時。第一個上班日 9/1（三）、最後一個 9/30（四），附 Excel 公式。",
    "inLanguage": "zh-Hant-TW",
-   "dateModified": "2026-12-02",
+   "dateModified": "2026-12-04",
    "publisher": {
     "@type": "Organization",
     "name": "放假日曆",
@@ -138,10 +138,15 @@
   <div>
     <div class="crumb"><a href="/">放假日曆</a> › <a href="/2027/workdays/">2027 每月工作天數</a> › 9 月</div>
     <h1>2027 年 9 月工作天數<br>上班 20 天、<span style="white-space:nowrap">標準工時 160 小時</span></h1>
-    <div class="meta">更新日期：2026 年 12 月 2 日 · 資料來源：人事行政總處 116 年政府行政機關辦公日曆表</div>
+    <div class="meta">更新日期：2026 年 12 月 4 日 · 資料來源：人事行政總處 116 年政府行政機關辦公日曆表</div>
   </div>
 
   <div class="answer">2027 年 9 月共有 <b>20 個工作天</b>，標準工時 <b>160 小時</b>（20 天 × 8 小時）。<br><span class="wd-calc">30 天 − 週末 8 天 − 平日國定假日／補假 2 天 ＝ <b>20 個工作天</b></span></div>
+
+
+  <nav class="jump-links" aria-label="本月重點">
+    <a href="#holidays">國定假日</a><a href="#monthly-notes">薪資與稅務</a><a href="#excel">Excel 公式</a><a href="#other-months">切換月份</a>
+  </nav>
 
   <section>
     <h2>2027 年 9 月工作天數一覽</h2>
@@ -155,7 +160,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="holidays">
     <h2>2027 年 9 月國定假日與連假</h2>
     <div class="tbl"><table>
       <thead><tr><th>日期</th><th>假日</th><th>對工作天數的影響</th></tr></thead>
@@ -178,7 +183,7 @@
     </ul>
   </section>
 
-  <section>
+  <section id="monthly-notes">
     <h2>2027 年 9 月薪資、稅務與法規重點</h2>
     <h3>9/22 前：自用住宅地價稅 2‰ 要申請</h3>
     <p>自用住宅用地的地價稅可以按 2‰ 計徵（土地稅法第 17 條），但要自己申請。第 41 條規定，要在<b>每年地價稅開徵 40 日前</b>提出申請；地價稅 11/1 開徵（第 40 條），往前推 40 天就是 <b>9/22</b>（2027 年是週三），實際期限以各縣市稅務局公告為準。逾期申請的，要從申請的下一年才開始適用；已經核定、用途沒變的，以後不用再申請。申請要附哪些文件，以戶籍或土地所在地稅務局的說明為準。</p>
@@ -194,16 +199,17 @@
     <ul>
       <li><b>本月起訖上班日</b>：9/1（三） 開始、9/30（四） 結束，排薪資結算、交期時可以直接對照。</li>
       <li><b>月薪制換算</b>：月薪制勞工的平日每小時工資額，是用「月薪 ÷ 30 ÷ 8」換算，不會因為這個月工作天數多寡而變；加班費可以用<a href="/tools/overtime/">加班費計算機</a>算。</li>
-      <li><b>排班提醒</b>：本月有 2 天平日國定假日或補假，民間企業的補假日期可以勞資協商調整，以公司公告為準；國定假日出勤，工資要加倍發給。</li>
+      <li><b>排班提醒</b>：政府機關本月有 2 天平日國定假日或補假。民間企業的補假日由勞雇雙方協商；原排定的國定假日經同意出勤，工資要加倍發給。</li>
     </ul>
-    <p style="margin-top:12px">用 Excel 算 2027 年 9 月工作天數。已經照<a href="/tools/workdays/">工作天數計算</a>頁做好「假日」工作表的話：</p>
+    <h3 id="excel" style="margin:12px 0 6px">Excel 公式</h3>
+    <p>用 Excel 算 2027 年 9 月工作天數。已經照<a href="/tools/workdays/">工作天數計算</a>頁做好「假日」工作表的話：</p>
     <div class="formula"><code id="f09a">=NETWORKDAYS(DATE(2027,9,1),DATE(2027,9,30),假日!A:A)</code><button type="button" class="copy" data-copy="f09a">複製</button></div>
     <p style="margin-top:12px">不想另外建假日表，也可以用 NETWORKDAYS 算出扣週末的天數，再減掉本月平日國定假日的 2 天：</p>
     <div class="formula"><code id="f09b">=NETWORKDAYS(DATE(2027,9,1),DATE(2027,9,30))-2</code><button type="button" class="copy" data-copy="f09b">複製</button></div>
     <p class="note" style="margin-top:8px">兩個公式算出來都是 20。第二種只適用本月，換月份要改減掉的天數。</p>
   </section>
 
-  <section>
+  <section id="other-months">
     <h2>看其他月份</h2>
     <div class="mnav"><a href="/2027/workdays/08/">← 8 月工作天數</a><a href="/2027/workdays/10/">10 月工作天數 →</a></div>
     <div style="margin-top:10px"><nav class="mlist" aria-label="2027 各月份"><a href="/2027/workdays/01/">1 月</a><a href="/2027/workdays/02/">2 月</a><a href="/2027/workdays/03/">3 月</a><a href="/2027/workdays/04/">4 月</a><a href="/2027/workdays/05/">5 月</a><a href="/2027/workdays/06/">6 月</a><a href="/2027/workdays/07/">7 月</a><a href="/2027/workdays/08/">8 月</a><a href="/2027/workdays/09/" aria-current="page">9 月</a><a href="/2027/workdays/10/">10 月</a><a href="/2027/workdays/11/">11 月</a><a href="/2027/workdays/12/">12 月</a></nav></div>

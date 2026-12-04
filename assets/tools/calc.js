@@ -43,16 +43,16 @@
       const mainSalDed = earners.filter(x=>x!==sepP).reduce((s,x)=>s+salDed(x),0);
       const mainEx = exemptTotal - (sepP ? exOf(sepP) : 0);
       const mainDis = disabledTotal - (sepP ? disOf(sepP) : 0);
-      function net(pre, ltc){
-        const bl = Math.max(0, T.basicLiving*people - (exemptTotal + general + disabledTotal + pre + ltc));
-        return {bl, net: Math.max(0, gross - mainEx - general - mainSalDed - mainDis - pre - ltc - bl)};
+      function net(ltc){
+        const bl = Math.max(0, T.basicLiving*people - (exemptTotal + general + disabledTotal + preschoolFull + ltc));
+        return {bl, net: Math.max(0, gross - mainEx - general - mainSalDed - mainDis - preschoolFull - ltc - bl)};
       }
-      let pre = preschoolFull, ltc = ltcFull, r = net(pre, ltc), capped = false;
-      // 幼兒學前、長照特別扣除額：適用稅率 20% 以上者不適用
-      if((pre || ltc) && (rateOf(r.net) >= .2 || rateOf(sepNet) >= .2)){ pre = 0; ltc = 0; r = net(0,0); capped = true; }
+      let ltc = ltcFull, r = net(ltc), capped = false;
+      // 所得稅法第 17 條：長照及房租仍有排富條件，幼兒學前扣除額不適用排富。
+      if(ltc && (rateOf(r.net) >= .2 || rateOf(sepNet) >= .2)){ ltc = 0; r = net(0); capped = true; }
       const mainTax = taxOf(r.net);
       return {sepWho, sepAll, net:r.net, sepNet:Math.max(0,sepNet), tax: mainTax + sepTax, mainTax, sepTax,
-              rate: Math.max(rateOf(r.net), rateOf(sepNet)), bl:r.bl, pre, ltc: ltc ? ltc - rentAmt : 0, rentDed: ltc ? rentAmt : 0, capped, gross};
+              rate: Math.max(rateOf(r.net), rateOf(sepNet)), bl:r.bl, pre:preschoolFull, ltc: ltc ? ltc - rentAmt : 0, rentDed: ltc ? rentAmt : 0, capped, gross};
     }
     const options = [run(null,false)];
     if(sp){ options.push(run(0,false), run(1,false), run(0,true), run(1,true)); }
@@ -201,7 +201,7 @@
     if(addMonths(a, k) > b) k--;
     return {m:k, d:Math.round((b - addMonths(a, k))/864e5)};
   }
-  // p = {hire, leave: Date, avg: 月平均工資, scheme:"new"|"old"|"mixed", switchDate}
+  // p = {hire, leave: Date, avg: 月平均工資, noticeDaily: 最近一個月正常工時換算日薪, scheme:"new"|"old"|"mixed", switchDate}
   function severance(p){
     const S = SEV115, avg = Math.max(0, +p.avg || 0);
     const end = new Date(p.leave); end.setDate(end.getDate()+1);
@@ -221,7 +221,7 @@
     const taxable = amount <= free1 ? 0 : amount <= free2 ? Math.round((amount-free1)/2) : Math.round((free2-free1)/2 + amount-free2);
     const fmt = x => ({y:Math.floor(x.m/12), m:x.m%12, d:x.d});
     return {old:{...fmt(o), units:oldUnits, pay:oldPay}, neu:{...fmt(w), units:newUnits, raw:newRaw, capped:newRaw > S.cap, pay:newPay},
-            total:fmt(t), amount, noticeDays, noticePay:Math.round(avg/30*noticeDays), taxYears, free1, taxable, invalid: end <= hire};
+            total:fmt(t), amount, noticeDays, noticePay:Math.round(Math.max(avg/30, +p.noticeDaily || 0)*noticeDays), taxYears, free1, taxable, invalid: end <= hire};
   }
 
   // ---- 勞退新制退休金（勞工退休金條例）----
@@ -260,7 +260,7 @@
   // ---- 勞保老年給付（勞工保險條例第 58～59 條）----
   // 年金（年資滿 15 年）：A 式 平均月投保薪資 × 年資 × 0.775% + 3,000，B 式 × 1.55%，擇優發給（第 58-1 條）。
   // 延後請領每年增給 4%、提前請領每年減給 4%，各最多 5 年（第 58-2 條；提前需年資滿 15 年）。
-  // 老年一次金（年資未滿 15 年）、一次請領老年給付（97/7/17 修法前有年資者）：年資每滿 1 年 1 個月，
+  // 老年一次金（年資未滿 15 年）、一次請領老年給付（98/1/1 施行前有年資者）：年資每滿 1 年 1 個月，
   //   超過 15 年的部分每年 2 個月，最高 45 個月；60 歲後年資最多計 5 年，合計最高 50 個月（第 59 條）。
   // 平均月投保薪資：年金、老年一次金取加保期間最高 60 個月平均；一次請領老年給付取退保前 3 年平均（第 19 條）。
   // 法定請領年齡：46 年次以前 60 歲，之後每年次加 1 歲，51 年次以後 65 歲（第 58 條第 5 項）。
@@ -268,7 +268,8 @@
   const legalAge = birth => birth <= 46 ? 60 : Math.min(65, 60 + (birth - 46));
   const lumpMonths = y => y <= 15 ? y : 15 + 2*(y - 15);
   // p = {birth（民國年次）, age（目前年齡）, years（目前勞保年資，可含小數）, salary, avg（平均月投保薪資，選填）,
-  //      claimAge, working（持續加保到請領）, pre98（97/7/17 前有年資）}
+  //      claimAge, working（持續加保到請領）, pre98（98/1/1 前有年資）, oneAvg（一次請領的退保當月起前 3 年平均）,
+  //      after60（目前已累積的逾 60 歲年資）}
   function laborOldAge(p){
     const n = v => Math.max(0, +v || 0), L = LOA;
     const birth = Math.floor(n(p.birth)), age = Math.floor(n(p.age)), claim = Math.floor(n(p.claimAge));
@@ -284,13 +285,16 @@
     const adj = annuityOk ? adjYears*L.step : 0;
     const monthly = annuityOk && !tooEarly ? Math.round(Math.max(rawA, rawB)*(1 + adj)) : 0;
     // 老年一次金（年資未滿 15 年，不能提前）
-    const lump = !annuityOk && !tooEarly ? Math.round(grade*years) : 0;
+    const lump = !annuityOk && !tooEarly && years > 0 ? Math.round(grade*years) : 0;
     // 一次請領老年給付：60 歲以後的年資最多算 5 年
-    const post60 = Math.min(years, Math.max(0, (p.working ? claim : age) - 60));
+    const accruedAfter60 = Math.min(n(p.after60), n(p.years), Math.max(0, age - 60));
+    const post60 = accruedAfter60 + (p.working ? Math.max(0, claim - Math.max(age, 60)) : 0);
     const pre = years - post60, post = Math.min(5, post60);
     const mPre = Math.min(45, lumpMonths(pre));
     const months = Math.min(post60 > 0 ? 50 : 45, mPre + lumpMonths(pre + post) - lumpMonths(pre));
-    const oneTime = p.pre98 && claim >= 60 && years >= 1 ? Math.round(grade*months) : 0;
+    const oneGrade = Math.min(L.maxGrade, n(p.oneAvg));
+    const oneEligible = (claim >= 60 && years >= 1) || (claim >= 55 && years >= 15) || (claim >= 50 && years >= 25);
+    const oneTime = p.pre98 && oneEligible ? Math.round(oneGrade*months) : 0;
     return {legal, age, claim, diff, adjYears, adj, years, add, grade, A:Math.round(rawA), B:Math.round(rawB), formula,
             annuityOk, tooEarly, monthly, lump, months, oneTime, breakEven: oneTime && monthly ? oneTime/monthly/12 : 0};
   }

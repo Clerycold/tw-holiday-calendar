@@ -20,8 +20,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=10">
-<link rel="stylesheet" href="/assets/tools/tools.css?v=11">
+<link rel="stylesheet" href="/assets/site.css?v=11">
+<link rel="stylesheet" href="/assets/tools/tools.css?v=12">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -31,7 +31,7 @@
    "name": "薪資實領計算機｜月薪扣勞健保、所得稅實際入帳試算",
    "url": "https://fangjiatw.com/tools/take-home-pay/",
    "inLanguage": "zh-Hant-TW",
-   "dateModified": "2026-12-02",
+   "dateModified": "2026-12-04",
    "publisher": {
     "@type": "Organization",
     "name": "放假日曆",
@@ -142,13 +142,14 @@
   <div>
     <div class="crumb"><a href="/">放假日曆</a> › <a href="/tools/">試算工具</a> › 薪資實領計算</div>
     <h1>薪資實領計算<br>月薪扣完之後，實際入帳多少？</h1>
-    <div class="meta">更新日期：2026 年 12 月 2 日</div>
+    <div class="meta">更新日期：2026 年 12 月 4 日</div>
   </div>
+  <nav class="jump-links" aria-label="本頁導覽"><a href="#calculator">開始試算</a><a href="#calculation-guide">計算說明</a><a href="#related-reading">相關文章</a></nav>
 
-  <div class="answer">實領 ＝ 月薪＋加班費＋獎金 −（勞保＋就保＋健保＋勞退自提）− 所得稅預扣 − 補充保費。月薪 4 萬、沒有眷屬，<b>每月約實領 38,376 元</b>；月薪未達 <b>90,501 元</b>，通常不會預扣所得稅。</div>
+  <div class="answer">實領 ＝ 月薪＋加班費＋獎金 −（勞保＋就保＋健保＋勞退自提）− 所得稅預扣 − 補充保費。月薪 4 萬、沒有眷屬，<b>每月約實領 38,376 元</b>；這個例子採 <b>115 年一般全職受僱者</b>的保險級距，並假設依扣繳稅額表估算。</div>
 
   <section>
-    <h2>薪資實領試算</h2>
+    <h2 id="calculator">薪資實領試算</h2>
 
     <div class="scen" data-for="pay">
       <div class="scen-head"><b>常見情境</b><span>點一下帶入常見範例，也可直接改填你的實際數字</span></div>
@@ -173,7 +174,7 @@
           <span id="taxManualWrap" hidden><label class="field">薪資單上的所得稅（元）<input name="taxManual" inputmode="numeric" ></label></span>
           <label class="field">其他扣款（福利金、伙食費等）<input name="other" inputmode="numeric" ></label>
         </div>
-        <label class="check"><input type="checkbox" name="noEI">不適用就業保險（例如年滿 65 歲、外籍人士）</label>
+        <label class="check"><input type="checkbox" name="noEI">不適用就業保險（例如超過 65 歲或不符就保資格）</label>
       </fieldset>
       <div class="result" id="payOut" aria-live="polite"></div>
     </form>
@@ -192,7 +193,8 @@
 
   <section>
     <h2>常見月薪實領對照表</h2>
-    <div class="tbl"><table>
+    <p class="note table-scroll-note">左右滑動查看完整表格。</p>
+    <div class="tbl" tabindex="0" role="region" aria-label="常見月薪實領對照表"><table>
       <thead><tr><th>月薪</th><th>勞保＋就保</th><th>健保（本人）</th><th>實領</th></tr></thead>
       <tbody>
         <tr><td class="num">29,500</td><td class="num">738</td><td class="num">458</td><td class="num">28,304</td></tr>
@@ -209,7 +211,7 @@
   </section>
 
   <section>
-    <h2>薪水會被扣哪些錢？</h2>
+    <h2 id="calculation-guide">薪水會被扣哪些錢？</h2>
     <div class="tbl"><table>
       <thead><tr><th>項目</th><th>怎麼算</th><th>可以少扣嗎？</th></tr></thead>
       <tbody>
@@ -227,12 +229,12 @@
     <h2>所得稅預扣：稅額表和 5% 差在哪？</h2>
     <p><b>依扣繳稅額表</b>：到職時有填「免稅額申報表」的人適用，大多數上班族屬於這種。2026 年無配偶及受扶養親屬者，<b>月薪 90,501 元以上</b>才開始預扣；扶養人數越多，起扣點越高。實際金額請看薪資單或財政部公告的扣繳稅額表。</p>
     <p><b>按 5% 扣繳</b>：沒填免稅額申報表，或自己選擇時適用，按月薪的 5% 預扣；算出來不超過 2,000 元就免扣，所以<b>月薪約 4 萬元以下不會扣</b>。</p>
-    <p>兩種都只是「預扣」。如果每月被扣太多，明年報稅可以退回來；如果太少，報稅時要補繳。</p>
+    <p>兩種都只是「預扣」。如果每月被扣太多，發放年度的隔年申報時可退回差額；如果太少，報稅時要補繳。</p>
   </section>
 
   <section>
     <h2>年終獎金會扣多少？</h2>
-    <p>以月薪 45,000 元（健保投保金額 45,800 元）、年終 20 萬元為例：</p>
+    <p>以月薪 45,000 元（健保投保金額 45,800 元）、當年第一筆獎金為年終 20 萬元為例：</p>
     <p><b>所得稅預扣</b>：20 萬 ≥ 90,501 元，扣 5% ＝ <b>10,000 元</b>。</p>
     <p><b>二代健保補充保費</b>：投保金額 4 倍 ＝ 183,200 元，超過的 16,800 元 × 2.11% ＝ <b>354 元</b>。</p>
     <p>所以年終入帳約 189,646 元。上方工具填入「本月獎金」就能自動算；只想算年終，可以用<a href="/tools/year-end-bonus/">年終獎金計算機</a>，還能依月數、在職月數換算。</p>
@@ -256,7 +258,7 @@
   </section>
 
   <section>
-    <h2>相關文章</h2>
+    <h2 id="related-reading">相關文章</h2>
     <div class="related">
       <a href="/news/wage-payment-rules/">薪水晚發、亂扣怎麼辦<small>發薪日、薪資明細與扣薪規定</small></a>
       <a href="/news/student-part-time-work/">寒假打工注意事項<small>2027 年時薪不得低於 205 元，勞保勞退與未成年工作限制</small></a>
@@ -308,8 +310,8 @@
 </main>
 
 <footer><a href="/about/">關於我們</a> · <a href="/privacy/">隱私權政策</a> · <a href="/disclosure/">聯盟連結揭露</a><br>放假日曆｜台灣生活資訊與免費試算工具。<br>本站試算結果僅供參考，實際金額以主管機關規定、公司制度及官方系統計算為準。</footer>
-<script src="/assets/tools/calc.js?v=13"></script>
-<script src="/assets/tools/ui.js?v=24"></script>
+<script src="/assets/tools/calc.js?v=14"></script>
+<script src="/assets/tools/ui.js?v=25"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

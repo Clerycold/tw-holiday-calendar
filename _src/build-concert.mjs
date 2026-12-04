@@ -5,12 +5,13 @@ import fs from "node:fs";
 const HEADER = fs.readFileSync(new URL("./header.html", import.meta.url), "utf8").trim(); // 與首頁一致的共用 Header
 const SITE = "https://fangjiatw.com";
 const TODAY = "2026-11-01";
-const UPDATED = "2026-12-02";
-const UPDATED_ZH = "2026 年 12 月 2 日";
+const VENUE_UPDATED = "2026-11-30";
+const VENUE_UPDATED_ZH = "2026 年 11 月 30 日";
+const HUB_UPDATED_ZH = "2026 年 12 月 4 日";
 const TODAY_ZH = "2026 年 11 月 1 日";
 // 2026-12-02 AdSense 補強：場館頁內容補強前先 noindex（/concert/ 總覽不受影響）。
 // true：場館頁加 <meta name="robots" content="noindex, follow">，從 sitemap.xml 移除場館網址，/concert/ 總覽也不連到場館頁（卡片改成不可點的場館資訊）。
-// 補強完改成 false 重跑，就會拿掉 noindex，並把場館網址加回 sitemap（接在 /concert/ 後面，lastmod＝UPDATED）。
+// 補強完改成 false 重跑，就會拿掉 noindex，並把場館網址加回 sitemap（接在 /concert/ 後面）。
 const NOINDEX_VENUES = true;
 
 // 各住宿區的代表飯店（2026-11-07 查證：飯店官網、訂房平台與媒體報導）。只列查得到地址或交通資訊的飯店；
@@ -220,8 +221,8 @@ ${noindex ? `<meta name="robots" content="noindex, follow">\n` : ""}<title>${tit
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=10">
-<link rel="stylesheet" href="/assets/concert.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=11">
+<link rel="stylesheet" href="/assets/concert.css?v=5">
 <script type="application/ld+json">
 ${JSON.stringify(ld, null, 1)}
 </script>
@@ -251,7 +252,7 @@ function venuePage(v){
   const faq = hz.length ? [...p.faq, [`${S(v.short)}附近有哪些飯店？`,
     hz.map(z => `${z.name}：${z.hotels.map(h => h.n).join("、")}`).join("；") + "。實際房價與空房以訂房平台為準，演唱會日期越早訂越好。"]] : p.faq;
   const ld = {"@context":"https://schema.org","@graph":[
-    {"@type":"Article","headline":p.title,"datePublished":TODAY,"dateModified":UPDATED,"inLanguage":"zh-Hant-TW","mainEntityOfPage":SITE+path,"publisher":{"@type":"Organization","name":"放假日曆","url":SITE+"/"}},
+    {"@type":"Article","headline":p.title,"datePublished":TODAY,"dateModified":VENUE_UPDATED,"inLanguage":"zh-Hant-TW","mainEntityOfPage":SITE+path,"publisher":{"@type":"Organization","name":"放假日曆","url":SITE+"/"}},
     {"@type":"BreadcrumbList","itemListElement":[
       {"@type":"ListItem","position":1,"name":"放假日曆","item":SITE+"/"},
       {"@type":"ListItem","position":2,"name":"演唱會住宿","item":SITE+"/concert/"},
@@ -265,7 +266,7 @@ function venuePage(v){
   <div>
     <div class="crumb"><a href="/">放假日曆</a> › <a href="/concert/">演唱會住宿</a> › ${S(v.short)}</div>
     <h1>${p.title.replace("｜","<br>")}</h1>
-    <div class="meta">更新日期：${UPDATED_ZH}</div>
+    <div class="meta">更新日期：${VENUE_UPDATED_ZH}</div>
   </div>
 
   <div class="answer">${p.answer}</div>
@@ -362,14 +363,15 @@ function hubPage(){
   <div>
     <div class="crumb"><a href="/">放假日曆</a> › 演唱會住宿</div>
     <h1>${h1}</h1>
-    <div class="meta">更新日期：${UPDATED_ZH}</div>
+    <div class="meta">更新日期：${HUB_UPDATED_ZH}</div>
   </div>
 
-  <div class="answer">搶到演唱會門票，接下來就是安排一趟輕鬆的追星之旅！</div>
-  <p>${NOINDEX_VENUES ? "不論你要去台北大巨蛋、高雄世運主場館，還是其他演唱會場地，都能先查好場館位置、最近的捷運站、散場回程技巧與住宿區域怎麼選。" : "不論你要去台北大巨蛋、高雄世運主場館，還是其他演唱會場地，都能快速查詢周邊住宿、交通方式、步行距離與散場建議。"}</p>
-  <p>訂好住宿，規劃好交通，看完演唱會就能安心回飯店，不必再為末班車煩惱。</p>
+  <div class="answer">先查場館最近的車站和回程末班車。如果散場後可能趕不上車，再比較住在場館附近、捷運沿線或轉乘站周邊的交通時間。</div>
+  <nav class="jump-links" aria-label="演唱會行程導覽">
+    <a href="#venues">查場館交通</a><a href="#transport">看散場回程</a><a href="#stay">評估是否住宿</a><a href="#booking">看訂房時機</a>
+  </nav>
 
-  <section>
+  <section id="venues">
     <h2>你要去哪個場館看演唱會？</h2>
     <p>${NOINDEX_VENUES ? "每個演唱會場館周邊的住宿與交通方式都不一樣。下面整理全台主要場館的位置、容納人數與最近的交通方式，訂房前先確認場館在哪一區，再對照下方的住宿區域選法。" : "每個演唱會場館周邊的住宿與交通方式都不一樣。選擇你的演唱會場地，快速找到附近住宿區域、交通資訊，以及散場後最方便的回程方式。"}</p>
     <div class="venues">
@@ -387,28 +389,29 @@ ${soon.map(v=>`      <div class="venue soon"><span class="badge">即將推出</s
   <section>
     <h2>住宿區域怎麼選？</h2>
     <p>同一個場館，住在不同區域的體驗差很多。先想清楚自己最在意的是「散場走路就到」、「房價」，還是「隔天好搭車」，再挑區域。</p>
-    <div class="tbl"><table>
+    <p class="note table-scroll-note">左右滑動查看完整表格。</p>
+    <div class="tbl zone-compare" tabindex="0" role="region" aria-label="住宿區域比較"><table>
       <thead><tr><th>住宿區域</th><th>優點</th><th>缺點</th><th>適合</th></tr></thead>
       <tbody>
-        <tr><td>場館附近</td><td>散場走路回飯店，不用擠捷運</td><td>房源少，演唱會期間房價漲最多</td><td>只想看完馬上休息的人</td></tr>
+        <tr><td>場館附近</td><td>散場後可步行到住宿點</td><td>房源可能較少，熱門場次房價可能上漲</td><td>想在散場後步行回房的人</td></tr>
         <tr><td>捷運沿線 1～3 站</td><td>選擇多、價格較穩，還能避開最擠的車站</td><td>散場後仍要搭一小段捷運</td><td>想兼顧預算和方便的人</td></tr>
         <tr><td>高鐵、火車站周邊</td><td>隔天回家最順，平價住宿多</td><td>離場館較遠，散場回程時間較長</td><td>外縣市來、隔天一早要搭車的人</td></tr>
       </tbody>
     </table></div>
   </section>
 
-  <section>
+  <section id="transport">
     <h2>演唱會散場交通實戰攻略</h2>
     <p>大型演唱會散場時，最近的捷運站常常要排隊管制進站。這幾個做法可以少等很多時間：</p>
     <ul class="tips">
-      <li><b>走一站再搭車</b>：往下一站走 10～15 分鐘，通常比在最近的車站排隊快。</li>
+      <li><b>比較附近車站</b>：如果最近的站有進站管制，先看主辦單位的散場指引，再比較步行到其他站的時間。</li>
       <li><b>先查好末班車</b>：高鐵、台鐵、客運的末班時間演出前就要確認，散場加排隊可能要 40 分鐘以上。</li>
       <li><b>留意接駁車公告</b>：大型場次常有往高鐵站或火車站的接駁車，班次和上車地點依各場次公告為準。</li>
       <li><b>不要開車</b>：演唱會期間場館周邊常有交通管制，停車位也很難找。</li>
     </ul>
   </section>
 
-  <section>
+  <section id="stay">
     <h2>演唱會結束太晚？幫你找出最適合的住宿方式</h2>
     <p>外縣市看演唱會，最怕的就是散場人潮、末班車，以及拖著疲憊的身體趕車。不確定該不該住一晚？回答兩個簡單問題，幫你評估是否需要住宿；${NOINDEX_VENUES ? "需要的話，再對照上面的住宿區域選法。" : "需要的話，再到上面的場館頁看推薦的住宿區域。"}</p>
     <h3 class="group-h">看完演唱會，你打算怎麼回家？</h3>
@@ -444,7 +447,7 @@ if(fs.existsSync("sitemap.xml")){
   let sm = fs.readFileSync("sitemap.xml", "utf8");
   const before = sm;
   const venueUrls = VENUES.filter(v=>v.page).map(v=>`${SITE}/concert/${v.slug}/`);
-  const block = u => `  <url>\n    <loc>${u}</loc>\n    <lastmod>${UPDATED}</lastmod>\n  </url>\n`;
+  const block = u => `  <url>\n    <loc>${u}</loc>\n    <lastmod>${VENUE_UPDATED}</lastmod>\n  </url>\n`;
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   if(NOINDEX_VENUES){
     for(const u of venueUrls) sm = sm.replace(new RegExp(`  <url>\\s*<loc>${esc(u)}</loc>[\\s\\S]*?</url>\\n`), "");

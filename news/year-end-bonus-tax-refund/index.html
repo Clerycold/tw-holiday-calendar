@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=11">
 <style>
 .news-tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px;margin-right:6px}
 .sources{padding-left:1.2em;margin:0}
@@ -32,6 +32,11 @@
 .news-item small{color:var(--muted);font-size:.85rem}
 .faq-list details{border-bottom:1px solid var(--rule)}
 .faq-list summary{cursor:pointer;font-weight:700}
+.news-quick{display:grid;gap:8px}
+.news-quick details{margin:0}
+.news-quick ol{margin:0 0 12px;padding-left:1.5em}
+.news-quick li a{display:inline-flex;align-items:center;padding:4px 0;min-height:36px}
+.news-action{justify-self:start;background:var(--brand);color:var(--on-brand);padding:8px 14px;min-height:44px;border-radius:6px;text-decoration:none;font-weight:700}
 </style>
 <script type="application/ld+json">
 {
@@ -42,7 +47,7 @@
    "headline": "年終被扣 5% 所得稅，報稅時會退嗎？預扣怎麼抵、扣繳憑單何時拿、補充保費能不能抵",
    "description": "年終獎金單次發放達 115 年度起扣標準 90,501 元，公司要先預扣 5% 所得稅。這只是預扣，隔年 5 月報稅時會從全年應納稅額中抵掉，扣多了退、扣少了補。二代健保補充保費 2.11% 是健保保費，發放時就源扣繳、不做年度結算，報稅時不能拿來抵稅。",
    "datePublished": "2026-12-02",
-   "dateModified": "2026-12-02",
+   "dateModified": "2026-12-04",
    "inLanguage": "zh-Hant-TW",
    "mainEntityOfPage": "https://fangjiatw.com/news/year-end-bonus-tax-refund/",
    "author": {
@@ -119,7 +124,7 @@
      "name": "扣繳憑單什麼時候會拿到？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "所得稅法第 92 條規定，公司要在 2 月 10 日前把扣繳憑單填發給員工；1 月遇到連續 3 日以上國定假日，延長到 2 月 15 日。"
+      "text": "一般填發期限為 2 月 10 日；1 月遇連續 3 日以上國定假日，延至 2 月 15 日。符合免填發條件時，公司可以免主動發給，員工仍可要求提供。"
      }
     },
     {
@@ -127,7 +132,7 @@
      "name": "年終被扣的二代健保補充保費，報稅時可以抵嗎？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "不行。補充保險費依全民健康保險法第 31 條在發獎金時由公司直接扣，是健保保費；健保署說明它是就源扣繳、不採取結算。所得稅法第 71 條報稅時減除的只有所得稅的扣繳稅額，所以補充保費不能拿來抵稅。"
+      "text": "補充保費無法當成已扣繳的所得稅直接抵稅。採列舉扣除時，符合資格的全民健保費（含補充保費）可以從所得中減除。"
      }
     }
    ]
@@ -154,10 +159,24 @@
   <div>
     <div class="crumb"><a href="/">放假日曆</a> › <a href="/news/">生活時事整理</a> › 年終預扣稅報稅時會退嗎</div>
     <h1>年終被扣 5% 所得稅，報稅時會退嗎？預扣怎麼抵、扣繳憑單何時拿、補充保費能不能抵</h1>
-    <div class="meta"><span class="news-tag">財稅理財</span>發布日期：2026 年 12 月 2 日 · 最後查證：2026 年 12 月 2 日</div>
+    <div class="meta"><span class="news-tag">財稅理財</span>發布日期：2026 年 12 月 2 日 · 最後查證：2026 年 12 月 4 日</div>
   </div>
 
-  <div class="answer">年終被扣的 <b>5% 是預扣</b>，不是最後要繳的稅。單次發放達 <b>90,501 元</b>（115 年度起扣標準；2027 年 1～2 月發的年終適用 116 年度標準，公告後更新）才會預扣。隔年 <b>5 月報稅</b>時，全年應納稅額會<b>減掉已經扣繳的稅</b>：扣多了<b>退</b>，扣少了<b>補</b>。全年所得不高的人常常可以全部退回，但<b>一定要申報</b>才退得到。另外被扣的<b>二代健保補充保費 2.11%</b> 是健保保費，發獎金時直接扣、不做年度結算，<b>報稅時不能拿來抵稅</b>。</div>
+  <div class="answer">年終先扣的 <b>5% 是所得稅預扣</b>。用獎金入帳的年度申報，全年已扣稅額超過應納稅額就退，少了就補。即使全年不用繳稅，想把預扣的錢拿回來也要申報。補充保費不能直接抵應納稅額；採列舉扣除時，可依健保費規定申報。</div>
+  <nav class="news-quick" aria-label="本文導覽">
+    <a class="news-action" href="/tools/year-end-bonus/">年終獎金計算機</a>
+    <details>
+      <summary>本文目錄</summary>
+      <ol>
+        <li><a href="#section-1">年終被扣的 5%：只是「預扣」，報稅時多退少補</a></li>
+        <li><a href="#section-2">會退多少？3 個例子看懂</a></li>
+        <li><a href="#section-3">扣繳憑單什麼時候拿到？報稅時怎麼抵？</a></li>
+        <li><a href="#section-4">補充保費 2.11%：是健保費，報稅不能抵</a></li>
+        <li><a href="#faq">常見問題</a></li>
+        <li><a href="#sources">資料來源</a></li>
+      </ol>
+    </details>
+  </nav>
 
   <figure style="margin:0">
     <a href="/assets/news/year-end-bonus-tax-refund.webp?v=7fcd5b2d"><img src="/assets/news/year-end-bonus-tax-refund.webp?v=7fcd5b2d" width="1200" height="630" style="width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)" alt="年終獎金單次達 90,501 元（115 年度標準）會先預扣 5% 所得稅，5 月報稅時多退少補；二代健保補充保費 2.11% 是健保費，報稅不能抵；扣繳憑單 2 月 10 日前拿到，所得低也要申報才退得到。"></a>
@@ -165,7 +184,7 @@
   </figure>
 
 <section>
-    <h2>年終被扣的 5%：只是「預扣」，報稅時多退少補</h2>
+    <h2 id="section-1">年終被扣的 5%：只是「預扣」，報稅時多退少補</h2>
     <p>公司發年終時先扣的稅，是幫國稅局<b>預先收</b>的。依<a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/withheld-rule/rule/n3x6znM">財政部稅務入口網</a>和<a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=1d6facbaae674fb7b1e15161df56768e">高雄國稅局說明</a>：</p>
     <div class="tbl"><table>
       <thead><tr><th>單次發放金額</th><th>預扣所得稅</th></tr></thead>
@@ -184,7 +203,7 @@
   </section>
 
   <section>
-    <h2>會退多少？3 個例子看懂</h2>
+    <h2 id="section-2">會退多少？3 個例子看懂</h2>
     <p>以下是舉例：假設單身、沒有扶養親屬、只有薪資所得、用標準扣除額，每月薪水未達扣繳起扣標準，所以平常每月沒有預扣稅，只有年終被扣。全年應納稅額用本站<a href="/tools/income-tax/">所得稅試算</a>的 115 年度公式計算。</p>
     <div class="tbl"><table>
       <thead><tr><th>月薪＋年終</th><th>預扣 ／ 全年應納</th><th>報稅結果</th></tr></thead>
@@ -195,21 +214,22 @@
       </tbody>
     </table></div>
     <p>第一個例子，全年 46 萬元，減掉免稅額 101,000 元、標準扣除額 136,000 元、薪資所得特別扣除額 227,000 元後是 0，不用繳稅，預扣的 5,000 元全部退回。第二個例子，所得淨額 27.6 萬元 × 5% ＝ 13,800 元，比預扣的 10,000 元多，要補繳差額。</p>
-    <p>所以「年終扣的稅會退」只對全年所得不高的人成立。全年所得越高，5% 預扣越可能不夠，報稅時反而要補。想先估自己是退是補，可以用<a href="/tools/income-tax/">綜合所得稅試算</a>，在「已被扣繳的稅款」填入預扣的金額。</p>
+    <p>退補稅要比較整年已扣繳稅額和全年應納稅額。除了年終預扣，也要把薪資和其他所得的扣繳稅額一起算進去。想先估自己是退是補，可以用<a href="/tools/income-tax/">綜合所得稅試算</a>，在「已被扣繳的稅款」填入預扣的金額。</p>
   </section>
 
   <section>
-    <h2>扣繳憑單什麼時候拿到？報稅時怎麼抵？</h2>
-    <h3>1. 2 月 10 日前拿到扣繳憑單</h3>
-    <p><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0340003&flno=92">所得稅法第 92 條</a>規定，公司要在每年 1 月底前，把上一年扣繳的稅款開具扣繳憑單向國稅局申報，並在 <b>2 月 10 日前</b>把扣繳憑單填發給員工。1 月遇到連續 3 日以上國定假日，申報期限延到 2 月 5 日、填發期限延到 <b>2 月 15 日</b>。<a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=1d6facbaae674fb7b1e15161df56768e">高雄國稅局</a>也提醒，不論有沒有先扣繳稅款，公司都要依規定在期限內申報扣（免）繳憑單。</p>
+    <h2 id="section-3">扣繳憑單什麼時候拿到？報稅時怎麼抵？</h2>
+    <h3>1. 核對扣繳資料</h3>
+    <p><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0340003&flno=92">所得稅法第 92 條</a>規定，公司要在每年 1 月底前，把上一年扣繳的稅款開具扣繳憑單向國稅局申報，並在 <b>2 月 10 日前</b>把扣繳憑單填發給員工。1 月遇到連續 3 日以上國定假日，申報期限延到 2 月 5 日、填發期限延到 <b>2 月 15 日</b>。<a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=1d6facbaae674fb7b1e15161df56768e">高雄國稅局</a>也提醒，不論有沒有先扣稅，公司都要依規定申報扣（免）繳憑單。符合<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0340003&amp;flno=94-1">所得稅法第 94 條之 1</a>時，公司可免主動填發，員工有需要仍可向公司索取。</p>
     <h3>2. 5 月申報時一起抵</h3>
+    <p>先看獎金實際何時入帳。2026 年領的獎金在 2027 年 5 月申報；2027 年領的獎金在 2028 年 5 月申報。</p>
     <p><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0340003&flno=71">所得稅法第 71 條</a>規定，每年 <b>5 月 1 日到 5 月 31 日</b>辦理結算申報，全年應納稅額要<b>減除尚未抵繳的扣繳稅額</b>，算出還要繳多少。</p>
     <h3>3. 要退稅，一定要申報</h3>
     <p>第 71 條也規定，全年所得總額沒有超過免稅額和標準扣除額合計、原本可以不用申報的人，如果要<b>申請退還扣繳稅款</b>，仍然要辦理結算申報。所得低的人最容易忽略：<b>沒申報，預扣的稅就不會退</b>。</p>
   </section>
 
   <section>
-    <h2>補充保費 2.11%：是健保費，報稅不能抵</h2>
+    <h2 id="section-4">補充保費 2.11%：是健保費，報稅不能抵</h2>
     <p>年終除了所得稅，還可能被扣<b>二代健保補充保險費</b>。依<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0060001&flno=31">全民健康保險法第 31 條</a>，同一家公司<b>全年累計</b>發的獎金，超過<b>當月投保金額 4 倍</b>的部分，要扣補充保險費，費率依健保署<a href="https://www.nhi.gov.tw/ch/dl-10392-b1d1f21fddd64fa6ba3391b3c661db65-1.pdf">115 年補充保險費資料簡表</a>是 <b>2.11%</b>。健保署<a href="https://www.nhi.gov.tw/ch/cp-2489-1e757-3151-1.html">實例說明</a>也寫明，補充保險費是<b>就源扣繳、不採取結算</b>，和所得稅不一樣。</p>
     <div class="tbl"><table>
       <thead><tr><th>項目</th><th>所得稅預扣</th><th>補充保費</th></tr></thead>
@@ -232,19 +252,21 @@
     </div>
   </section>
 
-  <section class="faq-list">
+  <section class="faq-list" id="faq">
     <h2>常見問題</h2>
     <details><summary>年終獎金被扣 5% 所得稅，報稅會退嗎？</summary><p>可能會退，也可能要補。5% 只是預扣，報稅時會算出全年應納稅額，再減掉已經扣繳的稅：扣繳比應納多就退，比應納少就補繳。</p></details>
     <details><summary>年終獎金多少才會被扣稅？</summary><p>115 年度的起扣標準是單次發放 90,501 元，達到就按發放金額扣 5%，例如 10 萬元扣 5,000 元；沒達到就不預扣。2027 年 1～2 月發的年終適用 116 年度起扣標準，財政部還沒公告，公告後更新。</p></details>
     <details><summary>年終沒被扣稅，就不用繳稅了嗎？</summary><p>不是。沒預扣只是先不扣，年終一樣是薪資所得，報稅時要和全年其他所得合併計算。</p></details>
     <details><summary>所得很低，被預扣的稅要怎麼拿回來？</summary><p>要辦理結算申報。所得稅法第 71 條規定，全年所得總額不超過免稅額和標準扣除額合計、原本可以免申報的人，如果要申請退還扣繳稅款，仍應辦理結算申報；沒申報就不會退。</p></details>
-    <details><summary>扣繳憑單什麼時候會拿到？</summary><p>所得稅法第 92 條規定，公司要在 2 月 10 日前把扣繳憑單填發給員工；1 月遇到連續 3 日以上國定假日，延長到 2 月 15 日。</p></details>
-    <details><summary>年終被扣的二代健保補充保費，報稅時可以抵嗎？</summary><p>不行。補充保險費依全民健康保險法第 31 條在發獎金時由公司直接扣，是健保保費；健保署說明它是就源扣繳、不採取結算。所得稅法第 71 條報稅時減除的只有所得稅的扣繳稅額，所以補充保費不能拿來抵稅。</p></details>
+    <details><summary>扣繳憑單什麼時候會拿到？</summary><p>一般填發期限為 2 月 10 日；1 月遇連續 3 日以上國定假日，延至 2 月 15 日。符合免填發條件時，公司可以免主動發給，員工仍可要求提供。</p></details>
+    <details><summary>年終被扣的二代健保補充保費，報稅時可以抵嗎？</summary><p>補充保費無法當成已扣繳的所得稅直接抵稅。採列舉扣除時，符合資格的全民健保費（含補充保費）可以從所得中減除。</p></details>
   </section>
 
-  <section>
+  <section id="sources">
     <h2>資料來源</h2>
     <ul class="sources">
+      <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0340003&amp;flno=94-1" rel="noopener">所得稅法第 94 條之 1（符合條件可免填發憑單）</a></li>
+      <li><a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=2bf58144ed86420baeb67a3ec69cbadc" rel="noopener">財政部：年終獎金按實際給付年度申報</a></li>
       <li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/withheld-rule/rule/n3x6znM" rel="noopener">財政部稅務入口網 1506：給付獎金、補助費等非每月給付薪資應如何辦理扣繳</a></li>
       <li><a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=1d6facbaae674fb7b1e15161df56768e" rel="noopener">財政部高雄國稅局：年終獎金，領多少要先扣稅？（115/1/28）</a></li>
       <li><a href="https://www.ntbca.gov.tw/singlehtml/a15c33c827e4470c9263930ab2087812?cntId=822c27718d4c4cb8beaf536773e81dca" rel="noopener">財政部中區國稅局：薪資所得扣繳稅額表（115 年度）</a></li>
@@ -256,16 +278,15 @@
       <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0340003&amp;flno=17" rel="noopener">所得稅法第 17 條（全民健保費列舉扣除不受金額限制）</a></li>
       <li><a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/exemption-scope/deduction/DJM6N9a" rel="noopener">財政部稅務入口網 1230：列舉扣除保險費之規定（眷屬健保費含補充保險費全數扣除；第 1 點尚未更新 115 年新制）</a></li>
     </ul>
-    <p class="note" style="margin-top:8px">本文整理自上列公告與資料，最後查證日期為 2026 年 12 月 2 日。政策可能再調整，請以主管機關最新公告為準。</p>
+    <p class="note" style="margin-top:8px">本文整理自上列公告與資料，最後查證日期為 2026 年 12 月 4 日。政策可能再調整，請以主管機關最新公告為準。</p>
   </section>
 
   <section>
-    <h2>其他生活時事</h2>
+    <h2>相關文章</h2>
     <div class="related">
-      <a href="/news/2027-civil-servant-year-end-bonus/">115 年軍公教年終獎金<small>職場勞工 · 2026/12/02</small></a>
       <a href="/news/2027-tax-filing-changes/">2027 年 5 月報稅新制<small>財稅理財 · 2026/12/02</small></a>
-      <a href="/news/labor-insurance-old-age/">勞保老年年金怎麼算<small>職場勞工 · 2026/12/01</small></a>
-      <a href="/news/labor-pension-rules/">勞退新制提繳與請領<small>職場勞工 · 2026/12/01</small></a>
+      <a href="/news/2027-civil-servant-year-end-bonus/">115 年軍公教年終獎金<small>職場勞工 · 2026/12/02</small></a>
+      <a href="/news/year-end-bonus-rules/">年終獎金的法律規定<small>職場勞工 · 2026/11/30</small></a>
     </div>
   </section>
 </main>

@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=11">
 <style>
 .news-tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px;margin-right:6px}
 .sources{padding-left:1.2em;margin:0}
@@ -32,6 +32,11 @@
 .news-item small{color:var(--muted);font-size:.85rem}
 .faq-list details{border-bottom:1px solid var(--rule)}
 .faq-list summary{cursor:pointer;font-weight:700}
+.news-quick{display:grid;gap:8px}
+.news-quick details{margin:0}
+.news-quick ol{margin:0 0 12px;padding-left:1.5em}
+.news-quick li a{display:inline-flex;align-items:center;padding:4px 0;min-height:36px}
+.news-action{justify-self:start;background:var(--brand);color:var(--on-brand);padding:8px 14px;min-height:44px;border-radius:6px;text-decoration:none;font-weight:700}
 </style>
 <script type="application/ld+json">
 {
@@ -142,6 +147,20 @@
   </div>
 
   <div class="answer">2027 年 1 月 1 日起，最低工資<b>月薪 30,900 元</b>（原 29,500 元，多 1,400 元）、<b>時薪 205 元</b>（原 196 元，多 9 元）。這是連續第 11 年調漲，月薪也是第一次超過 3 萬元，預估約 261 萬名勞工受惠。</div>
+  <nav class="news-quick" aria-label="本文導覽">
+    <a class="news-action" href="/tools/take-home-pay/">薪資實領計算機</a>
+    <details>
+      <summary>本文目錄</summary>
+      <ol>
+        <li><a href="#section-1">2026、2027 最低工資對照</a></li>
+        <li><a href="#section-2">誰會受影響？</a></li>
+        <li><a href="#section-3">30,900 元裡，可以算哪些錢？</a></li>
+        <li><a href="#section-4">舉例試算：時薪打工和加班費</a></li>
+        <li><a href="#faq">常見問題</a></li>
+        <li><a href="#sources">資料來源</a></li>
+      </ol>
+    </details>
+  </nav>
 
   <figure style="margin:0">
     <a href="/assets/news/2027-minimum-wage.webp?v=8f8e7286"><img src="/assets/news/2027-minimum-wage.webp?v=8f8e7286" width="1200" height="630" style="width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)" alt="2027 最低工資調漲重點：2027 年 1 月 1 日起生效，每月最低工資 29,500 元調到 30,900 元（增加 1,400 元、4.745%），每小時最低工資 196 元調到 205 元（增加 9 元）；連續第 11 年調漲、月薪首度超過 3 萬、約 261 萬名勞工受惠。"></a>
@@ -149,7 +168,7 @@
   </figure>
 
 <section>
-    <h2>2026、2027 最低工資對照</h2>
+    <h2 id="section-1">2026、2027 最低工資對照</h2>
     <div class="tbl"><table>
       <thead><tr><th>項目</th><th>2026（115 年）</th><th>2027（116 年）</th><th>增加</th></tr></thead>
       <tbody>
@@ -162,7 +181,7 @@
   </section>
 
   <section>
-    <h2>誰會受影響？</h2>
+    <h2 id="section-2">誰會受影響？</h2>
     <p><b>月薪領最低工資的全職員工</b>：2027 年 1 月起，每月薪資不能低於 30,900 元。</p>
     <p><b>時薪制的兼職、打工族</b>：每小時不能低於 205 元。按日計酬的人，依勞動部說明，日薪在正常工時內不能低於「時薪最低工資 × 工作時數」，例如做 8 小時至少 205 × 8 ＝ 1,640 元。</p>
     <p>《最低工資法》適用對象是<b>適用勞動基準法的勞工</b>（第 3 條）。勞雇雙方約定的工資低於最低工資，依第 5 條，直接以最低工資作為工資數額。原本薪水已經高於 30,900 元的人，勞動部說明雇主不用跟著調薪。</p>
@@ -170,7 +189,7 @@
   </section>
 
   <section>
-    <h2>30,900 元裡，可以算哪些錢？</h2>
+    <h2 id="section-3">30,900 元裡，可以算哪些錢？</h2>
     <p>勞動部說明，最低工資指的是勞工在<b>正常工作時間</b>內所得的報酬，<b>不包括</b>延長工作時間（加班）的工資，以及休息日、休假日、例假出勤的加給。</p>
     <div class="tbl"><table>
       <thead><tr><th>項目</th><th>算不算</th></tr></thead>
@@ -188,7 +207,7 @@
   </section>
 
   <section>
-    <h2>舉例試算：時薪打工和加班費</h2>
+    <h2 id="section-4">舉例試算：時薪打工和加班費</h2>
     <p><b>時薪打工</b>：一個月工作 80 小時，2026 年是 196 × 80 ＝ 15,680 元，2027 年是 205 × 80 ＝ <b>16,400 元</b>，每月多 720 元。</p>
     <p><b>月薪領最低工資的人加班</b>：月薪制的平日時薪以月薪 ÷ 240 計算。</p>
     <div class="tbl"><table>
@@ -212,7 +231,7 @@
     </div>
   </section>
 
-  <section class="faq-list">
+  <section class="faq-list" id="faq">
     <h2>常見問題</h2>
     <details><summary>2027 最低工資什麼時候開始？</summary><p>2027 年（民國 116 年）1 月 1 日起生效，1 月份的薪水就要照新標準發。</p></details>
     <details><summary>2027 最低時薪多少？</summary><p>每小時 205 元，比 2026 年的 196 元多 9 元。</p></details>
@@ -220,7 +239,7 @@
     <details><summary>月薪 30,900 元，加班費時薪怎麼算？</summary><p>月薪制的平日時薪以月薪 ÷ 240 計算，30,900 ÷ 240 ＝ 128.75 元。平日加班前 2 小時每小時至少 171.67 元（× 1⅓）。</p></details>
   </section>
 
-  <section>
+  <section id="sources">
     <h2>資料來源</h2>
     <ul class="sources">
       <li><a href="https://www.mol.gov.tw/1607/1632/1633/99195/post" rel="noopener">勞動部新聞稿：最低工資連 11 漲，審議會決定 116 年 1 月 1 日起月薪 30,900 元、時薪 205 元（2026/9/24）</a></li>
@@ -239,12 +258,10 @@
   </section>
 
   <section>
-    <h2>其他生活時事</h2>
+    <h2>相關文章</h2>
     <div class="related">
-      <a href="/news/2027-civil-servant-year-end-bonus/">115 年軍公教年終獎金<small>職場勞工 · 2026/12/02</small></a>
-      <a href="/news/2027-tax-filing-changes/">2027 年 5 月報稅新制<small>財稅理財 · 2026/12/02</small></a>
-      <a href="/news/year-end-bonus-tax-refund/">年終預扣稅報稅時會退嗎<small>財稅理財 · 2026/12/02</small></a>
-      <a href="/news/labor-insurance-old-age/">勞保老年年金怎麼算<small>職場勞工 · 2026/12/01</small></a>
+      <a href="/news/student-part-time-work/">寒假打工注意事項<small>職場勞工 · 2026/11/30</small></a>
+      <a href="/news/wage-payment-rules/">發薪、薪資明細與扣薪規定<small>職場勞工 · 2026/11/30</small></a>
     </div>
   </section>
 </main>

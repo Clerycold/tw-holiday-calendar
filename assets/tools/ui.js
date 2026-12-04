@@ -60,7 +60,7 @@
         ${married ? `<div class="tbl"><table><thead><tr><th>計稅方式</th><th>應納稅額</th></tr></thead><tbody>${r.options.map(o => `<tr${o.tax === r.tax ? ' style="background:var(--leave-soft)"' : ""}><td>${o.sepWho === null ? "全部合併計稅" : (o.sepWho === 0 ? "本人" : "配偶") + (o.sepAll ? "各類所得分開計稅" : "薪資所得分開計稅")}</td><td class="num">${money(o.tax)}</td></tr>`).join("")}</tbody></table></div>
         <div class="note">報稅系統會自動比較這幾種方式，選最省的；綠底就是最省的方式${r.tax < r.combinedTax ? `，比全部合併省 ${money(r.combinedTax - r.tax)} 元` : ""}。</div>` : ""}
         ${r.bl ? `<div class="note">這次試算用到了「基本生活費差額」：全家人數 × 每人 220,000 元（115 年度），超過免稅額和扣除額合計的部分，可以再從所得中減除。</div>` : ""}
-        ${r.capped ? `<div class="warn">適用稅率達 20%，依規定不能減除幼兒學前、長期照顧及房屋租金支出特別扣除額。</div>` : ""}`;
+        ${r.capped ? `<div class="warn">適用稅率達 20%，依規定不能減除長期照顧及房屋租金支出特別扣除額。</div>` : ""}`;
       save("taxForm", {married, v:[...tax.querySelectorAll("input")].map(i => i.type === "checkbox" ? i.checked : i.value)});
     }
     const s = load("taxForm");
@@ -317,7 +317,6 @@
         run(); yb.scrollIntoView({behavior:"smooth", block:"start"});
       };
       ref.addEventListener("click", e => { const c = e.target.closest(".yb-pick"); if(c) pick(c); });
-      ref.addEventListener("keydown", e => { const c = e.target.closest(".yb-pick"); if(c && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); pick(c); } });
     }
     const s = load("bonusForm"); if(s){ ids.forEach((k,i) => { if(s[i] != null) f[k].value = s[i]; }); }
     setMode(num(f.amount) > 0 ? "amount" : "months", false);   // 舊版兩者都填時以金額為準，維持一樣的結果
@@ -333,13 +332,15 @@
     const tn = x => `${x.y} 年 ${x.m} 個月 ${x.d} 天`;
     function run(){
       $("#switchWrap").hidden = f.scheme.value !== "mixed";
+      $("#noticeWrap").hidden = !f.noNotice.checked;
       const hire = parseDate(f.hire.value), leave = parseDate(f.leave.value), avg = num(f.avg);
-      save("sevForm", ids.map(k => f[k].value).concat(f.noNotice.checked));
+      const noticeDaily = num(f.noticeDaily);
+      save("sevForm", ids.map(k => f[k].value).concat(f.noNotice.checked, f.noticeDaily.value));
       if(!hire || !leave || !avg){ out.innerHTML = `<div class="note">輸入到職日、離職日和月平均工資，就會算出資遣費。</div>`; return; }
-      const r = C.severance({hire, leave, avg, scheme:f.scheme.value, switchDate:parseDate(f.switchDate.value)});
+      const r = C.severance({hire, leave, avg, noticeDaily, scheme:f.scheme.value, switchDate:parseDate(f.switchDate.value)});
       if(r.invalid){ out.innerHTML = `<div class="warn">離職日要在到職日之後。</div>`; return; }
-      const mixed = f.scheme.value === "mixed", isOld = f.scheme.value === "old", isNew = f.scheme.value === "new";
-      const notice = f.noNotice.checked ? r.noticePay : 0;
+      const isOld = f.scheme.value === "old", isNew = f.scheme.value === "new";
+      const notice = f.noNotice.checked && noticeDaily ? r.noticePay : 0;
       out.innerHTML = `
         <div>資遣費</div>
         <div class="big">${money(r.amount)} <small>元</small></div>
@@ -351,12 +352,12 @@
           <dt class="sum">合計</dt><dd class="sum">${money(r.amount + notice)}</dd>` : ""}
         </dl>
         ${r.neu.capped ? `<div class="note">新制資遣費最高 6 個月平均工資。你的新制年資算出來是 ${Math.round(r.neu.raw*100)/100} 個月，以 6 個月為上限。</div>` : ""}
-        ${r.noticeDays ? `<div class="note">依年資，公司要在 <b>${r.noticeDays} 天前</b>預告；沒有預告，要另外給付這 ${r.noticeDays} 天的工資。${notice ? "上方預告工資用月平均工資 ÷ 30 估算。" : "如果公司當天才通知，可以勾選「公司沒有提前預告」一起計算。"}</div>` : `<div class="note">年資未滿 3 個月，公司不用提前預告，但仍要給資遣費。</div>`}
+        ${r.noticeDays ? `<div class="note">依年資，公司要在 <b>${r.noticeDays} 天前</b>預告。${notice ? "預告工資以正常工時日薪和日平均工資中較高者估算。" : f.noNotice.checked ? "填入最近一個月正常工時換算的日薪，就能估算公司當天才通知時應補的工資。" : "如果公司當天才通知，可以一併試算預告工資。"}</div>` : `<div class="note">年資未滿 3 個月，公司不用提前預告，但仍要給資遣費。</div>`}
         ${isNew && hire < C.SEV115.newSince ? `<div class="warn">你在 2005 年 7 月 1 日以前到職。如果選新制時有保留舊制年資，請改選「新舊制併用」，舊制那段年資每年算 1 個月，金額通常比較高。</div>` : ""}
         ${!isNew && hire >= C.SEV115.newSince ? `<div class="warn">2005 年 7 月 1 日以後到職的本國勞工一律適用新制，請改選「新制」。</div>` : ""}
         <div class="note">資遣費屬於退職所得。115 年領取時，年資 ${r.taxYears} 年的免稅額度是 ${money(r.free1)} 元${r.taxable ? `，超過的部分要課稅，估計應計入所得的金額約 ${money(r.taxable)} 元` : "，這筆資遣費<b>全額免稅</b>"}。</div>`;
     }
-    const s = load("sevForm"); if(s){ ids.forEach((k,i) => { if(s[i] != null) f[k].value = s[i]; }); f.noNotice.checked = !!s[ids.length]; }
+    const s = load("sevForm"); if(s){ ids.forEach((k,i) => { if(s[i] != null) f[k].value = s[i]; }); f.noNotice.checked = !!s[ids.length]; f.noticeDaily.value = s[ids.length+1] ?? ""; }
     sev.addEventListener("input", run); sev.addEventListener("change", run); sev.addEventListener("submit", e => { e.preventDefault(); run(); });
     run();
   }
@@ -421,14 +422,15 @@
           ${byRet.map(o => `<tr><td>${o.v}%${o.v === base.ret ? "（目前）" : ""}</td><td class="num">${wan(o.x.total)} 萬</td><td class="num">${mon(o.x, "只能一次領")}</td></tr>`).join("")}
           </tbody></table></div></details>
         <details><summary>自提划不划算？比較 0%、1%、3%、6%</summary>
-          <div class="tbl"><table><thead><tr><th>自提</th><th>每月少領</th><th>今年投入</th><th>今年節稅（稅率 5%～12%）</th><th>退休時增加</th><th>月退休金</th></tr></thead><tbody>${selfRows}</tbody></table></div>
-          <div class="note">自提金額可以從當年度薪資所得中減除，實際節稅效果取決於你的所得和適用稅率；免稅或稅率 5% 的人省得比較少。自提的錢要到 60 歲才能領。</div></details>` : ""}`;
+          <p class="note table-scroll-note">左右滑動查看完整表格。</p>
+          <div class="tbl" tabindex="0" role="region" aria-label="自提比例比較"><table><thead><tr><th>自提</th><th>每月自提</th><th>今年投入</th><th>今年節稅（稅率 5%～12%）</th><th>退休時增加</th><th>月退休金</th></tr></thead><tbody>${selfRows}</tbody></table></div>
+          <div class="note">節稅欄假設原本有稅額，減除前後也在同一級距。實際節稅額要用全年所得重算。原則上年滿 60 歲才能請領。</div></details>` : ""}`;
       out.querySelectorAll("details").forEach((d, i) => { if(opened[i]) d.open = true; });
     }
     const s = load("penForm"); if(s){ ids.forEach((k,i) => { if(s[i] != null && s[i] !== "") f[k].value = s[i]; }); }
     const reset = $("#penReset");
     if(reset) reset.addEventListener("click", () => { pen.reset(); try{ localStorage.removeItem("penForm"); }catch(e){} run(); });
-    pen.addEventListener("input", run); pen.addEventListener("change", run); pen.addEventListener("submit", e => { e.preventDefault(); run(); });
+    pen.addEventListener("input", run); pen.addEventListener("submit", e => { e.preventDefault(); run(); });
     run();
   }
 
@@ -441,12 +443,14 @@
     const rocNow = new Date().getFullYear() - 1911;
     const yr = v => Math.round(v*10)/10;
     function run(){
-      save("loForm", ids.map(k => f[k].value).concat(f.working.checked, f.pre98.checked));
+      $("#loOnceInputs").hidden = !f.pre98.checked;
+      save("loForm", ids.map(k => f[k].value).concat(f.working.checked, f.pre98.checked, f.oneAvg.value, f.after60.value));
       const birth = num(f.birth), salary = num(f.salary), avg = num(f.avg);
       const age = num(f.age) || (birth ? rocNow - birth : 0);
       if(!birth || !age || (!salary && !avg)){ out.innerHTML = `<div class="note">輸入出生年次、勞保年資和月薪，就會算出勞保老年年金每月大約領多少。</div>`; return; }
       const claim = +f.claimAge.value;
-      const r = C.laborOldAge({birth, age, years:dec(f.years), salary, avg, claimAge:claim, working:f.working.checked, pre98:f.pre98.checked});
+      const r = C.laborOldAge({birth, age, years:dec(f.years), salary, avg, claimAge:claim, working:f.working.checked, pre98:f.pre98.checked,
+        oneAvg:num(f.oneAvg), after60:dec(f.after60)});
       const pct = Math.round(r.adj*100);
       const adjTxt = r.adjYears < 0 ? `提前 ${-r.adjYears} 年，減給 ${-pct}%` : r.adjYears > 0 ? `延後 ${r.adjYears} 年，增給 ${pct}%` : "法定年齡請領，不增減";
       // 勞退：至少 60 歲才能領
@@ -456,10 +460,11 @@
       if(r.tooEarly){
         head = `<div>${claim} 歲還不能請領</div><div class="big">— </div>`;
         warn = r.annuityOk ? `<div class="warn">你的法定請領年齡是 ${r.legal} 歲，最多只能提前 5 年，也就是 ${r.legal - 5} 歲起才能請領。</div>`
-          : `<div class="warn">請領時勞保年資約 ${yr(r.years)} 年，未滿 15 年只能領老年一次金，而且不能提前，要等到 ${r.legal} 歲。</div>`;
+          : `<div class="warn">以勞保年資試算，未滿 15 年者要等到 ${r.legal} 歲才能請領老年一次金。若併計國保年資後滿 15 年，年滿 65 歲可以申請勞保老年年金。</div>`;
       } else if(!r.annuityOk){
-        head = `<div>勞保年資未滿 15 年，可領老年一次金</div><div class="big">${money(r.lump)} <small>元（一次領）</small></div>`;
-        warn = `<div class="warn">請領時勞保年資約 ${yr(r.years)} 年，未滿 15 年不能領年金。再加保約 ${yr(15 - r.years)} 年達到 15 年，就能改領終身年金。</div>`;
+        head = r.lump ? `<div>依勞保年資可請領的老年一次金</div><div class="big">${money(r.lump)} <small>元（一次領）</small></div>`
+          : `<div>目前輸入的勞保年資為 0</div><div class="big">—</div>`;
+        warn = `<div class="warn">勞保年資未滿 15 年；若併計國保年資後滿 15 年，年滿 65 歲時仍可申請勞保老年年金。工具依勞保年資試算。</div>`;
       } else {
         head = `<div>${claim} 歲起，勞保老年年金每月約</div><div class="big">${money(r.monthly)} <small>元（終身）</small></div>`;
       }
@@ -474,12 +479,12 @@
         </dl>
         <div class="note">勞退以雇主提繳 6%${num(f.selfPct) ? `、自提 ${num(f.selfPct)}%` : ""}、薪資年成長 1.44%、模擬報酬率 3%（不是保證報酬）估算，${penClaim} 歲時專戶約 ${money(p.total)} 元。${!p.canMonthly && !num(f.penYears) ? "如果你已經提繳勞退多年，請填入已提繳年資，滿 15 年才能月領。" : ""}勞退月退休金依平均餘命估算給付期間，並非保證領到幾歲，專戶領完即停止；勞保年金則是終身。</div>`;
       })() : "";
-      const one = r.oneTime && !r.tooEarly ? `<details><summary>月領還是一次領？</summary>
+      const one = r.oneTime ? `<details${r.monthly ? "" : " open"}><summary>${r.monthly ? "月領與一次請領比較" : "一次請領老年給付估算"}</summary>
         <dl class="kv">
           <dt>一次請領老年給付（${r.months} 個月）</dt><dd>${money(r.oneTime)}</dd>
           ${r.monthly ? `<dt>回本年數（一次金 ÷ 每年年金）</dt><dd>約 ${r.breakEven.toFixed(1)} 年</dd>` : ""}
         </dl>
-        <div class="note">一次請領的平均月投保薪資是退保前 3 年平均，這裡用你填的投保薪資估算。${r.monthly ? `月領 ${claim} 歲起領超過約 ${r.breakEven.toFixed(1)} 年（${Math.floor(claim + r.breakEven)} 歲左右），總額就會超過一次領，而且年金會隨物價調整。` : ""}選擇後不能更改。</div></details>` : "";
+        <div class="note">一次請領按你填寫的退保當月起前 3 年平均月投保薪資估算。${r.monthly ? `按目前試算金額，月領約 ${r.breakEven.toFixed(1)} 年會與一次領的總額相近，未計利息與物價調整。` : ""}勞保局核付後無法變更領取方式。</div></details>` : "";
       const opened = [...out.querySelectorAll("details")].map(d => d.open);
       out.innerHTML = `${head}
         <dl class="kv">
@@ -498,10 +503,11 @@
       out.querySelectorAll("details").forEach((d, i) => { if(opened[i]) d.open = true; });
     }
     const s = load("loForm");
-    if(s){ ids.forEach((k,i) => { if(s[i] != null && s[i] !== "") f[k].value = s[i]; }); f.working.checked = s[ids.length] !== false; f.pre98.checked = !!s[ids.length+1]; }
+    if(s){ ids.forEach((k,i) => { if(s[i] != null && s[i] !== "") f[k].value = s[i]; }); f.working.checked = s[ids.length] !== false; f.pre98.checked = !!s[ids.length+1];
+      f.oneAvg.value = s[ids.length+2] ?? ""; f.after60.value = s[ids.length+3] ?? ""; }
     const reset = $("#loReset");
     if(reset) reset.addEventListener("click", () => { lo.reset(); try{ localStorage.removeItem("loForm"); }catch(e){} run(); });
-    lo.addEventListener("input", run); lo.addEventListener("change", run); lo.addEventListener("submit", e => { e.preventDefault(); run(); });
+    lo.addEventListener("input", run); lo.addEventListener("submit", e => { e.preventDefault(); run(); });
     run();
   }
 

@@ -8,6 +8,15 @@ const HEADER = fs.readFileSync(new URL("./header.html", import.meta.url), "utf8"
 const SITE = "https://fangjiatw.com";
 const SRC = "_src/news";
 const CATS = ["職場勞工", "財稅理財"];   // 只收和現有試算工具直接相關的題目
+const CATEGORY_IDS = ["labor", "tax"];
+const TOPICS = [
+  ["labor-insurance-old-age", "labor-pension-rules", "2027-labor-insurance-rate"],
+  ["unemployment-benefit", "severance-eligibility", "wage-payment-rules"],
+  ["2027-tax-filing-changes", "year-end-bonus-tax-refund", "2027-civil-servant-year-end-bonus", "year-end-bonus-rules"],
+  ["regular-leave-rest-day", "overtime-comp-time", "2027-labor-national-holidays", "2026-election-day-leave"],
+  ["student-part-time-work", "2027-minimum-wage", "wage-payment-rules"],
+  ["leave-rules", "annual-leave-year-end", "2027-parental-leave-reform", "overtime-comp-time"],
+];
 const HOME_MIN = 5;                     // 首頁區塊至少要有幾篇才出現
 const HOME_FRESH_DAYS = 30;             // 最新一篇超過幾天沒更新，首頁區塊自動隱藏
 
@@ -94,7 +103,7 @@ const head = (title, desc, path, ld, og) => `<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=11">
 <style>
 .news-tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px;margin-right:6px}
 .sources{padding-left:1.2em;margin:0}
@@ -106,6 +115,11 @@ const head = (title, desc, path, ld, og) => `<!doctype html>
 .news-item small{color:var(--muted);font-size:.85rem}
 .faq-list details{border-bottom:1px solid var(--rule)}
 .faq-list summary{cursor:pointer;font-weight:700}
+.news-quick{display:grid;gap:8px}
+.news-quick details{margin:0}
+.news-quick ol{margin:0 0 12px;padding-left:1.5em}
+.news-quick li a{display:inline-flex;align-items:center;padding:4px 0;min-height:36px}
+.news-action{justify-self:start;background:var(--brand);color:var(--on-brand);padding:8px 14px;min-height:44px;border-radius:6px;text-decoration:none;font-weight:700}
 </style>
 <script type="application/ld+json">
 ${JSON.stringify(ld, null, 1)}
@@ -122,6 +136,8 @@ const foot = note => `<footer><a href="/about/">關於我們</a> · <a href="/pr
 `;
 
 const crumbLd = items => ({ "@type": "BreadcrumbList", "itemListElement": items.map(([name, url], i) => ({ "@type": "ListItem", "position": i + 1, name, "item": SITE + url })) });
+const newsCategories = (prefix = "") => CATS.map((cat, i) =>
+  `<a href="${prefix}#${CATEGORY_IDS[i]}">${cat}</a>`).join("");
 
 function articlePage(a) {
   const path = `/news/${a.slug}/`;
@@ -131,7 +147,14 @@ function articlePage(a) {
     crumbLd([["放假日曆", "/"], ["生活時事整理", "/news/"], [a.short, path]]),
     ...(a.faq.length ? [{ "@type": "FAQPage", "mainEntity": a.faq.map(([q, ans]) => ({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": strip(ans) } })) }] : [])
   ] };
-  const more = NEWS.filter(o => o.slug !== a.slug).slice(0, 4);
+  const relatedSlugs = [...new Set(TOPICS.filter(topic => topic.includes(a.slug)).flat())];
+  const more = relatedSlugs.filter(slug => slug !== a.slug).map(slug => NEWS.find(o => o.slug === slug)).filter(Boolean).slice(0, 4);
+  const headings = [];
+  const body = a.body.replace(/<h2>(.*?)<\/h2>/g, (_, heading) => {
+    const id = `section-${headings.length + 1}`;
+    headings.push([id, strip(heading)]);
+    return `<h2 id="${id}">${heading}</h2>`;
+  });
   // seo_title：搜尋結果用的短標題（選填），H1 和結構化資料仍用 title
   return head(a.seo_title || a.title, a.desc, path, ld, a.img && a.img.jpg) + `
 <main class="article">
@@ -142,13 +165,22 @@ function articlePage(a) {
   </div>
 
   <div class="answer">${a.answer}</div>
+  <nav class="news-quick" aria-label="本文導覽">
+    <a class="news-action" href="/tools/${a.tools[0]}/">${toolName(a.tools[0])}</a>
+    <details>
+      <summary>本文目錄</summary>
+      <ol>
+${[...headings, ...(a.faq.length ? [["faq", "常見問題"]] : []), ["sources", "資料來源"]].map(([id, label]) => `        <li><a href="#${id}">${label}</a></li>`).join("\n")}
+      </ol>
+    </details>
+  </nav>
 ${a.img ? `
   <figure style="margin:0">
     <a href="${a.img.webp}"><img src="${a.img.webp}" width="1200" height="630" style="width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)" alt="${esc(a.imgalt)}"></a>
     <figcaption class="note" style="margin-top:6px">重點整理，數字與內文、資料來源一致。點圖可放大。</figcaption>
   </figure>
 ` : ""}
-${a.body}
+${body}
 
   <section>
     <h2>算算看對你的影響</h2>
@@ -157,12 +189,12 @@ ${a.tools.map(t => `      <a href="/tools/${t}/">${toolName(t)}<small>免費線�
     </div>
   </section>
 ${a.faq.length ? `
-  <section class="faq-list">
+  <section class="faq-list" id="faq">
     <h2>常見問題</h2>
 ${a.faq.map(([q, ans]) => `    <details><summary>${q}</summary><p>${ans}</p></details>`).join("\n")}
   </section>
 ` : ""}
-  <section>
+  <section id="sources">
     <h2>資料來源</h2>
     <ul class="sources">
 ${a.sources.map(([n, u]) => `      <li><a href="${esc(u)}" rel="noopener">${n}</a></li>`).join("\n")}
@@ -171,7 +203,7 @@ ${a.sources.map(([n, u]) => `      <li><a href="${esc(u)}" rel="noopener">${n}</
   </section>
 ${more.length ? `
   <section>
-    <h2>其他生活時事</h2>
+    <h2>相關文章</h2>
     <div class="related">
 ${more.map(o => `      <a href="/news/${o.slug}/">${o.short}<small>${o.cat} · ${slash(o.published)}</small></a>`).join("\n")}
     </div>
@@ -193,17 +225,18 @@ function hubPage() {
   <div>
     <div class="crumb"><a href="/">放假日曆</a> › 生活時事整理</div>
     <h1>生活時事整理<br>基本工資、勞保、報稅等新制重點</h1>
-    <div class="meta">最後更新：${zh(NEWS[0].verified > NEWS[0].published ? NEWS[0].verified : NEWS[0].published)}</div>
+    <div class="meta">最後更新：${zh(NEWS.map(a => a.verified).sort().at(-1))}</div>
   </div>
 
   <div class="answer">只整理和<b>薪水、勞保、稅金</b>直接相關的政策新制。每篇都附官方資料來源和最後查證日期，也連到可以自己試算的免費工具。</div>
 
-  <section>
-    <h2>最新整理</h2>
+  <nav class="jump-links" aria-label="文章主題">${newsCategories()}</nav>
+${CATS.map((cat, i) => `  <section id="${CATEGORY_IDS[i]}">
+    <h2>${cat}</h2>
     <div class="news-list">
-${NEWS.map(a => `      <a class="news-item" href="/news/${a.slug}/"><span class="news-tag">${a.cat}</span><small>${slash(a.published)}</small><b>${a.short}</b><small>${a.desc}</small></a>`).join("\n")}
+${NEWS.filter(a => a.cat === cat).map(a => `      <a class="news-item" href="/news/${a.slug}/"><small><time datetime="${a.published}">${slash(a.published)}</time></small><b>${a.short}</b><small>${a.desc}</small></a>`).join("\n")}
     </div>
-  </section>
+  </section>`).join("\n")}
 </main>
 ` + foot("每篇文章的資料來源列在文末。政策可能再調整，請以主管機關最新公告為準。");
 }
@@ -241,7 +274,7 @@ const block = NEWS.length >= HOME_MIN ? `<!-- news:start -->
     <div class="posts">
 ${NEWS.slice(0, 3).map(a => `      <article class="post post-text"><div class="post-body"><div class="post-meta"><span class="cat">${a.cat}</span><time datetime="${a.verified}">查證 ${slash(a.verified)}</time></div><h3><a href="/news/${a.slug}/">${a.short}</a></h3><p>${a.desc}</p><a class="more" href="/news/${a.slug}/" aria-label="閱讀更多：${esc(a.short)}">閱讀更多 →</a></div></article>`).join("\n")}
     </div>
-    <p style="margin-top:12px"><a href="/news/">查看全部生活時事 →</a></p>
+    <nav class="jump-links" aria-label="生活時事主題" style="margin-top:12px">${newsCategories("/news/")}<a href="/news/">查看全部生活時事</a></nav>
   </section>
   <script>(function(s){var d=new Date(s.dataset.fresh+"T00:00:00+08:00");if((Date.now()-d)/864e5>+s.dataset.days)s.hidden=true})(document.getElementById("news"))</script>
   <!-- news:end -->` : "<!-- news:start --><!-- news:end -->";

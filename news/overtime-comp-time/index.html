@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=11">
 <style>
 .news-tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px;margin-right:6px}
 .sources{padding-left:1.2em;margin:0}
@@ -32,6 +32,11 @@
 .news-item small{color:var(--muted);font-size:.85rem}
 .faq-list details{border-bottom:1px solid var(--rule)}
 .faq-list summary{cursor:pointer;font-weight:700}
+.news-quick{display:grid;gap:8px}
+.news-quick details{margin:0}
+.news-quick ol{margin:0 0 12px;padding-left:1.5em}
+.news-quick li a{display:inline-flex;align-items:center;padding:4px 0;min-height:36px}
+.news-action{justify-self:start;background:var(--brand);color:var(--on-brand);padding:8px 14px;min-height:44px;border-radius:6px;text-decoration:none;font-weight:700}
 </style>
 <script type="application/ld+json">
 {
@@ -42,7 +47,7 @@
    "headline": "加班上限幾小時？加班換補休怎麼算、補休沒休完要發加班費",
    "description": "依勞動基準法，加班連同正常工時一天不得超過 12 小時、一個月不得超過 46 小時；加班換補休要勞工自己選、雇主同意，1 小時換 1 小時。補休期限最晚到特休年度的最後一天，期限到了沒休完，要依加班當天的標準發加班費。",
    "datePublished": "2026-11-29",
-   "dateModified": "2026-11-29",
+   "dateModified": "2026-12-04",
    "inLanguage": "zh-Hant-TW",
    "mainEntityOfPage": "https://fangjiatw.com/news/overtime-comp-time/",
    "author": {
@@ -111,7 +116,7 @@
      "name": "加班換補休是 1 比 1 嗎？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "是。補休時數依勞工實際工作的時數計算，加班 3 小時就是補休 3 小時，不另外乘上加班費的倍數。"
+      "text": "是。平日或休息日加班的補休時數按實際工作時數計算，加班 3 小時就是補休 3 小時，不另外乘上加班費的倍數。"
      }
     },
     {
@@ -162,13 +167,29 @@
   <div>
     <div class="crumb"><a href="/">放假日曆</a> › <a href="/news/">生活時事整理</a> › 加班上限與補休規定</div>
     <h1>加班上限幾小時？加班換補休怎麼算、補休沒休完要發加班費</h1>
-    <div class="meta"><span class="news-tag">職場勞工</span>發布日期：2026 年 11 月 29 日 · 最後查證：2026 年 11 月 29 日</div>
+    <div class="meta"><span class="news-tag">職場勞工</span>發布日期：2026 年 11 月 29 日 · 最後查證：2026 年 12 月 4 日</div>
   </div>
 
-  <div class="answer">加班（延長工時）連同正常工時<b>一天不得超過 12 小時</b>，<b>一個月不得超過 46 小時</b>；經工會或勞資會議同意，可以放寬到一個月 54 小時、每 3 個月 138 小時。加班要不要換<b>補休</b>由<b>勞工選擇</b>、雇主同意，按工作時數 <b>1 小時換 1 小時</b>。補休期限由勞雇協商，但最晚到<b>特休年度的最後一天</b>；期限到了或離職時還沒休完，雇主要依加班當天的標準<b>發給加班費</b>。</div>
+  <div class="answer">加班（延長工時）連同正常工時<b>一天不得超過 12 小時</b>，<b>一個月不得超過 46 小時</b>；經工會或勞資會議同意，可以放寬到一個月 54 小時、每 3 個月 138 小時。平日或休息日加班要不要換<b>補休</b>，由<b>勞工選擇</b>並經雇主同意，按工作時數 <b>1 小時換 1 小時</b>。補休期限由勞雇協商，但最晚到<b>特休年度的最後一天</b>；期限到了或離職時還沒休完，雇主要依加班當天的標準<b>發給加班費</b>。</div>
+  <nav class="news-quick" aria-label="本文導覽">
+    <a class="news-action" href="/tools/overtime/">加班費計算機</a>
+    <details>
+      <summary>本文目錄</summary>
+      <ol>
+        <li><a href="#section-1">加班上限：一天 12 小時、一個月 46 小時</a></li>
+        <li><a href="#section-2">加班費怎麼加？</a></li>
+        <li><a href="#section-3">加班換補休：3 個規則</a></li>
+        <li><a href="#section-4">補休期限：最晚到特休年度的最後一天</a></li>
+        <li><a href="#section-5">補休沒休完：要換回加班費</a></li>
+        <li><a href="#section-6">年底前要確認的 3 件事</a></li>
+        <li><a href="#faq">常見問題</a></li>
+        <li><a href="#sources">資料來源</a></li>
+      </ol>
+    </details>
+  </nav>
 
 <section>
-    <h2>加班上限：一天 12 小時、一個月 46 小時</h2>
+    <h2 id="section-1">加班上限：一天 12 小時、一個月 46 小時</h2>
     <p>勞動基準法說的「延長工作時間」就是一般說的加班，包括兩種（施行細則第 20 條之 1）：</p>
     <ul>
       <li>一天工作超過 8 小時，或一週超過 40 小時的部分。</li>
@@ -188,22 +209,23 @@
   </section>
 
   <section>
-    <h2>加班費怎麼加？</h2>
-    <p>第 24 條規定的加給標準，都是用「平日每小時工資額」計算：</p>
+    <h2 id="section-2">加班費怎麼加？</h2>
+    <p>下表的倍數乘上「平日每小時工資額」，就是每小時應另外給的加班費。平日加班費包含該小時原本的時薪，以及第 24 條規定的加給。</p>
     <div class="tbl"><table>
-      <thead><tr><th>情況</th><th>每小時加給</th></tr></thead>
+      <thead><tr><th>情況</th><th>每小時應另付的工資</th></tr></thead>
       <tbody>
-        <tr><td>平日加班<br><small>前 2 小時</small></td><td>加給 1/3 以上</td></tr>
-        <tr><td>平日加班<br><small>第 3、4 小時</small></td><td>加給 2/3 以上</td></tr>
-        <tr><td>休息日<br><small>前 2 小時</small></td><td>另再加給<br>1 又 1/3 以上</td></tr>
-        <tr><td>休息日<br><small>第 3 小時起</small></td><td>另再加給<br>1 又 2/3 以上</td></tr>
+        <tr><td>平日加班<br><small>前 2 小時</small></td><td>至少 1 又 1/3 倍</td></tr>
+        <tr><td>平日加班<br><small>第 3、4 小時</small></td><td>至少 1 又 2/3 倍</td></tr>
+        <tr><td>休息日出勤<br><small>前 2 小時</small></td><td>至少 1 又 1/3 倍</td></tr>
+        <tr><td>休息日出勤<br><small>第 3～8 小時</small></td><td>至少 1 又 2/3 倍</td></tr>
+        <tr><td>休息日出勤<br><small>第 9～12 小時</small></td><td>至少 2 又 2/3 倍</td></tr>
       </tbody>
     </table></div>
     <p>實際金額會因為月薪、時數、平日或休息日而不同，可以直接用下方的<a href="/tools/overtime/">加班費計算機</a>試算。國定假日上班的工資規定不一樣（加倍發給），可以看 <a href="/news/2027-labor-national-holidays/">2027 勞工國定假日</a>。</p>
   </section>
 
   <section>
-    <h2>加班換補休：3 個規則</h2>
+    <h2 id="section-3">加班換補休：3 個規則</h2>
     <h3>1. 由勞工選擇，雇主同意</h3>
     <p>第 32 條之 1 規定，平日加班或休息日工作後，<b>依勞工意願選擇補休，並經雇主同意</b>，才能換補休。公司不能規定「加班一律換補休、不發加班費」。</p>
     <h3>2. 1 小時換 1 小時</h3>
@@ -213,7 +235,7 @@
   </section>
 
   <section>
-    <h2>補休期限：最晚到特休年度的最後一天</h2>
+    <h2 id="section-4">補休期限：最晚到特休年度的最後一天</h2>
     <p>補休期限由勞雇雙方協商，但施行細則第 22 條之 2 加了一個上限：期限如果超過<b>特休年度的最後一天</b>（施行細則第 24 條第 2 項約定的年度），就以那一天為期限。</p>
     <ul>
       <li><b>曆年制</b>的公司：補休最晚到 <b>12 月 31 日</b>。</li>
@@ -223,7 +245,7 @@
   </section>
 
   <section>
-    <h2>補休沒休完：要換回加班費</h2>
+    <h2 id="section-5">補休沒休完：要換回加班費</h2>
     <p>補休期限到了，或是離職、契約終止時，還沒休完的補休時數，雇主要<b>依加班或休息日工作當天的工資計算標準</b>發給工資（第 32 條之 1 第 2 項）。也就是說，照當初如果直接領加班費會拿到的金額發。</p>
     <div class="tbl"><table>
       <thead><tr><th>情況</th><th>什麼時候發</th></tr></thead>
@@ -236,7 +258,7 @@
   </section>
 
   <section>
-    <h2>年底前要確認的 3 件事</h2>
+    <h2 id="section-6">年底前要確認的 3 件事</h2>
     <ol>
       <li><b>查自己還有幾小時補休</b>：向人資確認累積時數和到期日，曆年制的公司 12/31 就到期。</li>
       <li><b>決定要休還是領錢</b>：來得及就排休，來不及的部分，期限到了公司要折發工資。</li>
@@ -253,20 +275,21 @@
     </div>
   </section>
 
-  <section class="faq-list">
+  <section class="faq-list" id="faq">
     <h2>常見問題</h2>
     <details><summary>一個月最多可以加班幾小時？</summary><p>46 小時。雇主經工會同意（沒有工會的，經勞資會議同意），可以放寬到一個月 54 小時，但每 3 個月合計不得超過 138 小時。休息日上班的時數也要算進去。</p></details>
     <details><summary>一天最多可以工作幾小時？</summary><p>正常工時加上加班，一天不得超過 12 小時。</p></details>
     <details><summary>公司可以規定加班一律換補休、不給加班費嗎？</summary><p>不行。勞動基準法第 32 條之 1 規定，補休要依勞工意願選擇、並經雇主同意，雇主不能單方面強制。</p></details>
-    <details><summary>加班換補休是 1 比 1 嗎？</summary><p>是。補休時數依勞工實際工作的時數計算，加班 3 小時就是補休 3 小時，不另外乘上加班費的倍數。</p></details>
+    <details><summary>加班換補休是 1 比 1 嗎？</summary><p>是。平日或休息日加班的補休時數按實際工作時數計算，加班 3 小時就是補休 3 小時，不另外乘上加班費的倍數。</p></details>
     <details><summary>補休沒休完會怎樣？</summary><p>補休期限到了或契約終止時還沒休完的時數，雇主要依加班或休息日工作當天的工資計算標準發給工資。沒有發給的，依違反第 24 條處罰。</p></details>
     <details><summary>補休期限最長多久？</summary><p>由勞雇雙方協商，但不能超過特休年度（施行細則第 24 條第 2 項約定的年度）的最後一天。採曆年制的公司，最晚就是 12 月 31 日。</p></details>
     <details><summary>補休要先休哪一天的？</summary><p>依加班或休息日工作的發生時間先後順序補休，也就是先休最早累積的時數。</p></details>
   </section>
 
-  <section>
+  <section id="sources">
     <h2>資料來源</h2>
     <ul class="sources">
+      <li><a href="https://www.mol.gov.tw/1607/28162/28166/28180/28198/28202/47031/" rel="noopener">勞動部：加班補休規定與未休完算例</a></li>
       <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&amp;flno=24" rel="noopener">勞動基準法第 24 條（延長工時、休息日工作的工資）</a></li>
       <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&amp;flno=30" rel="noopener">勞動基準法第 30 條（正常工時、出勤紀錄）</a></li>
       <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&amp;flno=32" rel="noopener">勞動基準法第 32 條（延長工時的程序與上限）</a></li>
@@ -279,16 +302,16 @@
       <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030002&amp;flno=22-2" rel="noopener">勞動基準法施行細則第 22 條之 2（補休順序、期限與發給工資）</a></li>
       <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030002&amp;flno=24" rel="noopener">勞動基準法施行細則第 24 條（特休年度）</a></li>
     </ul>
-    <p class="note" style="margin-top:8px">本文整理自上列公告與資料，最後查證日期為 2026 年 11 月 29 日。政策可能再調整，請以主管機關最新公告為準。</p>
+    <p class="note" style="margin-top:8px">本文整理自上列公告與資料，最後查證日期為 2026 年 12 月 4 日。政策可能再調整，請以主管機關最新公告為準。</p>
   </section>
 
   <section>
-    <h2>其他生活時事</h2>
+    <h2>相關文章</h2>
     <div class="related">
-      <a href="/news/2027-civil-servant-year-end-bonus/">115 年軍公教年終獎金<small>職場勞工 · 2026/12/02</small></a>
-      <a href="/news/2027-tax-filing-changes/">2027 年 5 月報稅新制<small>財稅理財 · 2026/12/02</small></a>
-      <a href="/news/year-end-bonus-tax-refund/">年終預扣稅報稅時會退嗎<small>財稅理財 · 2026/12/02</small></a>
-      <a href="/news/labor-insurance-old-age/">勞保老年年金怎麼算<small>職場勞工 · 2026/12/01</small></a>
+      <a href="/news/regular-leave-rest-day/">例假與休息日（一例一休）<small>職場勞工 · 2026/11/30</small></a>
+      <a href="/news/2027-labor-national-holidays/">2027 勞工國定假日與補假<small>職場勞工 · 2026/11/29</small></a>
+      <a href="/news/2026-election-day-leave/">投票日放假規定與出勤工資<small>職場勞工 · 2026/11/16</small></a>
+      <a href="/news/leave-rules/">病假、事假、婚假規定<small>職場勞工 · 2026/11/29</small></a>
     </div>
   </section>
 </main>

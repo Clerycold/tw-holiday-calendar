@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=11">
 <style>
 .news-tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px;margin-right:6px}
 .sources{padding-left:1.2em;margin:0}
@@ -32,6 +32,11 @@
 .news-item small{color:var(--muted);font-size:.85rem}
 .faq-list details{border-bottom:1px solid var(--rule)}
 .faq-list summary{cursor:pointer;font-weight:700}
+.news-quick{display:grid;gap:8px}
+.news-quick details{margin:0}
+.news-quick ol{margin:0 0 12px;padding-left:1.5em}
+.news-quick li a{display:inline-flex;align-items:center;padding:4px 0;min-height:36px}
+.news-action{justify-self:start;background:var(--brand);color:var(--on-brand);padding:8px 14px;min-height:44px;border-radius:6px;text-decoration:none;font-weight:700}
 </style>
 <script type="application/ld+json">
 {
@@ -158,9 +163,26 @@
   </div>
 
   <div class="answer">特休到<b>年度終結還沒休完，雇主應該發給工資</b>，天數不會因為年底到了就作廢。勞雇雙方也可以<b>協商把沒休完的天數遞延到下一年度</b>，遞延的天數到下一年度終結仍然沒休，一樣要折算工資。月薪制的未休工資，可以用最近一個月工資除以 30，再乘以沒休的天數。</div>
+  <nav class="news-quick" aria-label="本文導覽">
+    <a class="news-action" href="/tools/annual-leave/">特休計算機</a>
+    <details>
+      <summary>本文目錄</summary>
+      <ol>
+        <li><a href="#section-1">先看你的「特休年度」到哪一天</a></li>
+        <li><a href="#section-2">沒休完的特休：發錢或遞延</a></li>
+        <li><a href="#section-3">未休特休工資怎麼算？</a></li>
+        <li><a href="#section-4">錢什麼時候要發？</a></li>
+        <li><a href="#section-5">今年的特休有幾天？</a></li>
+        <li><a href="#section-6">年底前怎麼排最划算？</a></li>
+        <li><a href="#section-7">雇主不照規定會怎樣？</a></li>
+        <li><a href="#faq">常見問題</a></li>
+        <li><a href="#sources">資料來源</a></li>
+      </ol>
+    </details>
+  </nav>
 
 <section>
-    <h2>先看你的「特休年度」到哪一天</h2>
+    <h2 id="section-1">先看你的「特休年度」到哪一天</h2>
     <p>「年底結算」不一定是 12 月 31 日。勞動基準法施行細則第 24 條讓公司從下面幾種方式選一種，來計算特休的年度；年度的最後一天，就是第 24 條之 1 說的「年度終結」。</p>
     <div class="tbl"><table>
       <thead><tr><th>方式</th><th>年度與結算日</th></tr></thead>
@@ -174,7 +196,7 @@
   </section>
 
   <section>
-    <h2>沒休完的特休：發錢或遞延</h2>
+    <h2 id="section-2">沒休完的特休：發錢或遞延</h2>
     <p>勞動基準法第 38 條第 4 項把年度終結時的處理方式寫得很清楚，只有兩條路：</p>
     <ol>
       <li><b>折算工資</b>：年度終結或契約終止時還沒休完的天數，雇主應發給工資。</li>
@@ -185,7 +207,7 @@
   </section>
 
   <section>
-    <h2>未休特休工資怎麼算？</h2>
+    <h2 id="section-3">未休特休工資怎麼算？</h2>
     <p>施行細則第 24 條之 1 規定，未休特休工資按<b>年度終結或契約終止前一日的正常工作時間工資</b>計算。月薪制的人，可以用最近一個月的工資除以 30 當作一日工資，再乘以沒休的天數：</p>
     <p class="note">未休特休工資 ＝ 月薪 ÷ 30 × 未休天數</p>
     <p>正常工作時間的工資不包含加班費。下面用沒休完 5 天來試算（金額四捨五入到元）：</p>
@@ -202,7 +224,7 @@
   </section>
 
   <section>
-    <h2>錢什麼時候要發？</h2>
+    <h2 id="section-4">錢什麼時候要發？</h2>
     <ul>
       <li><b>年度終結</b>：在勞雇雙方約定的工資給付日發給，或在年度終結後 30 日內發給。採曆年制、12/31 結算的公司，如果不是在約定的發薪日發，最晚要在隔年 1 月 30 日前發。</li>
       <li><b>離職</b>：依施行細則第 9 條，終止勞動契約時雇主應即結清工資，未休特休工資也一起結清。</li>
@@ -211,7 +233,7 @@
   </section>
 
   <section>
-    <h2>今年的特休有幾天？</h2>
+    <h2 id="section-5">今年的特休有幾天？</h2>
     <p>第 38 條第 1 項依年資給特休，年資在同一雇主或事業單位連續計算：</p>
     <div class="tbl"><table>
       <thead><tr><th>年資</th><th>特休天數</th></tr></thead>
@@ -228,7 +250,7 @@
   </section>
 
   <section>
-    <h2>年底前怎麼排最划算？</h2>
+    <h2 id="section-6">年底前怎麼排最划算？</h2>
     <p>特休日期由勞工排定（第 38 條第 2 項），雇主因企業經營上急迫需求可以和你協商調整，所以越早提出越好排。2026 年底和 2027 年初有幾個適合搭配特休的時間點：</p>
     <ul>
       <li><b>2026 年 12 月</b>：12/25（五）行憲紀念日放假，接週末連休 3 天，前面再請幾天就能拉長。詳見 <a href="/2026/xingxian/">2026 行憲紀念日連假</a>。</li>
@@ -238,7 +260,7 @@
   </section>
 
   <section>
-    <h2>雇主不照規定會怎樣？</h2>
+    <h2 id="section-7">雇主不照規定會怎樣？</h2>
     <p>違反第 38 條（例如不給特休、沒休完不發工資），依勞動基準法第 79 條可處<b>新臺幣 2 萬元以上 100 萬元以下罰鍰</b>，主管機關還可以依事業規模、違反人數或情節加重，最高加到法定罰鍰上限的二分之一。</p>
     <p>第 38 條第 6 項也規定，勞工主張特休權利時，<b>由雇主負舉證責任</b>，證明勞工沒有這項權利。遇到爭議，可以向勞工所在地的縣市政府勞工局申訴，或申請勞資爭議調解。</p>
   </section>
@@ -251,7 +273,7 @@
     </div>
   </section>
 
-  <section class="faq-list">
+  <section class="faq-list" id="faq">
     <h2>常見問題</h2>
     <details><summary>特休沒休完會不會作廢？</summary><p>不會。勞動基準法第 38 條第 4 項規定，年度終結或契約終止時沒休完的特休，雇主應發給工資；公司規定「沒休就作廢」不符合法律規定。</p></details>
     <details><summary>公司可以強迫把特休遞延到明年嗎？</summary><p>遞延要「勞雇雙方協商」同意，不是雇主單方面決定。遞延的天數到下一年度終結還沒休完，雇主一樣要發給工資。</p></details>
@@ -261,7 +283,7 @@
     <details><summary>雇主不發未休特休工資會怎樣？</summary><p>違反第 38 條，依勞動基準法第 79 條可處新臺幣 2 萬元以上 100 萬元以下罰鍰。</p></details>
   </section>
 
-  <section>
+  <section id="sources">
     <h2>資料來源</h2>
     <ul class="sources">
       <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&amp;flno=38" rel="noopener">勞動基準法第 38 條（特別休假天數、排定、未休工資與遞延）</a></li>
@@ -273,12 +295,11 @@
   </section>
 
   <section>
-    <h2>其他生活時事</h2>
+    <h2>相關文章</h2>
     <div class="related">
-      <a href="/news/2027-civil-servant-year-end-bonus/">115 年軍公教年終獎金<small>職場勞工 · 2026/12/02</small></a>
-      <a href="/news/2027-tax-filing-changes/">2027 年 5 月報稅新制<small>財稅理財 · 2026/12/02</small></a>
-      <a href="/news/year-end-bonus-tax-refund/">年終預扣稅報稅時會退嗎<small>財稅理財 · 2026/12/02</small></a>
-      <a href="/news/labor-insurance-old-age/">勞保老年年金怎麼算<small>職場勞工 · 2026/12/01</small></a>
+      <a href="/news/leave-rules/">病假、事假、婚假規定<small>職場勞工 · 2026/11/29</small></a>
+      <a href="/news/2027-parental-leave-reform/">產假 14 週、陪產假 14 天新制重點<small>職場勞工 · 2026/11/29</small></a>
+      <a href="/news/overtime-comp-time/">加班上限與補休規定<small>職場勞工 · 2026/11/29</small></a>
     </div>
   </section>
 </main>

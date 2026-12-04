@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=11">
 <style>
 .news-tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px;margin-right:6px}
 .sources{padding-left:1.2em;margin:0}
@@ -32,6 +32,11 @@
 .news-item small{color:var(--muted);font-size:.85rem}
 .faq-list details{border-bottom:1px solid var(--rule)}
 .faq-list summary{cursor:pointer;font-weight:700}
+.news-quick{display:grid;gap:8px}
+.news-quick details{margin:0}
+.news-quick ol{margin:0 0 12px;padding-left:1.5em}
+.news-quick li a{display:inline-flex;align-items:center;padding:4px 0;min-height:36px}
+.news-action{justify-self:start;background:var(--brand);color:var(--on-brand);padding:8px 14px;min-height:44px;border-radius:6px;text-decoration:none;font-weight:700}
 </style>
 <script type="application/ld+json">
 {
@@ -42,7 +47,7 @@
    "headline": "例假和休息日差在哪？一例一休規定、上班工資與連續上班天數一次看",
    "description": "依勞動基準法，勞工每 7 日要有 2 日休息，1 日是例假、1 日是休息日。例假除了天災、事變或突發事件不能叫勞工上班；休息日上班算加班，工資依第 24 條加給、時數算進每月 46 小時。整理兩者差別、出勤工資試算與不得連續上班超過 6 日的規定。",
    "datePublished": "2026-11-30",
-   "dateModified": "2026-11-30",
+   "dateModified": "2026-12-04",
    "inLanguage": "zh-Hant-TW",
    "mainEntityOfPage": "https://fangjiatw.com/news/regular-leave-rest-day/",
    "author": {
@@ -154,13 +159,29 @@
   <div>
     <div class="crumb"><a href="/">放假日曆</a> › <a href="/news/">生活時事整理</a> › 例假與休息日（一例一休）</div>
     <h1>例假和休息日差在哪？一例一休規定、上班工資與連續上班天數一次看</h1>
-    <div class="meta"><span class="news-tag">職場勞工</span>發布日期：2026 年 11 月 30 日 · 最後查證：2026 年 11 月 30 日</div>
+    <div class="meta"><span class="news-tag">職場勞工</span>發布日期：2026 年 11 月 30 日 · 最後查證：2026 年 12 月 4 日</div>
   </div>
 
-  <div class="answer">勞動基準法第 36 條規定，勞工<b>每 7 日要有 2 日休息</b>：<b>1 日例假、1 日休息日</b>，兩天的工資都照給。<b>例假</b>原則上<b>不能上班</b>，只有天災、事變或突發事件才能停止，工資加倍並要事後補假；<b>休息日</b>可以經程序安排上班，算<b>延長工時（加班）</b>，前 2 小時每小時另再加給 1 又 1/3 以上、之後加給 1 又 2/3 以上，也可以選擇換補休。雇主不得讓勞工<b>連續上班超過 6 日</b>。</div>
+  <div class="answer">勞動基準法第 36 條規定，勞工<b>每 7 日要有 2 日休息</b>：<b>1 日例假、1 日休息日</b>，兩天的工資都照給。<b>例假</b>原則上<b>不能上班</b>，只有天災、事變或突發事件才能停止，工資加倍並要事後補假；<b>休息日</b>可以經程序安排上班，算<b>延長工時（加班）</b>，前 2 小時每小時另再加給 1 又 1/3 以上、後續按工作時數分段計算。勞工願意且雇主同意時，也可以換補休。一般排班<b>不得連續工作超過 6 日</b>，依法調整例假時另有規定。</div>
+  <nav class="news-quick" aria-label="本文導覽">
+    <a class="news-action" href="/tools/overtime/">加班費計算機</a>
+    <details>
+      <summary>本文目錄</summary>
+      <ol>
+        <li><a href="#section-1">例假 vs 休息日：一張表看差別</a></li>
+        <li><a href="#section-2">例假：原則上不能叫你上班</a></li>
+        <li><a href="#section-3">休息日：可以上班，但算加班</a></li>
+        <li><a href="#section-4">最多連續上班幾天？</a></li>
+        <li><a href="#section-5">變形工時：休息的天數怎麼算？</a></li>
+        <li><a href="#section-6">例假、休息日和國定假日不一樣</a></li>
+        <li><a href="#faq">常見問題</a></li>
+        <li><a href="#sources">資料來源</a></li>
+      </ol>
+    </details>
+  </nav>
 
 <section>
-    <h2>例假 vs 休息日：一張表看差別</h2>
+    <h2 id="section-1">例假 vs 休息日：一張表看差別</h2>
     <p>勞動基準法第 36 條規定，勞工<b>每 7 日中應有 2 日的休息</b>，其中 1 日是<b>例假</b>、1 日是<b>休息日</b>，也就是一般說的「一例一休」。</p>
     <div class="tbl"><table>
       <thead><tr><th></th><th>例假</th><th>休息日</th></tr></thead>
@@ -176,7 +197,7 @@
   </section>
 
   <section>
-    <h2>例假：原則上不能叫你上班</h2>
+    <h2 id="section-2">例假：原則上不能叫你上班</h2>
     <p>例假是強制休息的日子。第 40 條規定，只有<b>天災、事變或突發事件</b>，雇主認為有繼續工作的必要時，才可以停止勞工的假期，而且：</p>
     <ul>
       <li>停止假期的工資要<b>加倍發給</b>。</li>
@@ -187,7 +208,7 @@
   </section>
 
   <section>
-    <h2>休息日：可以上班，但算加班</h2>
+    <h2 id="section-3">休息日：可以上班，但算加班</h2>
     <p>施行細則第 20 條之 1 規定，勞工在休息日工作的時間屬於<b>延長工作時間</b>，所以：</p>
     <ul>
       <li>雇主要讓勞工延長工時，要經<b>工會</b>同意；沒有工會的，經<b>勞資會議</b>同意（第 32 條）。</li>
@@ -195,28 +216,29 @@
       <li>工資依第 24 條第 2 項<b>另再加給</b>，也可以選擇<b>換補休</b>（第 32 條之 1）。</li>
     </ul>
     <h3>休息日上班的工資試算</h3>
-    <p>第 24 條第 2 項規定，休息日工作 2 小時以內，每小時另再加給平日每小時工資額的 <b>1 又 1/3 以上</b>；2 小時後再繼續工作的，每小時另再加給 <b>1 又 2/3 以上</b>。以平日每小時工資額 200 元為例：</p>
+    <p>以平日每小時工資額為基準，休息日工作前 2 小時的加班費每小時至少 <b>1 又 1/3 倍</b>，第 3～8 小時至少 <b>1 又 2/3 倍</b>，第 9～12 小時至少 <b>2 又 2/3 倍</b>。以平日每小時工資額 200 元為例：</p>
     <div class="tbl"><table>
       <thead><tr><th>工作時數</th><th>另外加給（至少）</th></tr></thead>
       <tbody>
         <tr><td>2 小時</td><td class="num">約 533 元</td></tr>
         <tr><td>4 小時</td><td class="num">約 1,200 元</td></tr>
         <tr><td>8 小時</td><td class="num">約 2,533 元</td></tr>
+        <tr><td>12 小時</td><td class="num">約 4,667 元</td></tr>
       </tbody>
     </table></div>
-    <p>算法：前 2 小時 200 × 1又1/3 × 2 ≈ 533 元；第 3 小時起每小時 200 × 1又2/3 ≈ 333 元。月薪制的人，這是月薪以外另外加發的金額。其他時薪可以用下方的<a href="/tools/overtime/">加班費計算機</a>直接算。</p>
+    <p>例如上班 4 小時，先算前 2 小時的 200 × 4/3 × 2，再加後 2 小時的 200 × 5/3 × 2，合計 1,200 元。月薪制的勞工可以用<a href="/tools/overtime/">加班費計算機</a>代入月薪。</p>
     <p>選擇換補休的話，休息日上班 4 小時就是補休 4 小時；補休期限和沒休完怎麼折發，詳見<a href="/news/overtime-comp-time/">加班上限與補休</a>。</p>
   </section>
 
   <section>
-    <h2>最多連續上班幾天？</h2>
+    <h2 id="section-4">最多連續上班幾天？</h2>
     <p>施行細則第 22 條之 3 規定，例假<b>以每 7 日為一週期，依曆計算</b>，除了依第 36 條第 4、5 項調整例假的情況外，雇主<b>不得使勞工連續工作超過 6 日</b>。</p>
     <p>第 36 條第 4、5 項的例外：經中央目的事業主管機關同意、中央主管機關指定的行業，經工會或勞資會議同意後，可以在每 7 日的週期內調整例假；僱用 30 人以上的，還要報當地主管機關備查。</p>
     <p>哪一天是例假、哪一天是休息日，法律沒有規定一定是週日或週六。施行細則第 7 條規定，例假、休息日等事項要在<b>勞動契約</b>裡約定，可以看自己的契約或公司的工作規則。</p>
   </section>
 
   <section>
-    <h2>變形工時：休息的天數怎麼算？</h2>
+    <h2 id="section-5">變形工時：休息的天數怎麼算？</h2>
     <p>採用變形工時的事業單位，第 36 條第 2 項有不同的規定：</p>
     <div class="tbl"><table>
       <thead><tr><th>變形工時</th><th>最少休息</th></tr></thead>
@@ -230,7 +252,7 @@
   </section>
 
   <section>
-    <h2>例假、休息日和國定假日不一樣</h2>
+    <h2 id="section-6">例假、休息日和國定假日不一樣</h2>
     <p>國定假日是第 37 條的「休假」，和第 36 條的例假、休息日是不同的假。國定假日遇到例假或休息日，要另外補假；國定假日經勞工同意上班，工資加倍發給。詳見 <a href="/news/2027-labor-national-holidays/">2027 勞工國定假日與補假</a>。</p>
     <p>想看 2027 年每個月有幾個工作天、幾個週末，可以看 <a href="/2027/workdays/">2027 每月工作天數</a>。</p>
   </section>
@@ -243,7 +265,7 @@
     </div>
   </section>
 
-  <section class="faq-list">
+  <section class="faq-list" id="faq">
     <h2>常見問題</h2>
     <details><summary>例假和休息日差在哪？</summary><p>兩天的工資都照給。例假原則上不能叫勞工上班，只有天災、事變或突發事件才能依第 40 條停止；休息日可以經程序安排上班，算延長工時，工資依第 24 條加給。</p></details>
     <details><summary>例假一定是星期日嗎？</summary><p>法律沒有規定是哪一天。例假以每 7 日為一週期、依曆計算，哪天是例假、哪天是休息日，依施行細則第 7 條要在勞動契約裡約定。</p></details>
@@ -253,9 +275,11 @@
     <details><summary>可以連續上班 7 天嗎？</summary><p>原則上不行。施行細則第 22 條之 3 規定，除了依第 36 條第 4、5 項調整例假的情況，雇主不得使勞工連續工作超過 6 日。</p></details>
   </section>
 
-  <section>
+  <section id="sources">
     <h2>資料來源</h2>
     <ul class="sources">
+      <li><a href="https://calcr2.mol.gov.tw/Index" rel="noopener">勞動部：休息日與平日加班費試算</a></li>
+      <li><a href="https://www.mol.gov.tw/1607/28162/28166/28218/28226/81483/post" rel="noopener">勞動部：例假與休息日安排</a></li>
       <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&amp;flno=24" rel="noopener">勞動基準法第 24 條（休息日工作的工資）</a></li>
       <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&amp;flno=32" rel="noopener">勞動基準法第 32 條（延長工時的程序與上限）</a></li>
       <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&amp;flno=32-1" rel="noopener">勞動基準法第 32 條之 1（加班換補休）</a></li>
@@ -267,16 +291,15 @@
       <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030002&amp;flno=20-1" rel="noopener">勞動基準法施行細則第 20 條之 1（休息日工作屬延長工時）</a></li>
       <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030002&amp;flno=22-3" rel="noopener">勞動基準法施行細則第 22 條之 3（例假依曆計算、不得連續工作逾 6 日）</a></li>
     </ul>
-    <p class="note" style="margin-top:8px">本文整理自上列公告與資料，最後查證日期為 2026 年 11 月 30 日。政策可能再調整，請以主管機關最新公告為準。</p>
+    <p class="note" style="margin-top:8px">本文整理自上列公告與資料，最後查證日期為 2026 年 12 月 4 日。政策可能再調整，請以主管機關最新公告為準。</p>
   </section>
 
   <section>
-    <h2>其他生活時事</h2>
+    <h2>相關文章</h2>
     <div class="related">
-      <a href="/news/2027-civil-servant-year-end-bonus/">115 年軍公教年終獎金<small>職場勞工 · 2026/12/02</small></a>
-      <a href="/news/2027-tax-filing-changes/">2027 年 5 月報稅新制<small>財稅理財 · 2026/12/02</small></a>
-      <a href="/news/year-end-bonus-tax-refund/">年終預扣稅報稅時會退嗎<small>財稅理財 · 2026/12/02</small></a>
-      <a href="/news/labor-insurance-old-age/">勞保老年年金怎麼算<small>職場勞工 · 2026/12/01</small></a>
+      <a href="/news/overtime-comp-time/">加班上限與補休規定<small>職場勞工 · 2026/11/29</small></a>
+      <a href="/news/2027-labor-national-holidays/">2027 勞工國定假日與補假<small>職場勞工 · 2026/11/29</small></a>
+      <a href="/news/2026-election-day-leave/">投票日放假規定與出勤工資<small>職場勞工 · 2026/11/16</small></a>
     </div>
   </section>
 </main>

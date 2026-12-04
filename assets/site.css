@@ -61,14 +61,27 @@ html{scroll-padding-top:72px}
 .article h2{font-size:1.4rem;margin-bottom:12px}
 .article p{margin:0 0 12px;max-width:65ch}
 .article section > p:last-child{margin-bottom:0}
+.jump-links{display:flex;flex-wrap:wrap;gap:6px 8px}
+.jump-links a{display:inline-flex;align-items:center;min-height:44px;padding:5px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);line-height:1.4}
 
 .tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:6px;background:var(--sheet)}
+.tbl:focus-visible{outline:3px solid var(--makeup);outline-offset:2px}
+.table-scroll-note{display:none}
 table{border-collapse:collapse;width:100%;font-size:.95rem}
 th,td{padding:10px 12px;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap}
 th{font-size:.8rem;color:var(--muted);font-weight:500;letter-spacing:.04em}
 tr:last-child td{border-bottom:0}
-/* 手機：3 欄以內的表格允許換行；4 欄以上維持橫向捲動 */
-@media (max-width:480px){table:not(:has(tr>:nth-child(4))) :is(th,td){white-space:normal;padding:9px 10px}table:not(:has(tr>:nth-child(4))) :is(th,td):first-child{min-width:4.5em}}
+.tbl table:not(:has(tr>:nth-child(4))) :is(th,td){white-space:normal;overflow-wrap:anywhere}
+@media (max-width:767px){
+  .table-scroll-note{display:block}
+  .article{gap:24px}
+}
+@media (max-width:480px){
+  .article h1{font-size:clamp(1.45rem,7vw,1.7rem);text-wrap:wrap}
+  .article h2{font-size:1.25rem}
+  .answer{padding:12px 14px;font-size:1rem}
+  .tbl :is(th,td){padding:8px 9px}
+}
 td.off{color:var(--red);font-weight:700}
 td.mk{color:var(--makeup);font-weight:700}
 td.work{color:var(--muted)}

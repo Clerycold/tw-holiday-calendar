@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=11">
 <style>
 .news-tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px;margin-right:6px}
 .sources{padding-left:1.2em;margin:0}
@@ -32,6 +32,11 @@
 .news-item small{color:var(--muted);font-size:.85rem}
 .faq-list details{border-bottom:1px solid var(--rule)}
 .faq-list summary{cursor:pointer;font-weight:700}
+.news-quick{display:grid;gap:8px}
+.news-quick details{margin:0}
+.news-quick ol{margin:0 0 12px;padding-left:1.5em}
+.news-quick li a{display:inline-flex;align-items:center;padding:4px 0;min-height:36px}
+.news-action{justify-self:start;background:var(--brand);color:var(--on-brand);padding:8px 14px;min-height:44px;border-radius:6px;text-decoration:none;font-weight:700}
 </style>
 <script type="application/ld+json">
 {
@@ -166,9 +171,25 @@
   </div>
 
   <div class="answer">2026 年 11 月 13 日立法院三讀：<b>產假 8 週增為 14 週</b>、<b>陪產檢及陪產假 7 日增為 14 日</b>，育兒留職停薪放寬到子女<b>滿 9 歲前</b>，以日請的育嬰留停升級為 <b>60 日育兒假</b>，雙親都領滿 6 個月留停津貼，可以<b>各再領 3 個月</b>。行政院表示新制預定 <b>2027 年 1 月 1 日</b>上路。</div>
+  <nav class="news-quick" aria-label="本文導覽">
+    <a class="news-action" href="/tools/take-home-pay/">薪資實領計算機</a>
+    <details>
+      <summary>本文目錄</summary>
+      <ol>
+        <li><a href="#section-1">重點摘要</a></li>
+        <li><a href="#section-2">2027 年 1 月 1 日前後，你適用新制還是舊制？</a></li>
+        <li><a href="#section-3">準爸媽、家長、雇主各自有什麼改變？</a></li>
+        <li><a href="#section-4">育兒假和家庭照顧假，差在哪？</a></li>
+        <li><a href="#section-5">育兒留停津貼可以領多少、領多久？</a></li>
+        <li><a href="#section-6">就業保險的其他改變</a></li>
+        <li><a href="#faq">常見問題</a></li>
+        <li><a href="#sources">資料來源</a></li>
+      </ol>
+    </details>
+  </nav>
 
 <section>
-    <h2>重點摘要</h2>
+    <h2 id="section-1">重點摘要</h2>
     <div class="tbl"><table>
       <thead><tr><th>項目</th><th>現行</th><th>新制</th></tr></thead>
       <tbody>
@@ -185,7 +206,7 @@
   </section>
 
   <section>
-    <h2>2027 年 1 月 1 日前後，你適用新制還是舊制？</h2>
+    <h2 id="section-2">2027 年 1 月 1 日前後，你適用新制還是舊制？</h2>
     <p>這是最多人在問的問題。勞動部的原則是：<b>新制上路那天，你原本的假還在可以請的期間內、還沒請完，就直接改用新制</b>；已經請完的，不會回溯。</p>
     <div class="tbl"><table>
       <thead><tr><th>你的情況（以 2027/1/1 上路為例）</th><th>怎麼算</th></tr></thead>
@@ -203,7 +224,7 @@
   </section>
 
   <section>
-    <h2>準爸媽、家長、雇主各自有什麼改變？</h2>
+    <h2 id="section-3">準爸媽、家長、雇主各自有什麼改變？</h2>
     <p><b>準媽媽</b>：產假從 8 週（56 天）增為 14 週（98 天）。前 8 週仍是強制休假，新增的第 9 到第 14 週可以依自己意願提前銷假，不一定要休滿。沒休完的產檢假，可以在產假後的「工作日」接著請。妊娠 2 個月以上未滿 3 個月流產的產假延長為 2 星期，未滿 2 個月流產的產假延長為 10 日。</p>
     <p><b>準爸爸（配偶）</b>：陪產檢及陪產假從 7 日增為 14 日，可以用在陪同產檢、孕產教育課程、照顧新生兒和陪伴出院。</p>
     <p><b>家有國小低年級以下孩子的父母</b>：育兒留職停薪的子女年齡放寬到滿 9 歲前。孩子生病、停托、停課、預防接種、學校或托育機構辦親職活動，或其他需要親自照顧的情況，可以請育兒假，一個孩子最多 60 日。經法院選定或改定的兒童監護人（包含祖父母）也可以請。</p>
@@ -212,7 +233,7 @@
   </section>
 
   <section>
-    <h2>育兒假和家庭照顧假，差在哪？</h2>
+    <h2 id="section-4">育兒假和家庭照顧假，差在哪？</h2>
     <p>新的「育兒假」和原本就有的「家庭照顧假」名稱很像，但規則完全不同：</p>
     <div class="tbl"><table>
       <thead><tr><th></th><th>育兒假</th><th>家庭照顧假</th></tr></thead>
@@ -228,7 +249,7 @@
   </section>
 
   <section>
-    <h2>育兒留停津貼可以領多少、領多久？</h2>
+    <h2 id="section-5">育兒留停津貼可以領多少、領多久？</h2>
     <p><b>現行規定</b>：依《就業保險法》第 19 條之 2，育嬰留職停薪津貼按留停當月起前 6 個月<b>平均月投保薪資的 60%</b> 按月發給，每一子女合計最長 6 個月。勞動部另以公務預算加發 <b>2 成薪資補助</b>，和津貼合併發給，合計約為平均月投保薪資的 8 成。</p>
     <div class="tbl"><table>
       <thead><tr><th>舉例：平均月投保薪資 40,000 元</th><th>每月金額</th></tr></thead>
@@ -245,7 +266,7 @@
   </section>
 
   <section>
-    <h2>就業保險的其他改變</h2>
+    <h2 id="section-6">就業保險的其他改變</h2>
     <p>同一次修法，《就業保險法》還有幾項和失業、轉職有關的調整：</p>
     <ul>
       <li>失業給付的等待期由 14 日縮短為 7 日，失業勞工可以更快領到給付。</li>
@@ -264,7 +285,7 @@
     </div>
   </section>
 
-  <section class="faq-list">
+  <section class="faq-list" id="faq">
     <h2>常見問題</h2>
     <details><summary>2027 年產假 14 週什麼時候開始？</summary><p>行政院 2026 年 11 月 19 日表示，新制預定 2027 年（民國 116 年）1 月 1 日上路，軍公教人員同步實施；勞動部的新制 Q&A 也以 116 年 1 月 1 日說明新舊制怎麼銜接。正式施行日期依法由行政院以命令公布。</p></details>
     <details><summary>2027 年 1 月 1 日還在休產假，可以休到 14 週嗎？</summary><p>可以。勞動部說明，新制上路當天 8 週產假還沒休完的人，產假直接調整為 14 週，從 2026 年的生產日開始算；上路前已經休完 8 週的人，不會回溯再加 6 週。</p></details>
@@ -275,7 +296,7 @@
     <details><summary>育兒留停津貼可以領到 9 個月嗎？</summary><p>要父母雙方都領滿 6 個月津貼，才能各再領 3 個月，每人最長 9 個月、雙親合計最多 18 個月。一方在新制上路前已經領完 6 個月，另一方申請並領滿 6 個月後，雙方都可以各再領 3 個月。</p></details>
   </section>
 
-  <section>
+  <section id="sources">
     <h2>資料來源</h2>
     <ul class="sources">
       <li><a href="https://www.mol.gov.tw/1607/1632/1633/100107/post" rel="noopener">勞動部新聞稿：立法院三讀通過《性別平等工作法》與《就業保險法》修正案，友善職場修法工程「五大突破」（2026/11/13）</a></li>
@@ -288,12 +309,11 @@
   </section>
 
   <section>
-    <h2>其他生活時事</h2>
+    <h2>相關文章</h2>
     <div class="related">
-      <a href="/news/2027-civil-servant-year-end-bonus/">115 年軍公教年終獎金<small>職場勞工 · 2026/12/02</small></a>
-      <a href="/news/2027-tax-filing-changes/">2027 年 5 月報稅新制<small>財稅理財 · 2026/12/02</small></a>
-      <a href="/news/year-end-bonus-tax-refund/">年終預扣稅報稅時會退嗎<small>財稅理財 · 2026/12/02</small></a>
-      <a href="/news/labor-insurance-old-age/">勞保老年年金怎麼算<small>職場勞工 · 2026/12/01</small></a>
+      <a href="/news/leave-rules/">病假、事假、婚假規定<small>職場勞工 · 2026/11/29</small></a>
+      <a href="/news/annual-leave-year-end/">特休沒休完：結算、遞延與工資<small>職場勞工 · 2026/11/29</small></a>
+      <a href="/news/overtime-comp-time/">加班上限與補休規定<small>職場勞工 · 2026/11/29</small></a>
     </div>
   </section>
 </main>

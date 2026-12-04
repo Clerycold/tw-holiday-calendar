@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=11">
 <style>
 .news-tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px;margin-right:6px}
 .sources{padding-left:1.2em;margin:0}
@@ -32,6 +32,11 @@
 .news-item small{color:var(--muted);font-size:.85rem}
 .faq-list details{border-bottom:1px solid var(--rule)}
 .faq-list summary{cursor:pointer;font-weight:700}
+.news-quick{display:grid;gap:8px}
+.news-quick details{margin:0}
+.news-quick ol{margin:0 0 12px;padding-left:1.5em}
+.news-quick li a{display:inline-flex;align-items:center;padding:4px 0;min-height:36px}
+.news-action{justify-self:start;background:var(--brand);color:var(--on-brand);padding:8px 14px;min-height:44px;border-radius:6px;text-decoration:none;font-weight:700}
 </style>
 <script type="application/ld+json">
 {
@@ -42,7 +47,7 @@
    "headline": "薪水晚發、少發、亂扣怎麼辦？發薪日、薪資明細與扣薪規定一次看",
    "description": "依勞動基準法，工資要全額直接給付、按約定日期定期發給，並提供工資各項目計算方式明細；雇主不得預扣工資作為違約金或賠償。整理發薪日、薪資單要寫什麼、哪些可以扣、薪水晚發或被亂扣時怎麼申訴。",
    "datePublished": "2026-11-30",
-   "dateModified": "2026-11-30",
+   "dateModified": "2026-12-04",
    "inLanguage": "zh-Hant-TW",
    "mainEntityOfPage": "https://fangjiatw.com/news/wage-payment-rules/",
    "author": {
@@ -162,13 +167,30 @@
   <div>
     <div class="crumb"><a href="/">放假日曆</a> › <a href="/news/">生活時事整理</a> › 發薪、薪資明細與扣薪規定</div>
     <h1>薪水晚發、少發、亂扣怎麼辦？發薪日、薪資明細與扣薪規定一次看</h1>
-    <div class="meta"><span class="news-tag">職場勞工</span>發布日期：2026 年 11 月 30 日 · 最後查證：2026 年 11 月 30 日</div>
+    <div class="meta"><span class="news-tag">職場勞工</span>發布日期：2026 年 11 月 30 日 · 最後查證：2026 年 12 月 4 日</div>
   </div>
 
   <div class="answer">依《勞動基準法》，工資要<b>全額直接給付</b>勞工、<b>定期發給</b>，每次發薪都要提供<b>工資各項目計算方式明細</b>（薪資單）。可以從薪水扣的，只有法令規定或勞雇雙方約定的項目，例如勞保、健保自付保費；雇主<b>不得預扣工資作為違約金或賠償費用</b>。薪水晚發、少發或被亂扣，可以向縣市政府勞工局申訴，雇主不得因此給你不利處分。</div>
+  <nav class="news-quick" aria-label="本文導覽">
+    <a class="news-action" href="/tools/take-home-pay/">薪資實領計算機</a>
+    <details>
+      <summary>本文目錄</summary>
+      <ol>
+        <li><a href="#section-1">發薪的 3 個基本規則</a></li>
+        <li><a href="#section-2">發薪日：一個月發一次合法嗎？</a></li>
+        <li><a href="#section-3">薪資單一定要給，而且要寫這 4 項</a></li>
+        <li><a href="#section-4">哪些可以從薪水扣？哪些不行？</a></li>
+        <li><a href="#section-5">違反的罰則</a></li>
+        <li><a href="#section-6">薪水晚發、少發或被亂扣，怎麼處理？</a></li>
+        <li><a href="#section-7">公司倒閉，欠的薪水怎麼辦？</a></li>
+        <li><a href="#faq">常見問題</a></li>
+        <li><a href="#sources">資料來源</a></li>
+      </ol>
+    </details>
+  </nav>
 
 <section>
-    <h2>發薪的 3 個基本規則</h2>
+    <h2 id="section-1">發薪的 3 個基本規則</h2>
     <div class="tbl"><table>
       <thead><tr><th>規則</th><th>內容</th></tr></thead>
       <tbody>
@@ -181,14 +203,14 @@
   </section>
 
   <section>
-    <h2>發薪日：一個月發一次合法嗎？</h2>
+    <h2 id="section-2">發薪日：一個月發一次合法嗎？</h2>
     <p>合法。第 23 條的原則是每月至少發 2 次，但<b>當事人有特別約定或按月預付</b>的不在此限，所以大多數月薪制約定每月固定一天發薪，並不違法。</p>
     <p>施行細則第 7 條規定，<b>工資的議定、調整、計算、結算與給付的日期及方法</b>，都是勞動契約應該約定的事項。不確定自己的發薪日，可以看勞動契約或公司的工作規則。</p>
-    <p>重點在「定期」：約定好的發薪日就要照日期發。雇主不按期給付工資，主管機關可以<b>限期令其給付</b>（第 27 條）。</p>
+    <p>約定好的發薪日要照日期發。發薪日遇到假日，如果要改期，雇主應先與勞工約定；未經勞工同意，最遲仍要在原約定的日期給付。雇主不按期給付工資，主管機關可以<b>限期令其給付</b>（第 27 條）。</p>
   </section>
 
   <section>
-    <h2>薪資單一定要給，而且要寫這 4 項</h2>
+    <h2 id="section-3">薪資單一定要給，而且要寫這 4 項</h2>
     <p>第 23 條規定，發薪時要提供<b>工資各項目計算方式明細</b>，也就是一般說的薪資單。施行細則第 14 條之 1 規定，明細要包括：</p>
     <ol>
       <li><b>勞雇雙方議定的工資總額</b>。</li>
@@ -196,12 +218,12 @@
       <li><b>依法令規定或勞雇雙方約定，可以扣除的項目金額</b>。</li>
       <li><b>實際發給的金額</b>。</li>
     </ol>
-    <p>明細可以用紙本、電子郵件、App 等方式提供，只要是勞工<b>可以隨時取得、可以列印</b>的就可以。雇主也要置備<b>工資清冊</b>，記錄發放的工資、各項目計算方式明細和工資總額，<b>保存 5 年</b>。</p>
+    <p>明細可用紙本提供。用電子郵件、App 等電子方式提供時，要讓勞工能隨時取得並列印。雇主也要置備<b>工資清冊</b>，記錄發放的工資、各項目計算方式明細和工資總額，<b>保存 5 年</b>。</p>
     <p>想核對薪資單上的勞保、健保和實領金額對不對，可以用下方的<a href="/tools/take-home-pay/">實領薪資計算機</a>試算。</p>
   </section>
 
   <section>
-    <h2>哪些可以從薪水扣？哪些不行？</h2>
+    <h2 id="section-4">哪些可以從薪水扣？哪些不行？</h2>
     <p>第 22 條要求工資全額直接給付，例外只有「法令另有規定」或「勞雇雙方另有約定」：</p>
     <ul>
       <li><b>可以扣</b>：依法令規定的扣除，例如勞保、健保的自付保費、預扣的所得稅，以及你自己申請的勞退自提；還有勞雇雙方約定、並列在薪資明細上的扣除項目。</li>
@@ -211,7 +233,7 @@
   </section>
 
   <section>
-    <h2>違反的罰則</h2>
+    <h2 id="section-5">違反的罰則</h2>
     <div class="tbl"><table>
       <thead><tr><th>違反的規定</th><th>罰鍰</th></tr></thead>
       <tbody>
@@ -222,7 +244,7 @@
   </section>
 
   <section>
-    <h2>薪水晚發、少發或被亂扣，怎麼處理？</h2>
+    <h2 id="section-6">薪水晚發、少發或被亂扣，怎麼處理？</h2>
     <ol>
       <li><b>先留證據</b>：薪資單、薪資轉帳紀錄、勞動契約、出勤紀錄。雇主要保存出勤紀錄和工資清冊 5 年，勞工可以申請自己的出勤紀錄副本。</li>
       <li><b>向公司反映</b>：先用書面或訊息詢問人資，留下紀錄。</li>
@@ -234,7 +256,7 @@
   </section>
 
   <section>
-    <h2>公司倒閉，欠的薪水怎麼辦？</h2>
+    <h2 id="section-7">公司倒閉，欠的薪水怎麼辦？</h2>
     <p>雇主歇業、清算或宣告破產時，第 28 條保障勞工的這幾種債權，和第一順位抵押權等擔保債權同順位、按比例受償，沒有拿到的部分還有<b>最優先受清償</b>的權利：</p>
     <ul>
       <li>積欠的工資<b>未滿 6 個月</b>的部分。</li>
@@ -252,7 +274,7 @@
     </div>
   </section>
 
-  <section class="faq-list">
+  <section class="faq-list" id="faq">
     <h2>常見問題</h2>
     <details><summary>薪水一個月發一次合法嗎？</summary><p>合法。勞動基準法第 23 條規定工資每月至少定期發給 2 次，但當事人有特別約定或按月預付的除外。發薪的日期和方法，依施行細則第 7 條要在勞動契約裡約定。</p></details>
     <details><summary>公司一定要給薪資單嗎？</summary><p>要。勞動基準法第 23 條規定發薪時應提供工資各項目計算方式明細，內容要有約定的工資總額、各項目金額、扣除項目金額和實發金額，可以用紙本或電子方式提供。</p></details>
@@ -263,9 +285,10 @@
     <details><summary>公司一直欠薪，可以直接離職嗎？</summary><p>可以。雇主不依勞動契約給付工作報酬，勞工可以依第 14 條不經預告終止契約，並可以請求資遣費。</p></details>
   </section>
 
-  <section>
+  <section id="sources">
     <h2>資料來源</h2>
     <ul class="sources">
+      <li><a href="https://www.mol.gov.tw/1607/1632/1633/93004/post" rel="noopener">勞動部：發薪日遇假日及常見給薪問題</a></li>
       <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&amp;flno=21" rel="noopener">勞動基準法第 21 條（工資由勞雇議定、不得低於基本工資）</a></li>
       <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&amp;flno=22" rel="noopener">勞動基準法第 22 條（全額直接給付）</a></li>
       <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&amp;flno=23" rel="noopener">勞動基準法第 23 條（定期發給、計算方式明細、工資清冊）</a></li>
@@ -278,16 +301,16 @@
       <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030002&amp;flno=7" rel="noopener">勞動基準法施行細則第 7 條（勞動契約應約定的事項）</a></li>
       <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030002&amp;flno=14-1" rel="noopener">勞動基準法施行細則第 14 條之 1（薪資明細應包括的事項）</a></li>
     </ul>
-    <p class="note" style="margin-top:8px">本文整理自上列公告與資料，最後查證日期為 2026 年 11 月 30 日。政策可能再調整，請以主管機關最新公告為準。</p>
+    <p class="note" style="margin-top:8px">本文整理自上列公告與資料，最後查證日期為 2026 年 12 月 4 日。政策可能再調整，請以主管機關最新公告為準。</p>
   </section>
 
   <section>
-    <h2>其他生活時事</h2>
+    <h2>相關文章</h2>
     <div class="related">
-      <a href="/news/2027-civil-servant-year-end-bonus/">115 年軍公教年終獎金<small>職場勞工 · 2026/12/02</small></a>
-      <a href="/news/2027-tax-filing-changes/">2027 年 5 月報稅新制<small>財稅理財 · 2026/12/02</small></a>
-      <a href="/news/year-end-bonus-tax-refund/">年終預扣稅報稅時會退嗎<small>財稅理財 · 2026/12/02</small></a>
-      <a href="/news/labor-insurance-old-age/">勞保老年年金怎麼算<small>職場勞工 · 2026/12/01</small></a>
+      <a href="/news/unemployment-benefit/">失業給付資格與申請<small>職場勞工 · 2026/12/01</small></a>
+      <a href="/news/severance-eligibility/">離職能不能拿資遣費<small>職場勞工 · 2026/11/29</small></a>
+      <a href="/news/student-part-time-work/">寒假打工注意事項<small>職場勞工 · 2026/11/30</small></a>
+      <a href="/news/2027-minimum-wage/">2027 最低工資：月薪 30,900、時薪 205<small>職場勞工 · 2026/11/11</small></a>
     </div>
   </section>
 </main>

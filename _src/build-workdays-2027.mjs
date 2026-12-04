@@ -9,7 +9,7 @@ const { TW_HOL } = require_("../assets/tools/calc.js");
 
 const SITE = "https://fangjiatw.com";
 const YEAR = 2027;
-const UPDATED = "2026-12-02";
+const UPDATED = "2026-12-04";
 const UPDATED_ZH = UPDATED.split("-").map(Number).reduce((a, n, i) => a + n + ["年 ", " 月 ", " 日"][i], "").replace(/^(\d+)年/, "$1 年");
 const HEADER = readFileSync(new URL("./header.html", import.meta.url), "utf8").trim();
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -112,9 +112,9 @@ ${faq.map(([q, a]) => `    <details><summary>${q}</summary><p>${a}</p></details>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=10">
-<link rel="stylesheet" href="/assets/tools/tools.css?v=11">
-<style>.wd-sum{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:0}.wd-sum>div{background:var(--leave-soft);border-radius:10px;padding:10px 12px}.wd-sum dt{font-size:.8rem;color:var(--muted);font-weight:700}.wd-sum dd{margin:2px 0 0;font-weight:700;font-variant-numeric:tabular-nums}.wd-sum dd b{font-size:1.6rem;color:var(--leave)}.wd-calc{font-variant-numeric:tabular-nums}.mnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.mnav a{flex:1 1 140px;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);text-decoration:none;font-weight:700;padding:8px 12px}.mnav a:hover{border-color:var(--leave);color:var(--leave)}.mlist{display:flex;flex-wrap:wrap;gap:6px}.mlist a{min-width:52px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);text-decoration:none;font-size:.9rem;padding:0 10px}.mlist a[aria-current="page"]{background:var(--leave);border-color:var(--leave);color:var(--on-brand,#fff);font-weight:700}</style>
+<link rel="stylesheet" href="/assets/site.css?v=11">
+<link rel="stylesheet" href="/assets/tools/tools.css?v=12">
+<style>.wd-sum{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:0}.wd-sum>div{background:var(--leave-soft);border-radius:10px;padding:10px 12px}.wd-sum dt{font-size:.8rem;color:var(--muted);font-weight:700}.wd-sum dd{margin:2px 0 0;font-weight:700;font-variant-numeric:tabular-nums}.wd-sum dd b{font-size:1.6rem;color:var(--leave)}.wd-calc{font-variant-numeric:tabular-nums}.mnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.mnav a{flex:1 1 140px;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);text-decoration:none;font-weight:700;padding:8px 12px}.mnav a:hover{border-color:var(--leave);color:var(--leave)}.mlist{display:flex;flex-wrap:wrap;gap:6px}.mlist a{min-width:52px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);text-decoration:none;font-size:.9rem;padding:0 10px}.mlist a[aria-current="page"]{background:var(--leave);border-color:var(--leave);color:var(--on-brand,#fff);font-weight:700}</style>
 <script type="application/ld+json">
 ${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 1)}
 </script>
@@ -245,7 +245,7 @@ const MONTH_EXTRA = {
     <p>月薪制的人，2 月月薪照常發。按時薪計酬的人就不一樣，薪水是時薪 × 實際工時。舉例：時薪 205 元（2027 年最低工資），每個工作天排 8 小時，1 月 20 個工作天可以領 32,800 元；2 月只有 15 個工作天，是 24,600 元，少了 8,200 元。打工族的權益，可以看<a href="/news/student-part-time-work/">寒假打工注意事項</a>。</p>
 
     <h3>2/28：今年房屋稅由誰繳，就看這天</h3>
-    <p>房屋稅條例第 6 條之 1 規定，房屋稅以<b>每年 2 月的最後一天</b>為納稅義務基準日。2027 年 2 月只有 28 天，所以 2/28 那天登記的房屋所有人，要繳 5 月開徵的房屋稅。在 2 月底前後買賣房屋的人，可以在契約裡先講好這一期房屋稅怎麼分攤。2/10 是扣繳憑單的填發期限，拿到後可以先核對全年薪資和扣繳稅額，再用<a href="/tools/income-tax/">所得稅試算</a>估估看 5 月要繳還是退。</p>`,
+    <p>房屋稅條例第 6 條之 1 規定，房屋稅以<b>每年 2 月的最後一天</b>為納稅義務基準日。2027 年 2 月只有 28 天，所以 2/28 那天登記的房屋所有人，要繳 5 月開徵的房屋稅。在 2 月底前後買賣房屋的人，可以在契約裡先講好這一期房屋稅怎麼分攤。2 月可先核對去年薪資和扣繳稅額，試算 5 月要繳還是退。公司符合免填發規定時，可以向公司索取憑單，詳見<a href="/news/year-end-bonus-tax-refund/#section-3">扣繳憑單怎麼查</a>。</p>`,
     faq: [
       ["春節期間遇到發薪日，公司要提前發嗎？", "法律沒有規定要提前。勞動基準法第 23 條要求工資定期發給；發薪的日期和方法，依施行細則第 7 條是勞動契約應該約定的事項。所以遇到春節是提前還是延後，要看勞動契約或工作規則。約定的日期沒照發，主管機關可以限期令雇主給付（第 27 條）。"],
       ["2027 年初一、初二遇到週末，勞工有補假嗎？", "有。依勞動基準法施行細則第 23 條之 1，國定假日遇到例假或休息日應該補假，日期由勞雇雙方協商，不一定是政府的 2/9、2/10。"],
@@ -286,7 +286,7 @@ const MONTH_EXTRA = {
     ] },
   5: { html: `
     <h3>5/1～5/31：申報 115 年度綜合所得稅</h3>
-    <p>所得稅法第 71 條規定，每年 5/1～5/31 申報上一年度的綜合所得稅。2027 年 5 月申報的是 115 年度，也就是 2026 年領的薪水和年終；5/31 是週一，不要拖到最後一天才申報。要補稅的人要在申報前自行繳納，計算時可以減除已經被扣繳的稅款。全年所得沒超過免稅額加標準扣除額、原本可以免申報的人，如果想把被扣繳的稅退回來，仍然要申報。</p>
+    <p>所得稅法第 71 條規定，每年 5/1～5/31 申報上一年度的綜合所得稅。2027 年 5 月申報的是 <a href="/news/2027-tax-filing-changes/">115 年度所得</a>，也就是 2026 年實際領到的薪水和年終；5/31 是週一，不要拖到最後一天才申報。要補稅的人要在申報前自行繳納，計算時可以減除已經被扣繳的稅款。全年所得沒超過免稅額加標準扣除額、原本可以免申報的人，如果想把被扣繳的稅退回來，仍然要申報。</p>
     <p>逾期的後果分成兩種。<b>沒繳</b>：國稅局核定、寄發繳款書後，沒在繳款書的期限內繳清，依所得稅法第 112 條加徵滯納金，稅捐稽徵法第 20 條規定每逾 3 天加徵 1%，逾 30 天移送強制執行，另外還要按日加計利息。<b>沒申報</b>：被國稅局查到有應課稅的所得，依第 110 條，除了補稅，還可以按補徵稅額處 3 倍以下罰鍰。可以先用<a href="/tools/income-tax/">所得稅試算</a>算算看是退稅還是補稅。</p>
 
     <h3>5/1～5/31：同一個月還有房屋稅</h3>
@@ -419,6 +419,11 @@ const monthPage = x => {
   const body = `
   <div class="answer">2027 年 ${x.m} 月共有 <b>${x.work} 個工作天</b>，標準工時 <b>${x.hours} 小時</b>（${x.work} 天 × 8 小時）。<br><span class="wd-calc">${calc}</span></div>
 
+
+  <nav class="jump-links" aria-label="本月重點">
+    <a href="#holidays">國定假日</a><a href="#monthly-notes">薪資與稅務</a><a href="#excel">Excel 公式</a><a href="#other-months">切換月份</a>
+  </nav>
+
   <section>
     <h2>2027 年 ${x.m} 月工作天數一覽</h2>
     <dl class="wd-sum">
@@ -431,7 +436,7 @@ const monthPage = x => {
     </dl>
   </section>
 
-  <section>
+  <section id="holidays">
     <h2>2027 年 ${x.m} 月國定假日與連假</h2>
 ${x.hol.length ? `    <div class="tbl"><table>
       <thead><tr><th>日期</th><th>假日</th><th>對工作天數的影響</th></tr></thead>
@@ -457,7 +462,7 @@ ${MONTH_NOTES[x.m].map(t => `      <li>${t}</li>`).join("\n")}
     </ul>
   </section>
 
-  <section>
+  <section id="monthly-notes">
     <h2>2027 年 ${x.m} 月薪資、稅務與法規重點</h2>${MONTH_EXTRA[x.m].html}
   </section>
 
@@ -466,16 +471,17 @@ ${MONTH_NOTES[x.m].map(t => `      <li>${t}</li>`).join("\n")}
     <ul>
       <li><b>本月起訖上班日</b>：${md(x.first)} 開始、${md(x.last)} 結束，排薪資結算、交期時可以直接對照。</li>
       <li><b>月薪制換算</b>：月薪制勞工的平日每小時工資額，是用「月薪 ÷ 30 ÷ 8」換算，不會因為這個月工作天數多寡而變；加班費可以用<a href="/tools/overtime/">加班費計算機</a>算。</li>
-      ${x.wkHol ? `<li><b>排班提醒</b>：本月有 ${x.wkHol} 天平日國定假日或補假，民間企業的補假日期可以勞資協商調整，以公司公告為準；國定假日出勤，工資要加倍發給。</li>` : `<li><b>排班提醒</b>：本月沒有國定假日，排班只要注意例假與休息日；需要算其他區間，可以用<a href="/tools/workdays/">工作天數計算機</a>。</li>`}
+      ${x.wkHol ? `<li><b>排班提醒</b>：政府機關本月有 ${x.wkHol} 天平日國定假日或補假。民間企業的補假日由勞雇雙方協商；原排定的國定假日經同意出勤，工資要加倍發給。</li>` : `<li><b>排班提醒</b>：政府機關本月沒有平日國定假日或補假。民間排班請另外核對公司約定的補假日；其他區間可用<a href="/tools/workdays/">工作天數計算機</a>。</li>`}
     </ul>
-    <p style="margin-top:12px">用 Excel 算 2027 年 ${x.m} 月工作天數。已經照<a href="/tools/workdays/">工作天數計算</a>頁做好「假日」工作表的話：</p>
+    <h3 id="excel" style="margin:12px 0 6px">Excel 公式</h3>
+    <p>用 Excel 算 2027 年 ${x.m} 月工作天數。已經照<a href="/tools/workdays/">工作天數計算</a>頁做好「假日」工作表的話：</p>
     ${formula(`f${x.mm}a`, `=NETWORKDAYS(${start},${end},假日!A:A)`)}
     <p style="margin-top:12px">不想另外建假日表，也可以用 NETWORKDAYS 算出扣週末的天數，再減掉本月平日國定假日的 ${x.wkHol} 天：</p>
     ${formula(`f${x.mm}b`, `=NETWORKDAYS(${start},${end})${x.wkHol ? `-${x.wkHol}` : ""}`)}
     <p class="note" style="margin-top:8px">兩個公式算出來都是 ${x.work}。第二種只適用本月，換月份要改減掉的天數。</p>
   </section>
 
-  <section>
+  <section id="other-months">
     <h2>看其他月份</h2>
     <div class="mnav"><a href="${prev[0]}">${prev[1]}</a><a href="${next[0]}">${next[1]}</a></div>
     <div style="margin-top:10px">${monthList(x.m)}</div>
@@ -510,8 +516,14 @@ const overview = page({
   <div class="answer">2027 年全年共有 <b>${TOTAL.work} 個工作天</b>、標準工時 <b>${TOTAL.work * 8} 小時</b>。365 天扣掉 ${TOTAL.weekend} 天週六日，再扣 ${TOTAL.wkHol} 天落在平日的國定假日與補假；全年沒有補班日。</div>
 
   <section>
+    <h2>各月份明細</h2>
+    ${monthList(0)}
+  </section>
+
+  <section>
     <h2>2027 年 1～12 月工作天數比較表</h2>
-    <div class="tbl"><table>
+    <p class="note table-scroll-note">左右滑動查看完整表格。</p>
+    <div class="tbl" tabindex="0" role="region" aria-label="2027 年 1～12 月工作天數比較表"><table>
       <thead><tr><th>月份</th><th>總天數</th><th>週末</th><th>平日國定假日</th><th>工作天數</th><th>當月節日</th></tr></thead>
       <tbody>
 ${MONTHS.map(x => `        <tr><td><a href="/2027/workdays/${x.mm}/">${x.m} 月</a></td><td class="num">${x.dim}</td><td class="num">${x.weekend}</td><td class="num">${x.wkHol}</td><td class="num"><b>${x.work}</b></td><td>${x.hol.length ? [...new Set(x.hol.map(h => fest(h.name)))].join("、") : "—"}</td></tr>`).join("\n")}
@@ -526,11 +538,6 @@ ${MONTHS.map(x => `        <tr><td><a href="/2027/workdays/${x.mm}/">${x.m} 月<
     <p>Excel 的 NETWORKDAYS 預設只扣週六日，不知道台灣的國定假日。先照<a href="/tools/workdays/">工作天數計算</a>頁的步驟，把平日國定假日貼到「假日」工作表，再用：</p>
     ${formula("fyear", `=NETWORKDAYS(DATE(${YEAR},1,1),DATE(${YEAR},12,31),假日!A:A)`)}
     <p style="margin-top:12px">算出來應該是 ${TOTAL.work}。要算某個月，把開始、結束日改成該月的 1 號和最後一天；每個月份頁都有可以直接複製的公式。</p>
-  </section>
-
-  <section>
-    <h2>各月份明細</h2>
-    ${monthList(0)}
   </section>
 
   <section>

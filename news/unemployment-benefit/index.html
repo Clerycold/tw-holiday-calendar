@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=11">
 <style>
 .news-tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px;margin-right:6px}
 .sources{padding-left:1.2em;margin:0}
@@ -32,6 +32,11 @@
 .news-item small{color:var(--muted);font-size:.85rem}
 .faq-list details{border-bottom:1px solid var(--rule)}
 .faq-list summary{cursor:pointer;font-weight:700}
+.news-quick{display:grid;gap:8px}
+.news-quick details{margin:0}
+.news-quick ol{margin:0 0 12px;padding-left:1.5em}
+.news-quick li a{display:inline-flex;align-items:center;padding:4px 0;min-height:36px}
+.news-action{justify-self:start;background:var(--brand);color:var(--on-brand);padding:8px 14px;min-height:44px;border-radius:6px;text-decoration:none;font-weight:700}
 </style>
 <script type="application/ld+json">
 {
@@ -42,7 +47,7 @@
    "headline": "失業給付怎麼領？資格、每月領多少、申請流程，自願離職能不能領",
    "description": "依就業保險法，非自願離職、離職退保前 3 年內就保年資滿 1 年，到就業服務站求職登記 14 天後仍沒有工作，就能請領失業給付：每月是平均月投保薪資的 60%，最長 6 個月（45 歲以上或有身心障礙證明 9 個月）。整理資格、金額算法、申請步驟和找到工作後的提早就業獎助津貼。",
    "datePublished": "2026-12-01",
-   "dateModified": "2026-12-01",
+   "dateModified": "2026-12-04",
    "inLanguage": "zh-Hant-TW",
    "mainEntityOfPage": "https://fangjiatw.com/news/unemployment-benefit/",
    "author": {
@@ -127,7 +132,7 @@
      "name": "領失業給付期間可以打工嗎？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "可以，但要申報。每月工作收入超過最低工資就不能領；沒超過的話，打工收入加上失業給付超過平均月投保薪資 80% 的部分，會從失業給付扣掉。"
+      "text": "可以，但要申報。每月工作收入超過最低工資就不能領；沒超過的話，打工收入加上失業給付超過平均月投保薪資 80% 時，超過部分會扣減；扣減後兩筆合計仍不得低於最低工資。"
      }
     },
     {
@@ -162,13 +167,29 @@
   <div>
     <div class="crumb"><a href="/">放假日曆</a> › <a href="/news/">生活時事整理</a> › 失業給付資格與申請</div>
     <h1>失業給付怎麼領？資格、每月領多少、申請流程，自願離職能不能領</h1>
-    <div class="meta"><span class="news-tag">職場勞工</span>發布日期：2026 年 12 月 1 日 · 最後查證：2026 年 12 月 1 日</div>
+    <div class="meta"><span class="news-tag">職場勞工</span>發布日期：2026 年 12 月 1 日 · 最後查證：2026 年 12 月 4 日</div>
   </div>
 
   <div class="answer">失業給付只給<b>非自願離職</b>的人：公司關廠、歇業、資遣，或公司違法讓你依勞基法第 14 條自請離職。自己想換工作而離職<b>不能領</b>。條件是離職退保前 3 年內，就業保險年資合計<b>滿 1 年</b>，並且親自到<b>公立就業服務機構</b>求職登記，14 天內沒有被推介工作或職業訓練。每月領離職前 6 個月<b>平均月投保薪資的 60%</b>，最長 <b>6 個月</b>；離職時年滿 45 歲或有身心障礙證明，最長 <b>9 個月</b>。有扶養沒有工作收入的眷屬，每人再加 10%，最多加 20%。</div>
+  <nav class="news-quick" aria-label="本文導覽">
+    <a class="news-action" href="/tools/severance/">資遣費計算機</a>
+    <details>
+      <summary>本文目錄</summary>
+      <ol>
+        <li><a href="#section-1">誰可以領失業給付？4 個條件</a></li>
+        <li><a href="#section-2">什麼算「非自願離職」？</a></li>
+        <li><a href="#section-3">每月領多少？60%，扶養眷屬最多再加 20%</a></li>
+        <li><a href="#section-4">申請流程：5 個步驟</a></li>
+        <li><a href="#section-5">領失業給付期間打工、找到工作</a></li>
+        <li><a href="#section-6">被資遣時，一起確認這些事</a></li>
+        <li><a href="#faq">常見問題</a></li>
+        <li><a href="#sources">資料來源</a></li>
+      </ol>
+    </details>
+  </nav>
 
 <section>
-    <h2>誰可以領失業給付？4 個條件</h2>
+    <h2 id="section-1">誰可以領失業給付？4 個條件</h2>
     <p>就業保險法第 11 條規定的請領條件，拆開來是 4 項，要<b>全部符合</b>：</p>
     <ol>
       <li><b>非自願離職</b>：離職原因要符合法律列的情況（下一段）。</li>
@@ -180,7 +201,7 @@
   </section>
 
   <section>
-    <h2>什麼算「非自願離職」？</h2>
+    <h2 id="section-2">什麼算「非自願離職」？</h2>
     <p>第 11 條第 3 項列出的情況：</p>
     <div class="tbl"><table>
       <thead><tr><th>離職原因</th><th>算不算</th></tr></thead>
@@ -199,7 +220,7 @@
   </section>
 
   <section>
-    <h2>每月領多少？60%，扶養眷屬最多再加 20%</h2>
+    <h2 id="section-3">每月領多少？60%，扶養眷屬最多再加 20%</h2>
     <p>第 16 條規定，失業給付按<b>離職退保當月起前 6 個月的平均月投保薪資</b>的 60% 按月發給。第 19-1 條再規定，有受扶養的眷屬，每人加 10%，最多加到 20%。受扶養眷屬是指<b>沒有工作收入</b>的父母、配偶、未成年子女或身心障礙子女。</p>
     <p>以平均月投保薪資 36,000 元為例：</p>
     <div class="tbl"><table>
@@ -221,7 +242,7 @@
   </section>
 
   <section>
-    <h2>申請流程：5 個步驟</h2>
+    <h2 id="section-4">申請流程：5 個步驟</h2>
     <ol>
       <li><b>準備文件</b>：離職證明（寫明姓名、公司名稱和離職原因）或定期契約證明，加上身分證。公司不開離職證明，可以向縣市政府勞工局申請，或經就業服務機構同意，用書面說明理由代替（第 25 條）。</li>
       <li><b>親自求職登記</b>：離職退保後 <b>2 年內</b>，到公立就業服務機構辦理求職登記、申請失業認定，接受就業諮詢。文件不齊要在 7 日內補正。</li>
@@ -234,21 +255,21 @@
   </section>
 
   <section>
-    <h2>領失業給付期間打工、找到工作</h2>
+    <h2 id="section-5">領失業給付期間打工、找到工作</h2>
     <h3>打工：收入要申報，超過門檻會扣</h3>
     <p>第 17 條規定，失業期間另有工作：</p>
     <ul>
       <li>每月工作收入<b>超過最低工資</b>：不能領失業給付。第 17 條原文寫的是「基本工資」，最低工資法第 18 條規定其他法規的基本工資適用最低工資；2027 年最低工資月薪是 30,900 元，詳見<a href="/news/2027-minimum-wage/">2027 最低工資</a>。</li>
-      <li>沒超過：工作收入加上失業給付，超過<b>平均月投保薪資 80%</b> 的部分，從失業給付扣掉。但兩者總額低於最低工資，就不扣。</li>
+      <li>沒超過：工作收入加上失業給付，超過<b>平均月投保薪資 80%</b> 的部分，從失業給付扣掉。兩筆合計低於最低工資時不扣；原本高於最低工資時，扣減後的合計也不得低於最低工資。</li>
     </ul>
-    <p>舉例：平均月投保薪資 36,000 元，失業給付 21,600 元，當月打工 10,000 元。總額 31,600 元，超過 80%（28,800 元）的 2,800 元要扣，當月失業給付領 18,800 元。打工收入要在失業再認定時告知（第 31 條）。</p>
+    <p>舉例：平均月投保薪資 36,000 元，失業給付 21,600 元，當月打工 10,000 元。以 2027 年為例，兩筆合計 31,600 元，高於平均月投保薪資的 80%（28,800 元）。扣減後兩筆合計仍須至少有最低工資 30,900 元，所以只扣 700 元，當月失業給付領 20,900 元。打工收入要在失業再認定時告知（第 31 條）。</p>
     <h3>提早找到工作：剩下的 50% 一次領</h3>
     <p>第 18 條規定，在失業給付期間屆滿前找到工作，並參加就業保險滿 <b>3 個月</b>，可以向勞保局申請<b>提早就業獎助津貼</b>：尚未請領的失業給付金額的 50%，一次發給。</p>
     <p>舉例：每月 21,600 元、可領 6 個月，領了 2 個月就找到工作。剩下 4 個月共 86,400 元，新工作加保滿 3 個月後，可以申請一次領 43,200 元。</p>
   </section>
 
   <section>
-    <h2>被資遣時，一起確認這些事</h2>
+    <h2 id="section-6">被資遣時，一起確認這些事</h2>
     <ul>
       <li><b>資遣費</b>：契約終止後 30 日內發給，金額可以用<a href="/tools/severance/">資遣費計算機</a>算。</li>
       <li><b>離職證明</b>：確認離職原因寫的是資遣或非自願離職，申請失業給付要用。</li>
@@ -257,7 +278,6 @@
     </ul>
     <p>對離職原因有爭議也可以先申請：第 23 條規定，和公司有勞資爭議時仍得請領失業給付，但結果確定不符合資格時，要在 15 日內返還。</p>
   </section>
-</content>
 
   <section>
     <h2>算算看對你的影響</h2>
@@ -267,20 +287,22 @@
     </div>
   </section>
 
-  <section class="faq-list">
+  <section class="faq-list" id="faq">
     <h2>常見問題</h2>
     <details><summary>自願離職可以領失業給付嗎？</summary><p>不行。就業保險法第 11 條只給非自願離職的人。但如果是公司欠薪、違反勞動法令等勞基法第 14 條的情況，你自請離職，也算非自願離職。</p></details>
     <details><summary>定期契約到期沒有續約，可以領嗎？</summary><p>可以。第 11 條第 2 項規定，定期契約期滿離職，超過 1 個月還沒有就業，而且離職前 1 年內契約期間合計滿 6 個月以上，視為非自願離職。</p></details>
     <details><summary>失業給付一個月領多少？</summary><p>離職退保當月起前 6 個月平均月投保薪資的 60%。例如平均月投保薪資 36,000 元，每月領 21,600 元；有扶養 1 位沒有工作收入的眷屬，再加 10% 成為 25,200 元。</p></details>
     <details><summary>失業給付可以領多久？</summary><p>最長 6 個月；離職退保時年滿 45 歲，或領有身心障礙證明，最長 9 個月。領滿後 2 年內再請領，只能領原給付期間的一半。</p></details>
     <details><summary>離職多久內要申請？</summary><p>第 25 條規定，離職退保後 2 年內要親自到公立就業服務機構辦理求職登記；領取保險給付的請求權，2 年內不行使也會消滅。</p></details>
-    <details><summary>領失業給付期間可以打工嗎？</summary><p>可以，但要申報。每月工作收入超過最低工資就不能領；沒超過的話，打工收入加上失業給付超過平均月投保薪資 80% 的部分，會從失業給付扣掉。</p></details>
+    <details><summary>領失業給付期間可以打工嗎？</summary><p>可以，但要申報。每月工作收入超過最低工資就不能領；沒超過的話，打工收入加上失業給付超過平均月投保薪資 80% 時，超過部分會扣減；扣減後兩筆合計仍不得低於最低工資。</p></details>
     <details><summary>公司離職單寫自願離職怎麼辦？</summary><p>第 23 條規定，你和原公司因離職原因有勞資爭議，仍然可以請領失業給付。但爭議結果如果確定不符合資格，要在 15 日內返還已領的給付。</p></details>
   </section>
 
-  <section>
+  <section id="sources">
     <h2>資料來源</h2>
     <ul class="sources">
+      <li><a href="https://www.bli.gov.tw/0021138.html" rel="noopener">勞保局：另有工作收入時，扣減後總額不得低於最低工資</a></li>
+      <li><a href="https://www.mol.gov.tw/1607/28162/28166/28180/99861/28184/29016/" rel="noopener">勞動部：歷年最低工資／基本工資調整</a></li>
       <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0050021&amp;flno=5" rel="noopener">就業保險法第 5 條（投保對象）</a></li>
       <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0050021&amp;flno=11" rel="noopener">就業保險法第 11 條（請領條件、非自願離職）</a></li>
       <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0050021&amp;flno=13" rel="noopener">就業保險法第 13 條（可以拒絕推介工作的情況）</a></li>
@@ -296,16 +318,14 @@
       <li><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0050021" rel="noopener">就業保險法（全文，含第 10、15、24、27、31、32 條）</a></li>
       <li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030028&amp;flno=18" rel="noopener">最低工資法第 18 條（其他法規的基本工資適用最低工資）</a></li>
     </ul>
-    <p class="note" style="margin-top:8px">本文整理自上列公告與資料，最後查證日期為 2026 年 12 月 1 日。政策可能再調整，請以主管機關最新公告為準。</p>
+    <p class="note" style="margin-top:8px">本文整理自上列公告與資料，最後查證日期為 2026 年 12 月 4 日。政策可能再調整，請以主管機關最新公告為準。</p>
   </section>
 
   <section>
-    <h2>其他生活時事</h2>
+    <h2>相關文章</h2>
     <div class="related">
-      <a href="/news/2027-civil-servant-year-end-bonus/">115 年軍公教年終獎金<small>職場勞工 · 2026/12/02</small></a>
-      <a href="/news/2027-tax-filing-changes/">2027 年 5 月報稅新制<small>財稅理財 · 2026/12/02</small></a>
-      <a href="/news/year-end-bonus-tax-refund/">年終預扣稅報稅時會退嗎<small>財稅理財 · 2026/12/02</small></a>
-      <a href="/news/labor-insurance-old-age/">勞保老年年金怎麼算<small>職場勞工 · 2026/12/01</small></a>
+      <a href="/news/severance-eligibility/">離職能不能拿資遣費<small>職場勞工 · 2026/11/29</small></a>
+      <a href="/news/wage-payment-rules/">發薪、薪資明細與扣薪規定<small>職場勞工 · 2026/11/30</small></a>
     </div>
   </section>
 </main>

@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=11">
 <style>
 .news-tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px;margin-right:6px}
 .sources{padding-left:1.2em;margin:0}
@@ -32,6 +32,11 @@
 .news-item small{color:var(--muted);font-size:.85rem}
 .faq-list details{border-bottom:1px solid var(--rule)}
 .faq-list summary{cursor:pointer;font-weight:700}
+.news-quick{display:grid;gap:8px}
+.news-quick details{margin:0}
+.news-quick ol{margin:0 0 12px;padding-left:1.5em}
+.news-quick li a{display:inline-flex;align-items:center;padding:4px 0;min-height:36px}
+.news-action{justify-self:start;background:var(--brand);color:var(--on-brand);padding:8px 14px;min-height:44px;border-radius:6px;text-decoration:none;font-weight:700}
 </style>
 <script type="application/ld+json">
 {
@@ -150,9 +155,23 @@
   </div>
 
   <div class="answer">2027 年 1 月 1 日起，勞保費率由 <b>12.5% 調為 13%</b>（含就業保險 1%），已經到《勞工保險條例》規定的上限；投保薪資第 1 級同時調為 <b>30,900 元</b>，分級表從 11 級變成 10 級。依勞保局公告的分擔金額表，最高級投保薪資 45,800 元的勞工每月自付 <b>1,191 元</b>，第 1 級 30,900 元自付 <b>804 元</b>。</div>
+  <nav class="news-quick" aria-label="本文導覽">
+    <a class="news-action" href="/tools/insurance/">勞健保費計算機</a>
+    <details>
+      <summary>本文目錄</summary>
+      <ol>
+        <li><a href="#section-1">費率怎麼變？</a></li>
+        <li><a href="#section-2">投保薪資分級表：第 1 級變 30,900 元，剩 10 級</a></li>
+        <li><a href="#section-3">勞工、雇主各付多少？</a></li>
+        <li><a href="#section-4">舉例：投保薪資 45,800 元比去年多繳多少</a></li>
+        <li><a href="#faq">常見問題</a></li>
+        <li><a href="#sources">資料來源</a></li>
+      </ol>
+    </details>
+  </nav>
 
 <section>
-    <h2>費率怎麼變？</h2>
+    <h2 id="section-1">費率怎麼變？</h2>
     <div class="tbl"><table>
       <thead><tr><th>項目</th><th>2026（115 年）</th><th>2027（116 年）</th></tr></thead>
       <tbody>
@@ -165,7 +184,7 @@
   </section>
 
   <section>
-    <h2>投保薪資分級表：第 1 級變 30,900 元，剩 10 級</h2>
+    <h2 id="section-2">投保薪資分級表：第 1 級變 30,900 元，剩 10 級</h2>
     <p>勞動部在 2026 年 11 月 17 日修正發布「勞工保險投保薪資分級表」，2027 年 1 月 1 日施行。配合最低工資調到 30,900 元，第 1 級改為 30,900 元，原本的第 2 級 30,300 元刪除，其他級距金額不變，總共從 11 級變成 10 級。</p>
     <div class="tbl"><table>
       <thead><tr><th>等級</th><th>月薪資總額</th><th>月投保薪資</th></tr></thead>
@@ -187,7 +206,7 @@
   </section>
 
   <section>
-    <h2>勞工、雇主各付多少？</h2>
+    <h2 id="section-3">勞工、雇主各付多少？</h2>
     <p>依第 15 條，一般受僱勞工的普通事故保險費由<b>勞工自付 20%、雇主 70%、政府補助 10%</b>。比例沒變，所以費率提高 0.5 個百分點，勞工和雇主都會多付一點。</p>
     <p>下表是勞保局公告的 116 年分擔金額表（勞保普通事故＋就業保險合計，投保 30 日，不含職災保險費；職災保險費全部由雇主負擔）：</p>
     <div class="tbl"><table>
@@ -201,7 +220,7 @@
   </section>
 
   <section>
-    <h2>舉例：投保薪資 45,800 元比去年多繳多少</h2>
+    <h2 id="section-4">舉例：投保薪資 45,800 元比去年多繳多少</h2>
     <p>45,800 元是勞保投保薪資最高一級，月薪 43,901 元以上的人都用這一級計算。勞保和就保分開計算、各自四捨五入：2027 年勞保是 45,800 × 12% × 20% ≈ 1,099 元，就保是 45,800 × 1% × 20% ≈ 92 元。</p>
     <div class="tbl"><table>
       <thead><tr><th>每月保費</th><th>2026</th><th>2027</th></tr></thead>
@@ -224,7 +243,7 @@
     </div>
   </section>
 
-  <section class="faq-list">
+  <section class="faq-list" id="faq">
     <h2>常見問題</h2>
     <details><summary>2027 勞保費率是多少？</summary><p>13%，其中就業保險 1%，勞工保險普通事故 12%。2026 年是 12.5%。</p></details>
     <details><summary>勞保費率以後還會再漲嗎？</summary><p>勞工保險條例第 13 條規定費率上限是 13%，2027 年已經到頂；要再提高必須修法。</p></details>
@@ -233,7 +252,7 @@
     <details><summary>我的投保薪資要自己去改嗎？</summary><p>中央社報導，勞動部表示約 306 萬名勞工會配合逕行調整，也就是由勞保局直接調整到新的第 1 級。</p></details>
   </section>
 
-  <section>
+  <section id="sources">
     <h2>資料來源</h2>
     <ul class="sources">
       <li><a href="https://www.bli.gov.tw/0110278.html" rel="noopener">勞保局：自 116 年 1 月 1 日起，勞工保險費率依法調整為 13%（含就業保險費率 1%）</a></li>
@@ -249,12 +268,10 @@
   </section>
 
   <section>
-    <h2>其他生活時事</h2>
+    <h2>相關文章</h2>
     <div class="related">
-      <a href="/news/2027-civil-servant-year-end-bonus/">115 年軍公教年終獎金<small>職場勞工 · 2026/12/02</small></a>
-      <a href="/news/2027-tax-filing-changes/">2027 年 5 月報稅新制<small>財稅理財 · 2026/12/02</small></a>
-      <a href="/news/year-end-bonus-tax-refund/">年終預扣稅報稅時會退嗎<small>財稅理財 · 2026/12/02</small></a>
       <a href="/news/labor-insurance-old-age/">勞保老年年金怎麼算<small>職場勞工 · 2026/12/01</small></a>
+      <a href="/news/labor-pension-rules/">勞退新制提繳與請領<small>職場勞工 · 2026/12/01</small></a>
     </div>
   </section>
 </main>

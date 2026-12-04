@@ -20,9 +20,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=10">
-<link rel="stylesheet" href="/assets/tools/tools.css?v=11">
-<style>.wd-sum{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:0}.wd-sum>div{background:var(--leave-soft);border-radius:10px;padding:10px 12px}.wd-sum dt{font-size:.8rem;color:var(--muted);font-weight:700}.wd-sum dd{margin:2px 0 0;font-weight:700;font-variant-numeric:tabular-nums}.wd-sum dd b{font-size:1.6rem;color:var(--leave)}.wd-calc{font-variant-numeric:tabular-nums}.mnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.mnav a{flex:1 1 140px;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);text-decoration:none;font-weight:700;padding:8px 12px}.mnav a:hover{border-color:var(--leave);color:var(--leave)}.mlist{display:flex;flex-wrap:wrap;gap:6px}.mlist a{min-width:52px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);text-decoration:none;font-size:.9rem;padding:0 10px}.mlist a[aria-current="page"]{background:var(--leave);border-color:var(--leave);color:var(--on-brand,#fff);font-weight:700}</style>
+<link rel="stylesheet" href="/assets/site.css?v=11">
+<link rel="stylesheet" href="/assets/tools/tools.css?v=12">
+<style>.wd-sum{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:0}.wd-sum>div{background:var(--leave-soft);border-radius:10px;padding:10px 12px}.wd-sum dt{font-size:.8rem;color:var(--muted);font-weight:700}.wd-sum dd{margin:2px 0 0;font-weight:700;font-variant-numeric:tabular-nums}.wd-sum dd b{font-size:1.6rem;color:var(--leave)}.wd-calc{font-variant-numeric:tabular-nums}.mnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.mnav a{flex:1 1 140px;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);text-decoration:none;font-weight:700;padding:8px 12px}.mnav a:hover{border-color:var(--leave);color:var(--leave)}.mlist{display:flex;flex-wrap:wrap;gap:6px}.mlist a{min-width:52px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);text-decoration:none;font-size:.9rem;padding:0 10px}.mlist a[aria-current="page"]{background:var(--leave);border-color:var(--leave);color:var(--on-brand,#fff);font-weight:700}</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -33,7 +33,7 @@
    "url": "https://fangjiatw.com/2027/workdays/05/",
    "description": "2027 年 5 月共 31 天，扣掉 10 天週末，本月平日沒有國定假日，實際上班 21 天、標準工時 168 小時。第一個上班日 5/3（一）、最後一個 5/31（一），附 Excel 公式。",
    "inLanguage": "zh-Hant-TW",
-   "dateModified": "2026-12-02",
+   "dateModified": "2026-12-04",
    "publisher": {
     "@type": "Organization",
     "name": "放假日曆",
@@ -138,10 +138,15 @@
   <div>
     <div class="crumb"><a href="/">放假日曆</a> › <a href="/2027/workdays/">2027 每月工作天數</a> › 5 月</div>
     <h1>2027 年 5 月工作天數<br>上班 21 天、<span style="white-space:nowrap">標準工時 168 小時</span></h1>
-    <div class="meta">更新日期：2026 年 12 月 2 日 · 資料來源：人事行政總處 116 年政府行政機關辦公日曆表</div>
+    <div class="meta">更新日期：2026 年 12 月 4 日 · 資料來源：人事行政總處 116 年政府行政機關辦公日曆表</div>
   </div>
 
   <div class="answer">2027 年 5 月共有 <b>21 個工作天</b>，標準工時 <b>168 小時</b>（21 天 × 8 小時）。<br><span class="wd-calc">31 天 − 週末 10 天 ＝ <b>21 個工作天</b></span></div>
+
+
+  <nav class="jump-links" aria-label="本月重點">
+    <a href="#holidays">國定假日</a><a href="#monthly-notes">薪資與稅務</a><a href="#excel">Excel 公式</a><a href="#other-months">切換月份</a>
+  </nav>
 
   <section>
     <h2>2027 年 5 月工作天數一覽</h2>
@@ -155,7 +160,7 @@
     </dl>
   </section>
 
-  <section>
+  <section id="holidays">
     <h2>2027 年 5 月國定假日與連假</h2>
     <div class="tbl"><table>
       <thead><tr><th>日期</th><th>假日</th><th>對工作天數的影響</th></tr></thead>
@@ -179,10 +184,10 @@
     </ul>
   </section>
 
-  <section>
+  <section id="monthly-notes">
     <h2>2027 年 5 月薪資、稅務與法規重點</h2>
     <h3>5/1～5/31：申報 115 年度綜合所得稅</h3>
-    <p>所得稅法第 71 條規定，每年 5/1～5/31 申報上一年度的綜合所得稅。2027 年 5 月申報的是 115 年度，也就是 2026 年領的薪水和年終；5/31 是週一，不要拖到最後一天才申報。要補稅的人要在申報前自行繳納，計算時可以減除已經被扣繳的稅款。全年所得沒超過免稅額加標準扣除額、原本可以免申報的人，如果想把被扣繳的稅退回來，仍然要申報。</p>
+    <p>所得稅法第 71 條規定，每年 5/1～5/31 申報上一年度的綜合所得稅。2027 年 5 月申報的是 <a href="/news/2027-tax-filing-changes/">115 年度所得</a>，也就是 2026 年實際領到的薪水和年終；5/31 是週一，不要拖到最後一天才申報。要補稅的人要在申報前自行繳納，計算時可以減除已經被扣繳的稅款。全年所得沒超過免稅額加標準扣除額、原本可以免申報的人，如果想把被扣繳的稅退回來，仍然要申報。</p>
     <p>逾期的後果分成兩種。<b>沒繳</b>：國稅局核定、寄發繳款書後，沒在繳款書的期限內繳清，依所得稅法第 112 條加徵滯納金，稅捐稽徵法第 20 條規定每逾 3 天加徵 1%，逾 30 天移送強制執行，另外還要按日加計利息。<b>沒申報</b>：被國稅局查到有應課稅的所得，依第 110 條，除了補稅，還可以按補徵稅額處 3 倍以下罰鍰。可以先用<a href="/tools/income-tax/">所得稅試算</a>算算看是退稅還是補稅。</p>
 
     <h3>5/1～5/31：同一個月還有房屋稅</h3>
@@ -197,16 +202,17 @@
     <ul>
       <li><b>本月起訖上班日</b>：5/3（一） 開始、5/31（一） 結束，排薪資結算、交期時可以直接對照。</li>
       <li><b>月薪制換算</b>：月薪制勞工的平日每小時工資額，是用「月薪 ÷ 30 ÷ 8」換算，不會因為這個月工作天數多寡而變；加班費可以用<a href="/tools/overtime/">加班費計算機</a>算。</li>
-      <li><b>排班提醒</b>：本月沒有國定假日，排班只要注意例假與休息日；需要算其他區間，可以用<a href="/tools/workdays/">工作天數計算機</a>。</li>
+      <li><b>排班提醒</b>：政府機關本月沒有平日國定假日或補假。民間排班請另外核對公司約定的補假日；其他區間可用<a href="/tools/workdays/">工作天數計算機</a>。</li>
     </ul>
-    <p style="margin-top:12px">用 Excel 算 2027 年 5 月工作天數。已經照<a href="/tools/workdays/">工作天數計算</a>頁做好「假日」工作表的話：</p>
+    <h3 id="excel" style="margin:12px 0 6px">Excel 公式</h3>
+    <p>用 Excel 算 2027 年 5 月工作天數。已經照<a href="/tools/workdays/">工作天數計算</a>頁做好「假日」工作表的話：</p>
     <div class="formula"><code id="f05a">=NETWORKDAYS(DATE(2027,5,1),DATE(2027,5,31),假日!A:A)</code><button type="button" class="copy" data-copy="f05a">複製</button></div>
     <p style="margin-top:12px">不想另外建假日表，也可以用 NETWORKDAYS 算出扣週末的天數，再減掉本月平日國定假日的 0 天：</p>
     <div class="formula"><code id="f05b">=NETWORKDAYS(DATE(2027,5,1),DATE(2027,5,31))</code><button type="button" class="copy" data-copy="f05b">複製</button></div>
     <p class="note" style="margin-top:8px">兩個公式算出來都是 21。第二種只適用本月，換月份要改減掉的天數。</p>
   </section>
 
-  <section>
+  <section id="other-months">
     <h2>看其他月份</h2>
     <div class="mnav"><a href="/2027/workdays/04/">← 4 月工作天數</a><a href="/2027/workdays/06/">6 月工作天數 →</a></div>
     <div style="margin-top:10px"><nav class="mlist" aria-label="2027 各月份"><a href="/2027/workdays/01/">1 月</a><a href="/2027/workdays/02/">2 月</a><a href="/2027/workdays/03/">3 月</a><a href="/2027/workdays/04/">4 月</a><a href="/2027/workdays/05/" aria-current="page">5 月</a><a href="/2027/workdays/06/">6 月</a><a href="/2027/workdays/07/">7 月</a><a href="/2027/workdays/08/">8 月</a><a href="/2027/workdays/09/">9 月</a><a href="/2027/workdays/10/">10 月</a><a href="/2027/workdays/11/">11 月</a><a href="/2027/workdays/12/">12 月</a></nav></div>
