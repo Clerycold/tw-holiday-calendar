@@ -10,6 +10,7 @@
    查不到官方出處的句子刪掉，不要留。
 3. **發布**：把檔案從 `drafts/` 搬到 `_src/news/`，把 `verified` 改成查證當天，然後：
    ```
+   PYTHONPATH=C:/Users/Administrator/tools/pylib python _src/build_news_card.py
    node _src/build-news.mjs
    PYTHONPATH=C:/Users/Administrator/tools/pylib python _src/build_og.py
    ```
@@ -20,14 +21,19 @@
 
 首頁的「生活時事整理」區塊要滿 5 篇才會出現；最新一篇的 `verified` 超過 30 天，首頁區塊會自動隱藏（文章頁不受影響）。
 
-## 重點數字圖（選用）
+## 圖卡（必填）
 
-在 `_src/build_news_img.py` 的 `IMGS` 加一筆（key 是文章 slug），填標題、生效日、對照卡數字和補充重點，再跑：
-```
-PYTHONPATH=C:/Users/Administrator/tools/pylib python _src/build_news_img.py
-```
-會產生 `assets/news/<slug>.webp`（文內圖）和 `.jpg`（社群縮圖）。build-news.mjs 看到圖就自動放在結論框下方、
-改用它當 og:image；這時文章欄位必須加 `imgalt:`，把圖上的數字寫成一句話。圖上的數字一定要和內文、來源一致。
+每篇文章開頭都有一張圖卡（左邊標語＋重點數字，右邊時事插圖），列表頁和首頁的縮圖也從它裁出來。沒有圖卡，產生器會報錯。
+
+1. 在文章欄位加 `hook`、`badge`、`imgsrc`、`stats`（格式見下方範例）。
+   - `hook`：一句吸睛標語，最多 24 字，要斷行的地方放標點（，！？、）。**標語和 stats 上的每個數字都必須在 answer 或內文找得到**，否則報錯；「震驚、必看、內幕、竟然」等騙點擊字眼也會報錯。
+   - `stats`：1～2 張數字卡，`標籤 | 舊值 | 新值 | 單位`，沒有新舊對照時舊值留空。
+2. 插圖：照 `illust/PROMPTS.md` 的格式寫提示詞，用 Gemini 網頁版生成，存成 `illust/<slug>.png`（或 .jfif/.jpg/.webp）。圖裡不能有文字。
+3. 產生圖卡（會輸出 assets/news/<slug>.webp、.jpg、-thumb.webp）：
+   ```
+   PYTHONPATH=C:/Users/Administrator/tools/pylib python _src/build_news_card.py
+   ```
+4. 圖片替代文字由 build-news.mjs 依標語和數字自動產生，不用手寫。檢查規則的測試：`node --test _src/news-checks.test.mjs`。
 
 ## 檔案格式
 
@@ -43,6 +49,12 @@ published: 2026-11-12
 verified: 2026-11-12
 answer: 一段結論，先講答案。可以用 <b>粗體</b> 標重點數字。
 tools: take-home-pay, insurance
+hook: 月薪首度破 3 萬！每月多 1,400 元
+badge: 2027/1/1 起生效
+imgsrc: 勞動部、行政院
+stats:
+  - 每月最低工資 | 29,500 | 30,900 | 元
+  - 每小時最低工資 | 196 | 205 | 元
 sources:
   - 勞動部新聞稿：115 年基本工資審議結果 | https://www.mol.gov.tw/...
   - 基本工資審議辦法 | https://law.moj.gov.tw/...

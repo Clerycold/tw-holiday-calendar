@@ -14,7 +14,7 @@
 <meta property="og:title" content="勞退新制：雇主提繳 6%、自提省稅、幾歲可以領">
 <meta property="og:description" content="依勞工退休金條例，雇主每月至少要提繳月提繳工資的 6% 到勞保局個人專戶，勞工可以再自提 0～6%，自提金額不計入當年薪資所得。年滿 60 歲可以請領，提繳年資滿 15 年可選月退或一次領，未滿 15 年一次領。2026 年 8 月起雇主不得拒絕勞工自提。">
 <meta property="og:url" content="https://fangjiatw.com/news/labor-pension-rules/">
-<meta property="og:image" content="https://fangjiatw.com/assets/og/news-labor-pension-rules.png">
+<meta property="og:image" content="https://fangjiatw.com/assets/news/labor-pension-rules.jpg?v=7d1d7f1c">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,11 +25,15 @@
 .news-tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px;margin-right:6px}
 .sources{padding-left:1.2em;margin:0}
 .sources li{margin:4px 0}
-.news-list{display:grid;gap:12px}
-.news-item{display:block;border:1px solid var(--rule);border-radius:8px;padding:14px 16px;background:var(--sheet);color:var(--ink);text-decoration:none}
-.news-item:hover{border-color:var(--brand)}
-.news-item b{display:block;font-size:1.05rem;margin:6px 0 4px}
-.news-item small{color:var(--muted);font-size:.85rem}
+.news-list{display:grid;gap:14px}
+@media (min-width:560px){.news-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.news-card{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--sheet);color:var(--ink);text-decoration:none}
+.news-card:hover{border-color:var(--brand)}
+.news-card img{width:100%;height:auto;aspect-ratio:16/9;display:block;border-bottom:1px solid var(--rule)}
+.news-card-body{display:block;padding:12px 14px 14px}
+.news-card b{display:block;font-size:1.05rem;line-height:1.4;margin:4px 0}
+.news-card small{color:var(--muted);font-size:.85rem}
+.news-card-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden} /* 摘要最多兩行 */
 .faq-list details{border-bottom:1px solid var(--rule)}
 .faq-list summary{cursor:pointer;font-weight:700}
 .news-quick{display:grid;gap:8px}
@@ -186,6 +190,11 @@
       </ol>
     </details>
   </nav>
+
+  <figure style="margin:0">
+    <a href="/assets/news/labor-pension-rules.webp?v=7d1d7f1c"><img src="/assets/news/labor-pension-rules.webp?v=7d1d7f1c" width="1200" height="630" style="width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)" alt="雇主至少提繳 6%，不能從你薪水扣（勞退新制）：雇主每月提繳 6% 以上；勞工自提（免計所得） 0～6%。資料來源：勞保局、勞工退休金條例。"></a>
+    <figcaption class="note" style="margin-top:6px">重點整理，數字與內文、資料來源一致。點圖可放大。</figcaption>
+  </figure>
 
 <section>
     <h2 id="section-1">勞退新制是什麼？錢存在你自己的帳戶</h2>

@@ -14,7 +14,7 @@
 <meta property="og:title" content="失業給付怎麼領？資格、金額、申請流程一次看">
 <meta property="og:description" content="依就業保險法，非自願離職、離職退保前 3 年內就保年資滿 1 年，到就業服務站求職登記 14 天後仍沒有工作，就能請領失業給付：每月是平均月投保薪資的 60%，最長 6 個月（45 歲以上或有身心障礙證明 9 個月）。整理資格、金額算法、申請步驟和找到工作後的提早就業獎助津貼。">
 <meta property="og:url" content="https://fangjiatw.com/news/unemployment-benefit/">
-<meta property="og:image" content="https://fangjiatw.com/assets/og/news-unemployment-benefit.png">
+<meta property="og:image" content="https://fangjiatw.com/assets/news/unemployment-benefit.jpg?v=1c66db0f">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,11 +25,15 @@
 .news-tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px;margin-right:6px}
 .sources{padding-left:1.2em;margin:0}
 .sources li{margin:4px 0}
-.news-list{display:grid;gap:12px}
-.news-item{display:block;border:1px solid var(--rule);border-radius:8px;padding:14px 16px;background:var(--sheet);color:var(--ink);text-decoration:none}
-.news-item:hover{border-color:var(--brand)}
-.news-item b{display:block;font-size:1.05rem;margin:6px 0 4px}
-.news-item small{color:var(--muted);font-size:.85rem}
+.news-list{display:grid;gap:14px}
+@media (min-width:560px){.news-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.news-card{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--sheet);color:var(--ink);text-decoration:none}
+.news-card:hover{border-color:var(--brand)}
+.news-card img{width:100%;height:auto;aspect-ratio:16/9;display:block;border-bottom:1px solid var(--rule)}
+.news-card-body{display:block;padding:12px 14px 14px}
+.news-card b{display:block;font-size:1.05rem;line-height:1.4;margin:4px 0}
+.news-card small{color:var(--muted);font-size:.85rem}
+.news-card-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden} /* 摘要最多兩行 */
 .faq-list details{border-bottom:1px solid var(--rule)}
 .faq-list summary{cursor:pointer;font-weight:700}
 .news-quick{display:grid;gap:8px}
@@ -187,6 +191,11 @@
       </ol>
     </details>
   </nav>
+
+  <figure style="margin:0">
+    <a href="/assets/news/unemployment-benefit.webp?v=1c66db0f"><img src="/assets/news/unemployment-benefit.webp?v=1c66db0f" width="1200" height="630" style="width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)" alt="非自願離職，每月領投保薪資 60%（就業保險法）：每月領平均投保薪資 60 %；最長請領（未滿 45 歲） 6 個月。資料來源：勞保局、就業保險法。"></a>
+    <figcaption class="note" style="margin-top:6px">重點整理，數字與內文、資料來源一致。點圖可放大。</figcaption>
+  </figure>
 
 <section>
     <h2 id="section-1">誰可以領失業給付？4 個條件</h2>
