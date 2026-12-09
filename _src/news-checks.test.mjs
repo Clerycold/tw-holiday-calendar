@@ -65,3 +65,13 @@ test("stats 最多 2 張、格式是 4 欄", () => {
   const b = base(); b.stats[0] = ["只有兩欄", "3"];
   assert.ok(checkCard(b).some(e => e.includes("4 欄")));
 });
+
+test("小數、分數不能只對到一部分", () => {
+  const a = base(); a.answer = "費率 13.5%，曠職發 2/3。"; a.body = "";
+  a.hook = "費率 13%"; a.stats = [["x", "", "13.5%", ""]];
+  assert.ok(checkCard(a).some(e => e.includes("13")), "13 不能對到 13.5");
+  const b = base(); b.answer = "曠職發 2/3。"; b.body = ""; b.hook = "曠職發 3"; b.stats = [["x", "", "2/3", ""]];
+  assert.ok(checkCard(b).some(e => e.includes("3")), "3 不能對到 2/3");
+  const c = base(); c.answer = "費率 13.5%，曠職發 2/3。"; c.body = ""; c.hook = "費率 13.5%"; c.stats = [["x", "", "2/3", ""]];
+  assert.deepEqual(checkCard(c), []);
+});

@@ -29,13 +29,13 @@ const strip = s => s.replace(/<[^>]+>/g, "");
 // 試算工具名稱從工具頁 <title> 讀，工具改名時這裡自動跟上
 // 圖卡（_src/build_news_card.py 產生）：放進文章開頭並當 og:image；-thumb.webp 給列表頁和首頁卡片。版本號用內容雜湊
 const imgOf = slug => {
-  const f = `assets/news/${slug}.webp`, t = `assets/news/${slug}-thumb.webp`;
-  if (!fs.existsSync(f) || !fs.existsSync(t)) return null;
+  const f = `assets/news/${slug}.webp`, t = `assets/news/${slug}-thumb.webp`, j = `assets/news/${slug}.jpg`;
+  if (![f, t, j].every(p => fs.existsSync(p))) return null;   // 三個檔都要在，og:image 才不會指向不存在的圖
   const hash = p => crypto.createHash("md5").update(fs.readFileSync(p)).digest("hex").slice(0, 8);
   return { webp: `/${f}?v=${hash(f)}`, jpg: `/assets/news/${slug}.jpg?v=${hash(f)}`, thumb: `/${t}?v=${hash(t)}` };
 };
 // 列表頁的縮圖卡片：整張可點；第一屏的前兩張不延遲載入
-const newsCard = (a, eager) => `      <a class="news-card" href="/news/${a.slug}/"><img src="${a.img.thumb}" width="640" height="360" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} alt=""><span class="news-card-body"><small><time datetime="${a.published}">${slash(a.published)}</time></small><b>${a.short}</b><small class="news-card-desc">${a.desc}</small></span></a>`;
+const newsCard = (a, eager) => `      <a class="news-card" href="/news/${a.slug}/"><img src="${a.img.thumb}" width="640" height="360" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${esc(a.imgalt)}"><span class="news-card-body"><small><time datetime="${a.published}">${slash(a.published)}</time></small><b>${a.short}</b><small class="news-card-desc">${a.desc}</small></span></a>`;
 
 const toolName = slug => {
   const f = `tools/${slug}/index.html`;
@@ -76,7 +76,7 @@ function parse(file) {
   if (/TODO|待查|\?\?/.test(raw)) err.push("文中還有 TODO／待查／?? 記號");
   err.push(...requireCard(a), ...checkCard(a));
   a.img = imgOf(a.slug);
-  if (!a.img) err.push(`找不到 assets/news/${a.slug}.webp：先跑 _src/build_news_card.py 產生圖卡`);
+  if (!a.img) err.push(`找不到 assets/news/${a.slug}.webp／.jpg／-thumb.webp：先跑 _src/build_news_card.py 產生圖卡`);
   if (a.hook) a.imgalt = cardAlt(a);
   if (err.length) throw new Error(`${file}:\n  - ${err.join("\n  - ")}`);
   return a;
@@ -281,7 +281,7 @@ const block = NEWS.length >= HOME_MIN ? `<!-- news:start -->
       <p>基本工資、勞保、報稅等新制重點，每篇附官方來源與查證日期。</p>
     </div>
     <div class="posts">
-${NEWS.slice(0, 3).map(a => `      <article class="post"><img src="${a.img.thumb}" width="640" height="360" loading="lazy" alt="${esc(a.short)}文章封面"><div class="post-body"><div class="post-meta"><span class="cat">${a.cat}</span><time datetime="${a.verified}">查證 ${slash(a.verified)}</time></div><h3><a href="/news/${a.slug}/">${a.short}</a></h3><p>${a.desc}</p><a class="more" href="/news/${a.slug}/" aria-label="閱讀更多：${esc(a.short)}">閱讀更多 →</a></div></article>`).join("\n")}
+${NEWS.slice(0, 3).map(a => `      <article class="post"><img src="${a.img.thumb}" width="640" height="360" loading="lazy" alt="${esc(a.imgalt)}"><div class="post-body"><div class="post-meta"><span class="cat">${a.cat}</span><time datetime="${a.verified}">查證 ${slash(a.verified)}</time></div><h3><a href="/news/${a.slug}/">${a.short}</a></h3><p>${a.desc}</p><a class="more" href="/news/${a.slug}/" aria-label="閱讀更多：${esc(a.short)}">閱讀更多 →</a></div></article>`).join("\n")}
     </div>
     <nav class="jump-links" aria-label="生活時事主題" style="margin-top:12px">${newsCategories("/news/")}<a href="/news/">查看全部生活時事</a></nav>
   </section>

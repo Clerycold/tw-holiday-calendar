@@ -3,14 +3,14 @@
 export const BANNED = ["震驚", "必看", "內幕", "竟然", "驚爆", "瘋傳", "嚇壞", "不看後悔", "秘密", "真相"];
 export const HOOK_MAX = 24;
 
-const plain = s => (s || "").replace(/<[^>]+>/g, "").replace(/(\d),(?=\d{3})/g, "$1");
 const numbers = s => ((s || "").replace(/<[^>]+>/g, "").match(/\d[\d,]*(?:\.\d+)?(?:\/\d+)?/g) || []).map(n => n.replace(/,$/, ""));
 
 export function checkCard(a) {
   if (!a.hook) return [];
   const err = [];
-  const text = plain(`${a.answer} ${a.body}`);
-  const has = n => new RegExp(`(^|[^\\d.])${plain(n).replace(/[./]/g, "\\$&")}(?![\\d])`).test(text);
+  // 文章和圖卡用同一套規則切成完整數字（13.5、2/3 是一個整體），去掉千分位逗號後精確比對
+  const tokens = new Set(numbers(`${a.answer} ${a.body}`).map(n => n.replace(/,/g, "")));
+  const has = n => tokens.has(n.replace(/,/g, ""));
   for (const k of ["badge", "imgsrc"]) if (!a[k]) err.push(`有 hook 就要寫 ${k}`);
   if (!a.stats || !a.stats.length) err.push("有 hook 就要至少一張 stats（標籤 | 舊值 | 新值 | 單位）");
   if (a.hook.length > HOOK_MAX) err.push(`hook 最多 ${HOOK_MAX} 字（現在 ${a.hook.length}）`);

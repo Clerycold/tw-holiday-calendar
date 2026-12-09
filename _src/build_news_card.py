@@ -91,7 +91,11 @@ def draw(slug, out):
     uf = F("Bold", 30)
     def fits(sz):
         return all(d.textlength(new, font=F("Black", sz)) + 8 + d.textlength(unit, font=uf) <= cw - 56 for _, _, new, unit in a["stats"])
-    size = next((s for s in (84, 76, 68, 60, 52) if fits(s)), 52)
+    size = next((s for s in (84, 76, 68, 60, 52) if fits(s)), None)
+    if not size: raise SystemExit(f"{slug}：stats 新值加單位太長，最小字級也放不下，請縮短")
+    for label, old, new, unit in a["stats"]:   # 舊值＋單位＋箭頭也要放得下
+        if old and d.textlength(f"{old} {unit}".strip(), font=F("Medium", 30)) + 14 + 48 > cw - 56:
+            raise SystemExit(f"{slug}：stats「{label}」的舊值太長放不下，請縮短")
     for i, (label, old, new, unit) in enumerate(a["stats"]):
         x0 = LEFT + i * (cw + gap); x1 = x0 + cw
         d.rounded_rectangle([x0 + 4, top + 6, x1 + 4, bot + 6], radius=18, fill=RULE)
