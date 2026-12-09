@@ -14,7 +14,7 @@
 <meta property="og:title" content="例假和休息日差在哪？一例一休規定與出勤工資">
 <meta property="og:description" content="依勞動基準法，勞工每 7 日要有 2 日休息，1 日是例假、1 日是休息日。例假除了天災、事變或突發事件不能叫勞工上班；休息日上班算加班，工資依第 24 條加給、時數算進每月 46 小時。整理兩者差別、出勤工資試算與不得連續上班超過 6 日的規定。">
 <meta property="og:url" content="https://fangjiatw.com/news/regular-leave-rest-day/">
-<meta property="og:image" content="https://fangjiatw.com/assets/og/news-regular-leave-rest-day.png">
+<meta property="og:image" content="https://fangjiatw.com/assets/news/regular-leave-rest-day.jpg?v=7a20662c">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,11 +25,15 @@
 .news-tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px;margin-right:6px}
 .sources{padding-left:1.2em;margin:0}
 .sources li{margin:4px 0}
-.news-list{display:grid;gap:12px}
-.news-item{display:block;border:1px solid var(--rule);border-radius:8px;padding:14px 16px;background:var(--sheet);color:var(--ink);text-decoration:none}
-.news-item:hover{border-color:var(--brand)}
-.news-item b{display:block;font-size:1.05rem;margin:6px 0 4px}
-.news-item small{color:var(--muted);font-size:.85rem}
+.news-list{display:grid;gap:14px}
+@media (min-width:560px){.news-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.news-card{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--sheet);color:var(--ink);text-decoration:none}
+.news-card:hover{border-color:var(--brand)}
+.news-card img{width:100%;height:auto;aspect-ratio:16/9;display:block;border-bottom:1px solid var(--rule)}
+.news-card-body{display:block;padding:12px 14px 14px}
+.news-card b{display:block;font-size:1.05rem;line-height:1.4;margin:4px 0}
+.news-card small{color:var(--muted);font-size:.85rem}
+.news-card-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden} /* 摘要最多兩行 */
 .faq-list details{border-bottom:1px solid var(--rule)}
 .faq-list summary{cursor:pointer;font-weight:700}
 .news-quick{display:grid;gap:8px}
@@ -179,6 +183,11 @@
       </ol>
     </details>
   </nav>
+
+  <figure style="margin:0">
+    <a href="/assets/news/regular-leave-rest-day.webp?v=7a20662c"><img src="/assets/news/regular-leave-rest-day.webp?v=7a20662c" width="1200" height="630" style="width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)" alt="一般排班：每 7 天 1 天例假、1 天休息日（勞基法第 36 條）：例假（一般排班） 1 日；休息日（可加班） 1 日。資料來源：勞動部、勞動基準法。"></a>
+    <figcaption class="note" style="margin-top:6px">重點整理，數字與內文、資料來源一致。點圖可放大。</figcaption>
+  </figure>
 
 <section>
     <h2 id="section-1">例假 vs 休息日：一張表看差別</h2>

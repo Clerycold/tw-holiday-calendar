@@ -31,6 +31,8 @@
    - tools 只能用現有工具：take-home-pay（薪資實領）、insurance（勞健保費）、overtime（加班費）、annual-leave（特休）、severance（資遣費）、workdays（工作天數）、labor-insurance-pension（勞保老年年金）、pension（勞退）、loan（房貸）、interest（存款利息）、income-tax（所得稅）。
    - 內文 2～4 個 `<section>`：先講結論，白話解釋「誰受影響、從什麼時候開始、變多少」，附一個舉例試算，最後提醒去用對應工具。語氣平實，不用「驚爆」「必看」這類字。
    - 沒把握的地方寫成 `<!-- 待查：說明 -->`（產生器看到「待查」會拒絕發布，強迫人工確認）。
+   - 圖卡欄位 `hook`、`badge`、`imgsrc`、`stats` 一定要填（格式見 README「圖卡」）。標語要吸睛但真實：用文章裡真的有的數字或反差，最多 24 字；每個數字都要在 answer 或內文出現。
+   - 在 `_src/news/illust/PROMPTS.md` 末尾照既有格式加一段這篇的插圖提示詞（只改「主題」那行），回報時提醒使用者用 Gemini 網頁版生成並存成 `illust/<slug>.jfif`。
 6. 寫完後自我檢查：每個數字回頭對一次來源原文。
 7. 更新 `_src/news/drafts/PROGRESS.md`：草稿表（新增或更新的草稿、剩下的待查）、「每週排程紀錄」加一列今天的結果（沒題目也要記）、「待追蹤」增刪，並改「最後更新」日期。
 
