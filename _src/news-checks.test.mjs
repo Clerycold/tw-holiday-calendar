@@ -75,3 +75,13 @@ test("小數、分數不能只對到一部分", () => {
   const c = base(); c.answer = "費率 13.5%，曠職發 2/3。"; c.body = ""; c.hook = "費率 13.5%"; c.stats = [["x", "", "2/3", ""]];
   assert.deepEqual(checkCard(c), []);
 });
+
+test("表格相鄰格、逗號分隔的數字不能黏成一個", () => {
+  const a = base(); a.answer = "<table><tr><td>1</td><td>2</td></tr></table>"; a.body = "";
+  a.hook = "共 12 天"; a.stats = [["x", "", "12", "天"]];
+  assert.ok(checkCard(a).some(e => e.includes("12")), "相鄰儲存格");
+  const b = base(); b.answer = "第 1,2 條"; b.body = ""; b.hook = "共 12 天"; b.stats = [["x", "", "12", "天"]];
+  assert.ok(checkCard(b).some(e => e.includes("12")), "1,2 不是千分位");
+  const c = base(); c.answer = "<p>月薪 <b>30,900</b> 元</p>"; c.body = ""; c.hook = "月薪 30,900 元"; c.stats = [["x", "", "30900", "元"]];
+  assert.deepEqual(checkCard(c), [], "行內標記和千分位照常比對");
+});

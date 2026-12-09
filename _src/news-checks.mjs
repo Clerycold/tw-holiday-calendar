@@ -3,7 +3,11 @@
 export const BANNED = ["震驚", "必看", "內幕", "竟然", "驚爆", "瘋傳", "嚇壞", "不看後悔", "秘密", "真相"];
 export const HOOK_MAX = 24;
 
-const numbers = s => ((s || "").replace(/<[^>]+>/g, "").match(/\d[\d,]*(?:\.\d+)?(?:\/\d+)?/g) || []).map(n => n.replace(/,$/, ""));
+// 抽出完整數字：區塊標記（表格格、段落、換行…）換成空白，避免相鄰兩格黏成一個數字；行內標記（<b> 等）直接拿掉。
+// 只有合法千分位（1,400、30,900）才當成一個數字，「1,2」是兩個數字；分數 2/3、小數 13.5 視為一個整體。
+const BLOCK = /<\/?(?:td|th|tr|table|thead|tbody|p|li|ul|ol|br|div|h[1-6]|section|details|summary|dt|dd)\b[^>]*>/gi;
+const numbers = s => ((s || "").replace(BLOCK, " ").replace(/<[^>]+>/g, "")
+  .match(/(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:\/\d+)?/g) || []);
 
 export function checkCard(a) {
   if (!a.hook) return [];
