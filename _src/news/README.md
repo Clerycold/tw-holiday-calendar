@@ -28,7 +28,7 @@
 1. 在文章欄位加 `hook`、`badge`、`imgsrc`、`stats`（格式見下方範例）。
    - `hook`：一句吸睛標語，最多 24 字，要斷行的地方放標點（，！？、）。**標語和 stats 上的每個數字都必須在 answer 或內文找得到**，否則報錯；「震驚、必看、內幕、竟然」等騙點擊字眼也會報錯。
    - `stats`：1～2 張數字卡，`標籤 | 舊值 | 新值 | 單位`，沒有新舊對照時舊值留空。
-2. 插圖：照 `illust/PROMPTS.md` 的格式寫提示詞，用 Gemini 網頁版生成，存成 `illust/<slug>.png`（或 .jfif/.jpg/.webp）。圖裡不能有文字。
+2. 插圖：照 `illust/PROMPTS.md` 的格式寫提示詞，用 Gemini 網頁版生成，圖裡不能有文字。縮成最長邊 1024px 的 JPG 存成 `illust/<slug>.jpg` 再進 git（原始大圖備份在 repo 外的 `../illust-originals/`）。
 3. 產生圖卡（會輸出 assets/news/<slug>.webp、.jpg、-thumb.webp）：
    ```
    PYTHONPATH=C:/Users/Administrator/tools/pylib python _src/build_news_card.py
