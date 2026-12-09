@@ -177,6 +177,23 @@ main > section:last-child{padding-bottom:var(--gap)}
 .next-best b{font-size:1.35rem;font-weight:900}
 .next-best b em{font-style:normal;color:var(--primary)}
 .next-best small{color:var(--muted);font-size:.82rem}
+/* 「請 X 休 Y」小日曆格子：每天一格，顏色同行事曆圖例（放假紅、請假綠）；高度固定避免版面跳動 */
+.nb-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;height:28px;margin-top:6px}
+.nb-strip i{font-style:normal;display:grid;place-items:center;border-radius:6px;font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;min-width:0;overflow:hidden}
+.nb-strip .hol{background:var(--hol);color:var(--on-hol)}
+.nb-strip .mk{background:var(--hol-soft);color:var(--hol);box-shadow:inset 0 0 0 2px var(--accent)}
+.nb-strip .we{background:var(--hol-soft);color:var(--we)}
+.nb-strip .lv{background:var(--primary);color:var(--on-primary)}
+.nb-key{display:block;text-align:center;height:18px;font-size:.72rem;line-height:18px;color:var(--muted)}
+.nb-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 12px;vertical-align:-1px;background:var(--hol)}
+.nb-key i:first-child{margin-left:0}
+.nb-key i.k-lv{background:var(--primary)}
+html:not(.js) .nb-strip,html:not(.js) .nb-key{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .js .nb-strip:not(.play) i{opacity:.15;transform:scale(.7)}
+  .nb-strip.play i{animation:nb-on .35s ease-out both;animation-delay:calc(var(--n,0) * var(--step,80ms))}
+}
+@keyframes nb-on{from{opacity:.15;transform:scale(.7)}to{opacity:1;transform:none}}
 .next .more{margin-top:12px}
 .next-also{margin-top:10px;font-size:.85rem;color:var(--muted)}
 .next-also b{color:var(--hol)}
@@ -532,7 +549,7 @@ button.d[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent);position:relati
           <div><dt>放假天數</dt><dd class="num" id="nfLen">3 天</dd></div>
           <div><dt>建議請假日</dt><dd class="num" id="nfLeave">12/28–12/31</dd></div>
         </dl>
-        <div class="next-best" id="nextBest"><span>最划算請法</span><b>請 <em>4</em> 天休 <em>10</em> 天</b><small>12/25（五） – 1/3（日） 連續放假</small></div>
+        <div class="next-best" id="nextBest"><span>最划算請法</span><b>請 <em>4</em> 天休 <em>10</em> 天</b><small>12/25（五） – 1/3（日） 連續放假</small><div class="nb-strip" aria-hidden="true"></div><div class="nb-key" aria-hidden="true"></div></div>
         <p class="next-also" id="nextAlso" hidden></p>
         <a class="more" id="nextLink" href="/2027/qingjia/">查看完整連假攻略 →</a>
       </div>
@@ -850,6 +867,13 @@ button.d[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent);position:relati
   const $ = id => document.getElementById(id);
   const fmtD = d => `${d.getMonth()+1}/${d.getDate()}`;
   const fmtDays = ds => ds.length>2 && (ds[ds.length-1]-ds[0])/864e5===ds.length-1 ? `${fmtD(ds[0])}–${fmtD(ds[ds.length-1])}` : ds.map(fmtD).join("、");
+  // 「請 X 休 Y」小日曆格子：整段連休每天一格（請假綠／國定假日紅／補假／週末），全部由 DAYS、HOL 算出
+  const nbStrip = x => {
+    const ds = DAYS.slice(x.i, x.j+1), step = Math.min(80, Math.round(900/Math.max(1, ds.length-1)));
+    const cells = ds.map((y,n)=>{ const h=HOL[y.k]; const c = !y.off ? "lv" : h ? (h[1]==="h" ? "hol" : "mk") : "we";
+      return `<i class="${c}" style="--n:${n}">${y.d.getDate()}</i>`; }).join("");
+    return `<div class="nb-strip" aria-hidden="true" style="--step:${step}ms">${cells}</div><div class="nb-key" aria-hidden="true"><i></i>放假<i class="k-lv"></i>請假</div>`;
+  };
   const next = BLOCKS.find(b=>parse(b.e)>=today);
   if(!next){
     $("nextCount").textContent = "2027 年的連假都放完了";
@@ -869,7 +893,7 @@ button.d[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent);position:relati
     const ex = extend(next, true), lv = ex ? leaveDays(ex) : [];
     if(ex && lv.every(d=>d>=today)){
       $("nfLeave").textContent = fmtDays(lv);
-      $("nextBest").innerHTML = `<span>最划算請法</span><b>請 <em>${ex.leave}</em> 天休 <em>${ex.len}</em> 天</b><small>${md(DAYS[ex.i].d)} – ${md(DAYS[ex.j].d)} 連續放假</small>`;
+      $("nextBest").innerHTML = `<span>最划算請法</span><b>請 <em>${ex.leave}</em> 天休 <em>${ex.len}</em> 天</b><small>${md(DAYS[ex.i].d)} – ${md(DAYS[ex.j].d)} 連續放假</small>${nbStrip(ex)}`;
     } else {
       $("nfLeave").textContent = "不用請";
       $("nextBest").innerHTML = `<span>最划算請法</span><b>不用請假，直接連休 <em>${nlen}</em> 天</b><small>${ex ? "建議的請假日已經過了，這次直接放就好" : "前後請假的 CP 值不高，直接放就好"}</small>`;
@@ -1335,6 +1359,30 @@ button.d[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent);position:relati
   document.getElementById("statOff").textContent = y27.filter(x=>x.off).length;
   document.getElementById("statLong").textContent = BLOCKS.filter(b=>b.s.startsWith("2027") && Math.round((parse(b.e)-parse(b.s))/864e5)+1>=3).length;
   document.getElementById("statWork").textContent = Object.values(HOL).filter(h=>h[1]==="w").length; // 補班日（資料中 type "w"；2027 年沒有）
+
+  // ---- 輕量動畫：進入畫面時數字從 0 跑到實際值、請假格子依序亮起 ----
+  // HTML 與上面算好的數字都是真實值；只有要播動畫時才暫時歸 0。reduced-motion 或不支援 IntersectionObserver 就直接顯示最終狀態。
+  const calm = !window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const countUp = el => {
+    const to = parseInt(el.textContent,10);
+    if(!(to>0)) return;                                                    // 0 天那格不用跑
+    el.style.display = "inline-block"; el.style.textAlign = "right";
+    el.style.minWidth = el.getBoundingClientRect().width + "px";           // 固定寬度，數字變短時不擠動旁邊的「天」
+    const dur = 1000, t0 = performance.now();
+    const tick = t => { const p = Math.min(1,(t-t0)/dur); el.textContent = Math.round(to*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(tick); };
+    el.textContent = "0"; requestAnimationFrame(tick);
+  };
+  const anims = [
+    [document.querySelector(".stats"), box=>box.querySelectorAll(".stat b > span").forEach(countUp)],
+    [$("nextCount"), box=>{ const b = box.querySelector("b.num"); if(b) countUp(b); }],
+    [document.querySelector("#nextBest .nb-strip"), box=>box.classList.add("play")]
+  ].filter(a=>a[0]);
+  if(calm || !("IntersectionObserver" in window)){
+    anims.forEach(([el])=>el.classList.contains("nb-strip") && el.classList.add("play"));
+  } else {
+    const io = new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.unobserve(e.target); anims.find(a=>a[0]===e.target)[1](e.target); }), {threshold:.4});
+    anims.forEach(([el])=>io.observe(el));
+  }
 
 })();
 </script>
