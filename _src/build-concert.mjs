@@ -3,6 +3,7 @@
 import fs from "node:fs";
 
 const HEADER = fs.readFileSync(new URL("./header.html", import.meta.url), "utf8").trim(); // 與首頁一致的共用 Header
+const FONT_LINKS = fs.readFileSync(new URL("./font-links.html", import.meta.url), "utf8").trim();
 const SITE = "https://fangjiatw.com";
 const TODAY = "2026-11-01";
 const VENUE_UPDATED = "2026-11-30";
@@ -219,8 +220,7 @@ ${noindex ? `<meta name="robots" content="noindex, follow">\n` : ""}<title>${tit
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+${FONT_LINKS}
 <link rel="stylesheet" href="/assets/site.css?v=11">
 <link rel="stylesheet" href="/assets/concert.css?v=5">
 <script type="application/ld+json">

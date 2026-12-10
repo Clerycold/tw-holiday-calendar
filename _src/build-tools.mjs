@@ -7,6 +7,7 @@ const { TW_HOL } = require_("../assets/tools/calc.js");
 const SITE = "https://fangjiatw.com";
 const UPDATED = "2026-11-01";
 const HEADER = readFileSync(new URL("./header.html", import.meta.url), "utf8").trim(); // 與首頁一致的共用 Header
+const FONT_LINKS = readFileSync(new URL("./font-links.html", import.meta.url), "utf8").trim();
 const esc = s => s.replace(/"/g, "&quot;");
 
 const pageJumps = {
@@ -65,8 +66,7 @@ ${faq.map(([q, a], i) => `    <details${i === 0 ? " open" : ""}><summary>${q}</s
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+${FONT_LINKS}
 <link rel="stylesheet" href="/assets/site.css?v=11">
 <link rel="stylesheet" href="/assets/tools/tools.css?v=12">
 <script type="application/ld+json">

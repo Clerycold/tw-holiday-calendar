@@ -6,6 +6,7 @@ import crypto from "node:crypto";
 import { checkCard, requireCard, cardAlt } from "./news-checks.mjs";
 
 const HEADER = fs.readFileSync(new URL("./header.html", import.meta.url), "utf8").trim();
+const FONT_LINKS = fs.readFileSync(new URL("./font-links.html", import.meta.url), "utf8").trim();
 const SITE = "https://fangjiatw.com";
 const SRC = "_src/news";
 const CATS = ["職場勞工", "財稅理財"];   // 只收和現有試算工具直接相關的題目
@@ -106,8 +107,7 @@ const head = (title, desc, path, ld, og) => `<!doctype html>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+${FONT_LINKS}
 <link rel="stylesheet" href="/assets/site.css?v=11">
 <style>
 .news-tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px;margin-right:6px}
