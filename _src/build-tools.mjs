@@ -19,7 +19,7 @@ const pageJumps = {
   "/tools/labor-insurance-pension/": ["勞保老年年金試算", "計算依據與資料來源"],
 };
 
-function page({ path, title, h1, desc, crumb, faq = [], body, scripts = true, app, updated = UPDATED, disclaimer }) {
+function page({ path, title, h1, desc, crumb, faq = [], body, scripts = true, app, updated = UPDATED, disclaimer, mainClass = "", head = "", tail = "" }) {
   const url = SITE + path;
   if (pageJumps[path]) {
     const [calculator, guide] = pageJumps[path];
@@ -68,7 +68,7 @@ ${faq.map(([q, a], i) => `    <details${i === 0 ? " open" : ""}><summary>${q}</s
 <meta name="twitter:card" content="summary_large_image">
 ${FONT_LINKS}
 <link rel="stylesheet" href="/assets/site.css?v=11">
-<link rel="stylesheet" href="/assets/tools/tools.css?v=12">
+<link rel="stylesheet" href="/assets/tools/tools.css?v=12">${head ? "\n" + head : ""}
 <script type="application/ld+json">
 ${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 1)}
 </script>
@@ -76,7 +76,7 @@ ${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 1)
 <body>
 ${HEADER}
 
-<main class="article">
+<main class="article${mainClass ? " " + mainClass : ""}">
   <div>
     <div class="crumb"><a href="/">放假日曆</a> › ${path === "/tools/" ? "試算工具" : `<a href="/tools/">試算工具</a> › ${crumb}`}</div>
     <h1>${h1}</h1>
@@ -89,7 +89,7 @@ ${path === "/tools/" ? "" : related(path)}
 
 <footer><a href="/about/">關於我們</a> · <a href="/privacy/">隱私權政策</a> · <a href="/disclosure/">聯盟連結揭露</a><br>放假日曆｜台灣生活資訊與免費試算工具。<br>${disclaimer || "本站試算結果僅供參考，實際金額以主管機關規定、公司制度及官方系統計算為準。"}</footer>
 ${scripts ? `<script src="/assets/tools/calc.js?v=14"></script>
-<script src="/assets/tools/ui.js?v=25"></script>` : ""}
+<script src="/assets/tools/ui.js?v=25"></script>` : ""}${tail ? "\n" + tail : ""}
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -228,6 +228,13 @@ const dl = (file, name, what) => `<div class="dl"><a href="/downloads/${file}" d
 const formula = (id, text) => `<div class="formula"><code id="${id}">${text}</code><button type="button" class="copy" data-copy="${id}">複製</button></div>`;
 
 // ---------------- 試算工具總覽 ----------------
+// 四個分類的小圖示（順序同 TOOL_GROUPS）：行李箱、錢包、時鐘、計算機
+const HUB_ICON = [
+  `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg>`,
+  `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1z"/><path d="M4 7l11-3v3M16 13.5h.01"/></svg>`,
+  `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>`,
+  `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>`,
+];
 const hub = page({
   path: "/tools/", crumb: "試算工具",
   title: "生活計算工具｜報稅、薪資、退休金、房貸、利息、匯率一次搞定", updated: "2026-12-04",
@@ -236,18 +243,20 @@ const hub = page({
   body: `
   <div class="answer">不用下載軟體、不用自己研究公式，<b>輸入資料就能快速算出結果</b>。每項工具都附計算說明與 Excel 公式，其中 9 項另提供<b>免費 Excel 範本</b>下載。</div>
 
-  <section>
-    <h2>你想算什麼？</h2>
-    <nav class="jump-links" aria-label="工具分類">
-${TOOL_GROUPS.map(([title], i) => `      <a href="#tool-group-${i + 1}">${title}</a>`).join("\n")}
-      <a href="#excel-downloads">Excel 範本</a>
-    </nav>
-  </section>
+  <h2 class="hub-h">你想算什麼？</h2>
+  <div class="hub-bar">
+      <label class="hub-search"><span class="sr-only">搜尋工具</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="hubQ" placeholder="搜尋：年終、房貸、特休、日圓…" autocomplete="off"></label>
+      <nav class="hub-chips" aria-label="工具分類">
+${TOOL_GROUPS.map(([title], i) => `        <a href="#tool-group-${i + 1}" class="g${i + 1}">${HUB_ICON[i]}${title}</a>`).join("\n")}
+        <a href="#excel-downloads" class="gx">Excel 範本</a>
+      </nav>
+  </div>
+  <p class="hub-none" id="hubNone" hidden>找不到符合的工具，換個關鍵字試試，例如「薪水」「利息」「退休」。</p>
 
-${TOOL_GROUPS.map(([title, paths], i) => `  <section id="tool-group-${i + 1}">
-    <h2>${title}</h2>
+${TOOL_GROUPS.map(([title, paths], i) => `  <section id="tool-group-${i + 1}" class="hub-group g${i + 1}">
+    <h2><span class="hub-ico">${HUB_ICON[i]}</span>${title}<small>${paths.filter(u => TOOLS.some(t => t.path === u)).length} 項</small></h2>
     <div class="toolgrid">
-${paths.map(path => TOOLS.find(t => t.path === path)).filter(Boolean).map(t => `      <a href="${t.path}"><span class="pill">${t.pill}</span><b>${t.ask}</b><small>${t.sub}</small><span class="go">${t.cta} →</span></a>`).join("\n")}
+${paths.map(path => TOOLS.find(t => t.path === path)).filter(Boolean).map(t => `      <a href="${t.path}"><span class="pill">${t.pill}</span><b>${t.ask}</b><small>${t.sub}</small><span class="go">${t.cta} <i aria-hidden="true">→</i></span>${t.xls && t.pill !== "Excel" ? `<span class="xls" title="附 Excel 範本">Excel</span>` : ""}</a>`).join("\n")}
     </div>
   </section>`).join("\n")}
 
@@ -283,6 +292,9 @@ ${TOOLS.filter(t => t.xls).map(t => `        <tr><td>${t.xlsName}</td><td>${t.xl
     </div>
   </section>`,
   scripts: false,
+  mainClass: "tools-hub",
+  head: `<link rel="stylesheet" href="/assets/tools/hub.css?v=1">`,
+  tail: `<script src="/assets/tools/hub.js?v=1" defer></script>`,
 });
 
 // ---------------- 所得稅 ----------------

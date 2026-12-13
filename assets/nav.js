@@ -30,3 +30,6 @@
   window.addEventListener("scroll",function(){ if(!ticking){ ticking=true; setTimeout(update,80); } },{passive:true});
   update();
 })();
+
+// 全站節日氣氛：每頁都有載入 nav.js，所以由這裡帶入 season.js（換氣氛只改 season.js，改了記得把 v 加 1）
+(function(){ var s=document.createElement("script"); s.src="/assets/season.js?v=1"; s.async=true; document.head.appendChild(s); })();

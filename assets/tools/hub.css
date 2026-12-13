@@ -1,0 +1,76 @@
+/* /tools/ 總覽頁：較寬版面、搜尋＋分類籤（捲動時黏在 header 下方）、分類色卡片、滑過光暈、捲到才依序進場 */
+.tools-hub{max-width:1080px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* 分類色：旅遊藍、薪資綠、退休橘、稅務紫 */
+.g1{--c:#2370B4;--cs:#E5EFF9}
+.g2{--c:#176B50;--cs:#E7F4ED}
+.g3{--c:#B5541C;--cs:#FBEDE3}
+.g4{--c:#7445AA;--cs:#F1EAF9}
+.gx{--c:var(--muted);--cs:var(--paper)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .g1{--c:#7DB8F0;--cs:#172636}
+  :root:not([data-theme="light"]) .g2{--c:#4FBF93;--cs:#163328}
+  :root:not([data-theme="light"]) .g3{--c:#F0A060;--cs:#352418}
+  :root:not([data-theme="light"]) .g4{--c:#C0A0F0;--cs:#281F38}}
+:root[data-theme="dark"] .g1{--c:#7DB8F0;--cs:#172636}
+:root[data-theme="dark"] .g2{--c:#4FBF93;--cs:#163328}
+:root[data-theme="dark"] .g3{--c:#F0A060;--cs:#352418}
+:root[data-theme="dark"] .g4{--c:#C0A0F0;--cs:#281F38}
+
+/* 搜尋＋分類籤 */
+.hub-bar{position:sticky;top:60px;z-index:5;display:grid;gap:10px;margin:0 -16px;padding:10px 16px 12px;
+  background:color-mix(in srgb,var(--paper) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hub-search{position:relative;display:block}
+.hub-search svg{position:absolute;left:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.hub-search input{width:100%;min-height:50px;padding:0 16px 0 44px;font:inherit;font-size:1rem;color:var(--ink);background:var(--sheet);border:1.5px solid var(--rule);border-radius:999px;box-sizing:border-box}
+.hub-search input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 18%,transparent)}
+.hub-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.hub-chips::-webkit-scrollbar{display:none}
+.hub-chips a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:700;white-space:nowrap}
+.hub-chips svg{width:17px;height:17px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hub-chips a:hover{border-color:var(--c);color:var(--c)}
+.hub-chips a[aria-current="true"]{background:var(--c);border-color:var(--c);color:var(--sheet)}
+.hub-chips a[aria-current="true"] svg{stroke:currentColor}
+.tools-hub .hub-h{margin-bottom:-24px}
+.hub-none{color:var(--muted)}
+.hub-none[hidden]{display:none}
+
+/* 分類標題 */
+.hub-group{scroll-margin-top:190px}
+.hub-group h2{display:flex;align-items:center;gap:10px}
+.hub-group h2 small{font-size:.8rem;font-weight:700;color:var(--c);background:var(--cs);border-radius:999px;padding:1px 10px}
+.hub-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--cs);flex:none}
+.hub-ico svg{width:22px;height:22px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#excel-downloads{scroll-margin-top:190px}
+
+/* 工具卡片 */
+.tools-hub .toolgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.tools-hub .toolgrid a{position:relative;overflow:hidden;border-radius:14px;padding:18px 16px 16px;align-content:start;border-top:3px solid var(--c)}
+.tools-hub .toolgrid a[hidden]{display:none}
+.tools-hub .toolgrid a::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--c) 14%,transparent),transparent 70%)}
+.tools-hub .toolgrid a:hover{border-color:var(--c);border-top-color:var(--c)}
+.tools-hub .toolgrid a:hover::before{opacity:1}
+.tools-hub .pill{background:var(--cs);color:var(--c);font-weight:700}
+.tools-hub .toolgrid b{font-size:1.08rem;line-height:1.45}
+.tools-hub .toolgrid .go{color:var(--c);font-weight:700;margin-top:4px}
+.tools-hub .toolgrid .go i{display:inline-block;font-style:normal}
+.tools-hub .xls{position:absolute;top:16px;right:14px;font-size:.68rem;font-weight:700;color:#1D6F42;border:1px solid #9CCFB1;border-radius:6px;padding:0 6px;background:var(--sheet)}
+
+@media (prefers-reduced-motion:no-preference){
+  .tools-hub .toolgrid a{transition:transform .22s cubic-bezier(.2,.8,.3,1),box-shadow .22s,border-color .15s}
+  .tools-hub .toolgrid a:hover{transform:translateY(-4px);box-shadow:0 14px 28px -16px color-mix(in srgb,var(--c) 60%,transparent)}
+  .tools-hub .toolgrid a::before{transition:opacity .25s}
+  .tools-hub .toolgrid .go i{transition:transform .22s}
+  .tools-hub .toolgrid a:hover .go i{transform:translateX(5px)}
+  .hub-chips a{transition:background .15s,border-color .15s,color .15s}
+  /* 捲到才依序進場：hub-reveal 由 JS 加上，沒 JS 時卡片一律可見 */
+  .hub-reveal .toolgrid a:not(.in){opacity:0;transform:translateY(16px)}
+  .hub-reveal .toolgrid a.in{animation:hub-in .45s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i,0) * 70ms)}
+}
+@keyframes hub-in{from{opacity:0;transform:translateY(16px) scale(.98)}}
+
+@media (min-width:1100px){
+  .hub-bar{grid-template-columns:minmax(240px,300px) 1fr;align-items:center}
+}
