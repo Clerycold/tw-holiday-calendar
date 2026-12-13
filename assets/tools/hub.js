@@ -5,7 +5,7 @@
   var chips = [].slice.call(main.querySelectorAll(".hub-chips a"));
   var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var cards = [].slice.call(main.querySelectorAll(".toolgrid a"));
+  var cards = [].slice.call(main.querySelectorAll(".toolgrid a, .xl-card"));
 
   // 每張卡捲到才進場；同一批一起出現的依序錯開（不支援 IntersectionObserver 或減少動態時直接顯示）
   if (!calm && "IntersectionObserver" in window) {
@@ -19,6 +19,15 @@
       });
     }, { rootMargin: "0px 0px -8% 0px" });
     cards.forEach(function (a) { io.observe(a); });
+    // 從 #錨點 直接開頁時，跳轉後已在畫面裡的卡片直接顯示，不用等捲動
+    function shown() {
+      cards.forEach(function (a) {
+        var r = a.getBoundingClientRect();
+        if (!a.classList.contains("in") && r.top < innerHeight && r.bottom > 0) { a.classList.add("in"); io.unobserve(a); }
+      });
+    }
+    addEventListener("load", function () { setTimeout(shown, 60); });
+    addEventListener("hashchange", function () { setTimeout(shown, 60); });
   }
 
   // 分類籤：目前看到哪一區就亮哪一顆

@@ -262,13 +262,15 @@ ${paths.map(path => TOOLS.find(t => t.path === path)).filter(Boolean).map(t => `
 
   <section id="excel-downloads">
     <h2>免費 Excel 試算範本，下載即可使用</h2>
-    <p>公式都已經寫好，黃底格子填數字、綠底格子自動計算。適合人資、會計或需要一次算很多筆的人。</p>
-    <div class="tbl"><table>
-      <thead><tr><th>範本</th><th>適合</th><th>下載</th></tr></thead>
-      <tbody>
-${TOOLS.filter(t => t.xls).map(t => `        <tr><td>${t.xlsName}</td><td>${t.xlsFor}</td><td><a href="/downloads/${t.xls}" download="${t.xlsName}_放假日曆.xlsx">下載 .xlsx</a></td></tr>`).join("\n")}
-      </tbody>
-    </table></div>
+    <p>公式都已經寫好，<span class="xl-key xl-in">黃底格子</span>填數字、<span class="xl-key xl-out">綠底格子</span>自動計算。適合人資、會計或需要一次算很多筆的人。</p>
+    <div class="xl-grid">
+${TOOLS.filter(t => t.xls).map(t => `      <div class="xl-card">
+        <span class="xl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 12l4 5M13 12l-4 5"/></svg></span>
+        <b>${t.xlsName}</b>
+        <small>${t.xlsFor}</small>
+        <div class="xl-act"><a class="xl-dl" href="/downloads/${t.xls}" download="${t.xlsName}_放假日曆.xlsx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>下載 .xlsx</a><a class="xl-web" href="${t.path}">線上試算</a></div>
+      </div>`).join("\n")}
+    </div>
   </section>
 
 
@@ -276,25 +278,11 @@ ${TOOLS.filter(t => t.xls).map(t => `        <tr><td>${t.xlsName}</td><td>${t.xl
     <h2>資料來源與更新紀錄</h2>
     <p>稅額依財政部公告的 115 年度免稅額、扣除額及課稅級距；特休與加班費依勞動基準法；國定假日依人事行政總處公布的辦公日曆表；匯率換算使用每日更新的國際市場參考匯率。規定更新時，我們會同步修正工具與 Excel 範本，並在各工具頁的「法規更新紀錄」註明修法日期、適用年度和官方連結。</p>
     <p class="note">所有計算都在你的瀏覽器裡完成，輸入的薪資、所得、存款等數字不會傳到本站或任何第三方（匯率換算頁只會下載公開的參考匯率）。試算結果僅供參考，個人情況較複雜（例如有股利、海外所得或特殊排班）時，請以官方系統或專業人士的計算為準。</p>
-  </section>
-
-  <section>
-    <h2>放假與請假</h2>
-    <div class="related">
-      <a href="/#planner">請假計算器<small>輸入特休天數，排出最長連休</small></a>
-      <a href="/2027/chunjie/">2027 春節連假攻略<small>請 5 天休 16 天</small></a>
-      <a href="/2027/228/">2027 228 連假攻略<small>請 4 天連休 9 天</small></a>
-      <a href="/2027/qingming/">2027 清明連假攻略<small>請 3 天連休 9 天</small></a>
-      <a href="/2027/laodong/">2027 勞動節連假攻略<small>請 4 天連休 9 天</small></a>
-      <a href="/2027/guoqing/">2027 國慶連假攻略<small>請 4 天休 9 天，接光復節休 17 天</small></a>
-      <a href="/2027/guangfu/">2027 光復節連假攻略<small>10/25 週一，請 4 天休 9 天</small></a>
-      <a href="/2027/xingxian/">2027 年底行憲跨年連假<small>請 4 天連休 10 天</small></a>
-    </div>
   </section>`,
   scripts: false,
   mainClass: "tools-hub",
-  head: `<link rel="stylesheet" href="/assets/tools/hub.css?v=1">`,
-  tail: `<script src="/assets/tools/hub.js?v=1" defer></script>`,
+  head: `<link rel="stylesheet" href="/assets/tools/hub.css?v=2">`,
+  tail: `<script src="/assets/tools/hub.js?v=3" defer></script>`,
 });
 
 // ---------------- 所得稅 ----------------

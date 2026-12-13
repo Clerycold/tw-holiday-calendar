@@ -7,7 +7,7 @@
 .g2{--c:#176B50;--cs:#E7F4ED}
 .g3{--c:#B5541C;--cs:#FBEDE3}
 .g4{--c:#7445AA;--cs:#F1EAF9}
-.gx{--c:var(--muted);--cs:var(--paper)}
+.gx,#excel-downloads{--c:#1D6F42;--cs:#E6F3EB}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) .g1{--c:#7DB8F0;--cs:#172636}
   :root:not([data-theme="light"]) .g2{--c:#4FBF93;--cs:#163328}
@@ -74,3 +74,33 @@
 @media (min-width:1100px){
   .hub-bar{grid-template-columns:minmax(240px,300px) 1fr;align-items:center}
 }
+
+/* Excel 範本：卡片＋下載鈕（綠色 Excel 色系） */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gx,:root:not([data-theme="light"]) #excel-downloads{--c:#5CC48A;--cs:#163024}}
+:root[data-theme="dark"] .gx,:root[data-theme="dark"] #excel-downloads{--c:#5CC48A;--cs:#163024}
+.xl-key{padding:1px 6px;border-radius:5px;font-weight:700;color:#3A3200}
+.xl-in{background:#FFF2A8}
+.xl-out{background:#C9EBD4;color:#14492C}
+.xl-grid{display:grid;gap:12px;margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.xl-card{position:relative;display:grid;grid-template-columns:46px 1fr;column-gap:14px;row-gap:2px;align-content:start;padding:16px;border:1px solid var(--rule);border-radius:14px;background:var(--sheet)}
+.xl-ico{grid-row:span 2;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--cs)}
+.xl-ico svg{width:26px;height:26px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.xl-card b{font-size:1.02rem;line-height:1.45;align-self:end}
+.xl-card small{color:var(--muted);font-size:.86rem;line-height:1.55}
+.xl-act{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin-top:12px}
+.xl-dl{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;background:var(--c);color:var(--sheet)!important;font-weight:700;font-size:.92rem;text-decoration:none}
+.xl-dl svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.xl-web{color:var(--c);font-size:.9rem;font-weight:700;text-decoration:none}
+.xl-web::after{content:" →"}
+.xl-web:hover{text-decoration:underline}
+.xl-dl:focus-visible,.xl-web:focus-visible{outline:3px solid color-mix(in srgb,var(--c) 45%,transparent);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){
+  .xl-card{transition:transform .22s cubic-bezier(.2,.8,.3,1),box-shadow .22s,border-color .15s}
+  .xl-card:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 14px 28px -18px color-mix(in srgb,var(--c) 70%,transparent)}
+  .xl-dl{transition:filter .15s}
+  .xl-dl:hover{filter:brightness(1.08)}
+  .xl-dl:hover svg{animation:xl-drop .6s ease}
+  .hub-reveal .xl-card:not(.in){opacity:0;transform:translateY(16px)}
+  .hub-reveal .xl-card.in{animation:hub-in .45s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i,0) * 70ms)}
+}
+@keyframes xl-drop{40%{transform:translateY(3px)}}
