@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fangjiatw-island",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-10",
+  "workers_dev": true,
+  "assets": {
+    "directory": ".worker-assets",
+    "binding": "ASSETS",
+    "run_worker_first": ["/", "/_island/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "ISLAND_ROOMS", "class_name": "IslandRoom" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["IslandRoom"] }],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://fangjiatw.com,https://www.fangjiatw.com"
+  }
+}

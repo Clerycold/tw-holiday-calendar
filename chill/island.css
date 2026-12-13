@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+body{margin:0}
+#holiday-island{--ink:#345745;--muted:#73856a;--rail:#f5f7eb;--line:#d2ddc5;--soft:#e9efdc;--accent:#bd904d;--mono:'Courier New',monospace;display:grid;grid-template-areas:'header' 'timer' 'world' 'footer';grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;width:100%;height:100vh;height:100dvh;overflow:hidden;background:var(--rail);color:var(--ink);color-scheme:light;font-family:'Noto Sans TC',system-ui,sans-serif}
+#holiday-island *{box-sizing:border-box;min-width:0}
+#holiday-island p,#holiday-island h1{margin:0}
+#holiday-island button,#holiday-island input,#holiday-island select{font:inherit}
+#holiday-island button,#holiday-island summary,#holiday-island select{cursor:pointer;touch-action:manipulation}
+#holiday-island button:focus-visible,#holiday-island summary:focus-visible,#holiday-island a:focus-visible,#holiday-island input:focus-visible,#holiday-island select:focus-visible{outline:3px solid #c48943;outline-offset:3px}
+#holiday-island canvas:focus-visible{outline:3px solid #fff1ca;outline-offset:-3px}
+#holiday-island [hidden]{display:none!important}
+#holiday-island .island-header{grid-area:header;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding:10px max(20px,env(safe-area-inset-right)) 10px max(20px,env(safe-area-inset-left));border-bottom:1px solid var(--line);background:var(--rail);z-index:2}
+#holiday-island .island-brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:18px;letter-spacing:1px;flex:none}
+#holiday-island .brand-sprite{display:grid;place-items:center;width:32px;height:32px;background:#346d59;color:#eff3d4;font-size:26px;line-height:1;border-radius:7px}
+#holiday-island .island-brand small{display:block;font-size:10px;letter-spacing:1.2px;font-weight:400;margin-top:3px;color:var(--muted)}
+#holiday-island .header-controls{display:flex;align-items:center;gap:18px}
+#holiday-island .layout-choice{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;white-space:nowrap}
+#holiday-island .layout-choice select{width:150px;margin:0;min-height:38px;font-size:13px}
+#holiday-island[data-fixed-layout] .layout-choice{display:none}
+#holiday-island .world-clock{display:flex;align-items:flex-end;flex-direction:column;color:var(--muted);pointer-events:none}
+#holiday-island .world-clock>span{font:20px var(--mono);letter-spacing:1px}
+#holiday-island .world-clock small{font:8px var(--mono);letter-spacing:1px;margin-top:2px}
+#holiday-island .weather-button{border:1px solid var(--line);background:var(--soft);border-radius:7px;padding:9px 12px;min-height:40px;color:var(--ink);font-size:12px;white-space:nowrap}
+#holiday-island .world-wrap{grid-area:world;position:relative;overflow:hidden;isolation:isolate;min-height:0;background:#91cbbd}
+#holiday-island canvas{position:absolute;inset:0;display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none;cursor:crosshair}
+#holiday-island .countdown-panel{grid-area:timer;display:grid;grid-template-columns:minmax(135px,1fr) auto minmax(180px,1fr);grid-template-areas:'heading digits target' 'heading digits foot';align-items:center;gap:4px 24px;min-height:104px;padding:14px 28px;background:var(--rail);border-bottom:1px solid var(--line);z-index:1}
+#holiday-island .countdown-heading{grid-area:heading;display:flex;align-items:center;gap:9px}
+#holiday-island h1{font-size:14px;font-weight:500;letter-spacing:.5px;line-height:1.6}
+#holiday-island .countdown-flower{color:var(--accent);font-size:17px}
+#holiday-island .countdown-heading .countdown-flower:last-child{display:none}
+#holiday-island .countdown-digits{grid-area:digits;display:flex;align-items:flex-start;justify-content:center;gap:10px;font-variant-numeric:tabular-nums}
+#holiday-island .countdown-digits>div{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:42px}
+#holiday-island .countdown-digits strong{font:36px var(--mono);letter-spacing:-1px;color:var(--ink)}
+#holiday-island .countdown-digits span{font-size:11px;color:var(--muted)}
+#holiday-island .countdown-digits b{font:24px var(--mono);margin-top:5px;color:#afbea0}
+#holiday-island .target-description{grid-area:target;text-align:right;font-size:11px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+#holiday-island .countdown-foot{grid-area:foot;display:flex;align-items:center;justify-content:flex-end;gap:14px}
+#holiday-island .countdown-message{font-size:11px;color:var(--muted);line-height:1.6}
+#holiday-island .countdown-settings{flex:none}
+#holiday-island summary{list-style:none;font-size:12px;color:var(--ink);padding:8px 10px;min-height:34px;border:1px solid var(--line);border-radius:6px;white-space:nowrap;background:var(--soft)}
+#holiday-island summary::-webkit-details-marker{display:none}
+#holiday-island .settings-popover{width:210px;max-width:100%;padding:12px 0 4px}
+#holiday-island .settings-popover label{display:block;font-size:12px;color:var(--muted)}
+#holiday-island select,#holiday-island input{display:block;width:100%;max-width:100%;min-height:40px;padding:8px 10px;margin-top:6px;font-size:14px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink)}
+#holiday-island .extra-input{margin-top:12px}
+#holiday-island .player-status{position:absolute;z-index:1;bottom:52px;left:50%;transform:translateX(-50%);max-width:calc(100% - 32px);background:#fffbeee8;color:#345745;border:1px solid #c6d5b9;border-radius:8px;padding:8px 14px;font-size:12px;text-align:center;line-height:1.6;opacity:0;transition:opacity .25s;pointer-events:none}
+#holiday-island .player-status.visible{opacity:1}
+#holiday-island .move-hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#346c6673;color:#f3ffe9;max-width:calc(100% - 24px);white-space:nowrap;padding:6px 13px;border-radius:24px;font-size:11px;pointer-events:none;transition:opacity .3s}
+#holiday-island .move-hint.hidden{opacity:0}
+#holiday-island .game-bottom{grid-area:footer;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:82px;padding:12px 20px max(12px,env(safe-area-inset-bottom));background:var(--rail);border-top:1px solid var(--line)}
+#holiday-island .avatar-label{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600;flex:none}
+#holiday-island .avatar-label small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:3px}
+#holiday-island .avatar-dot{position:relative;width:32px;height:32px;background:#e0eacb;border-radius:50%;flex:none}
+#holiday-island .avatar-dot:before{content:'';position:absolute;width:10px;height:8px;left:11px;top:7px;background:#f3c693;box-shadow:0 -3px #4e493a,0 8px var(--shirt,#d48359),-3px 7px var(--shirt,#d48359),3px 7px var(--shirt,#d48359),-2px 12px #5d6461,2px 12px #5d6461}
+#holiday-island .play-stats{color:var(--ink)!important;font-variant-numeric:tabular-nums}
+#holiday-island .action-buttons{display:grid;grid-template-columns:repeat(5,auto);gap:7px}
+#holiday-island .action-buttons button{color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:7px;min-height:44px;padding:10px 12px;font-size:12px;white-space:nowrap}
+#holiday-island .action-buttons button:hover,#holiday-island .action-buttons button[aria-pressed=true]{background:#dbe8ca;color:#365b3e}
+#holiday-island .action-buttons button span{margin-right:3px;font-size:13px}
+#holiday-island .keyboard-help{font-size:10px;line-height:1.7;color:var(--muted);text-align:right;flex:none}
+#holiday-island .keyboard-help span{display:block;margin-top:3px}
+#holiday-island kbd{font:10px var(--mono);display:inline-block;padding:2px 3px;border:1px solid var(--line);border-radius:3px;background:var(--soft);margin-right:2px}
+/* Six views, with a dedicated timer area that never overlaps the canvas. */
+#holiday-island[data-layout=minimal] .countdown-panel{min-height:76px;padding:11px 26px;grid-template-areas:'heading digits foot' 'target digits foot';grid-template-columns:minmax(165px,1fr) auto minmax(90px,1fr);gap:2px 20px}
+#holiday-island[data-layout=minimal] .countdown-digits{gap:6px}
+#holiday-island[data-layout=minimal] .countdown-digits>div{flex-direction:row;align-items:baseline;gap:4px;min-width:0}
+#holiday-island[data-layout=minimal] .countdown-digits strong{font-size:25px}
+#holiday-island[data-layout=minimal] .countdown-digits b{font-size:20px;margin-top:1px}
+#holiday-island[data-layout=minimal] .target-description{text-align:left;font-size:10px}
+#holiday-island[data-layout=minimal] .countdown-message,#holiday-island[data-layout=minimal] .countdown-flower{display:none}
+#holiday-island[data-layout=bottom]{grid-template-areas:'header' 'world' 'timer' 'footer';grid-template-rows:auto minmax(0,1fr) auto auto}
+#holiday-island[data-layout=bottom] .countdown-panel{border-top:1px solid var(--line);border-bottom:0;background:#eaf0e0;min-height:110px}
+#holiday-island[data-layout=sidebar]{grid-template-areas:'header header' 'timer world' 'footer footer';grid-template-columns:228px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+#holiday-island[data-layout=sidebar] .countdown-panel,#holiday-island[data-layout=flip] .countdown-panel{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:22px;padding:25px 22px;border-bottom:0;overflow:auto}
+#holiday-island[data-layout=sidebar] .countdown-panel{border-right:1px solid var(--line)}
+#holiday-island[data-layout=sidebar] .countdown-heading{justify-content:center}
+#holiday-island[data-layout=sidebar] .countdown-digits{display:grid;grid-template-columns:1fr;gap:11px}
+#holiday-island[data-layout=sidebar] .countdown-digits>div{flex-direction:row;justify-content:space-between;padding:5px 8px;border-bottom:1px solid var(--line)}
+#holiday-island[data-layout=sidebar] .countdown-digits strong{font-size:40px}
+#holiday-island[data-layout=sidebar] .countdown-digits span{font-size:13px}
+#holiday-island[data-layout=sidebar] .countdown-digits b,#holiday-island[data-layout=flip] .countdown-digits b{display:none}
+#holiday-island[data-layout=sidebar] .target-description,#holiday-island[data-layout=flip] .target-description{text-align:center}
+#holiday-island[data-layout=sidebar] .countdown-foot,#holiday-island[data-layout=flip] .countdown-foot{flex-direction:column;gap:15px}
+#holiday-island[data-layout=sidebar] .countdown-settings,#holiday-island[data-layout=flip] .countdown-settings{width:100%}
+#holiday-island[data-layout=sidebar] summary,#holiday-island[data-layout=flip] summary{text-align:center}
+#holiday-island[data-layout=flip]{grid-template-areas:'header header' 'world timer' 'footer footer';grid-template-columns:minmax(0,1fr) 250px;grid-template-rows:auto minmax(0,1fr) auto}
+#holiday-island[data-layout=flip] .countdown-panel{--ink:#edf2dd;--muted:#b0c1ae;--line:#5c7567;--soft:#3a564a;background:#29463e;border-left:1px solid #426653}
+#holiday-island[data-layout=flip] .countdown-heading{justify-content:center}
+#holiday-island[data-layout=flip] .countdown-digits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#holiday-island[data-layout=flip] .countdown-digits>div{position:relative;border-radius:8px;background:#183b32;padding:14px 6px 10px;box-shadow:0 3px #102e26;gap:6px}
+#holiday-island[data-layout=flip] .countdown-digits>div:after{content:'';position:absolute;left:0;right:0;top:42px;height:1px;background:#0d2a25a6}
+#holiday-island[data-layout=flip] .countdown-digits strong{font-size:42px}
+#holiday-island[data-layout=ticket] .countdown-panel{min-height:126px;background:#f4ecd8;border-top:3px solid #c4a46d;border-bottom:3px solid #c4a46d;grid-template-columns:minmax(160px,1fr) auto minmax(170px,1fr)}
+#holiday-island[data-layout=ticket] .countdown-heading{border-left:4px solid #ad8d55;padding-left:14px}
+#holiday-island[data-layout=ticket] .countdown-flower{display:none}
+#holiday-island[data-layout=ticket] .countdown-digits{gap:8px}
+#holiday-island[data-layout=ticket] .countdown-digits b{display:none}
+#holiday-island[data-layout=ticket] .countdown-digits>div{border:1px dashed #c7ad80;background:#fbf6e8;padding:9px 12px;min-width:63px}
+#holiday-island[data-layout=ticket] .countdown-digits strong{font-size:32px}
+#holiday-island.night{--ink:#e3ebd1;--muted:#b3c6ae;--rail:#2d4946;--line:#5b7868;--soft:#3a574d;color-scheme:dark}
+#holiday-island.night[data-layout=bottom] .countdown-panel{background:#29473d}
+#holiday-island.night[data-layout=ticket] .countdown-panel{background:#4a4a38;border-color:#8e8b60}
+#holiday-island.night[data-layout=ticket] .countdown-digits>div{background:#3f4436;border-color:#979373}
+#holiday-island.night .action-buttons button:hover,#holiday-island.night .action-buttons button[aria-pressed=true]{background:#4b6a58;color:#f1f4db}
+#holiday-island.island-inline{height:740px}
+@media(max-width:1000px){#holiday-island .keyboard-help{display:none}#holiday-island .world-clock{display:none}#holiday-island .countdown-panel{gap:4px 14px;padding-left:20px;padding-right:20px}#holiday-island .countdown-message{display:none}}
+@media(max-width:700px){
+ #holiday-island .island-header{min-height:102px;display:grid;grid-template-columns:minmax(0,1fr) auto;padding:10px 14px;gap:8px}
+ #holiday-island .header-controls{display:contents}
+ #holiday-island .island-brand{font-size:16px;gap:8px}
+ #holiday-island .brand-sprite{width:28px;height:28px;font-size:24px}
+ #holiday-island .island-brand small{font-size:9px;letter-spacing:.7px}
+ #holiday-island .weather-button{grid-column:2;grid-row:1;min-height:38px;font-size:11px;padding:8px 10px}
+ #holiday-island .layout-choice{grid-column:1/-1;grid-row:2;justify-content:space-between;font-size:11px}
+ #holiday-island .layout-choice select{width:calc(100% - 75px);min-height:34px;font-size:12px}
+ #holiday-island[data-fixed-layout] .island-header{min-height:62px}
+ #holiday-island .countdown-panel,#holiday-island[data-layout=minimal] .countdown-panel,#holiday-island[data-layout=ticket] .countdown-panel{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'heading foot' 'digits digits' 'target target';padding:10px 16px;gap:8px;min-height:132px}
+ #holiday-island .countdown-heading{gap:6px}
+ #holiday-island h1{font-size:12px}
+ #holiday-island .countdown-digits{gap:8px}
+ #holiday-island .countdown-digits strong{font-size:30px}
+ #holiday-island .countdown-digits>div{min-width:36px}
+ #holiday-island .countdown-digits b{font-size:22px;margin-top:3px}
+ #holiday-island .countdown-digits span{font-size:10px}
+ #holiday-island .target-description,#holiday-island[data-layout=minimal] .target-description{text-align:center;font-size:10px}
+ #holiday-island summary{min-height:32px;font-size:11px;padding:7px 9px}
+ #holiday-island .countdown-message{display:none}
+ #holiday-island .settings-popover{width:160px}
+ #holiday-island input{font-size:16px}
+ #holiday-island[data-layout=minimal] .countdown-panel{min-height:105px}
+ #holiday-island[data-layout=minimal] .countdown-digits{gap:5px}
+ #holiday-island[data-layout=minimal] .countdown-digits strong{font-size:23px}
+ #holiday-island[data-layout=minimal] .countdown-digits span{font-size:10px}
+ #holiday-island[data-layout=sidebar],#holiday-island[data-layout=flip]{grid-template-areas:'header' 'timer' 'world' 'footer';grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}
+ #holiday-island[data-layout=sidebar] .countdown-panel,#holiday-island[data-layout=flip] .countdown-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'heading foot' 'digits digits' 'target target';min-height:144px;gap:8px;padding:10px 16px;border-right:0;border-left:0;overflow:visible}
+ #holiday-island[data-layout=sidebar] .countdown-heading,#holiday-island[data-layout=flip] .countdown-heading{justify-content:flex-start}
+ #holiday-island[data-layout=sidebar] .countdown-digits,#holiday-island[data-layout=flip] .countdown-digits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ #holiday-island[data-layout=sidebar] .countdown-digits>div{flex-direction:column;gap:3px;padding:0 5px;border:0;border-left:1px solid var(--line)}
+ #holiday-island[data-layout=sidebar] .countdown-digits>div:first-child{border-left:0}
+ #holiday-island[data-layout=sidebar] .countdown-digits strong{font-size:30px}
+ #holiday-island[data-layout=sidebar] .countdown-digits span{font-size:10px}
+ #holiday-island[data-layout=sidebar] .countdown-foot,#holiday-island[data-layout=flip] .countdown-foot{display:block}
+ #holiday-island[data-layout=flip] .countdown-digits>div{padding:7px 2px;gap:2px}
+ #holiday-island[data-layout=flip] .countdown-digits strong{font-size:28px}
+ #holiday-island[data-layout=flip] .countdown-digits>div:after{top:23px}
+ #holiday-island[data-layout=ticket] .countdown-panel{min-height:144px}
+ #holiday-island[data-layout=ticket] .countdown-digits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ #holiday-island[data-layout=ticket] .countdown-digits>div{min-width:0;padding:7px 3px}
+ #holiday-island[data-layout=ticket] .countdown-digits strong{font-size:28px}
+ #holiday-island .game-bottom{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:10px;min-height:159px;padding:10px 12px max(12px,env(safe-area-inset-bottom))}
+ #holiday-island .avatar-label{font-size:11px;gap:8px}
+ #holiday-island .avatar-label>span:last-child{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ #holiday-island .avatar-label small{font-size:9px;margin:0}
+ #holiday-island .avatar-dot{width:26px;height:26px}
+ #holiday-island .avatar-dot:before{left:8px;top:4px}
+ #holiday-island .action-buttons{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+ #holiday-island .action-buttons button:nth-child(-n+3){grid-column:span 2}
+ #holiday-island .action-buttons button:nth-child(n+4){grid-column:span 3}
+ #holiday-island .action-buttons button{font-size:11px;padding:8px 4px;min-height:42px}
+ #holiday-island .action-buttons button span{font-size:12px;margin-right:2px}
+ #holiday-island .player-status{font-size:11px;bottom:49px;width:max-content}
+ #holiday-island .move-hint{font-size:10px;bottom:12px}
+ #holiday-island.island-inline{height:760px}
+}
+@media(max-height:520px) and (min-width:701px){#holiday-island .island-header{min-height:52px;padding-top:6px;padding-bottom:6px}#holiday-island .game-bottom{min-height:60px;padding-top:6px;padding-bottom:6px}#holiday-island .avatar-label{display:none}#holiday-island .game-bottom{justify-content:center}#holiday-island .countdown-panel{min-height:74px;padding-top:6px;padding-bottom:6px}#holiday-island .countdown-digits strong{font-size:26px}#holiday-island .countdown-digits>div{min-width:32px}#holiday-island .countdown-digits b{font-size:20px}#holiday-island .countdown-digits span{font-size:9px}#holiday-island[data-layout=sidebar]{grid-template-columns:190px minmax(0,1fr)}#holiday-island[data-layout=flip]{grid-template-columns:minmax(0,1fr) 210px}#holiday-island[data-layout=sidebar] .countdown-panel,#holiday-island[data-layout=flip] .countdown-panel{gap:8px;padding:10px}#holiday-island[data-layout=sidebar] .countdown-digits{gap:2px}#holiday-island[data-layout=sidebar] .countdown-digits>div{padding:2px 6px}#holiday-island[data-layout=flip] .countdown-digits>div{padding:6px}#holiday-island[data-layout=flip] .countdown-digits>div:after{top:22px}#holiday-island .target-description{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#holiday-island *{transition:none!important}}

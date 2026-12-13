@@ -155,7 +155,10 @@
       holList(o);
       $("#nwFormula").textContent = o.sixDay ? '=NETWORKDAYS.INTL(A2,B2,"0000001",假日!A:A)' : "=NETWORKDAYS(A2,B2,假日!A:A)";
       $("#wkFormula").textContent = o.sixDay ? '=WORKDAY.INTL(A2,10,"0000001",假日!A:A)' : "=WORKDAY(A2,10,假日!A:A)";
-      if(a && b){
+      const spanDays = a && b ? Math.round(Math.abs(b-a)/864e5)+1 : 0;
+      if(a && b && spanDays > 36600){
+        out.innerHTML = `<div class="warn">日期區間超過 100 年，請縮小範圍後再計算。</div>`;
+      } else if(a && b){
         const r = C.workdays(a, b, o);
         out.innerHTML = `
           <div>工作天數（含頭尾）</div>
@@ -170,9 +173,12 @@
           ${r.outOfRange ? `<div class="warn">本工具的國定假日資料涵蓋 2026～2027 年，超出範圍的日期只扣週末。</div>` : ""}`;
       }
       const s = parseDate(f.start.value), n = Math.floor(num(f.n));
-      if(s && n){
+      if(s && n > 10000){
+        out2.innerHTML = `<div class="warn">單次最多計算 10,000 個工作日，請縮小天數。</div>`;
+      } else if(s && n){
         const d = C.addWorkdays(s, n, o);
-        out2.innerHTML = `<div>${ymd(s)} 之後第 ${n} 個工作天是</div><div class="big">${ymd(d)} <small>（${W[d.getDay()]}）</small></div>`;
+        const outsideRange = s < new Date(2026,0,1) || d > new Date(2027,11,31);
+        out2.innerHTML = `<div>${ymd(s)} 之後第 ${n} 個工作天是</div><div class="big">${ymd(d)} <small>（${W[d.getDay()]}）</small></div>${outsideRange ? `<div class="warn">國定假日資料只涵蓋 2026～2027 年，範圍外只排除週末，結果可能不準，請再核對官方行事曆。</div>` : ""}`;
       }
     }
     // 快速帶入：今天到本月底／年底／明年底

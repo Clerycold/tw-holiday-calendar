@@ -1,0 +1,98 @@
+/* Ocean lettering stays in its own row, above the island's canvas. */
+#holiday-island[data-ocean-effect]{--rail:#91cbbd;--ink:#285e58;--muted:#386f66;--line:#76b5a3;--soft:#b8ddca;background:var(--rail)}
+#holiday-island[data-ocean-effect] .island-header,#holiday-island[data-ocean-effect] .game-bottom,#holiday-island[data-ocean-effect] .countdown-panel{border:0;background-color:var(--rail);background-image:linear-gradient(90deg,transparent 0 72%,#b8e0cc88 72% 88%,transparent 88%),linear-gradient(90deg,transparent 0 78%,#82bfb44d 78% 90%,transparent 90%);background-size:127px 1px,179px 1px;background-position:0 15px,36px calc(100% - 8px);background-repeat:repeat-x}
+#holiday-island[data-ocean-effect] .island-header{min-height:58px;padding-top:7px;padding-bottom:7px}
+#holiday-island[data-ocean-effect] .game-bottom{min-height:68px;padding-top:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+#holiday-island[data-ocean-effect][data-layout=minimal] .countdown-panel{min-height:104px;padding:6px 24px 9px;grid-template-columns:minmax(165px,1fr) auto minmax(90px,1fr);column-gap:16px}
+#holiday-island[data-ocean-effect] .effect-choice{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;white-space:nowrap}
+#holiday-island[data-ocean-effect] .effect-choice select{width:118px;min-height:36px;margin:0;font-size:13px}
+#holiday-island[data-fixed-effect] .effect-choice{display:none}
+#holiday-island[data-ocean-effect] .weather-button,#holiday-island[data-ocean-effect] summary,#holiday-island[data-ocean-effect] .action-buttons button{background:#b8ddcaaa;border-color:#75ad98;color:#2f6254}
+#holiday-island[data-ocean-effect] .action-buttons button:hover,#holiday-island[data-ocean-effect] .action-buttons button[aria-pressed=true]{background:#d2e8ce}
+#holiday-island[data-ocean-effect] .avatar-dot{background:#c4e0bd}
+#holiday-island[data-ocean-effect] .countdown-digits{align-items:center;gap:7px;isolation:isolate}
+#holiday-island[data-ocean-effect][data-layout=minimal] .countdown-digits>div{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;min-width:0}
+#holiday-island[data-ocean-effect] .ocean-number{position:static;inset:auto;width:90px;height:65px;max-width:none;image-rendering:auto;pointer-events:none;cursor:inherit}
+#holiday-island[data-ocean-effect] .ocean-value{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#holiday-island[data-ocean-effect][data-layout=minimal] .countdown-digits span{font-size:11px;color:var(--muted);line-height:1.2;margin-top:-2px}
+#holiday-island[data-ocean-effect][data-layout=minimal] .countdown-digits b{font-size:20px;color:#4b9387;margin:-12px 0 0}
+#holiday-island[data-ocean-effect] .target-description{font-size:11px!important;color:var(--muted)}
+#holiday-island[data-ocean-effect] .settings-popover{background:var(--rail)}
+#holiday-island[data-ocean-effect].night{--rail:#65939a;--ink:#eff5dc;--muted:#e0edcf;--line:#91b9aa;--soft:#709d9b}
+#holiday-island[data-ocean-effect].night .weather-button,#holiday-island[data-ocean-effect].night summary,#holiday-island[data-ocean-effect].night .action-buttons button{background:#6d9b98;border-color:#97bfb0;color:#f0f5dc}
+#holiday-island[data-ocean-effect].night .action-buttons button:hover,#holiday-island[data-ocean-effect].night .action-buttons button[aria-pressed=true]{background:#578982}
+#holiday-island[data-ocean-effect].night .countdown-digits b{color:#b6ddca}
+#holiday-island[data-ocean-effect].island-inline{height:820px}
+#holiday-island .wash-preview{width:100%;margin-top:14px;padding:9px 8px;border:1px solid #6fa893;border-radius:6px;background:#d1e9cf;color:#2d6253;font:inherit;font-size:12px;min-height:40px}
+#holiday-island .wash-preview-note{font-size:10px;line-height:1.7;color:var(--muted);margin-top:7px}
+#holiday-island .wash-message{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);padding:10px 16px;background:#e5f5dbed;border:1px solid #93bea3;border-radius:9px;color:#345e4b;text-align:center;pointer-events:none}
+#holiday-island .wash-message strong{display:block;font-size:13px;font-weight:500;margin-bottom:4px}
+#holiday-island .wash-message span{display:block;font-size:11px;line-height:1.6}
+#holiday-island[data-wash-state=gone] .avatar-dot:before{opacity:0}
+#holiday-island[data-wash-state=gone] .avatar-dot{opacity:.5}
+#holiday-island .action-buttons button:disabled,#holiday-island .wash-preview:disabled{opacity:.45;cursor:not-allowed;transform:none}
+#holiday-island .multiplayer-panel{position:relative}
+#holiday-island .multiplayer-panel>summary{display:flex;align-items:center;gap:7px;min-height:38px;font-size:12px;background:#c8e6d0}
+#holiday-island .connection-dot{width:6px;height:6px;flex:none;border-radius:50%;background:#a38b65}
+#holiday-island[data-connection=online] .connection-dot{background:#347c55}
+#holiday-island .mp-popover{position:absolute;right:0;top:calc(100% + 9px);width:300px;max-width:calc(100vw - 28px);max-height:calc(100dvh - 120px);overflow:auto;padding:15px;background:#eff6e5;border:1px solid #84b09b;border-radius:10px;color:#345745;box-shadow:0 8px 25px #27564b22;z-index:20}
+#holiday-island .mp-popover form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#holiday-island .mp-popover label{font-size:12px;line-height:1.6}
+#holiday-island .mp-popover input{font-size:14px;background:#fafcf2;color:#345745}
+#holiday-island .mp-popover button{min-height:40px;padding:7px;border:1px solid #9cbaa2;border-radius:6px;background:#dcebd0;color:#345745;font-size:12px}
+#holiday-island .mp-note{font-size:11px;line-height:1.7;margin:12px 0 4px}
+#holiday-island .mp-roster{list-style:none;padding:0;margin:8px 0 0;max-height:210px;overflow:auto}
+#holiday-island .mp-roster li{display:flex;flex-direction:column;gap:3px;padding:8px 0;border-top:1px solid #cfdec7;font-size:12px;overflow-wrap:anywhere}
+#holiday-island .mp-roster small{font-size:10px;color:#6d8067}
+#holiday-island .peer-tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#holiday-island .peer-tag{position:absolute;transform:translate(-50%,-100%);max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 5px;background:#eff7dfe8;border:1px solid #a5c3a0;border-radius:4px;color:#3b654a;font:11px/1.3 'Noto Sans TC',system-ui,sans-serif}
+#holiday-island.night .peer-tag{background:#355b55e8;border-color:#739d80;color:#e7f1cd}
+@media(max-width:700px){
+  #holiday-island .multiplayer-panel{grid-column:1/-1;grid-row:2}
+  #holiday-island .multiplayer-panel>summary{justify-content:center;min-height:34px;font-size:11px}
+  #holiday-island .mp-popover{right:0;left:0;width:auto;max-width:none}
+  #holiday-island .mp-popover input{font-size:16px}
+  #holiday-island .peer-tag{font-size:10px;max-width:80px}
+}
+@media(max-width:1000px){
+  #holiday-island[data-ocean-effect] .ocean-number{width:78px;height:56px}
+  #holiday-island[data-ocean-effect][data-layout=minimal] .countdown-panel{column-gap:10px;padding-left:18px;padding-right:18px}
+}
+@media(max-width:700px){
+  #holiday-island[data-ocean-effect] .island-header{min-height:94px;padding:8px 14px}
+  #holiday-island[data-ocean-effect] .effect-choice{grid-column:1/-1;grid-row:2;justify-content:space-between;font-size:11px}
+  #holiday-island[data-ocean-effect] .effect-choice select{width:calc(100% - 70px);min-height:32px;font-size:12px}
+  #holiday-island[data-fixed-effect] .island-header{min-height:58px}
+  #holiday-island[data-ocean-effect][data-layout=minimal] .countdown-panel{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'heading foot' 'digits digits' 'target target';min-height:128px;row-gap:3px;padding:3px 14px 8px}
+  #holiday-island[data-ocean-effect] .ocean-number{width:61px;height:44px}
+  #holiday-island[data-ocean-effect][data-layout=minimal] .countdown-digits{gap:4px}
+  #holiday-island[data-ocean-effect][data-layout=minimal] .countdown-digits span{font-size:10px;margin-top:0}
+  #holiday-island[data-ocean-effect][data-layout=minimal] .countdown-digits b{font-size:17px;margin-top:-11px}
+  #holiday-island[data-ocean-effect] .target-description{font-size:10px!important}
+  #holiday-island[data-ocean-effect] .game-bottom{min-height:151px;padding-top:8px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  #holiday-island[data-ocean-effect].island-inline{height:760px}
+}
+@media(max-width:360px){#holiday-island[data-ocean-effect] .ocean-number{width:54px;height:39px}#holiday-island[data-ocean-effect][data-layout=minimal] .countdown-digits{gap:3px}}
+
+/* Personal settings use the same native details/popover pattern as the room menu. */
+#holiday-island .player-settings{position:relative}
+#holiday-island .vacation-popover{position:absolute;right:0;top:calc(100% + 9px);width:340px;max-width:calc(100vw - 28px);max-height:calc(100dvh - 130px);overflow:auto;overscroll-behavior:contain;padding:16px;background:var(--rail);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 25px #27564b22;z-index:20}
+#holiday-island .vacation-popover h2{font-size:15px;margin:0 0 8px}
+#holiday-island .vacation-popover fieldset{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin:12px 0;padding:10px;border:1px solid var(--line);border-radius:6px;min-width:0}
+#holiday-island .vacation-popover legend,#holiday-island .vacation-popover label{font-size:12px}
+#holiday-island .vacation-popover select{grid-column:1;grid-row:2}
+#holiday-island .vacation-popover input{grid-column:2;grid-row:2;min-width:0}
+#holiday-island .vacation-note{font-size:11px;line-height:1.7;margin:8px 0;overflow-wrap:anywhere}
+#holiday-island .vacation-buttons{display:flex;gap:8px;margin:12px 0}
+#holiday-island .vacation-popover button{min-height:40px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink);font:inherit;font-size:12px}
+#holiday-island .vacation-buttons button{flex:1}
+#holiday-island .vacation-popover button:disabled{opacity:.5;cursor:default}
+#holiday-island .vacation-status{position:absolute;z-index:1;top:10px;left:14px;max-width:calc(100% - 28px);padding:7px 10px;background:#eff7dfeb;border:1px solid #a5c3a0;border-radius:6px;color:#345e4b;pointer-events:none;font-size:11px;line-height:1.6}
+#holiday-island .vacation-status strong,#holiday-island .vacation-status span{display:block}
+#holiday-island.night .vacation-status{background:#355b55e8;color:#e7f1cd;border-color:#739d80}
+@media(max-width:700px){
+  #holiday-island .player-settings{grid-column:1;grid-row:3}
+  #holiday-island .vacation-popover{left:0;right:auto;max-height:calc(100dvh - 155px)}
+  #holiday-island .vacation-popover input,#holiday-island .vacation-popover select{font-size:16px}
+  #holiday-island .vacation-status{top:6px;left:10px;font-size:10px;padding:4px 8px}
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>等放假小島｜散散步，一起等放假－放假日曆</title>
+  <meta name="description" content="免登入的多人像素小島。和朋友一起散步、釣魚、繞島慢跑，慢慢等下班、等週末、等下一個假期。">
+  <meta name="theme-color" content="#91cbbd">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="island.css">
+  <link rel="stylesheet" href="island-ocean.css">
+</head>
+<body>
+<main id="holiday-island" data-island-root data-layout="minimal" data-fixed-layout="minimal" data-ocean-effect="wave" data-fixed-effect="wave" data-wash-state="idle">
+  <header class="island-header">
+    <a class="island-brand" href="../" aria-label="回到放假日曆"><span class="brand-sprite" aria-hidden="true">▦</span><span>等放假小島<small>微風島 · 多人一起等放假</small></span></a>
+    <div class="header-controls">
+      <details id="player-settings" class="player-settings"><summary>玩家設定</summary><div class="vacation-popover">
+        <form id="vacation-form">
+          <h2>放假時間設定</h2>
+          <p id="vacation-timezone" class="vacation-note"></p>
+          <fieldset><legend>每週開始放假</legend><label for="vacation-start-day">星期</label><select id="vacation-start-day" required></select><label for="vacation-start-time">時間</label><input id="vacation-start-time" type="time" value="18:00" required></fieldset>
+          <fieldset><legend>每週結束放假</legend><label for="vacation-end-day">星期</label><select id="vacation-end-day" required></select><label for="vacation-end-time">時間</label><input id="vacation-end-time" type="time" value="08:00" required></fieldset>
+          <p class="vacation-note">開始與結束不可完全相同。只改變你的小島；多人共用活動仍依伺服器時間。</p>
+          <div class="vacation-buttons"><button type="submit">儲存放假時間</button><button id="vacation-reset" type="button">恢復預設</button></div>
+        </form>
+        <div class="vacation-buttons"><button id="vacation-start-now" type="button">立即開始放假</button><button id="vacation-end-now" type="button">結束放假</button></div>
+        <p id="vacation-override-note" class="vacation-note"></p>
+        <button id="vacation-resume" type="button" hidden>恢復每週排程</button>
+        <p id="vacation-feedback" class="vacation-note" role="status"></p>
+      </div></details>
+      <details id="mp-panel" class="multiplayer-panel"><summary><span class="connection-dot" aria-hidden="true"></span><span id="mp-status" role="status">正在連線…</span></summary><div class="mp-popover"><form id="mp-form"><label>你的暱稱<input id="mp-name" maxlength="12" autocomplete="off" required></label><label>房間代號<input id="mp-room" maxlength="24" pattern="[a-z0-9][a-z0-9-]{0,23}" autocomplete="off" spellcheck="false" required></label><button type="submit">進入房間</button><button type="button" id="mp-share">複製房間連結</button></form><p id="mp-note" class="mp-note">連上房間後，就能看到其他人。</p><ul id="mp-roster" class="mp-roster" aria-label="房間內的玩家"></ul></div></details>
+      <label class="effect-choice">水面字<select id="countdown-effect"><option value="vortex">漩渦字</option><option value="wave">浪花字</option></select></label>
+      <label class="layout-choice">倒數樣式<select id="countdown-layout"><option value="minimal">極簡文字列</option><option value="topbar">頂端細橫條</option><option value="bottom">底部儀表帶</option><option value="sidebar">左側資訊欄</option><option value="flip">右側翻頁鐘</option><option value="ticket">像素登機牌</option></select></label>
+      <div class="world-clock"><span id="taipei-clock">--:--</span><small>TAIPEI TIME</small></div>
+      <button type="button" class="weather-button" id="weather-toggle" aria-pressed="false">☀ 日光模式</button>
+    </div>
+  </header>
+    <section class="countdown-panel" aria-label="放假倒數">
+      <div class="countdown-heading"><span class="countdown-flower" aria-hidden="true">✳</span><h1 id="countdown-title">距離下一個假日</h1><span class="countdown-flower" aria-hidden="true">✳</span></div>
+      <div class="countdown-digits" role="timer" aria-label="放假剩餘時間"><div><strong id="days">00</strong><span>天</span></div><b>:</b><div><strong id="hours">00</strong><span>時</span></div><b>:</b><div><strong id="minutes">00</strong><span>分</span></div><b>:</b><div><strong id="seconds">00</strong><span>秒</span></div></div>
+      <p id="target-description" class="target-description">以台灣時間計算</p>
+      <div class="countdown-foot"><p id="countdown-message" class="countdown-message" role="status">慢慢等，也是一種生活。</p><details class="countdown-settings"><summary>調整倒數</summary><div class="settings-popover"><label for="countdown-mode">我正在等…</label><select id="countdown-mode"><option value="personal">我的放假時間</option><option value="holiday">下一個假日</option><option value="work">今天下班</option><option value="custom">自己決定時間</option></select><label class="extra-input" id="work-input" hidden>下班時間<input id="work-time" type="time" value="18:00" required></label><label class="extra-input" id="custom-input" hidden>目標時間（台灣）<input id="custom-time" type="datetime-local" required></label><button type="button" id="wash-preview" class="wash-preview" aria-describedby="wash-preview-note">試看 8 秒浪花</button><p id="wash-preview-note" class="wash-preview-note">歸零後人物會被沖走，重新進入小島才會回來。個人每週排程只切換景色，仍可留在島上休閒。</p></div></details></div>
+    </section>
+  <section class="world-wrap" aria-label="可以散步與休息的滿版像素小島">
+    <div class="vacation-status" role="status"><strong id="vacation-status">依每週排程</strong><span id="vacation-next"></span></div>
+    <canvas id="island-world" width="640" height="390" tabindex="0" aria-label="微風島。點地面或使用方向鍵、WASD 移動。點長椅入座，靠近海岸釣魚；空白鍵休息，F 釣魚，R 開始或停止跑圈。">請使用支援 Canvas 的瀏覽器來小島散步。</canvas>
+    <div id="mp-tags" class="peer-tags" aria-hidden="true"></div>
+    <div class="player-status" id="player-status" role="status">你已抵達微風島</div>
+    <div class="move-hint" id="move-hint">點長椅坐下，或到海邊釣魚</div>
+    <div id="wash-message" class="wash-message" role="status" hidden><strong>被浪花帶去放假了。</strong><span>離開網頁後重新進入，小人物就會回來。</span></div>
+  </section>
+    <footer class="game-bottom">
+        <span class="avatar-label"><span class="avatar-dot" id="avatar-dot"></span><span>島上的你<small id="activity-label">正在享受無所事事</small><small id="play-stats" class="play-stats" hidden></small></span></span>
+        <div class="action-buttons"><button id="sit-button" type="button"><span aria-hidden="true">☕</span> 坐上長椅</button><button id="fish-button" type="button" aria-pressed="false"><span aria-hidden="true">🎣</span> 海邊釣魚</button><button id="run-button" type="button" aria-pressed="false"><span aria-hidden="true">👟</span> 繞島跑圈</button><button id="wave-button" type="button"><span aria-hidden="true">✋</span> 打個招呼</button><button id="outfit-button" type="button"><span aria-hidden="true">▧</span> 換件衣服</button></div>
+      <p class="keyboard-help"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ／方向鍵散步<span>空白鍵休息 · F 釣魚 · R 跑圈</span></p>
+    </footer>
+</main>
+<script src="../assets/holiday.js"></script>
+<script src="island-core.js"></script>
+<script src="ocean-countdown.js"></script>
+<script src="island-wash.js"></script>
+<script src="multiplayer-config.js"></script>
+<script src="island-multiplayer.js"></script>
+<script src="island.js"></script>
+</body>
+</html>
