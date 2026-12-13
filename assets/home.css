@@ -1,0 +1,99 @@
+/* 首頁改版（2026-12-13）：跟試算工具頁、文章頁同一套風格。疊在 index.html 內嵌樣式之後，只改外觀，不動計算器與行事曆邏輯。
+   每個區塊一個分類色：請假計算器綠、連假紅、行事曆橘、工具藍、時事綠、攻略紫、常見問題青。互動在 home.js。 */
+#planner,#news{--sc:var(--primary);--scs:var(--primary-light)}
+#long{--sc:var(--hol);--scs:var(--hol-soft)}
+#calendar{--sc:var(--cta);--scs:#FBEDE3}
+#tools{--sc:#2370B4;--scs:#E5EFF9}
+#articles{--sc:#7445AA;--scs:#F1EAF9}
+#faq{--sc:#137C7C;--scs:#E1F3F2}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #calendar{--scs:#352418}
+  :root:not([data-theme="light"]) #tools{--sc:#7DB8F0;--scs:#172636}
+  :root:not([data-theme="light"]) #articles{--sc:#C0A0F0;--scs:#281F38}
+  :root:not([data-theme="light"]) #faq{--sc:#5CCFCB;--scs:#15302F}}
+:root[data-theme="dark"] #calendar{--scs:#352418}
+:root[data-theme="dark"] #tools{--sc:#7DB8F0;--scs:#172636}
+:root[data-theme="dark"] #articles{--sc:#C0A0F0;--scs:#281F38}
+:root[data-theme="dark"] #faq{--sc:#5CCFCB;--scs:#15302F}
+
+/* 首屏左欄：漸層卡片＋點點底紋＋淡日曆圖示 */
+.hero > div:first-child{position:relative;overflow:hidden;isolation:isolate;padding:24px 22px 22px;border-radius:24px;
+  background:linear-gradient(140deg,var(--primary-light) 0%,color-mix(in srgb,var(--primary-light) 35%,var(--surface)) 100%);
+  border:1px solid color-mix(in srgb,var(--primary) 20%,transparent)}
+.hero > div:first-child::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(color-mix(in srgb,var(--primary) 26%,transparent) 1.2px,transparent 1.6px);background-size:18px 18px;
+  -webkit-mask-image:linear-gradient(110deg,transparent 40%,#000 95%);mask-image:linear-gradient(110deg,transparent 40%,#000 95%)}
+.hero > div:first-child::after{content:"";position:absolute;right:-30px;top:-20px;z-index:-1;width:220px;height:220px;opacity:.1;transform:rotate(12deg);pointer-events:none;background:var(--primary);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2'/%3E%3C/svg%3E") center/contain no-repeat}
+.hero .eyebrow{display:inline-block;background:var(--surface);border:1px solid color-mix(in srgb,var(--primary) 25%,var(--line));border-radius:999px;padding:3px 12px;letter-spacing:.06em}
+.hero .stat{border-radius:16px}
+.next{border-radius:24px}
+@media (min-width:1024px){.hero > div:first-child{padding:36px 34px 30px}}
+
+/* 區塊標題：英文小標變分類色膠囊、h2 加左側色條 */
+.sec-head .eyebrow{justify-self:start;color:var(--sc,var(--primary));background:var(--scs,var(--primary-light));border-radius:999px;padding:2px 12px;font-size:.72rem}
+.sec-head h2{position:relative;padding-left:16px}
+.sec-head h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:3px;background:var(--sc,var(--primary))}
+
+/* 交錯色帶：連假、工具、攻略三區鋪一層很淡的分類色背景，讓長頁有段落感 */
+main > #long,main > #tools,main > #articles{padding-bottom:var(--gap);
+  background:color-mix(in srgb,var(--scs) 55%,var(--bg));box-shadow:0 0 0 100vmax color-mix(in srgb,var(--scs) 55%,var(--bg));clip-path:inset(0 -100vmax)}
+main > #articles + section{padding-top:var(--gap)}
+
+/* 卡片：圓角加大、滑過光暈跟著游標 */
+.lw-card,.tool-card,.post,.month{border-radius:18px}
+:is(.lw-card,.tool-card,.post){position:relative;isolation:isolate}
+:is(.lw-card,.tool-card,.post)::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;border-radius:inherit;
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--sc,var(--primary)) 13%,transparent),transparent 70%)}
+:is(.lw-card,.tool-card,.post):hover::after{opacity:1}
+.lw-card:hover,.post:hover{border-color:var(--sc,var(--primary))}
+.tool-card:hover{border-color:var(--sc)}
+#faq details{border-radius:14px}
+
+/* 區塊導覽（≥768px，捲過首屏才出現；手機已有底部導覽） */
+.home-nav{position:fixed;left:0;right:0;top:var(--head);z-index:15;display:none;justify-content:center;padding:8px 16px;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);
+  transform:translateY(-110%);visibility:hidden}
+.home-nav.show{transform:none;visibility:visible}
+.home-nav div{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:1168px}
+.home-nav a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
+  color:var(--text);text-decoration:none;font-size:.86rem;font-weight:700;white-space:nowrap}
+.home-nav a i{width:8px;height:8px;border-radius:50%;background:var(--sc)}
+.home-nav a:hover{border-color:var(--sc);color:var(--sc)}
+.home-nav a[aria-current="true"]{background:var(--sc);border-color:var(--sc);color:var(--surface)}
+.home-nav a[aria-current="true"] i{background:var(--surface)}
+.home-prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--primary);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+@media (min-width:768px){.home-nav{display:flex}}
+
+/* 回到頂端（外圈＝捲動進度） */
+.home-top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:25;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -12px rgba(0,0,0,.4);padding:0;
+  opacity:0;transform:translateY(16px);pointer-events:none}
+.home-top.show{opacity:1;transform:none;pointer-events:auto}
+.home-top:hover{color:var(--primary);border-color:var(--primary)}
+.home-top > svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.home-top .ring{position:absolute;inset:-1px;width:48px;height:48px;transform:rotate(-90deg)}
+.home-top .ring circle{fill:none;stroke-width:3}
+.home-top .ring .bg{stroke:var(--line)}
+.home-top .ring .fg{stroke:var(--primary);stroke-linecap:round}
+@media (max-width:767px){.home-top{bottom:calc(72px + env(safe-area-inset-bottom))}}
+
+@media (prefers-reduced-motion:no-preference){
+  .home-nav{transition:transform .3s cubic-bezier(.2,.8,.3,1),visibility 0s .3s}
+  .home-nav.show{transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+  .home-nav a{transition:background-color .2s,border-color .2s,color .2s}
+  .home-prog{transition:transform .1s linear}
+  .home-top{transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.3,1),color .15s,border-color .15s}
+  :is(.lw-card,.tool-card,.post){transition:transform .22s cubic-bezier(.2,.8,.3,1),box-shadow .22s,border-color .15s}
+  :is(.lw-card,.post):hover{transform:translateY(-4px);box-shadow:0 16px 30px -20px color-mix(in srgb,var(--sc,var(--primary)) 70%,transparent)}
+  .tool-card:hover{transform:translateY(-3px)}
+  :is(.lw-card,.tool-card,.post)::after{transition:opacity .25s}
+  .post img{transition:transform .45s cubic-bezier(.2,.8,.3,1)}
+  .post:hover img{transform:scale(1.03)}
+  .home-reveal .home-r:not(.in){opacity:0;transform:translateY(18px)}
+  .home-reveal .home-r.in{animation:home-in .5s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i,0) * 60ms)}
+  .home-reveal .sec-head.home-r:not(.in) h2::before{transform:scaleY(0)}
+  .sec-head h2::before{transform-origin:50% 0;transition:transform .5s .1s cubic-bezier(.2,.8,.3,1)}
+}
+@keyframes home-in{from{opacity:0;transform:translateY(18px) scale(.985)}}
