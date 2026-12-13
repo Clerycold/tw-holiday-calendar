@@ -36,7 +36,7 @@ const imgOf = slug => {
   return { webp: `/${f}?v=${hash(f)}`, jpg: `/assets/news/${slug}.jpg?v=${hash(f)}`, thumb: `/${t}?v=${hash(t)}` };
 };
 // 列表頁的縮圖卡片：整張可點；第一屏的前兩張不延遲載入
-const newsCard = (a, eager) => `      <a class="news-card" href="/news/${a.slug}/"><img src="${a.img.thumb}" width="640" height="360" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${esc(a.imgalt)}"><span class="news-card-body"><small><time datetime="${a.published}">${slash(a.published)}</time></small><b>${a.short}</b><small class="news-card-desc">${a.desc}</small></span></a>`;
+const newsCard = (a, eager) => `      <a class="news-card c${CATS.indexOf(a.cat) + 1}" href="/news/${a.slug}/" data-pub="${a.published}"><img src="${a.img.thumb}" width="640" height="360" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${esc(a.imgalt)}"><span class="news-card-body"><small><time datetime="${a.published}">${slash(a.published)}</time></small><b>${a.short}</b><small class="news-card-desc">${a.desc}</small></span></a>`;
 
 const toolName = slug => {
   const f = `tools/${slug}/index.html`;
@@ -87,7 +87,7 @@ const files = fs.existsSync(SRC) ? fs.readdirSync(SRC).filter(f => f.endsWith(".
 const NEWS = files.map(parse).sort((x, y) => y.published.localeCompare(x.published) || x.slug.localeCompare(y.slug));
 
 // ---- 頁面 ----
-const head = (title, desc, path, ld, og) => `<!doctype html>
+const head = (title, desc, path, ld, og, extra = "") => `<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
@@ -129,7 +129,7 @@ ${FONT_LINKS}
 .news-quick ol{margin:0 0 12px;padding-left:1.5em}
 .news-quick li a{display:inline-flex;align-items:center;padding:4px 0;min-height:36px}
 .news-action{justify-self:start;background:var(--brand);color:var(--on-brand);padding:8px 14px;min-height:44px;border-radius:6px;text-decoration:none;font-weight:700}
-</style>
+</style>${extra ? "\n" + extra : ""}
 <script type="application/ld+json">
 ${JSON.stringify(ld, null, 1)}
 </script>
@@ -138,8 +138,8 @@ ${JSON.stringify(ld, null, 1)}
 ${HEADER}
 `;
 
-const foot = note => `<footer><a href="/about/">關於我們</a> · <a href="/privacy/">隱私權政策</a> · <a href="/disclosure/">聯盟連結揭露</a><br>放假日曆｜台灣生活資訊與免費試算工具。<br>${note}</footer>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}'></script><!-- End Cloudflare Web Analytics -->
+const foot = (note, tail = "") => `<footer><a href="/about/">關於我們</a> · <a href="/privacy/">隱私權政策</a> · <a href="/disclosure/">聯盟連結揭露</a><br>放假日曆｜台灣生活資訊與免費試算工具。<br>${note}</footer>
+${tail ? tail + "\n" : ""}<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 `;
@@ -229,8 +229,9 @@ function hubPage() {
     { "@type": "CollectionPage", "name": title, "url": SITE + path, "inLanguage": "zh-Hant-TW" },
     crumbLd([["放假日曆", "/"], ["生活時事整理", path]])
   ] };
-  return head(title, desc, path, ld) + `
-<main class="article">
+  const top = NEWS[0], rest = NEWS.slice(1);   // 最新一篇放大當頭條，其餘照分類列
+  return head(title, desc, path, ld, null, `<link rel="stylesheet" href="/assets/newshub.css?v=1">`) + `
+<main class="article news-hub">
   <div>
     <div class="crumb"><a href="/">放假日曆</a> › 生活時事整理</div>
     <h1>生活時事整理<br>基本工資、勞保、報稅等新制重點</h1>
@@ -239,15 +240,25 @@ function hubPage() {
 
   <div class="answer">只整理和<b>薪水、勞保、稅金</b>直接相關的政策新制。每篇都附官方資料來源和最後查證日期，也連到可以自己試算的免費工具。</div>
 
-  <nav class="jump-links" aria-label="文章主題">${newsCategories()}</nav>
-${CATS.map((cat, i) => `  <section id="${CATEGORY_IDS[i]}">
-    <h2>${cat}</h2>
+
+  <a class="news-feature c${CATS.indexOf(top.cat) + 1}" href="/news/${top.slug}/" data-pub="${top.published}">
+    <span class="nf-img"><img src="${top.img.webp}" width="1200" height="630" fetchpriority="high" alt="${esc(top.imgalt)}"></span>
+    <span class="nf-body"><span class="nf-tags"><span class="nf-new">最新</span><span class="nf-cat">${top.cat}</span><time datetime="${top.published}">${slash(top.published)}</time></span><b>${top.short}</b><small>${top.desc}</small><span class="nf-go">閱讀全文 <i aria-hidden="true">→</i></span></span>
+  </a>
+
+  <div class="nh-bar">
+    <label class="nh-search"><span class="sr-only">搜尋文章</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="nhQ" placeholder="搜尋：年終、勞保、特休、報稅…" autocomplete="off"></label>
+    <nav class="nh-chips" aria-label="文章主題">${CATS.map((cat, i) => `<a href="#${CATEGORY_IDS[i]}" class="c${i + 1}">${cat}<small>${rest.filter(a => a.cat === cat).length}</small></a>`).join("")}</nav>
+  </div>
+  <p class="nh-none" id="nhNone" hidden>找不到符合的文章，換個關鍵字試試，例如「薪水」「退休」「請假」。</p>
+${CATS.map((cat, i) => `  <section id="${CATEGORY_IDS[i]}" class="nh-group c${i + 1}">
+    <h2>${cat}<small>${rest.filter(a => a.cat === cat).length} 篇</small></h2>
     <div class="news-list">
-${NEWS.filter(a => a.cat === cat).map((a, j) => newsCard(a, i === 0 && j < 2)).join("\n")}
+${rest.filter(a => a.cat === cat).map(a => newsCard(a, false)).join("\n")}
     </div>
   </section>`).join("\n")}
 </main>
-` + foot("每篇文章的資料來源列在文末。政策可能再調整，請以主管機關最新公告為準。");
+` + foot("每篇文章的資料來源列在文末。政策可能再調整，請以主管機關最新公告為準。", `<script src="/assets/newshub.js?v=1" defer></script>`);
 }
 
 // ---- 輸出 ----

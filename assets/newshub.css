@@ -1,0 +1,73 @@
+/* /news/ 總覽頁：較寬版面、最新一篇當頭條、搜尋＋分類籤黏在 header 下、三欄卡片、滑過圖片放大、捲到才進場 */
+.news-hub{max-width:1080px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* 分類色：職場勞工綠、財稅理財紫（與工具頁稅務同色） */
+.c1{--c:#176B50;--cs:#E7F4ED}
+.c2{--c:#7445AA;--cs:#F1EAF9}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .c1{--c:#4FBF93;--cs:#163328}
+  :root:not([data-theme="light"]) .c2{--c:#C0A0F0;--cs:#281F38}}
+:root[data-theme="dark"] .c1{--c:#4FBF93;--cs:#163328}
+:root[data-theme="dark"] .c2{--c:#C0A0F0;--cs:#281F38}
+
+/* 頭條 */
+.news-feature{display:grid;border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:var(--sheet);color:var(--ink);text-decoration:none}
+.nf-img{display:block;overflow:hidden;background:var(--paper)}
+.nf-img img{display:block;width:100%;height:100%;aspect-ratio:1200/630;object-fit:cover}
+.nf-body{display:grid;gap:10px;align-content:center;padding:18px 18px 20px}
+.nf-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.82rem;color:var(--muted)}
+.nf-new{background:var(--makeup);color:#fff;font-weight:700;border-radius:999px;padding:1px 10px}
+.nf-cat{background:var(--cs);color:var(--c);font-weight:700;border-radius:999px;padding:1px 10px}
+.nf-body b{font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.4}
+.nf-body small{color:var(--muted);font-size:.95rem;line-height:1.7}
+.nf-go{color:var(--c);font-weight:700}
+.nf-go i{display:inline-block;font-style:normal}
+.news-feature:hover{border-color:var(--c)}
+@media (min-width:760px){.news-feature{grid-template-columns:1.25fr 1fr}.nf-body{padding:24px 28px}}
+
+/* 搜尋＋分類籤 */
+.news-feature[hidden]{display:none}
+.nh-bar{position:sticky;top:60px;z-index:5;display:grid;gap:10px;margin:0 -16px;padding:10px 16px 12px;
+  background:color-mix(in srgb,var(--paper) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.nh-search{position:relative;display:block}
+.nh-search svg{position:absolute;left:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.nh-search input{width:100%;min-height:50px;padding:0 16px 0 44px;font:inherit;font-size:1rem;color:var(--ink);background:var(--sheet);border:1.5px solid var(--rule);border-radius:999px;box-sizing:border-box}
+.nh-search input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 18%,transparent)}
+.nh-chips{display:flex;gap:8px;flex-wrap:wrap}
+.nh-chips a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:700}
+.nh-chips small{font-size:.75rem;color:var(--c);background:var(--cs);border-radius:999px;padding:0 7px}
+.nh-chips a:hover{border-color:var(--c);color:var(--c)}
+.nh-chips a[aria-current="true"]{background:var(--c);border-color:var(--c);color:var(--sheet)}
+.nh-none[hidden]{display:none}
+.nh-none{color:var(--muted)}
+@media (min-width:900px){.nh-bar{grid-template-columns:minmax(260px,380px) 1fr;align-items:center}}
+
+/* 分類與卡片 */
+.nh-group{scroll-margin-top:190px}
+.nh-group h2{display:flex;align-items:center;gap:10px;border-left:5px solid var(--c);padding-left:12px}
+.nh-group h2 small{font-size:.8rem;font-weight:700;color:var(--c);background:var(--cs);border-radius:999px;padding:1px 10px}
+@media (min-width:900px){.news-hub .news-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.news-hub .news-card{position:relative;border-radius:14px}
+.news-hub .news-card[hidden]{display:none}
+.news-hub .news-card img{transform-origin:center}
+.news-hub .news-card:hover{border-color:var(--c)}
+.news-hub .news-card b{color:var(--ink)}
+.news-hub .news-card time{color:var(--c);font-weight:700}
+.news-hub .news-card .nc-new{position:absolute;top:10px;right:10px;background:var(--makeup);color:#fff;font-size:.72rem;font-weight:700;border-radius:999px;padding:1px 9px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.news-hub .news-card{overflow:hidden}
+
+@media (prefers-reduced-motion:no-preference){
+  .news-hub .news-card,.news-feature{transition:transform .25s cubic-bezier(.2,.8,.3,1),box-shadow .25s,border-color .15s}
+  .news-hub .news-card img,.nf-img img{transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+  .news-hub .news-card:hover,.news-feature:hover{transform:translateY(-4px);box-shadow:0 16px 30px -18px color-mix(in srgb,var(--c) 70%,transparent)}
+  .news-hub .news-card:hover img,.news-feature:hover .nf-img img{transform:scale(1.05)}
+  .nf-go i{transition:transform .22s}
+  .news-feature:hover .nf-go i{transform:translateX(5px)}
+  .nh-chips a{transition:background .15s,border-color .15s,color .15s}
+  .news-feature{animation:nh-in .6s cubic-bezier(.2,.8,.3,1) backwards}
+  /* 捲到才進場：nh-reveal 由 JS 加上，沒 JS 時卡片一律可見 */
+  .nh-reveal .news-list .news-card:not(.in){opacity:0;transform:translateY(18px)}
+  .nh-reveal .news-list .news-card.in{animation:nh-in .5s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i,0) * 80ms)}
+}
+@keyframes nh-in{from{opacity:0;transform:translateY(18px) scale(.98)}}
