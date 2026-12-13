@@ -84,6 +84,7 @@
 }
 </script>
 <script>document.documentElement.classList.add("js")</script>
+<script>(function(d){d=new Date(Date.now()+288e5);if(d.getUTCMonth()===11&&d.getUTCDate()<=26)document.documentElement.classList.add("xmas")})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..900&display=swap" media="print" onload="this.media='all'">
@@ -285,15 +286,32 @@ html:not(.js) .nb-strip,html:not(.js) .nb-key{display:none}
 .filter-row button,.tone button{min-height:40px;padding:0 12px;border-radius:999px;font-size:.88rem}
 .filter-row button:hover,.tone button:hover,.mode-seg button:hover{border-color:var(--primary)}
 .filter-row button[aria-pressed="true"],.tone button[aria-pressed="true"]{background:var(--primary-light);border-color:var(--primary);color:var(--primary-ink);font-weight:700}
-.plan-list{border:0;margin:0;padding:0;min-width:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
-.pl{position:relative;display:block;cursor:pointer}
+.plan-list{border:0;margin:0;padding:0;min-width:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));align-items:start}
+.pl{position:relative;display:block}
+.pl-lab{display:block;cursor:pointer}
+/* 收合：只留標題；展開：日期、請假日、標籤。用 grid-rows 0fr→1fr 做高度動畫 */
+.pl-body{display:grid;grid-template-rows:0fr}
+.pl-in{display:grid;gap:3px;min-height:0;overflow:hidden;opacity:0}
+.pl.open .pl-body{grid-template-rows:1fr}
+.pl.open .pl-in{opacity:1;padding-top:3px}
+.pl.near{grid-column:span 2}
+@media (max-width:620px){.pl.near{grid-column:auto}}
+.pl-near{display:inline-block;font-size:.7rem;font-weight:700;padding:0 7px;margin-right:6px;border-radius:999px;background:var(--cta);color:var(--on-cta);vertical-align:2px}
+.pl-more{position:absolute;top:8px;right:37px;width:28px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.pl-more::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.pl.open .pl-more::before{transform:translateY(2px) rotate(-135deg)}
+.pl-more:hover{background:var(--primary-light);color:var(--primary)}
+.pl-more:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.pl-all{margin-left:auto;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.pl-all:hover{border-color:var(--primary);color:var(--primary)}
+.pl-all[aria-pressed="true"]{background:var(--primary-light);border-color:var(--primary);color:var(--primary-ink)}
 .pl input{position:absolute;opacity:0;width:1px;height:1px}
-.pl-card{display:grid;gap:3px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 40px 12px 14px;min-height:48px;height:100%;box-sizing:border-box;position:relative}
+.pl-card{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 68px 12px 14px;min-height:48px;height:100%;box-sizing:border-box;position:relative}
 .pl-card::after{content:"";position:absolute;top:14px;right:12px;width:20px;height:20px;border:2px solid var(--line);border-radius:6px;background:var(--surface)}
 .pl input[type=radio] + .pl-card::after{border-radius:50%}
 .pl:hover .pl-card{border-color:var(--primary)}
 .pl input:focus-visible + .pl-card{outline:3px solid var(--accent);outline-offset:2px}
-.pl input:checked + .pl-card{border:2px solid var(--primary);background:var(--primary-light);padding:11px 39px 11px 13px}
+.pl input:checked + .pl-card{border:2px solid var(--primary);background:var(--primary-light);padding:11px 67px 11px 13px}
 .pl input:checked + .pl-card::after{background:var(--primary);border-color:var(--primary);top:13px;right:11px}
 .pl input:checked + .pl-card::before{content:"✓";position:absolute;top:12px;right:15px;color:var(--on-primary);font-weight:900;font-size:.85rem;z-index:1}
 .pl-title{font-weight:900;font-size:1.02rem}
@@ -512,6 +530,41 @@ button.d[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent);position:relati
   .bottom-nav a[aria-current="true"]{color:var(--primary)}
   body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
 }
+/* 方案卡片動態：篩選後骨牌進場（E2）、滑過浮起、勾選時勾勾彈一下＋星星噴開（E5 精簡版）。只動 transform／opacity。 */
+@media (prefers-reduced-motion:no-preference){
+  .pl-card{transition:transform .2s cubic-bezier(.2,.8,.3,1),box-shadow .2s,border-color .15s,background .2s}
+  .pl:hover .pl-card{transform:translateY(-3px);box-shadow:0 8px 20px -10px color-mix(in srgb,var(--primary) 45%,transparent)}
+  .pl:active .pl-card{transform:translateY(-1px) scale(.99)}
+  .pl-body{transition:grid-template-rows .28s cubic-bezier(.2,.8,.3,1)}
+  .pl-in{transition:opacity .2s,padding .28s}
+  .pl-more::before{transition:transform .25s}
+  .plan-list.enter .pl{animation:pl-in .38s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i,0) * 32ms)}
+  .pl.pop .pl-card{animation:pl-pop .34s cubic-bezier(.3,1.6,.5,1)}
+  .pl.pop .pl-card::after,.pl.pop .pl-card::before{animation:pl-tick .34s cubic-bezier(.3,1.8,.5,1)}
+}
+@keyframes pl-in{from{opacity:0;transform:translateY(12px) scale(.97)}}
+@keyframes pl-pop{40%{transform:scale(1.025)}}
+@keyframes pl-tick{0%{transform:scale(.4)}60%{transform:scale(1.3)}}
+.pl-burst{position:fixed;z-index:40;pointer-events:none;width:0;height:0}
+.pl-burst i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;font-style:normal;font-size:11px;line-height:8px;text-align:center;animation:pl-fly .6s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes pl-fly{from{transform:translate(0,0) scale(.4) rotate(0);opacity:1}to{transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r));opacity:0}}
+
+/* 聖誕氣氛（12/1–12/26，由 html.xmas 開關）：飄雪背景＋header 燈串＋logo 聖誕帽 */
+.xmas-snow{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+html.xmas .site-head::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:9px;pointer-events:none;
+  background:radial-gradient(circle at 9px 4px,#E2483D 2.6px,transparent 3.4px) 0 0/72px 9px repeat-x,
+             radial-gradient(circle at 27px 4px,#F2B33D 2.6px,transparent 3.4px) 0 0/72px 9px repeat-x,
+             radial-gradient(circle at 45px 4px,#2E9E6B 2.6px,transparent 3.4px) 0 0/72px 9px repeat-x,
+             radial-gradient(circle at 63px 4px,#3D8FE2 2.6px,transparent 3.4px) 0 0/72px 9px repeat-x}
+html.xmas .site-head::before{content:"";position:absolute;left:0;right:0;bottom:-7px;height:9px;pointer-events:none;
+  background:radial-gradient(circle at 9px 4px,#FFD9D4 1.2px,transparent 2px) 0 0/36px 9px repeat-x;opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  html.xmas .site-head::before{animation:xmas-twinkle 2.4s ease-in-out infinite}
+}
+@keyframes xmas-twinkle{50%{opacity:.9}}
+html.xmas .site-head .logo{position:relative}
+html.xmas .site-head .logo::before{content:"";position:absolute;left:-7px;top:-6px;width:30px;height:22px;transform:rotate(-18deg);pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 22'%3E%3Cpath d='M3 17C6 7 13 2 22 4c3 1 5 5 5 9l-3 1c-1-3-2-5-4-5-4 0-8 3-11 9z' fill='%23D7263D'/%3E%3Crect x='1' y='15' width='17' height='6' rx='3' fill='%23fff' stroke='%23E7EDEA'/%3E%3Ccircle cx='25.5' cy='15' r='3.4' fill='%23fff' stroke='%23E7EDEA'/%3E%3C/svg%3E") center/contain no-repeat}
 </style>
 </head>
 <body>
@@ -611,6 +664,7 @@ button.d[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent);position:relati
         <div class="pick-head">
           <div class="step"><span class="step-n">4</span><span id="pickTitle">挑選或調整請假方案</span></div>
           <span class="pick-count" id="pickCount"></span>
+          <button class="pl-all" id="plAll" type="button" aria-pressed="false">全部展開</button>
         </div>
         <div class="filters">
           <div class="filter-row" role="group" aria-label="依請假天數篩選"><span>請假天數</span><button type="button" data-fn="all" aria-pressed="true">全部</button><button type="button" data-fn="1" aria-pressed="false">請 1 天</button><button type="button" data-fn="2" aria-pressed="false">請 2 天</button><button type="button" data-fn="3" aria-pressed="false">請 3 天</button><button type="button" data-fn="4" aria-pressed="false">請 4 天</button></div>
@@ -1136,18 +1190,55 @@ button.d[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent);position:relati
   const runLv = r => DAYS.slice(r.i,r.j+1).filter(y=>cur.lv.has(y.k)).map(y=>y.k);
   let lastPlan = {segs:[], total:0, long:null}, cur = null;
 
+  let listSig = null;
+  // 開合狀態：使用者手動開的、手動關掉的、或全部展開
+  let allOpen = false; const userOpen = new Set(), userShut = new Set();
+  const isOpen = (id, near) => allOpen ? !userShut.has(id) : (userOpen.has(id) || (near && !userShut.has(id)));
+  function setOpen(box, open){
+    box.classList.toggle("open", open);
+    const b = box.querySelector(".pl-more");
+    b.setAttribute("aria-expanded", String(open));
+    b.setAttribute("aria-label", b.getAttribute("aria-label").replace(/^(展開|收起)/, open?"收起":"展開"));
+  }
+  const calmFx = !window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // 勾選時從勾勾位置噴出一小把聖誕色星星／雪花；放在 body 上，不怕列表重畫
+  function burst(card){
+    const r = card.getBoundingClientRect(), el = document.createElement("div");
+    el.className = "pl-burst"; el.setAttribute("aria-hidden","true");
+    el.style.left = (r.right-22)+"px"; el.style.top = (r.top+24)+"px";
+    const cols = ["#E2483D","#F2B33D","#2E9E6B","#3D8FE2","#E2483D","#2E9E6B"], sym = ["★","✦","❄","●"];
+    for(let k=0;k<10;k++){
+      const a = (k/10)*Math.PI*2 + Math.random()*.5, d = 22 + Math.random()*20, i = document.createElement("i");
+      i.textContent = sym[k%4]; i.style.color = cols[k%6];
+      i.style.setProperty("--x", (Math.cos(a)*d).toFixed(1)+"px");
+      i.style.setProperty("--y", (Math.sin(a)*d).toFixed(1)+"px");
+      i.style.setProperty("--r", (Math.random()*240-120).toFixed(0)+"deg");
+      el.appendChild(i);
+    }
+    document.body.appendChild(el); setTimeout(()=>el.remove(), 700);
+  }
   function renderList(){
     const vis = PLANS.filter(p=>(fN==="all" || p.leaveDaysCount===+fN) && (fT==="all" || p.tags.includes(fT)));
     const type = mode==="single" ? "radio" : "checkbox";
-    listEl.innerHTML = `<legend class="sr-only">${mode==="single"?"選一個請假方案":"勾選要合併的請假方案"}</legend>` + (vis.length ? vis.map(p=>{
+    // 篩選條件（天數／主題／模式／特休）變了才播骨牌進場；只是勾選時不重播，免得整片閃
+    const sig = [fN,fT,mode,budget].join("|");
+    listEl.classList.toggle("enter", listSig!==null && sig!==listSig && !calmFx);
+    listSig = sig;
+    // 最靠近今天、還沒結束的那個節日：它的方案預設展開，其餘只留標題
+    const nx = vis.find(p=>parse(p.spanEnd)>=today), nearName = nx ? nx.holidayName : null;
+    listEl.innerHTML = `<legend class="sr-only">${mode==="single"?"選一個請假方案":"勾選要合併的請假方案"}</legend>` + (vis.length ? vis.map((p,i)=>{
       const on = mode==="single" ? p.id===single : picked.has(p.id);
       const over = budget!==null && p.leaveDaysCount>budget;
-      return `<label class="pl"><input type="${type}" name="plan" value="${p.id}"${on?" checked":""}><span class="pl-card">
-        <span class="pl-title">${p.holidayName} 請 <em>${p.leaveDaysCount}</em> 休 <em>${p.totalDaysOff}</em></span>
+      const near = p.holidayName===nearName, open = isOpen(p.id, near);
+      // 展開鈕放在 label 外面：點它只開合內文，不會順便勾選方案
+      return `<div class="pl${open?" open":""}${near?" near":""}" style="--i:${Math.min(i,14)}"><label class="pl-lab"><input type="${type}" name="plan" value="${p.id}"${on?" checked":""}><span class="pl-card">
+        <span class="pl-title">${near?`<span class="pl-near">最近</span>`:""}${p.holidayName} 請 <em>${p.leaveDaysCount}</em> 休 <em>${p.totalDaysOff}</em></span>
+        <span class="pl-body" id="plb-${p.id}"><span class="pl-in">
         <span class="pl-span">${md(parse(p.spanStart))} – ${md(parse(p.spanEnd))}，連休 ${p.totalDaysOff} 天</span>
         <span class="pl-lv">請特休：<b>${lvText(p.leaveDates)}</b></span>
         <span class="pl-tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}<span>放大 ${r1(ratio(p))} 倍</span>${over?`<span class="pl-over">超出特休 ${p.leaveDaysCount-budget} 天</span>`:""}</span>
-      </span></label>`;
+        </span></span>
+      </span></label><button class="pl-more" type="button" data-id="${p.id}" aria-expanded="${open}" aria-controls="plb-${p.id}" aria-label="${open?"收起":"展開"}${p.holidayName}請${p.leaveDaysCount}天的細節"></button></div>`;
     }).join("") : `<p class="pl-empty">這個條件沒有方案，換個請假天數或主題看看。</p>`);
     const hiddenOn = mode==="combo" ? [...picked].filter(id=>!vis.some(p=>p.id===id)).length : 0;
     document.getElementById("pickCount").textContent = `顯示 ${vis.length} / ${PLANS.length} 個方案` + (mode==="combo" ? `，已勾選 ${picked.size} 個${hiddenOn?`（${hiddenOn} 個被篩選隱藏）`:""}` : "");
@@ -1281,12 +1372,28 @@ button.d[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent);position:relati
   listEl.addEventListener("change",e=>{
     const t=e.target; if(t.name!=="plan") return;
     if(mode==="single") single = t.value; else { t.checked ? picked.add(t.value) : picked.delete(t.value); }
+    const on = t.checked, v = t.value;
     touch();
+    if(calmFx) return;
+    const ni = [...listEl.querySelectorAll('input[name="plan"]')].find(x=>x.value===v), lab = ni && ni.closest(".pl");
+    if(lab){ lab.classList.add("pop"); setTimeout(()=>lab.classList.remove("pop"),400); if(on) burst(lab.querySelector(".pl-card")); }
   });
   document.querySelector(".filters").addEventListener("click",e=>{
     const b=e.target.closest("button"); if(!b) return;
     if(b.dataset.fn) fN=b.dataset.fn; else fT=b.dataset.ft;
     render();
+  });
+  listEl.addEventListener("click",e=>{
+    const b=e.target.closest(".pl-more"); if(!b) return;
+    const box=b.closest(".pl"), id=b.dataset.id, open=!box.classList.contains("open");
+    if(open){ userOpen.add(id); userShut.delete(id); } else { userShut.add(id); userOpen.delete(id); }
+    setOpen(box, open);   // 直接改 DOM、不重畫，展開動畫才播得出來
+  });
+  const plAll=document.getElementById("plAll");
+  plAll.addEventListener("click",()=>{
+    allOpen=!allOpen; userOpen.clear(); userShut.clear();
+    plAll.setAttribute("aria-pressed",String(allOpen)); plAll.textContent = allOpen ? "只看最近" : "全部展開";
+    listEl.querySelectorAll(".pl").forEach(box=>setOpen(box, allOpen || box.classList.contains("near")));
   });
   document.getElementById("autoBtn").addEventListener("click",()=>{ if(mode==="combo") picked=autoPick(); else single=bestSingle(); touch(); });
   document.getElementById("clearBtn").addEventListener("click",()=>{ const n=picked.size; picked=new Set(); touch(); say(n ? `已取消全部 ${n} 個方案（包含被篩選隱藏的）` : "目前沒有勾選的方案"); });
@@ -1404,6 +1511,7 @@ button.d[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent);position:relati
 })();
 </script>
 <script src="/assets/nav.js?v=3" defer></script>
+<script src="/assets/xmas.js?v=1" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
