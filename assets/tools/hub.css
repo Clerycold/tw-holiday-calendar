@@ -2,21 +2,7 @@
 .tools-hub{max-width:1080px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-/* 分類色：旅遊藍、薪資綠、退休橘、稅務紫 */
-.g1{--c:#2370B4;--cs:#E5EFF9}
-.g2{--c:#176B50;--cs:#E7F4ED}
-.g3{--c:#B5541C;--cs:#FBEDE3}
-.g4{--c:#7445AA;--cs:#F1EAF9}
-.gx,#excel-downloads{--c:#1D6F42;--cs:#E6F3EB}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .g1{--c:#7DB8F0;--cs:#172636}
-  :root:not([data-theme="light"]) .g2{--c:#4FBF93;--cs:#163328}
-  :root:not([data-theme="light"]) .g3{--c:#F0A060;--cs:#352418}
-  :root:not([data-theme="light"]) .g4{--c:#C0A0F0;--cs:#281F38}}
-:root[data-theme="dark"] .g1{--c:#7DB8F0;--cs:#172636}
-:root[data-theme="dark"] .g2{--c:#4FBF93;--cs:#163328}
-:root[data-theme="dark"] .g3{--c:#F0A060;--cs:#352418}
-:root[data-theme="dark"] .g4{--c:#C0A0F0;--cs:#281F38}
+/* 分類色 .g1–.g4 已移到 tools.css（工具頁也用） */
 
 /* 搜尋＋分類籤 */
 .hub-bar{position:sticky;top:60px;z-index:5;display:grid;gap:10px;margin:0 -16px;padding:10px 16px 12px;

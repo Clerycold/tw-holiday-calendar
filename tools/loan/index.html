@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..900&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..900&display=swap"></noscript>
 <link rel="stylesheet" href="/assets/site.css?v=11">
-<link rel="stylesheet" href="/assets/tools/tools.css?v=12">
+<link rel="stylesheet" href="/assets/tools/tools.css?v=13">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -156,18 +156,27 @@
 <nav class="bottom-nav" aria-label="快速導覽"><a href="/" data-bn="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>首頁</span></a><a href="/#calendar" data-bn="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>行事曆</span></a><a href="/#planner" data-bn="planner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>計算器</span></a><a href="/tools/" data-bn="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>生活工具</span></a></nav>
 <script src="/assets/nav.js?v=3" defer></script>
 
-<main class="article">
-  <div>
+<main class="article tool-page g4">
+  <header class="tool-hero">
     <div class="crumb"><a href="/">放假日曆</a> › <a href="/tools/">試算工具</a> › 貸款試算</div>
-    <h1>房貸、信貸試算<br>每月要還多少？總利息多少？</h1>
-    <div class="meta">更新日期：2026 年 11 月 3 日</div>
-  </div>
+    <div class="th-main">
+      <span class="th-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></span>
+      <div>
+        <h1><span class="th-k">房貸、信貸試算</span>每月要還多少？總利息多少？</h1>
+        <div class="meta">更新日期：2026 年 11 月 3 日</div>
+      </div>
+    </div>
+    <ul class="th-badges"><li>免費・免註冊</li><li>在你的瀏覽器裡計算</li><li>附 Excel 公式</li></ul>
+    <span class="th-bg" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></span>
+  </header>
+  <nav class="tool-nav" aria-label="本頁導覽"><div class="tn-in"><a href="#calculator">開始試算</a><a href="#sec-1">房貸每月還多少？</a><a href="#sec-2">本息平均攤還和本金平均攤還差…</a><a href="#sec-3">寬限期是什麼？</a><a href="#sec-4">利率變動，月付金會增加多少？</a><a href="#sec-5">提前還款：縮短年限還是降低月…</a><a href="#sec-6">信貸怎麼比較？</a><a href="#sec-7">月收入多少可以貸多少？</a><a href="#sec-8">Excel 公式</a><a href="#sec-9">計算依據與更新紀錄</a><a href="#faq">常見問題</a><a href="#related-reading">相關文章</a></div></nav>
 
   <div class="answer">貸款 1,000 萬、年利率 2.2%、30 年，本息平均攤還每月約 <b>37,970 元</b>，30 年總利息約 <b>367 萬元</b>。改用本金平均攤還，總利息約 331 萬元，但第 1 個月要繳 46,111 元。</div>
 
-  <section>
-    <h2>貸款試算</h2>
-    <form class="tool" data-tool="loan" autocomplete="off" novalidate>
+  <section class="calc-sec">
+    <h2 id="calculator">貸款試算</h2>
+    <form class="tool two" data-tool="loan" autocomplete="off" novalidate>
+      <div class="tool-in">
       <div class="fields">
         <label class="field">貸款金額（萬元）<input name="amount" inputmode="decimal" placeholder="例如 1000"></label>
         <label class="field">年利率（%）<input name="rate" inputmode="decimal" placeholder="例如 2.2"></label>
@@ -207,6 +216,7 @@
           <label class="field">每月費用（元）<input name="feeM" inputmode="numeric"></label>
         </div>
       </details>
+      </div>
       <div class="result" id="loanOut" aria-live="polite"></div>
     </form>
     <p class="note" style="margin-top:8px">利率請填銀行核貸的年利率，以月利率＝年利率 ÷ 12 計算；年限以月為單位，例如 2.5 年 ＝ 30 期。零利率會直接以本金 ÷ 期數計算。計算都在你的瀏覽器裡完成。</p>
@@ -214,7 +224,7 @@
 
 
   <section>
-    <h2>房貸每月還多少？金額對照表</h2>
+    <h2 id="sec-1">房貸每月還多少？金額對照表</h2>
     <p>以年利率 2.2%、本息平均攤還、沒有寬限期為例（單位：元／月）：</p>
     <div class="tbl"><table>
       <thead><tr><th>貸款金額</th><th>20 年</th><th>30 年</th><th>40 年</th></tr></thead>
@@ -231,7 +241,7 @@
   </section>
 
   <section>
-    <h2>本息平均攤還和本金平均攤還差在哪？</h2>
+    <h2 id="sec-2">本息平均攤還和本金平均攤還差在哪？</h2>
     <div class="tbl"><table>
       <thead><tr><th></th><th>本息平均攤還</th><th>本金平均攤還</th></tr></thead>
       <tbody>
@@ -245,7 +255,7 @@
   </section>
 
   <section>
-    <h2>寬限期是什麼？用了會多付多少？</h2>
+    <h2 id="sec-3">寬限期是什麼？用了會多付多少？</h2>
     <p>寬限期內每月只繳利息、不還本金。<b>貸款總年限包含寬限期</b>：貸款 30 年、寬限期 3 年，是前 3 年只繳利息，後 27 年攤還本金和利息，不是寬限期結束後再還 30 年。以 1,000 萬、2.2% 為例：</p>
     <dl class="kv" style="max-width:520px">
       <dt>前 3 年每月（只繳利息）</dt><dd>18,333 元</dd>
@@ -259,7 +269,7 @@
   </section>
 
   <section>
-    <h2>利率變動，月付金會增加多少？</h2>
+    <h2 id="sec-4">利率變動，月付金會增加多少？</h2>
     <p>房貸多是機動利率，利率調整時，銀行會用當時的剩餘本金和剩餘期數重新計算月付金。以 1,000 萬、30 年、本息平均攤還為例：</p>
     <div class="tbl"><table>
       <thead><tr><th>期間</th><th>年利率</th><th>每月還款</th></tr></thead>
@@ -273,7 +283,7 @@
   </section>
 
   <section>
-    <h2>提前還款：縮短年限還是降低月付金？</h2>
+    <h2 id="sec-5">提前還款：縮短年限還是降低月付金？</h2>
     <p>貸款 1,000 萬、2.2%、30 年，繳完第 60 期（第 5 年底）後提前還 100 萬：</p>
     <div class="tbl"><table>
       <thead><tr><th></th><th>不提前還</th><th>縮短年限<br><small>月付金不變</small></th><th>降低月付金<br><small>年限不變</small></th></tr></thead>
@@ -289,7 +299,7 @@
   </section>
 
   <section>
-    <h2>信貸怎麼比較？看總費用年百分率</h2>
+    <h2 id="sec-6">信貸怎麼比較？看總費用年百分率</h2>
     <p>名目利率不等於實際借款成本。信貸常有開辦費、帳戶管理費等費用，各家銀行的收取方式也不同。例如同樣借 60 萬：</p>
     <div class="tbl"><table>
       <thead><tr><th>貸款年限</th><th>A 銀行<br><small>利率 3%・開辦費 3,000</small></th><th>B 銀行<br><small>利率 2.5%・開辦費 9,000</small></th><th>總還款較少</th></tr></thead>
@@ -306,7 +316,7 @@
   </section>
 
   <section>
-    <h2>月收入多少可以貸多少？</h2>
+    <h2 id="sec-7">月收入多少可以貸多少？</h2>
     <p>一般可以先把房貸月付金控制在家庭月收入的三分之一以內。以這個比例、年利率 2.2%、30 年本息平均攤還推算：</p>
     <div class="tbl"><table>
       <thead><tr><th>家庭月收入</th><th>月付金（1/3）</th><th>約可貸金額</th></tr></thead>
@@ -322,7 +332,7 @@
   </section>
 
   <section>
-    <h2>用 Excel 算月付金</h2>
+    <h2 id="sec-8">用 Excel 算月付金</h2>
     <p>上方試算結果可以按「下載逐月明細 CSV」，用 Excel 開啟就有每一期的本金、利息和剩餘本金。自己用公式算的話，貸款金額在 B1、年利率在 B2（填 2.2%）、年限在 B3，本息平均攤還每月還款：</p>
     <div class="formula"><code id="pmtFormula">=PMT(B2/12,B3*12,-B1)</code><button type="button" class="copy" data-copy="pmtFormula">複製</button></div>
     <p style="margin-top:12px">全期總利息（本息平均攤還）：</p>
@@ -331,7 +341,7 @@
   </section>
 
   <section>
-    <h2>計算依據與更新紀錄</h2>
+    <h2 id="sec-9">計算依據與更新紀錄</h2>
     <p>本息平均攤還依年金現值公式：月付金 ＝ 剩餘本金 × 月利率 ÷ [1 −（1 ＋ 月利率）^−剩餘期數]，與 Excel PMT 函數相同；本金平均攤還每月本金 ＝ 剩餘本金 ÷ 剩餘期數，利息依剩餘本金計算。利率變動或提前還款（降低月付金）時，以當時的剩餘本金和剩餘期數重新計算；縮短年限則維持原月付金，重新計算還款期數。總費用年百分率以撥款淨額與每期還款的內部報酬率換算成年利率。</p>
     <div class="tbl"><table>
       <thead><tr><th>更新日期</th><th>內容</th></tr></thead>
@@ -342,7 +352,7 @@
     </table></div>
   </section>
   <section class="faq">
-    <h2>常見問題</h2>
+    <h2 id="faq">常見問題</h2>
     <details open><summary>本息平均攤還和本金平均攤還哪個比較划算？</summary><p>本金平均攤還的總利息比較少，因為本金還得比較快；但前期每月要繳的錢比較多。本息平均攤還每月金額固定、前期壓力小，是多數人選的方式。總利息相差多少，可以在上方工具切換比較。</p></details>
     <details><summary>貸款 30 年、寬限期 3 年，是總共還幾年？</summary><p>總共 30 年。貸款年限包含寬限期，前 3 年只繳利息，後 27 年攤還本金和利息，所以寬限期結束後的月付金會比沒有寬限期時高。</p></details>
     <details><summary>寬限期要不要用？</summary><p>寬限期內只繳利息、本金不會減少，之後要用比較短的時間還完本金，月付金會明顯變高，總利息也比較多。除非前幾年確實有資金壓力，否則不建議為了月付金低而使用。另外，依央行選擇性信用管制，名下已有房屋者的購屋貸款（含第 2 戶以上）、高價住宅貸款、公司法人購屋貸款等不得有寬限期，能不能申請要先問銀行。</p></details>
@@ -353,7 +363,7 @@
   </section>
 
   <section>
-    <h2>相關文章</h2>
+    <h2 id="related-reading">相關文章</h2>
     <div class="related">
       <a href="/2026/land-value-tax/">2026 地價稅試算與繳納<small>公告地價、自用住宅 2‰、持分面積</small></a>
     </div>
@@ -403,6 +413,7 @@
 <footer><a href="/about/">關於我們</a> · <a href="/privacy/">隱私權政策</a> · <a href="/disclosure/">聯盟連結揭露</a><br>放假日曆｜台灣生活資訊與免費試算工具。<br>本工具試算結果僅供財務規劃參考，實際貸款利率、還款金額、相關費用及還款方式，應以金融機構核貸條件與正式貸款契約為準。本工具不考慮逾期費用及其他未輸入的費用。</footer>
 <script src="/assets/tools/calc.js?v=14"></script>
 <script src="/assets/tools/ui.js?v=25"></script>
+<script src="/assets/tools/fx.js?v=1" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -155,3 +155,144 @@
 .next-links b{color:var(--leave)}
 .next-links small{color:var(--muted);font-size:.82rem}
 @media (min-width:641px){.read-card,.next-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 分類色：旅遊藍、薪資綠、退休橘、稅務紫 */
+.g1{--c:#2370B4;--cs:#E5EFF9}
+.g2{--c:#176B50;--cs:#E7F4ED}
+.g3{--c:#B5541C;--cs:#FBEDE3}
+.g4{--c:#7445AA;--cs:#F1EAF9}
+.gx,#excel-downloads{--c:#1D6F42;--cs:#E6F3EB}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .g1{--c:#7DB8F0;--cs:#172636}
+  :root:not([data-theme="light"]) .g2{--c:#4FBF93;--cs:#163328}
+  :root:not([data-theme="light"]) .g3{--c:#F0A060;--cs:#352418}
+  :root:not([data-theme="light"]) .g4{--c:#C0A0F0;--cs:#281F38}}
+:root[data-theme="dark"] .g1{--c:#7DB8F0;--cs:#172636}
+:root[data-theme="dark"] .g2{--c:#4FBF93;--cs:#163328}
+:root[data-theme="dark"] .g3{--c:#F0A060;--cs:#352418}
+:root[data-theme="dark"] .g4{--c:#C0A0F0;--cs:#281F38}
+
+
+/* ===== 工具頁改版（2026-12-13）：分類色標題區、黏性本頁導覽、雙欄試算、結果卡、進場與互動效果 ===== */
+.tool-page{max-width:1080px;--leave:var(--c);--leave-soft:var(--cs)}
+.tool-page > *{width:100%;max-width:760px;justify-self:center}
+.tool-page > .tool-hero,.tool-page > .calc-sec{max-width:none}
+.tool-page h2[id]{scroll-margin-top:64px}
+
+/* 標題區 */
+.tool-hero{position:relative;overflow:hidden;isolation:isolate;padding:20px 24px 22px;border-radius:20px;
+  background:linear-gradient(135deg,var(--cs) 0%,color-mix(in srgb,var(--cs) 45%,var(--sheet)) 100%);
+  border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
+.tool-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(color-mix(in srgb,var(--c) 28%,transparent) 1.2px,transparent 1.6px);background-size:18px 18px;
+  -webkit-mask-image:linear-gradient(105deg,transparent 30%,#000 85%);mask-image:linear-gradient(105deg,transparent 30%,#000 85%)}
+.tool-hero .crumb a{color:var(--muted)}
+.th-main{display:flex;gap:16px;align-items:flex-start;margin-top:12px}
+.th-ico{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:17px;background:var(--c);
+  box-shadow:0 12px 22px -12px var(--c)}
+.th-ico svg{width:30px;height:30px;fill:none;stroke:var(--on-brand,#fff);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tool-hero h1{font-size:clamp(1.5rem,3.6vw,2.2rem)}
+.tool-hero h1 .th-k{display:block;font-size:.95rem;font-weight:700;color:var(--c);letter-spacing:.05em;margin-bottom:2px}
+.tool-hero .meta{margin-top:6px}
+.th-badges{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0}
+.th-badges li{position:relative;font-size:.8rem;font-weight:700;line-height:1.5;padding:3px 11px 3px 25px;border-radius:999px;
+  background:color-mix(in srgb,var(--sheet) 85%,transparent);border:1px solid color-mix(in srgb,var(--c) 22%,var(--rule))}
+.th-badges li::before{content:"";position:absolute;left:10px;top:50%;width:8px;height:4px;border-left:2px solid var(--c);border-bottom:2px solid var(--c);transform:translateY(-75%) rotate(-45deg)}
+.th-bg{position:absolute;right:-26px;bottom:-40px;z-index:-1;opacity:.13;transform:rotate(-12deg);pointer-events:none}
+.th-bg svg{width:190px;height:190px;fill:none;stroke:var(--c);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){
+  .tool-hero{padding:16px 16px 18px;border-radius:16px}
+  .th-main{gap:12px}
+  .th-ico{width:46px;height:46px;border-radius:14px}
+  .th-ico svg{width:24px;height:24px}
+  .th-bg svg{width:130px;height:130px}
+}
+
+/* 黏性本頁導覽 */
+.tool-nav{position:sticky;top:60px;z-index:6;justify-self:stretch;max-width:none;width:auto;margin:-20px -16px -16px;padding:8px 16px;
+  background:color-mix(in srgb,var(--paper) 90%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tn-in{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:1048px;margin:0 auto}
+.tn-in::-webkit-scrollbar{display:none}
+.tn-in a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);
+  background:var(--sheet);color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:700;white-space:nowrap}
+.tn-in a:first-child{color:var(--c);border-color:color-mix(in srgb,var(--c) 45%,var(--rule))}
+.tn-in a:hover{border-color:var(--c);color:var(--c)}
+.tn-in a[aria-current="true"]{background:var(--c);border-color:var(--c);color:var(--on-brand,#fff)}
+.tn-prog{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--c);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+@media (min-width:1024px){.tool-nav{top:72px}.tool-page h2[id]{scroll-margin-top:68px}}
+
+/* 試算卡 */
+.tool-page .tool{border-radius:18px;padding:20px;gap:18px;border-top:4px solid var(--c);
+  box-shadow:0 22px 44px -34px color-mix(in srgb,var(--c) 75%,#000)}
+.tool-page .tool legend{display:flex;align-items:center;gap:8px;font-size:1rem;margin-bottom:8px}
+.tool-page .tool legend::before{content:"";width:4px;height:1.05em;border-radius:2px;background:var(--rule);transition:background-color .2s}
+.tool-page .tool fieldset:focus-within legend::before{background:var(--c)}
+.tool-page .field{font-weight:500;transition:color .15s}
+.tool-page .field:focus-within{color:var(--c)}
+.tool-page .field input,.tool-page .field select{border-radius:10px;padding:10px 12px;min-height:46px;border-width:1.5px}
+.tool-page .field input:hover,.tool-page .field select:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--rule))}
+.tool-page .field input:focus,.tool-page .field select:focus{outline:none;border-color:var(--c);background:var(--sheet);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent)}
+.tool-page .check input{width:18px;height:18px;accent-color:var(--c)}
+.tool-page .seg{border-radius:999px;padding:3px;gap:3px;background:var(--paper)}
+.tool-page .seg button{border-radius:999px;background:transparent}
+.tool-page .seg button[aria-pressed="true"]{background:var(--c);color:var(--on-brand,#fff)}
+.tool-in{display:grid;gap:18px;min-width:0}
+
+/* 結果卡 */
+.tool-page .tool .result{border:1.5px solid color-mix(in srgb,var(--c) 30%,var(--rule));border-radius:16px;padding:16px 18px;
+  background:linear-gradient(180deg,var(--cs),color-mix(in srgb,var(--cs) 35%,var(--sheet)))}
+.tool-page .result .big{font-size:clamp(2rem,4.4vw,2.5rem);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.tool-page .result .kv{padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--c) 30%,var(--rule))}
+.tool-page .result .tbl{background:var(--sheet)}
+@media (min-width:960px){
+  .calc-sec .tool.two{grid-template-columns:minmax(0,1fr) minmax(300px,380px);align-items:start;gap:26px;padding:24px}
+  .calc-sec .tool.two > .result{position:sticky;top:136px;max-height:calc(100vh - 152px);overflow:auto;overscroll-behavior:contain}
+}
+
+/* 卡片滑過光暈（跟著游標） */
+.tool-page :is(.next-links a,.tool-group,.related a){position:relative;overflow:hidden;isolation:isolate}
+.tool-page :is(.next-links a,.tool-group,.related a)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;
+  background:radial-gradient(220px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--c) 14%,transparent),transparent 70%)}
+.tool-page :is(.next-links a,.tool-group,.related a):hover::before{opacity:1}
+.tool-page .related a:hover{border-color:var(--c)}
+.tool-page .related a{border-radius:12px}
+.tool-page .tool-group,.tool-page .read-card > div,.tool-page .next-links a,.tool-page .faq details{border-radius:14px}
+
+/* 手機：結果不在畫面時，底部浮出目前結果 */
+.fx-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:10px;
+  padding:8px 8px 8px 16px;border-radius:16px;background:var(--c);color:var(--on-brand,#fff);box-shadow:0 16px 30px -12px rgba(0,0,0,.5);
+  transform:translateY(160%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.3,1),visibility 0s .3s}
+.fx-bar.show{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+.fx-bar div{display:grid;line-height:1.3;min-width:0}
+.fx-bar span{font-size:.75rem;opacity:.85}
+.fx-bar b{font-size:1.15rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-bar button{margin-left:auto;flex:none;min-height:44px;padding:0 14px;border:0;border-radius:12px;font:inherit;font-size:.88rem;font-weight:700;
+  background:var(--sheet);color:var(--c);cursor:pointer}
+@media (max-width:767px){body:has(.bottom-nav) .fx-bar{bottom:calc(70px + env(safe-area-inset-bottom))}}
+@media (min-width:960px){.fx-bar{display:none}}
+
+/* 動態：結果更新閃一下、複製成功、情境按下、捲到才進場（全部尊重減少動態設定；沒有 JS 時內容照常顯示） */
+@media (prefers-reduced-motion:no-preference){
+  .tool-page .field input,.tool-page .field select{transition:border-color .15s,box-shadow .2s,background-color .15s}
+  .tool-page .result.fx-bump{animation:fx-bump .6s cubic-bezier(.2,.8,.3,1)}
+  .tool-page .result.fx-bump .big{animation:fx-pop .45s cubic-bezier(.2,.8,.3,1)}
+  .fx-ok{animation:fx-ok .45s cubic-bezier(.2,.9,.3,1.4)}
+  .scen-btns button{transition:transform .15s,background-color .15s,border-color .15s,color .15s}
+  .scen-btns button:active{transform:scale(.96)}
+  .scen-btns button[aria-pressed="true"]{animation:fx-ok .4s cubic-bezier(.2,.9,.3,1.4)}
+  .tn-in a{transition:background-color .2s,border-color .2s,color .2s}
+  .tn-prog{transition:transform .1s linear}
+  .tool-page :is(.next-links a,.tool-group,.related a){transition:transform .22s cubic-bezier(.2,.8,.3,1),box-shadow .22s,border-color .15s}
+  .tool-page :is(.next-links a,.related a):hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px color-mix(in srgb,var(--c) 70%,transparent)}
+  .tool-page :is(.next-links a,.tool-group,.related a)::before{transition:opacity .25s}
+  .th-ico{animation:fx-float 5s ease-in-out infinite}
+  .fx-reveal .fx-r:not(.in){opacity:0;transform:translateY(16px)}
+  .fx-reveal .fx-r.in{animation:fx-in .5s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i,0) * 70ms)}
+}
+@keyframes fx-in{from{opacity:0;transform:translateY(16px) scale(.98)}}
+@keyframes fx-bump{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 45%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+@keyframes fx-pop{40%{transform:scale(1.04)}}
+@keyframes fx-ok{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:none}}
+@keyframes fx-float{50%{transform:translateY(-4px) rotate(-3deg)}}
+.fx-ok{background:var(--c)!important;border-color:var(--c)!important;color:var(--on-brand,#fff)!important}

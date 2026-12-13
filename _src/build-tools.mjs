@@ -29,6 +29,48 @@ function page({ path, title, h1, desc, crumb, faq = [], body, scripts = true, ap
       throw new Error(`找不到 ${path} 的試算或說明標題`);
     }
   }
+  // ---- 工具頁改版（2026-12-13）：分類色標題區、黏性本頁導覽、試算區加寬、寬螢幕左右兩欄 ----
+  const isTool = path !== "/tools/";
+  let toolHead = "", toolNav = "", gi = -1;
+  if (isTool) {
+    gi = TOOL_GROUPS.findIndex(([, p]) => p.includes(path));
+    if (gi < 0) throw new Error(`${path} 不在 TOOL_GROUPS`);
+    // 第一個試算表單所在的 section 標成 calc-sec（加寬），標題給 id="calculator"
+    const fi = body.indexOf('<form class="tool'), si = body.lastIndexOf("<section>", fi);
+    if (fi < 0 || si < 0) throw new Error(`${path} 找不到試算表單`);
+    body = body.slice(0, si) + '<section class="calc-sec">' + body.slice(si + 9);
+    if (!body.includes('id="calculator"')) body = body.replace(/(<section class="calc-sec">\s*)<h2>/, '$1<h2 id="calculator">');
+    if (!body.includes('id="calculator"')) throw new Error(`${path} 試算區沒有 h2`);
+    // 只有一個結果區、而且結果區在表單最後：輸入欄包進 .tool-in，寬螢幕時結果固定在右欄
+    body = body.replace(/(<form class="tool"[^>]*>)([\s\S]*?)(\s*<div class="result"[^>]*><\/div>\s*<\/form>)/g, (m, open, inner, end) =>
+      inner.includes('class="result') || inner.includes("<form") ? m
+        : `${open.replace('class="tool"', 'class="tool two"')}\n      <div class="tool-in">${inner}\n      </div>${end}`);
+    // 其他 h2 補 id，做成本頁導覽
+    let n = 0;
+    body = body.replace(/<h2>([^<]+)<\/h2>/g, (m, t) => `<h2 id="sec-${++n}">${t}</h2>`);
+    const short = t => { t = t.replace(/（[^）]*）/g, "").replace(/？.*$/, "？").replace(/^用 Excel.*/, "Excel 公式").trim(); return t.length > 15 ? t.slice(0, 14) + "…" : t; };
+    const items = [...body.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)].map(([, id, t]) => [id, id === "calculator" ? "開始試算" : short(t)]);
+    if (faq.length) items.push(["faq", "常見問題"]);
+    if ((TOOL_ART[path] || []).length) items.push(["related-reading", "相關文章"]);
+    toolNav = `
+  <nav class="tool-nav" aria-label="本頁導覽"><div class="tn-in">${items.map(([id, t]) => `<a href="#${id}">${t}</a>`).join("")}</div></nav>`;
+    const t = TOOLS.find(x => x.path === path) || {};
+    const [k, rest] = h1.split("<br>");
+    toolHead = `
+  <header class="tool-hero">
+    <div class="crumb"><a href="/">放假日曆</a> › <a href="/tools/">試算工具</a> › ${crumb}</div>
+    <div class="th-main">
+      <span class="th-ico" aria-hidden="true">${HUB_ICON[gi]}</span>
+      <div>
+        <h1>${rest ? `<span class="th-k">${k}</span>${rest}` : h1}</h1>
+        <div class="meta">更新日期：${(([y, m, d]) => `${+y} 年 ${+m} 月 ${+d} 日`)(updated.split("-"))}</div>
+      </div>
+    </div>
+    <ul class="th-badges"><li>免費・免註冊</li><li>在你的瀏覽器裡計算</li><li>附 Excel 公式</li>${t.xls ? "<li>可下載 Excel 範本</li>" : ""}</ul>
+    <span class="th-bg" aria-hidden="true">${HUB_ICON[gi]}</span>
+  </header>`;
+    mainClass = `tool-page g${gi + 1}${mainClass ? " " + mainClass : ""}`;
+  }
   const graph = [
     { "@type": "WebPage", name: title, url, inLanguage: "zh-Hant-TW", dateModified: updated,
       publisher: { "@type": "Organization", name: "放假日曆", url: SITE + "/" } },
@@ -43,7 +85,7 @@ function page({ path, title, h1, desc, crumb, faq = [], body, scripts = true, ap
   if (faq.length) graph.push({ "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
   const faqHtml = faq.length ? `
   <section class="faq">
-    <h2>常見問題</h2>
+    <h2${isTool ? ' id="faq"' : ""}>常見問題</h2>
 ${faq.map(([q, a], i) => `    <details${i === 0 ? " open" : ""}><summary>${q}</summary><p>${a}</p></details>`).join("\n")}
   </section>` : "";
   return `<!doctype html>
@@ -68,7 +110,7 @@ ${faq.map(([q, a], i) => `    <details${i === 0 ? " open" : ""}><summary>${q}</s
 <meta name="twitter:card" content="summary_large_image">
 ${FONT_LINKS}
 <link rel="stylesheet" href="/assets/site.css?v=11">
-<link rel="stylesheet" href="/assets/tools/tools.css?v=12">${head ? "\n" + head : ""}
+<link rel="stylesheet" href="/assets/tools/tools.css?v=13">${head ? "\n" + head : ""}
 <script type="application/ld+json">
 ${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 1)}
 </script>
@@ -76,20 +118,20 @@ ${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 1)
 <body>
 ${HEADER}
 
-<main class="article${mainClass ? " " + mainClass : ""}">
+<main class="article${mainClass ? " " + mainClass : ""}">${isTool ? toolHead + toolNav : `
   <div>
     <div class="crumb"><a href="/">放假日曆</a> › ${path === "/tools/" ? "試算工具" : `<a href="/tools/">試算工具</a> › ${crumb}`}</div>
     <h1>${h1}</h1>
     <div class="meta">更新日期：${(([y, m, d]) => `${+y} 年 ${+m} 月 ${+d} 日`)(updated.split("-"))}</div>
   </div>${pageJumps[path] ? `
-  <nav class="jump-links" aria-label="本頁導覽"><a href="#calculator">開始試算</a><a href="#calculation-guide">計算說明</a><a href="#related-reading">相關文章</a></nav>` : ""}
+  <nav class="jump-links" aria-label="本頁導覽"><a href="#calculator">開始試算</a><a href="#calculation-guide">計算說明</a><a href="#related-reading">相關文章</a></nav>` : ""}`}
 ${body}${faqHtml}
 ${path === "/tools/" ? "" : related(path)}
 </main>
 
 <footer><a href="/about/">關於我們</a> · <a href="/privacy/">隱私權政策</a> · <a href="/disclosure/">聯盟連結揭露</a><br>放假日曆｜台灣生活資訊與免費試算工具。<br>${disclaimer || "本站試算結果僅供參考，實際金額以主管機關規定、公司制度及官方系統計算為準。"}</footer>
 ${scripts ? `<script src="/assets/tools/calc.js?v=14"></script>
-<script src="/assets/tools/ui.js?v=25"></script>` : ""}${tail ? "\n" + tail : ""}
+<script src="/assets/tools/ui.js?v=25"></script>` : ""}${isTool ? `\n<script src="/assets/tools/fx.js?v=1" defer></script>` : ""}${tail ? "\n" + tail : ""}
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -171,7 +213,7 @@ function related(path) {
   const arts = (TOOL_ART[path] || []).map(k => ART[k]);
   return (arts.length ? `
   <section>
-    <h2${pageJumps[path] ? ' id="related-reading"' : ""}>相關文章</h2>
+    <h2 id="related-reading">相關文章</h2>
     <div class="related">
 ${arts.map(([u, n, d]) => `      <a href="${u}">${n}<small>${d}</small></a>`).join("\n")}
     </div>
@@ -281,7 +323,7 @@ ${TOOLS.filter(t => t.xls).map(t => `      <div class="xl-card">
   </section>`,
   scripts: false,
   mainClass: "tools-hub",
-  head: `<link rel="stylesheet" href="/assets/tools/hub.css?v=2">`,
+  head: `<link rel="stylesheet" href="/assets/tools/hub.css?v=3">`,
   tail: `<script src="/assets/tools/hub.js?v=3" defer></script>`,
 });
 

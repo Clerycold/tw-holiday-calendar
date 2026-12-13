@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..900&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..900&display=swap"></noscript>
 <link rel="stylesheet" href="/assets/site.css?v=11">
-<link rel="stylesheet" href="/assets/tools/tools.css?v=12">
+<link rel="stylesheet" href="/assets/tools/tools.css?v=13">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -132,28 +132,38 @@
 <nav class="bottom-nav" aria-label="快速導覽"><a href="/" data-bn="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>首頁</span></a><a href="/#calendar" data-bn="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>行事曆</span></a><a href="/#planner" data-bn="planner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>計算器</span></a><a href="/tools/" data-bn="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>生活工具</span></a></nav>
 <script src="/assets/nav.js?v=3" defer></script>
 
-<main class="article">
-  <div>
+<main class="article tool-page g2">
+  <header class="tool-hero">
     <div class="crumb"><a href="/">放假日曆</a> › <a href="/tools/">試算工具</a> › 特休計算機</div>
-    <h1>特休計算機<br>輸入到職日，算出今年幾天特休</h1>
-    <div class="meta">更新日期：2026 年 11 月 1 日</div>
-  </div>
+    <div class="th-main">
+      <span class="th-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1z"/><path d="M4 7l11-3v3M16 13.5h.01"/></svg></span>
+      <div>
+        <h1><span class="th-k">特休計算機</span>輸入到職日，算出今年幾天特休</h1>
+        <div class="meta">更新日期：2026 年 11 月 1 日</div>
+      </div>
+    </div>
+    <ul class="th-badges"><li>免費・免註冊</li><li>在你的瀏覽器裡計算</li><li>附 Excel 公式</li><li>可下載 Excel 範本</li></ul>
+    <span class="th-bg" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1z"/><path d="M4 7l11-3v3M16 13.5h.01"/></svg></span>
+  </header>
+  <nav class="tool-nav" aria-label="本頁導覽"><div class="tn-in"><a href="#calculator">開始試算</a><a href="#sec-1">知道特休天數之後</a><a href="#sec-2">勞基法特休天數表</a><a href="#sec-3">週年制和曆年制差在哪？</a><a href="#sec-4">特休沒休完，可以換錢嗎？</a><a href="#sec-5">Excel 公式</a><a href="#faq">常見問題</a><a href="#related-reading">相關文章</a></div></nav>
 
   <div class="answer">依勞基法，工作滿 <b>6 個月有 3 天</b>特休、<b>滿 1 年 7 天</b>、滿 2 年 10 天，<b>滿 3 年 14 天</b>、滿 5 年 15 天，之後每多一年加一天，<b>最多 30 天</b>。</div>
 
-  <section>
-    <h2>特休天數計算</h2>
+  <section class="calc-sec">
+    <h2 id="calculator">特休天數計算</h2>
 
     <div class="scen" data-for="leave">
       <div class="scen-head"><b>常見情境</b><span>點一下帶入常見範例，也可直接改填你的實際數字</span></div>
       <div class="scen-btns" role="group" aria-label="常見情境範例"><button type="button" aria-pressed="false" data-fill='{"hire":"@ago:6","asOf":"","used":""}'>到職滿半年</button><button type="button" aria-pressed="false" data-fill='{"hire":"@ago:12","asOf":"","used":""}'>年資滿 1 年</button><button type="button" aria-pressed="false" data-fill='{"hire":"@ago:36","asOf":"","used":""}'>年資滿 3 年</button></div>
     </div>
-    <form class="tool" data-tool="leave" autocomplete="off">
+    <form class="tool two" data-tool="leave" autocomplete="off">
+      <div class="tool-in">
       <div class="fields">
         <label class="field">到職日<input type="date" name="hire" min="1970-01-01"></label>
         <label class="field">計算日（預設今天）<input type="date" name="asOf"></label>
         <label class="field">今年已休（天，選填）<input name="used" inputmode="numeric" ></label>
         <label class="field">月薪（選填，算未休工資）<input name="salary" inputmode="numeric" ></label>
+      </div>
       </div>
       <div class="result" id="leaveOut" aria-live="polite"></div>
     </form>
@@ -170,13 +180,13 @@
   </section>
 
   <section>
-    <h2>知道特休天數之後</h2>
+    <h2 id="sec-1">知道特休天數之後</h2>
     <p>特休請在連假旁邊最划算。2027 年請 5 天特休，春節就能連休 16 天。用<a href="/#planner">請假計算器</a>輸入你的特休天數，自動排出全年最長的連假。</p>
   </section>
 
 
   <section>
-    <h2>勞基法特休天數表</h2>
+    <h2 id="sec-2">勞基法特休天數表</h2>
     <div class="tbl"><table>
       <thead><tr><th>年資</th><th>特休天數</th></tr></thead>
       <tbody>
@@ -191,21 +201,21 @@
   </section>
 
   <section>
-    <h2>週年制和曆年制差在哪？</h2>
+    <h2 id="sec-3">週年制和曆年制差在哪？</h2>
     <p><b>週年制</b>是勞基法的基本算法：以到職日為準，每滿一個週年取得一次特休。例如 2025/7/1 到職，2026/1/1 滿半年取得 3 天、2026/7/1 滿 1 年取得 7 天。</p>
     <p><b>曆年制</b>是很多公司為了方便管理，改用每年 1/1 一起計算。常見做法是把每個週年的特休，依落在各年度的天數比例分配。同一個例子，2026 年會分到 3 天 ＋ 7 天的一半 ＝ 6.5 天，剩下的 3.5 天算在 2027 年。</p>
     <p>兩種制度短期內每年的天數不同，但<b>長期合計不能少於週年制</b>。上方工具輸入到職日後，會列出近幾年兩種制度的天數比較。</p>
   </section>
 
   <section>
-    <h2>特休沒休完，可以換錢嗎？</h2>
+    <h2 id="sec-4">特休沒休完，可以換錢嗎？</h2>
     <p>可以。年度結束或離職時還沒休完的特休，<b>雇主應該發給工資</b>。依勞基法施行細則，一日工資是以<b>年度終結或離職前最近一個月「正常工作時間」所得的工資 ÷ 30</b> 計算。</p>
     <p>「正常工作時間工資」包含本薪和每月固定發給的津貼（例如職務加給），但不含加班費，也不含年終獎金、三節獎金這類非經常性給與。本工具用你輸入的月薪 ÷ 30 估算，若有固定津貼，請一起加進月薪。</p>
     <p>另外，勞雇雙方也可以協商把沒休完的特休<b>遞延到下一年度</b>；遞延的天數到下一年度結束還沒休完，一樣要發給工資。</p>
   </section>
 
   <section>
-    <h2>用 Excel 算年資和特休</h2>
+    <h2 id="sec-5">用 Excel 算年資和特休</h2>
     <div class="dl"><a href="/downloads/fangjiatw-annual-leave.xlsx" download="員工特休計算表_放假日曆.xlsx">⬇ 下載 Excel 範本</a><span>人資適用：一次填入多位員工的到職日，自動算出特休、下次增加日和未休工資。</span></div>
     <p>到職日在 A2，B2 先算出年資（滿幾個月）：</p>
     <div class="formula"><code id="monthFormula">=DATEDIF(A2,TODAY(),"M")</code><button type="button" class="copy" data-copy="monthFormula">複製</button></div>
@@ -216,7 +226,7 @@
     <div class="formula"><code id="leaveFormula">=DATEDIF(DATE(2020,1,1),TODAY(),"Y")</code><button type="button" class="copy" data-copy="leaveFormula">複製</button></div>
   </section>
   <section class="faq">
-    <h2>常見問題</h2>
+    <h2 id="faq">常見問題</h2>
     <details open><summary>到職滿半年有特休嗎？</summary><p>有。依勞基法第 38 條，工作滿 6 個月未滿 1 年有 3 天特休。</p></details>
     <details><summary>特休天數怎麼算？</summary><p>滿 6 個月 3 天、滿 1 年 7 天、滿 2 年 10 天、滿 3 年 14 天、滿 5 年 15 天；滿 10 年起每多 1 年加 1 天，最多 30 天。</p></details>
     <details><summary>特休沒休完怎麼辦？</summary><p>年度終結或離職時沒休完的特休，雇主應該發給工資；也可以經勞雇雙方協商，遞延到下一個年度休，遞延的天數到下一年度結束仍沒休完，就要發給工資。</p></details>
@@ -224,7 +234,7 @@
   </section>
 
   <section>
-    <h2>相關文章</h2>
+    <h2 id="related-reading">相關文章</h2>
     <div class="related">
       <a href="/news/annual-leave-year-end/">特休沒休完怎麼辦<small>年底結算、遞延與未休工資怎麼算</small></a>
       <a href="/news/leave-rules/">病假事假婚假天數與工資<small>病假未住院一年 30 日、事假 14 日、婚假增為 14 日</small></a>
@@ -278,6 +288,7 @@
 <footer><a href="/about/">關於我們</a> · <a href="/privacy/">隱私權政策</a> · <a href="/disclosure/">聯盟連結揭露</a><br>放假日曆｜台灣生活資訊與免費試算工具。<br>本站試算結果僅供參考，實際金額以主管機關規定、公司制度及官方系統計算為準。</footer>
 <script src="/assets/tools/calc.js?v=14"></script>
 <script src="/assets/tools/ui.js?v=25"></script>
+<script src="/assets/tools/fx.js?v=1" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
