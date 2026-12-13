@@ -113,7 +113,8 @@ ${faq.map(([q, a]) => `    <details><summary>${q}</summary><p>${a}</p></details>
 <meta name="twitter:card" content="summary_large_image">
 ${FONT_LINKS}
 <link rel="stylesheet" href="/assets/site.css?v=11">
-<link rel="stylesheet" href="/assets/tools/tools.css?v=12">
+<link rel="stylesheet" href="/assets/tools/tools.css?v=13">
+<link rel="stylesheet" href="/assets/post.css?v=1">
 <style>.wd-sum{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:0}.wd-sum>div{background:var(--leave-soft);border-radius:10px;padding:10px 12px}.wd-sum dt{font-size:.8rem;color:var(--muted);font-weight:700}.wd-sum dd{margin:2px 0 0;font-weight:700;font-variant-numeric:tabular-nums}.wd-sum dd b{font-size:1.6rem;color:var(--leave)}.wd-calc{font-variant-numeric:tabular-nums}.mnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.mnav a{flex:1 1 140px;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);text-decoration:none;font-weight:700;padding:8px 12px}.mnav a:hover{border-color:var(--leave);color:var(--leave)}.mlist{display:flex;flex-wrap:wrap;gap:6px}.mlist a{min-width:52px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);text-decoration:none;font-size:.9rem;padding:0 10px}.mlist a[aria-current="page"]{background:var(--leave);border-color:var(--leave);color:var(--on-brand,#fff);font-weight:700}</style>
 <script type="application/ld+json">
 ${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 1)}
@@ -122,7 +123,7 @@ ${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 1)
 <body>
 ${HEADER}
 
-<main class="article">
+<main class="article post post-work">
   <div>
     <div class="crumb"><a href="/">放假日曆</a> › ${crumbs.map(([n, u], i) => i === crumbs.length - 1 ? n : `<a href="${u}">${n}</a>`).join(" › ")}</div>
     <h1>${h1}</h1>
@@ -141,6 +142,7 @@ document.addEventListener("click", e => {
   if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => done(true), legacy); else legacy();
 });
 </script>
+<script src="/assets/post.js?v=1" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
