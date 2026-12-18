@@ -1,0 +1,3 @@
+# 草稿與進度表只留本機（repo 是公開的）
+_src/news/drafts/*
+!_src/news/drafts/.gitkeep
