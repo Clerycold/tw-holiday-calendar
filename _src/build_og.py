@@ -26,7 +26,7 @@ def kicker(path):
     if path.startswith("/tools/"): return ("免費試算工具", LEAVE, LEAVE_SOFT)
     if path.startswith("/concert/"): return ("演唱會住宿攻略", ACCENT, ACCENT_SOFT)
     if path.startswith("/news/"): return ("生活時事整理", LEAVE, LEAVE_SOFT)
-    if path.startswith("/2026/land-value-tax"): return ("生活資訊", LEAVE, LEAVE_SOFT)
+    if path.startswith(("/2026/land-value-tax", "/2027/tax-calendar")): return ("生活資訊", LEAVE, LEAVE_SOFT)
     if re.match(r"/20\d\d/", path): return (path[1:5] + " 連假攻略", BRAND, BRAND_SOFT)
     return ("放假日曆", BRAND, BRAND_SOFT)
 
@@ -72,8 +72,8 @@ def card(path, main, sub, out):
     d.rectangle([x0, y0 + 40, x1, y0 + 64], fill=fg)
     for cx in (x0 + 56, x1 - 56):
         d.ellipse([cx - 9, y0 - 14, cx + 9, y0 + 22], fill=PAPER, outline=RULE, width=2)
-    glyph = "算" if path.startswith(("/tools/", "/2026/land")) else "宿" if path.startswith("/concert/") or "stay" in path else "假"
-    d.text(((x0 + x1) / 2, y0 + 32), {"算": "TOOLS", "宿": "STAY"}.get(glyph, "HOLIDAY"), font=F("Bold", 24), fill="#ffffff", anchor="mm")
+    glyph = "稅" if "tax-calendar" in path else "算" if path.startswith(("/tools/", "/2026/land")) else "宿" if path.startswith("/concert/") or "stay" in path else "假"
+    d.text(((x0 + x1) / 2, y0 + 32), {"算": "TOOLS", "宿": "STAY", "稅": "TAX"}.get(glyph, "HOLIDAY"), font=F("Bold", 24), fill="#ffffff", anchor="mm")
     d.text(((x0 + x1) / 2, (y0 + 64 + y1) / 2 + 4), glyph, font=F("Black", 120), fill=fg, anchor="mm")
     # 左側標題：先排版量高度，再在 130～500 之間垂直置中
     tw = x0 - 64 - 48

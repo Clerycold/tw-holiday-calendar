@@ -205,12 +205,13 @@ const ART = {
   studentWork: ["/news/student-part-time-work/", "寒假打工注意事項", "2027 年時薪不得低於 205 元，勞保勞退與未成年工作限制"],
   laborInsRate: ["/news/2027-labor-insurance-rate/", "2027 勞保費率 13%", "分級表剩 10 級，勞工、雇主每月保費怎麼分攤"],
   parentalLeave: ["/news/2027-parental-leave-reform/", "2027 產假 14 週、陪產假 14 天", "育兒留停放寬到子女滿 9 歲前，新舊制怎麼銜接"],
+  taxCal: ["/2027/tax-calendar/", "2027 繳稅繳費行事曆", "牌照稅 4 月、綜所稅與房屋稅 5 月、地價稅 11 月截止日"],
   festivals: ["/2027/festivals/", "2027 傳統節日與 24 節氣", "春節、元宵、端午、中秋與立春等節氣日期"],
   electionDay: ["/news/2026-election-day-leave/", "投票日放假嗎", "勞工放假規定與出勤工資怎麼算"],
 };
 const TOOL_ART = {
   "/tools/annual-leave/": ["leaveYearEnd", "leaveRules", "qingjia", "chunjie", "parentalLeave"], "/tools/overtime/": ["overtimeComp", "restDay", "minWage", "chunjie"], "/tools/workdays/": ["workdays2027", "qingjia", "electionDay"], "/tools/date/": ["workdays2027", "qingjia", "chunjie"], "/tools/roc-year/": ["festivals", "chunjie", "laborOldAge"],
-  "/tools/income-tax/": ["taxChanges", "yearEndRefund", "yearEndCalc", "yearEndRules"], "/tools/take-home-pay/": ["wagePayment", "studentWork", "minWage", "taxChanges", "yearEndRules"], "/tools/year-end-bonus/": ["yearEndRefund", "civilYearEnd", "yearEndRules", "chunjie"], "/tools/insurance/": ["laborInsRate", "parentalLeave", "minWage", "studentWork"], "/tools/loan/": ["landTax"], "/tools/unit/": ["landTax"],
+  "/tools/income-tax/": ["taxChanges", "taxCal", "yearEndRefund", "yearEndCalc", "yearEndRules"], "/tools/take-home-pay/": ["wagePayment", "studentWork", "minWage", "taxChanges", "yearEndRules"], "/tools/year-end-bonus/": ["yearEndRefund", "civilYearEnd", "yearEndRules", "chunjie"], "/tools/insurance/": ["laborInsRate", "parentalLeave", "minWage", "studentWork"], "/tools/loan/": ["landTax", "taxCal"], "/tools/unit/": ["landTax"],
   "/tools/currency/": ["qingjia", "chunjie"], "/tools/severance/": ["severance", "unemployment"],
   "/tools/pension/": ["laborPension", "laborOldAge"], "/tools/labor-insurance-pension/": ["laborOldAge", "laborPension"],
 };
