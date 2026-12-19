@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1876699539464325">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>民國西元換算｜年齡、虛歲、生肖對照表（2027 民國 116 年）｜放假日曆</title>
+<meta name="description" content="民國年＋1911＝西元年。輸入年份或生日，馬上換算民國、西元、民國前，算出足歲、虛歲、幾年次、生肖與干支（以農曆春節分界，附立春），另有民國 1～116 年年齡生肖對照表與 Excel 公式。">
+<link rel="canonical" href="https://fangjiatw.com/tools/roc-year/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="民國西元換算｜年齡、虛歲、生肖對照表（2027 民國 116 年）">
+<meta property="og:description" content="民國年＋1911＝西元年。輸入年份或生日，馬上換算民國、西元、民國前，算出足歲、虛歲、幾年次、生肖與干支（以農曆春節分界，附立春），另有民國 1～116 年年齡生肖對照表與 Excel 公式。">
+<meta property="og:url" content="https://fangjiatw.com/tools/roc-year/">
+<meta property="og:image" content="https://fangjiatw.com/assets/og/tools-roc-year.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..900&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/site.css?v=11">
+<link rel="stylesheet" href="/assets/tools/tools.css?v=13">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "name": "民國西元換算｜年齡、虛歲、生肖對照表（2027 民國 116 年）",
+   "url": "https://fangjiatw.com/tools/roc-year/",
+   "inLanguage": "zh-Hant-TW",
+   "dateModified": "2026-12-19",
+   "publisher": {
+    "@type": "Organization",
+    "name": "放假日曆",
+    "url": "https://fangjiatw.com/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "民國西元換算",
+   "url": "https://fangjiatw.com/tools/roc-year/",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Any",
+   "inLanguage": "zh-Hant-TW",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "TWD"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "放假日曆",
+     "item": "https://fangjiatw.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "試算工具",
+     "item": "https://fangjiatw.com/tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "民國西元換算",
+     "item": "https://fangjiatw.com/tools/roc-year/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "民國年怎麼換算成西元年？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "民國年加 1911 就是西元年，例如民國 79 年是 1990 年；反過來西元年減 1911 就是民國年，例如 2027 年是民國 116 年。1911 年以前要寫「民國前」，1911 年是民國前 1 年，沒有民國 0 年。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "民國 79 年次，2027 年幾歲？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "2027 年生日過後是 37 足歲，還沒過生日是 36 歲；虛歲是 38 歲（過了農曆春節才算）。79 年次就是民國 79 年（1990 年）出生。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "足歲、實歲、虛歲差在哪裡？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "足歲（也叫實歲、週歲）是出生時 0 歲、每過一次生日加 1 歲，法律文件、入學、勞保請領年齡都用足歲。虛歲是傳統算法，出生就算 1 歲、每過一次農曆春節再加 1 歲，所以虛歲通常比足歲多 1～2 歲。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "1 月、2 月出生的人，生肖要算哪一年？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "生肖跟著農曆年走，一般以農曆正月初一（春節）分界：春節以前出生的人，屬前一年的生肖。例如 2027 年春節是 2/6，2027 年 1 月 1 日到 2/5 出生屬馬，2/6 起屬羊。命理、紫微斗數、八字多以立春（2027 年是 2/4）分界，兩種算法在立春和春節之間出生的人會不一樣。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "2027 年是什麼年？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "2027 年是民國 116 年，干支丁未年，屬羊。羊年從 2027 年 2/6（春節）開始，到 2028 年 1/25（除夕）結束。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "2 月 29 日出生的人，平年什麼時候滿歲？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "本頁和 Excel DATEDIF 的算法相同：平年沒有 2 月 29 日，滿歲的日子算 3 月 1 日，閏年才是 2 月 29 日。慶生日期可以自己選 2/28 或 3/1，不影響足歲的計算。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "小孩幾年次可以上小學？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "國小入學以當年 9 月 1 日滿 6 足歲為準，也就是 9 月 1 日（含）以前出生的孩子，滿 6 歲那年 9 月入學；9 月 2 日以後出生要再晚一年。用上面的年齡計算輸入生日，會顯示入學學年度。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+<header class="site-head">
+  <div class="head-in">
+    <a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#176B50"/><rect x="6.5" y="9.5" width="19" height="16" rx="2.5" fill="#FFFFFF"/><rect x="6.5" y="9.5" width="19" height="4.5" rx="2" fill="#A8E6CC"/><rect x="10.5" y="6.5" width="3" height="6" rx="1.5" fill="#FFFFFF"/><rect x="18.5" y="6.5" width="3" height="6" rx="1.5" fill="#FFFFFF"/><rect x="9.6" y="16.2" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="14.4" y="16.2" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="19.2" y="16.2" width="3.2" height="3.2" rx=".8" fill="#C8102E"/><rect x="9.6" y="20.6" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="14.4" y="20.6" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="19.2" y="20.6" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/></svg><span class="lt">放假<span>日曆</span><small>台灣生活資訊與免費試算工具</small></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="開啟選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="site-nav" id="siteNav" aria-label="主選單">
+      <a href="/#calendar">行事曆</a><a href="/#long">連假攻略</a><a href="/tools/">生活工具</a><a href="/news/">生活時事</a><a href="/2027/chunjie/">春節攻略</a><a href="/concert/">演唱會住宿</a><a href="https://fangjiatw-island.holiday-island-multiplayer.workers.dev/chill/?room=breeze">等放假小島</a><a href="/#faq">常見問題</a>
+    </nav>
+  </div>
+</header>
+<nav class="bottom-nav" aria-label="快速導覽"><a href="/" data-bn="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>首頁</span></a><a href="/#calendar" data-bn="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>行事曆</span></a><a href="/#planner" data-bn="planner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>計算器</span></a><a href="/tools/" data-bn="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>生活工具</span></a></nav>
+<script src="/assets/nav.js?v=3" defer></script>
+
+<main class="article tool-page g1">
+  <header class="tool-hero">
+    <div class="crumb"><a href="/">放假日曆</a> › <a href="/tools/">試算工具</a> › 民國西元換算</div>
+    <div class="th-main">
+      <span class="th-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span>
+      <div>
+        <h1><span class="th-k">民國西元換算</span>年齡、虛歲、生肖一次查</h1>
+        <div class="meta">更新日期：2026 年 12 月 19 日</div>
+      </div>
+    </div>
+    <ul class="th-badges"><li>免費・免註冊</li><li>在你的瀏覽器裡計算</li><li>附 Excel 公式</li></ul>
+    <span class="th-bg" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span>
+  </header>
+  <nav class="tool-nav" aria-label="本頁導覽"><div class="tn-in"><a href="#calculator">開始試算</a><a href="#sec-1">民國年次、年齡、生肖對照表</a><a href="#sec-2">十二生肖年份表</a><a href="#sec-3">生肖要看春節還是立春？</a><a href="#sec-4">足歲、實歲、虛歲怎麼算？</a><a href="#sec-5">Excel 公式</a><a href="#sec-6">計算依據與資料來源</a><a href="#faq">常見問題</a><a href="#related-reading">相關文章</a></div></nav>
+
+  <div class="answer"><b>民國年 ＋ 1911 ＝ 西元年</b>，西元年 − 1911 ＝ 民國年。2027 年是<b>民國 116 年</b>，干支丁未、屬<b>羊</b>，羊年從 2027 年 2/6 春節開始。輸入生日還能算出足歲、虛歲、幾年次與生肖；1、2 月出生的人，生肖以農曆春節分界。</div>
+
+  <section class="calc-sec">
+    <h2 id="calculator">民國西元換算</h2>
+    
+    <div class="scen" data-for="rocyear">
+      <div class="scen-head"><b>常見情境</b><span>點一下帶入常見範例，也可直接改填你的實際數字</span></div>
+      <div class="scen-btns" role="group" aria-label="常見情境範例"><button type="button" aria-pressed="false" data-fill='{"cal":"roc","y":116}'>民國 116 年</button><button type="button" aria-pressed="false" data-fill='{"cal":"roc","y":79}'>民國 79 年</button><button type="button" aria-pressed="false" data-fill='{"cal":"ad","y":2000}'>西元 2000 年</button><button type="button" aria-pressed="false" data-fill='{"cal":"pre","y":1}'>民國前 1 年</button></div>
+    </div>
+    <form class="tool two" data-tool="rocyear" autocomplete="off">
+      <div class="tool-in">
+      <fieldset>
+        <legend>輸入年份，換算民國、西元與生肖</legend>
+        <div class="fields">
+          <label class="field">年制<select name="cal"><option value="roc">民國</option><option value="ad">西元</option><option value="pre">民國前</option></select></label>
+          <label class="field">年份<input name="y" inputmode="numeric" value="116"></label>
+        </div>
+      </fieldset>
+      </div>
+      <div class="result" id="ryOut" aria-live="polite"></div>
+    </form>
+
+    <h3 id="age-calc" style="margin-top:28px">輸入生日，算足歲、虛歲、幾年次與生肖</h3>
+    
+    <div class="scen" data-for="rocage">
+      <div class="scen-head"><b>常見情境</b><span>點一下帶入常見範例，也可直接改填你的實際數字</span></div>
+      <div class="scen-btns" role="group" aria-label="常見情境範例"><button type="button" aria-pressed="false" data-fill='{"cal":"roc","by":79,"bm":5,"bd":10,"ref":"@today"}'>民國 79 年 5 月 10 日</button><button type="button" aria-pressed="false" data-fill='{"cal":"ad","by":1990,"bm":1,"bd":20,"ref":"@today"}'>春節前出生（1990/1/20）</button><button type="button" aria-pressed="false" data-fill='{"cal":"ad","by":2024,"bm":2,"bd":6,"ref":"@today"}'>立春後、春節前（2024/2/6）</button><button type="button" aria-pressed="false" data-fill='{"cal":"ad","by":2000,"bm":2,"bd":29,"ref":"@today"}'>2 月 29 日出生</button><button type="button" aria-pressed="false" data-fill='{"cal":"ad","by":2020,"bm":9,"bd":2,"ref":"@today"}'>今年要上小學嗎（2020/9/2）</button></div>
+    </div>
+    <form class="tool two" data-tool="rocage" autocomplete="off">
+      <div class="tool-in">
+      <fieldset>
+        <legend>生日（民國或西元都可以）</legend>
+        <div class="fields">
+          <label class="field">年制<select name="cal"><option value="roc">民國</option><option value="ad">西元</option></select></label>
+          <label class="field">出生年<input name="by" inputmode="numeric" value="79"></label>
+          <label class="field">月<input name="bm" inputmode="numeric" value="5"></label>
+          <label class="field">日<input name="bd" inputmode="numeric" value="10"></label>
+          <label class="field">算到哪一天<input type="date" name="ref" min="1900-01-01" max="2200-12-31"></label>
+        </div>
+        <p class="note" style="margin:8px 0 0">「算到哪一天」預設是今天，改成其他日期可以查那天幾歲（例如報名截止日）。</p>
+      </fieldset>
+      </div>
+      <div class="result" id="raOut" aria-live="polite"></div>
+    </form>
+    
+    <div class="read-card">
+      <div><h3>這筆結果代表什麼</h3><p>「足歲」是滿幾歲，填表、入學、勞保和退休年齡都用這個；「虛歲」是傳統算法，出生就 1 歲、每過一次農曆春節加 1 歲。「幾年次」就是出生那年的民國年。生肖跟著農曆年，1、2 月出生的人要先看出生日在不在春節前。</p></div>
+      <div><h3>容易踩的坑</h3><ul><li>1、2 月出生的人，直接用國曆年份查生肖，有一半機率會查錯，要看那年春節是哪天。</li><li>民國前沒有 0 年：1911 年是民國前 1 年，1912 年才是民國 1 年。</li><li>虛歲有兩種說法：嚴格的以農曆春節加歲，簡化的用「今年 − 出生年 + 1」，1、2 月時兩者可能差 1 歲。</li><li>命理、八字以立春分界，和一般說的生肖不一定相同；本頁兩種都列出來。</li></ul></div>
+    </div>
+    <div class="next-card">
+      <h3>算完下一步</h3>
+      <div class="next-links"><a href="/tools/date/"><b>日期計算機 →</b><small>兩個日期差幾天、幾年幾個月</small></a><a href="/tools/labor-insurance-pension/"><b>勞保老年年金試算 →</b><small>依出生年次查幾歲可以請領勞保年金</small></a><a href="/2027/festivals/"><b>2027 傳統節日與 24 節氣 →</b><small>春節、立春等日期一覽</small></a></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="sec-1">民國年次、年齡、生肖對照表（2027 年）</h2>
+    <p>從民國 1 年到民國 116 年。「足歲」是 <b><span class="ry-th">2027</span> 年生日當天以後</b>的年齡，生日前要減 1；「虛歲」以 <span class="ry-th">2027</span> 年 <span id="rySf">2/6</span> 春節以後計算。生肖欄是那一個農曆年的生肖，<b>在「春節」那天以前出生的人屬前一年</b>。</p>
+    <div class="seg" role="group" aria-label="年齡以哪一年計算" id="rySeg"><button type="button" data-ty="2026" aria-pressed="false">2026 年幾歲</button><button type="button" data-ty="2027" aria-pressed="true">2027 年幾歲</button><button type="button" data-ty="2028" aria-pressed="false">2028 年幾歲</button></div>
+    <div class="tbl" style="margin-top:12px"><table id="ryTable">
+      <thead><tr><th>西元</th><th>民國年次</th><th><span class="ry-th">2027</span> 足歲</th><th><span class="ry-th">2027</span> 虛歲</th><th>干支・生肖</th><th>春節（生肖開始）</th></tr></thead>
+      <tbody>
+        <tr data-y="2027"><td class="num">2027</td><td class="num">116 年次</td><td class="num ry-full">0</td><td class="num ry-nom">1</td><td>丁未・羊</td><td class="num">2/6</td></tr>
+        <tr data-y="2026"><td class="num">2026</td><td class="num">115 年次</td><td class="num ry-full">1</td><td class="num ry-nom">2</td><td>丙午・馬</td><td class="num">2/17</td></tr>
+        <tr data-y="2025"><td class="num">2025</td><td class="num">114 年次</td><td class="num ry-full">2</td><td class="num ry-nom">3</td><td>乙巳・蛇</td><td class="num">1/29</td></tr>
+        <tr data-y="2024"><td class="num">2024</td><td class="num">113 年次</td><td class="num ry-full">3</td><td class="num ry-nom">4</td><td>甲辰・龍</td><td class="num">2/10</td></tr>
+        <tr data-y="2023"><td class="num">2023</td><td class="num">112 年次</td><td class="num ry-full">4</td><td class="num ry-nom">5</td><td>癸卯・兔</td><td class="num">1/22</td></tr>
+        <tr data-y="2022"><td class="num">2022</td><td class="num">111 年次</td><td class="num ry-full">5</td><td class="num ry-nom">6</td><td>壬寅・虎</td><td class="num">2/1</td></tr>
+        <tr data-y="2021"><td class="num">2021</td><td class="num">110 年次</td><td class="num ry-full">6</td><td class="num ry-nom">7</td><td>辛丑・牛</td><td class="num">2/12</td></tr>
+        <tr data-y="2020"><td class="num">2020</td><td class="num">109 年次</td><td class="num ry-full">7</td><td class="num ry-nom">8</td><td>庚子・鼠</td><td class="num">1/25</td></tr>
+        <tr data-y="2019"><td class="num">2019</td><td class="num">108 年次</td><td class="num ry-full">8</td><td class="num ry-nom">9</td><td>己亥・豬</td><td class="num">2/5</td></tr>
+        <tr data-y="2018"><td class="num">2018</td><td class="num">107 年次</td><td class="num ry-full">9</td><td class="num ry-nom">10</td><td>戊戌・狗</td><td class="num">2/16</td></tr>
+        <tr data-y="2017"><td class="num">2017</td><td class="num">106 年次</td><td class="num ry-full">10</td><td class="num ry-nom">11</td><td>丁酉・雞</td><td class="num">1/28</td></tr>
+        <tr data-y="2016"><td class="num">2016</td><td class="num">105 年次</td><td class="num ry-full">11</td><td class="num ry-nom">12</td><td>丙申・猴</td><td class="num">2/8</td></tr>
+        <tr data-y="2015"><td class="num">2015</td><td class="num">104 年次</td><td class="num ry-full">12</td><td class="num ry-nom">13</td><td>乙未・羊</td><td class="num">2/19</td></tr>
+        <tr data-y="2014"><td class="num">2014</td><td class="num">103 年次</td><td class="num ry-full">13</td><td class="num ry-nom">14</td><td>甲午・馬</td><td class="num">1/31</td></tr>
+        <tr data-y="2013"><td class="num">2013</td><td class="num">102 年次</td><td class="num ry-full">14</td><td class="num ry-nom">15</td><td>癸巳・蛇</td><td class="num">2/10</td></tr>
+        <tr data-y="2012"><td class="num">2012</td><td class="num">101 年次</td><td class="num ry-full">15</td><td class="num ry-nom">16</td><td>壬辰・龍</td><td class="num">1/23</td></tr>
+        <tr data-y="2011"><td class="num">2011</td><td class="num">100 年次</td><td class="num ry-full">16</td><td class="num ry-nom">17</td><td>辛卯・兔</td><td class="num">2/3</td></tr>
+        <tr data-y="2010"><td class="num">2010</td><td class="num">99 年次</td><td class="num ry-full">17</td><td class="num ry-nom">18</td><td>庚寅・虎</td><td class="num">2/14</td></tr>
+        <tr data-y="2009"><td class="num">2009</td><td class="num">98 年次</td><td class="num ry-full">18</td><td class="num ry-nom">19</td><td>己丑・牛</td><td class="num">1/26</td></tr>
+        <tr data-y="2008"><td class="num">2008</td><td class="num">97 年次</td><td class="num ry-full">19</td><td class="num ry-nom">20</td><td>戊子・鼠</td><td class="num">2/7</td></tr>
+        <tr data-y="2007"><td class="num">2007</td><td class="num">96 年次</td><td class="num ry-full">20</td><td class="num ry-nom">21</td><td>丁亥・豬</td><td class="num">2/18</td></tr>
+        <tr data-y="2006"><td class="num">2006</td><td class="num">95 年次</td><td class="num ry-full">21</td><td class="num ry-nom">22</td><td>丙戌・狗</td><td class="num">1/29</td></tr>
+        <tr data-y="2005"><td class="num">2005</td><td class="num">94 年次</td><td class="num ry-full">22</td><td class="num ry-nom">23</td><td>乙酉・雞</td><td class="num">2/9</td></tr>
+        <tr data-y="2004"><td class="num">2004</td><td class="num">93 年次</td><td class="num ry-full">23</td><td class="num ry-nom">24</td><td>甲申・猴</td><td class="num">1/22</td></tr>
+        <tr data-y="2003"><td class="num">2003</td><td class="num">92 年次</td><td class="num ry-full">24</td><td class="num ry-nom">25</td><td>癸未・羊</td><td class="num">2/1</td></tr>
+        <tr data-y="2002"><td class="num">2002</td><td class="num">91 年次</td><td class="num ry-full">25</td><td class="num ry-nom">26</td><td>壬午・馬</td><td class="num">2/12</td></tr>
+        <tr data-y="2001"><td class="num">2001</td><td class="num">90 年次</td><td class="num ry-full">26</td><td class="num ry-nom">27</td><td>辛巳・蛇</td><td class="num">1/24</td></tr>
+        <tr data-y="2000"><td class="num">2000</td><td class="num">89 年次</td><td class="num ry-full">27</td><td class="num ry-nom">28</td><td>庚辰・龍</td><td class="num">2/5</td></tr>
+        <tr data-y="1999"><td class="num">1999</td><td class="num">88 年次</td><td class="num ry-full">28</td><td class="num ry-nom">29</td><td>己卯・兔</td><td class="num">2/16</td></tr>
+        <tr data-y="1998"><td class="num">1998</td><td class="num">87 年次</td><td class="num ry-full">29</td><td class="num ry-nom">30</td><td>戊寅・虎</td><td class="num">1/28</td></tr>
+        <tr data-y="1997"><td class="num">1997</td><td class="num">86 年次</td><td class="num ry-full">30</td><td class="num ry-nom">31</td><td>丁丑・牛</td><td class="num">2/7</td></tr>
+        <tr data-y="1996"><td class="num">1996</td><td class="num">85 年次</td><td class="num ry-full">31</td><td class="num ry-nom">32</td><td>丙子・鼠</td><td class="num">2/19</td></tr>
+        <tr data-y="1995"><td class="num">1995</td><td class="num">84 年次</td><td class="num ry-full">32</td><td class="num ry-nom">33</td><td>乙亥・豬</td><td class="num">1/31</td></tr>
+        <tr data-y="1994"><td class="num">1994</td><td class="num">83 年次</td><td class="num ry-full">33</td><td class="num ry-nom">34</td><td>甲戌・狗</td><td class="num">2/10</td></tr>
+        <tr data-y="1993"><td class="num">1993</td><td class="num">82 年次</td><td class="num ry-full">34</td><td class="num ry-nom">35</td><td>癸酉・雞</td><td class="num">1/23</td></tr>
+        <tr data-y="1992"><td class="num">1992</td><td class="num">81 年次</td><td class="num ry-full">35</td><td class="num ry-nom">36</td><td>壬申・猴</td><td class="num">2/4</td></tr>
+        <tr data-y="1991"><td class="num">1991</td><td class="num">80 年次</td><td class="num ry-full">36</td><td class="num ry-nom">37</td><td>辛未・羊</td><td class="num">2/15</td></tr>
+        <tr data-y="1990"><td class="num">1990</td><td class="num">79 年次</td><td class="num ry-full">37</td><td class="num ry-nom">38</td><td>庚午・馬</td><td class="num">1/27</td></tr>
+        <tr data-y="1989"><td class="num">1989</td><td class="num">78 年次</td><td class="num ry-full">38</td><td class="num ry-nom">39</td><td>己巳・蛇</td><td class="num">2/6</td></tr>
+        <tr data-y="1988"><td class="num">1988</td><td class="num">77 年次</td><td class="num ry-full">39</td><td class="num ry-nom">40</td><td>戊辰・龍</td><td class="num">2/17</td></tr>
+        <tr data-y="1987"><td class="num">1987</td><td class="num">76 年次</td><td class="num ry-full">40</td><td class="num ry-nom">41</td><td>丁卯・兔</td><td class="num">1/29</td></tr>
+        <tr data-y="1986"><td class="num">1986</td><td class="num">75 年次</td><td class="num ry-full">41</td><td class="num ry-nom">42</td><td>丙寅・虎</td><td class="num">2/9</td></tr>
+        <tr data-y="1985"><td class="num">1985</td><td class="num">74 年次</td><td class="num ry-full">42</td><td class="num ry-nom">43</td><td>乙丑・牛</td><td class="num">2/20</td></tr>
+        <tr data-y="1984"><td class="num">1984</td><td class="num">73 年次</td><td class="num ry-full">43</td><td class="num ry-nom">44</td><td>甲子・鼠</td><td class="num">2/2</td></tr>
+        <tr data-y="1983"><td class="num">1983</td><td class="num">72 年次</td><td class="num ry-full">44</td><td class="num ry-nom">45</td><td>癸亥・豬</td><td class="num">2/13</td></tr>
+        <tr data-y="1982"><td class="num">1982</td><td class="num">71 年次</td><td class="num ry-full">45</td><td class="num ry-nom">46</td><td>壬戌・狗</td><td class="num">1/25</td></tr>
+        <tr data-y="1981"><td class="num">1981</td><td class="num">70 年次</td><td class="num ry-full">46</td><td class="num ry-nom">47</td><td>辛酉・雞</td><td class="num">2/5</td></tr>
+        <tr data-y="1980"><td class="num">1980</td><td class="num">69 年次</td><td class="num ry-full">47</td><td class="num ry-nom">48</td><td>庚申・猴</td><td class="num">2/16</td></tr>
+        <tr data-y="1979"><td class="num">1979</td><td class="num">68 年次</td><td class="num ry-full">48</td><td class="num ry-nom">49</td><td>己未・羊</td><td class="num">1/28</td></tr>
+        <tr data-y="1978"><td class="num">1978</td><td class="num">67 年次</td><td class="num ry-full">49</td><td class="num ry-nom">50</td><td>戊午・馬</td><td class="num">2/7</td></tr>
+        <tr data-y="1977"><td class="num">1977</td><td class="num">66 年次</td><td class="num ry-full">50</td><td class="num ry-nom">51</td><td>丁巳・蛇</td><td class="num">2/18</td></tr>
+        <tr data-y="1976"><td class="num">1976</td><td class="num">65 年次</td><td class="num ry-full">51</td><td class="num ry-nom">52</td><td>丙辰・龍</td><td class="num">1/31</td></tr>
+        <tr data-y="1975"><td class="num">1975</td><td class="num">64 年次</td><td class="num ry-full">52</td><td class="num ry-nom">53</td><td>乙卯・兔</td><td class="num">2/11</td></tr>
+        <tr data-y="1974"><td class="num">1974</td><td class="num">63 年次</td><td class="num ry-full">53</td><td class="num ry-nom">54</td><td>甲寅・虎</td><td class="num">1/23</td></tr>
+        <tr data-y="1973"><td class="num">1973</td><td class="num">62 年次</td><td class="num ry-full">54</td><td class="num ry-nom">55</td><td>癸丑・牛</td><td class="num">2/3</td></tr>
+        <tr data-y="1972"><td class="num">1972</td><td class="num">61 年次</td><td class="num ry-full">55</td><td class="num ry-nom">56</td><td>壬子・鼠</td><td class="num">2/15</td></tr>
+        <tr data-y="1971"><td class="num">1971</td><td class="num">60 年次</td><td class="num ry-full">56</td><td class="num ry-nom">57</td><td>辛亥・豬</td><td class="num">1/27</td></tr>
+        <tr data-y="1970"><td class="num">1970</td><td class="num">59 年次</td><td class="num ry-full">57</td><td class="num ry-nom">58</td><td>庚戌・狗</td><td class="num">2/6</td></tr>
+        <tr data-y="1969"><td class="num">1969</td><td class="num">58 年次</td><td class="num ry-full">58</td><td class="num ry-nom">59</td><td>己酉・雞</td><td class="num">2/17</td></tr>
+        <tr data-y="1968"><td class="num">1968</td><td class="num">57 年次</td><td class="num ry-full">59</td><td class="num ry-nom">60</td><td>戊申・猴</td><td class="num">1/30</td></tr>
+        <tr data-y="1967"><td class="num">1967</td><td class="num">56 年次</td><td class="num ry-full">60</td><td class="num ry-nom">61</td><td>丁未・羊</td><td class="num">2/9</td></tr>
+        <tr data-y="1966"><td class="num">1966</td><td class="num">55 年次</td><td class="num ry-full">61</td><td class="num ry-nom">62</td><td>丙午・馬</td><td class="num">1/21</td></tr>
+        <tr data-y="1965"><td class="num">1965</td><td class="num">54 年次</td><td class="num ry-full">62</td><td class="num ry-nom">63</td><td>乙巳・蛇</td><td class="num">2/2</td></tr>
+        <tr data-y="1964"><td class="num">1964</td><td class="num">53 年次</td><td class="num ry-full">63</td><td class="num ry-nom">64</td><td>甲辰・龍</td><td class="num">2/13</td></tr>
+        <tr data-y="1963"><td class="num">1963</td><td class="num">52 年次</td><td class="num ry-full">64</td><td class="num ry-nom">65</td><td>癸卯・兔</td><td class="num">1/25</td></tr>
+        <tr data-y="1962"><td class="num">1962</td><td class="num">51 年次</td><td class="num ry-full">65</td><td class="num ry-nom">66</td><td>壬寅・虎</td><td class="num">2/5</td></tr>
+        <tr data-y="1961"><td class="num">1961</td><td class="num">50 年次</td><td class="num ry-full">66</td><td class="num ry-nom">67</td><td>辛丑・牛</td><td class="num">2/15</td></tr>
+        <tr data-y="1960"><td class="num">1960</td><td class="num">49 年次</td><td class="num ry-full">67</td><td class="num ry-nom">68</td><td>庚子・鼠</td><td class="num">1/28</td></tr>
+        <tr data-y="1959"><td class="num">1959</td><td class="num">48 年次</td><td class="num ry-full">68</td><td class="num ry-nom">69</td><td>己亥・豬</td><td class="num">2/8</td></tr>
+        <tr data-y="1958"><td class="num">1958</td><td class="num">47 年次</td><td class="num ry-full">69</td><td class="num ry-nom">70</td><td>戊戌・狗</td><td class="num">2/18</td></tr>
+        <tr data-y="1957"><td class="num">1957</td><td class="num">46 年次</td><td class="num ry-full">70</td><td class="num ry-nom">71</td><td>丁酉・雞</td><td class="num">1/31</td></tr>
+        <tr data-y="1956"><td class="num">1956</td><td class="num">45 年次</td><td class="num ry-full">71</td><td class="num ry-nom">72</td><td>丙申・猴</td><td class="num">2/12</td></tr>
+        <tr data-y="1955"><td class="num">1955</td><td class="num">44 年次</td><td class="num ry-full">72</td><td class="num ry-nom">73</td><td>乙未・羊</td><td class="num">1/24</td></tr>
+        <tr data-y="1954"><td class="num">1954</td><td class="num">43 年次</td><td class="num ry-full">73</td><td class="num ry-nom">74</td><td>甲午・馬</td><td class="num">2/3</td></tr>
+        <tr data-y="1953"><td class="num">1953</td><td class="num">42 年次</td><td class="num ry-full">74</td><td class="num ry-nom">75</td><td>癸巳・蛇</td><td class="num">2/14</td></tr>
+        <tr data-y="1952"><td class="num">1952</td><td class="num">41 年次</td><td class="num ry-full">75</td><td class="num ry-nom">76</td><td>壬辰・龍</td><td class="num">1/27</td></tr>
+        <tr data-y="1951"><td class="num">1951</td><td class="num">40 年次</td><td class="num ry-full">76</td><td class="num ry-nom">77</td><td>辛卯・兔</td><td class="num">2/6</td></tr>
+        <tr data-y="1950"><td class="num">1950</td><td class="num">39 年次</td><td class="num ry-full">77</td><td class="num ry-nom">78</td><td>庚寅・虎</td><td class="num">2/17</td></tr>
+        <tr data-y="1949"><td class="num">1949</td><td class="num">38 年次</td><td class="num ry-full">78</td><td class="num ry-nom">79</td><td>己丑・牛</td><td class="num">1/29</td></tr>
+        <tr data-y="1948"><td class="num">1948</td><td class="num">37 年次</td><td class="num ry-full">79</td><td class="num ry-nom">80</td><td>戊子・鼠</td><td class="num">2/10</td></tr>
+        <tr data-y="1947"><td class="num">1947</td><td class="num">36 年次</td><td class="num ry-full">80</td><td class="num ry-nom">81</td><td>丁亥・豬</td><td class="num">1/22</td></tr>
+        <tr data-y="1946"><td class="num">1946</td><td class="num">35 年次</td><td class="num ry-full">81</td><td class="num ry-nom">82</td><td>丙戌・狗</td><td class="num">2/2</td></tr>
+        <tr data-y="1945"><td class="num">1945</td><td class="num">34 年次</td><td class="num ry-full">82</td><td class="num ry-nom">83</td><td>乙酉・雞</td><td class="num">2/13</td></tr>
+        <tr data-y="1944"><td class="num">1944</td><td class="num">33 年次</td><td class="num ry-full">83</td><td class="num ry-nom">84</td><td>甲申・猴</td><td class="num">1/25</td></tr>
+        <tr data-y="1943"><td class="num">1943</td><td class="num">32 年次</td><td class="num ry-full">84</td><td class="num ry-nom">85</td><td>癸未・羊</td><td class="num">2/5</td></tr>
+        <tr data-y="1942"><td class="num">1942</td><td class="num">31 年次</td><td class="num ry-full">85</td><td class="num ry-nom">86</td><td>壬午・馬</td><td class="num">2/15</td></tr>
+        <tr data-y="1941"><td class="num">1941</td><td class="num">30 年次</td><td class="num ry-full">86</td><td class="num ry-nom">87</td><td>辛巳・蛇</td><td class="num">1/27</td></tr>
+        <tr data-y="1940"><td class="num">1940</td><td class="num">29 年次</td><td class="num ry-full">87</td><td class="num ry-nom">88</td><td>庚辰・龍</td><td class="num">2/8</td></tr>
+        <tr data-y="1939"><td class="num">1939</td><td class="num">28 年次</td><td class="num ry-full">88</td><td class="num ry-nom">89</td><td>己卯・兔</td><td class="num">2/19</td></tr>
+        <tr data-y="1938"><td class="num">1938</td><td class="num">27 年次</td><td class="num ry-full">89</td><td class="num ry-nom">90</td><td>戊寅・虎</td><td class="num">1/31</td></tr>
+        <tr data-y="1937"><td class="num">1937</td><td class="num">26 年次</td><td class="num ry-full">90</td><td class="num ry-nom">91</td><td>丁丑・牛</td><td class="num">2/11</td></tr>
+        <tr data-y="1936"><td class="num">1936</td><td class="num">25 年次</td><td class="num ry-full">91</td><td class="num ry-nom">92</td><td>丙子・鼠</td><td class="num">1/24</td></tr>
+        <tr data-y="1935"><td class="num">1935</td><td class="num">24 年次</td><td class="num ry-full">92</td><td class="num ry-nom">93</td><td>乙亥・豬</td><td class="num">2/4</td></tr>
+        <tr data-y="1934"><td class="num">1934</td><td class="num">23 年次</td><td class="num ry-full">93</td><td class="num ry-nom">94</td><td>甲戌・狗</td><td class="num">2/14</td></tr>
+        <tr data-y="1933"><td class="num">1933</td><td class="num">22 年次</td><td class="num ry-full">94</td><td class="num ry-nom">95</td><td>癸酉・雞</td><td class="num">1/26</td></tr>
+        <tr data-y="1932"><td class="num">1932</td><td class="num">21 年次</td><td class="num ry-full">95</td><td class="num ry-nom">96</td><td>壬申・猴</td><td class="num">2/6</td></tr>
+        <tr data-y="1931"><td class="num">1931</td><td class="num">20 年次</td><td class="num ry-full">96</td><td class="num ry-nom">97</td><td>辛未・羊</td><td class="num">2/17</td></tr>
+        <tr data-y="1930"><td class="num">1930</td><td class="num">19 年次</td><td class="num ry-full">97</td><td class="num ry-nom">98</td><td>庚午・馬</td><td class="num">1/30</td></tr>
+        <tr data-y="1929"><td class="num">1929</td><td class="num">18 年次</td><td class="num ry-full">98</td><td class="num ry-nom">99</td><td>己巳・蛇</td><td class="num">2/10</td></tr>
+        <tr data-y="1928"><td class="num">1928</td><td class="num">17 年次</td><td class="num ry-full">99</td><td class="num ry-nom">100</td><td>戊辰・龍</td><td class="num">1/23</td></tr>
+        <tr data-y="1927"><td class="num">1927</td><td class="num">16 年次</td><td class="num ry-full">100</td><td class="num ry-nom">101</td><td>丁卯・兔</td><td class="num">2/2</td></tr>
+        <tr data-y="1926"><td class="num">1926</td><td class="num">15 年次</td><td class="num ry-full">101</td><td class="num ry-nom">102</td><td>丙寅・虎</td><td class="num">2/13</td></tr>
+        <tr data-y="1925"><td class="num">1925</td><td class="num">14 年次</td><td class="num ry-full">102</td><td class="num ry-nom">103</td><td>乙丑・牛</td><td class="num">1/24</td></tr>
+        <tr data-y="1924"><td class="num">1924</td><td class="num">13 年次</td><td class="num ry-full">103</td><td class="num ry-nom">104</td><td>甲子・鼠</td><td class="num">2/5</td></tr>
+        <tr data-y="1923"><td class="num">1923</td><td class="num">12 年次</td><td class="num ry-full">104</td><td class="num ry-nom">105</td><td>癸亥・豬</td><td class="num">2/16</td></tr>
+        <tr data-y="1922"><td class="num">1922</td><td class="num">11 年次</td><td class="num ry-full">105</td><td class="num ry-nom">106</td><td>壬戌・狗</td><td class="num">1/28</td></tr>
+        <tr data-y="1921"><td class="num">1921</td><td class="num">10 年次</td><td class="num ry-full">106</td><td class="num ry-nom">107</td><td>辛酉・雞</td><td class="num">2/8</td></tr>
+        <tr data-y="1920"><td class="num">1920</td><td class="num">9 年次</td><td class="num ry-full">107</td><td class="num ry-nom">108</td><td>庚申・猴</td><td class="num">2/20</td></tr>
+        <tr data-y="1919"><td class="num">1919</td><td class="num">8 年次</td><td class="num ry-full">108</td><td class="num ry-nom">109</td><td>己未・羊</td><td class="num">2/1</td></tr>
+        <tr data-y="1918"><td class="num">1918</td><td class="num">7 年次</td><td class="num ry-full">109</td><td class="num ry-nom">110</td><td>戊午・馬</td><td class="num">2/11</td></tr>
+        <tr data-y="1917"><td class="num">1917</td><td class="num">6 年次</td><td class="num ry-full">110</td><td class="num ry-nom">111</td><td>丁巳・蛇</td><td class="num">1/23</td></tr>
+        <tr data-y="1916"><td class="num">1916</td><td class="num">5 年次</td><td class="num ry-full">111</td><td class="num ry-nom">112</td><td>丙辰・龍</td><td class="num">2/3</td></tr>
+        <tr data-y="1915"><td class="num">1915</td><td class="num">4 年次</td><td class="num ry-full">112</td><td class="num ry-nom">113</td><td>乙卯・兔</td><td class="num">2/14</td></tr>
+        <tr data-y="1914"><td class="num">1914</td><td class="num">3 年次</td><td class="num ry-full">113</td><td class="num ry-nom">114</td><td>甲寅・虎</td><td class="num">1/26</td></tr>
+        <tr data-y="1913"><td class="num">1913</td><td class="num">2 年次</td><td class="num ry-full">114</td><td class="num ry-nom">115</td><td>癸丑・牛</td><td class="num">2/6</td></tr>
+        <tr data-y="1912"><td class="num">1912</td><td class="num">1 年次</td><td class="num ry-full">115</td><td class="num ry-nom">116</td><td>壬子・鼠</td><td class="num">2/18</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2 id="sec-2">十二生肖年份表（民國年次）</h2>
+    <p>括號是民國年次。表上是農曆年的年份，1、2 月出生的人請對照上表的春節日期。</p>
+    <div class="tbl"><table>
+      <thead><tr><th>生肖</th><th>出生年（民國年次）</th></tr></thead>
+      <tbody>
+        <tr><td><b>鼠</b></td><td>1936<small>（25）</small>、1948<small>（37）</small>、1960<small>（49）</small>、1972<small>（61）</small>、1984<small>（73）</small>、1996<small>（85）</small>、2008<small>（97）</small>、2020<small>（109）</small></td></tr>
+        <tr><td><b>牛</b></td><td>1937<small>（26）</small>、1949<small>（38）</small>、1961<small>（50）</small>、1973<small>（62）</small>、1985<small>（74）</small>、1997<small>（86）</small>、2009<small>（98）</small>、2021<small>（110）</small></td></tr>
+        <tr><td><b>虎</b></td><td>1938<small>（27）</small>、1950<small>（39）</small>、1962<small>（51）</small>、1974<small>（63）</small>、1986<small>（75）</small>、1998<small>（87）</small>、2010<small>（99）</small>、2022<small>（111）</small></td></tr>
+        <tr><td><b>兔</b></td><td>1939<small>（28）</small>、1951<small>（40）</small>、1963<small>（52）</small>、1975<small>（64）</small>、1987<small>（76）</small>、1999<small>（88）</small>、2011<small>（100）</small>、2023<small>（112）</small></td></tr>
+        <tr><td><b>龍</b></td><td>1940<small>（29）</small>、1952<small>（41）</small>、1964<small>（53）</small>、1976<small>（65）</small>、1988<small>（77）</small>、2000<small>（89）</small>、2012<small>（101）</small>、2024<small>（113）</small></td></tr>
+        <tr><td><b>蛇</b></td><td>1941<small>（30）</small>、1953<small>（42）</small>、1965<small>（54）</small>、1977<small>（66）</small>、1989<small>（78）</small>、2001<small>（90）</small>、2013<small>（102）</small>、2025<small>（114）</small></td></tr>
+        <tr><td><b>馬</b></td><td>1942<small>（31）</small>、1954<small>（43）</small>、1966<small>（55）</small>、1978<small>（67）</small>、1990<small>（79）</small>、2002<small>（91）</small>、2014<small>（103）</small>、2026<small>（115）</small></td></tr>
+        <tr><td><b>羊</b></td><td>1943<small>（32）</small>、1955<small>（44）</small>、1967<small>（56）</small>、1979<small>（68）</small>、1991<small>（80）</small>、2003<small>（92）</small>、2015<small>（104）</small>、2027<small>（116）</small></td></tr>
+        <tr><td><b>猴</b></td><td>1944<small>（33）</small>、1956<small>（45）</small>、1968<small>（57）</small>、1980<small>（69）</small>、1992<small>（81）</small>、2004<small>（93）</small>、2016<small>（105）</small>、2028<small>（117）</small></td></tr>
+        <tr><td><b>雞</b></td><td>1945<small>（34）</small>、1957<small>（46）</small>、1969<small>（58）</small>、1981<small>（70）</small>、1993<small>（82）</small>、2005<small>（94）</small>、2017<small>（106）</small>、2029<small>（118）</small></td></tr>
+        <tr><td><b>狗</b></td><td>1946<small>（35）</small>、1958<small>（47）</small>、1970<small>（59）</small>、1982<small>（71）</small>、1994<small>（83）</small>、2006<small>（95）</small>、2018<small>（107）</small>、2030<small>（119）</small></td></tr>
+        <tr><td><b>豬</b></td><td>1947<small>（36）</small>、1959<small>（48）</small>、1971<small>（60）</small>、1983<small>（72）</small>、1995<small>（84）</small>、2007<small>（96）</small>、2019<small>（108）</small>、2031<small>（120）</small></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2 id="sec-3">生肖要看春節還是立春？</h2>
+    <p>一般說的「屬什麼」以<b>農曆正月初一（春節）</b>換生肖，戶政、學校、親友間的習慣都是這樣；命理上排八字、紫微斗數則以<b>立春</b>為一年的開始。立春固定在國曆 2 月 3～5 日左右，春節則在 1 月 21 日到 2 月 20 日之間移動，所以在兩者之間出生的人，兩種算法的生肖會差一年：</p>
+    <div class="tbl"><table>
+      <thead><tr><th>年（民國）</th><th>生肖</th><th>春節</th><th>立春</th><th>兩種算法不同的出生日</th></tr></thead>
+      <tbody>
+        <tr><td class="num">2020（109）</td><td>鼠</td><td class="num">1/25</td><td class="num">2/4</td><td>1/25～2/3 出生：春節算鼠、立春算豬（10 天）</td></tr>
+        <tr><td class="num">2021（110）</td><td>牛</td><td class="num">2/12</td><td class="num">2/3</td><td>2/3～2/11 出生：春節算鼠、立春算牛（9 天）</td></tr>
+        <tr><td class="num">2022（111）</td><td>虎</td><td class="num">2/1</td><td class="num">2/4</td><td>2/1～2/3 出生：春節算虎、立春算牛（3 天）</td></tr>
+        <tr><td class="num">2023（112）</td><td>兔</td><td class="num">1/22</td><td class="num">2/4</td><td>1/22～2/3 出生：春節算兔、立春算虎（13 天）</td></tr>
+        <tr><td class="num">2024（113）</td><td>龍</td><td class="num">2/10</td><td class="num">2/4</td><td>2/4～2/9 出生：春節算兔、立春算龍（6 天）</td></tr>
+        <tr><td class="num">2025（114）</td><td>蛇</td><td class="num">1/29</td><td class="num">2/3</td><td>1/29～2/2 出生：春節算蛇、立春算龍（5 天）</td></tr>
+        <tr><td class="num">2026（115）</td><td>馬</td><td class="num">2/17</td><td class="num">2/4</td><td>2/4～2/16 出生：春節算蛇、立春算馬（13 天）</td></tr>
+        <tr><td class="num">2027（116）</td><td>羊</td><td class="num">2/6</td><td class="num">2/4</td><td>2/4～2/5 出生：春節算馬、立春算羊（2 天）</td></tr>
+        <tr><td class="num">2028（117）</td><td>猴</td><td class="num">1/26</td><td class="num">2/4</td><td>1/26～2/3 出生：春節算猴、立春算羊（9 天）</td></tr>
+        <tr><td class="num">2029（118）</td><td>雞</td><td class="num">2/13</td><td class="num">2/3</td><td>2/3～2/12 出生：春節算猴、立春算雞（10 天）</td></tr>
+        <tr><td class="num">2030（119）</td><td>狗</td><td class="num">2/3</td><td class="num">2/4</td><td>2/3～2/3 出生：春節算狗、立春算雞（1 天）</td></tr>
+        <tr><td class="num">2031（120）</td><td>豬</td><td class="num">1/23</td><td class="num">2/4</td><td>1/23～2/3 出生：春節算豬、立春算狗（12 天）</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:8px">立春是太陽到達黃經 315 度的時刻，在立春當天出生的人，命理上還要看出生時間是在交節之前或之後。</p>
+  </section>
+
+  <section>
+    <h2 id="sec-4">足歲、實歲、虛歲怎麼算？</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>說法</th><th>算法</th><th>民國 79 年 5 月 10 日出生，2027 年 3 月時</th></tr></thead>
+      <tbody>
+        <tr><td>足歲（實歲、週歲）</td><td>出生 0 歲，每過一次生日加 1 歲</td><td class="num">36 歲</td></tr>
+        <tr><td>虛歲（傳統）</td><td>出生就 1 歲，每過一次農曆春節加 1 歲</td><td class="num">38 歲</td></tr>
+        <tr><td>虛歲（簡化）</td><td>今年 − 出生年 ＋ 1</td><td class="num">38 歲</td></tr>
+      </tbody>
+    </table></div>
+    <p>法律上的年齡依民法第 124 條「自出生之日起算」，也就是足歲；成年（18 歲）、國小入學、勞保老年年金的請領年齡都用足歲。虛歲多用在傳統習俗，例如做壽、命理。兩種虛歲算法只在國曆 1 月 1 日到春節之間可能不同。</p>
+  </section>
+
+  <section>
+    <h2 id="sec-5">用 Excel 換算民國年、算年齡和生肖</h2>
+    <p>日期放在 A2（例如 1990/5/10）：</p>
+    <p><b>西元日期換成民國日期文字</b>（例如 79/5/10）：</p>
+    <div class="formula"><code id="ryRoc">=YEAR(A2)-1911&"/"&MONTH(A2)&"/"&DAY(A2)</code><button type="button" class="copy" data-copy="ryRoc">複製</button></div>
+    <p style="margin-top:12px"><b>民國年、月、日分別在 B2、C2、D2，換成西元日期</b>：</p>
+    <div class="formula"><code id="ryDate">=DATE(B2+1911,C2,D2)</code><button type="button" class="copy" data-copy="ryDate">複製</button></div>
+    <p style="margin-top:12px"><b>到今天的足歲</b>：</p>
+    <div class="formula"><code id="ryAge">=DATEDIF(A2,TODAY(),"Y")</code><button type="button" class="copy" data-copy="ryAge">複製</button></div>
+    <p style="margin-top:12px"><b>幾年次</b>：</p>
+    <div class="formula"><code id="ryNth">=YEAR(A2)-1911</code><button type="button" class="copy" data-copy="ryNth">複製</button></div>
+    <p style="margin-top:12px"><b>生肖、干支</b>（以國曆年計算，1、2 月春節前出生要自己減一年）：</p>
+    <div class="formula"><code id="ryZod">=MID("鼠牛虎兔龍蛇馬羊猴雞狗豬",MOD(YEAR(A2)-4,12)+1,1)</code><button type="button" class="copy" data-copy="ryZod">複製</button></div>
+    <div class="formula"><code id="ryGz">=MID("甲乙丙丁戊己庚辛壬癸",MOD(YEAR(A2)-4,10)+1,1)&MID("子丑寅卯辰巳午未申酉戌亥",MOD(YEAR(A2)-4,12)+1,1)</code><button type="button" class="copy" data-copy="ryGz">複製</button></div>
+    <p class="note" style="margin-top:6px">Excel 沒有內建農曆，要精確到春節分界，需要另外建一張各年春節日期的表再查表。</p>
+  </section>
+
+  <section>
+    <h2 id="sec-6">計算依據與資料來源</h2>
+    <ul>
+      <li>民國紀元：民國元年為西元 1912 年，民國年 ＝ 西元年 − 1911；1911 年以前稱民國前，沒有民國 0 年。</li>
+      <li>足歲：民法第 124 條，年齡自出生之日起算；2 月 29 日出生者平年以 3 月 1 日滿歲，和 Excel DATEDIF 相同。</li>
+      <li>春節與立春日期（1900～2100 年）：以天文算法計算朔日與太陽黃經（東八區），並抽查 21 個容易差一天的年份，和香港天文台「公曆與農曆日期對照表」（例如 <a href="https://www.hko.gov.hk/tc/gts/time/calendar/text/files/T2027c.txt" rel="nofollow">2027 年</a>）一致。</li>
+      <li>國小入學：依各縣市國小新生入學公告，當年 9 月 1 日（含）以前出生、滿 6 足歲的孩子入學，例如 115 學年度是 108 年 9 月 2 日到 109 年 9 月 1 日出生。</li>
+      <li>所有計算都在你的瀏覽器裡完成，輸入的生日不會傳到本站。</li>
+    </ul>
+    <div class="tbl"><table>
+      <thead><tr><th>日期</th><th>更新內容</th></tr></thead>
+      <tbody>
+        <tr><td>2026/12/19</td><td>上線：民國西元換算、足歲虛歲、幾年次、生肖與干支（春節分界附立春）、國小入學年、民國 1～116 年對照表、十二生肖年份表與 Excel 公式</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="faq">
+    <h2 id="faq">常見問題</h2>
+    <details open><summary>民國年怎麼換算成西元年？</summary><p>民國年加 1911 就是西元年，例如民國 79 年是 1990 年；反過來西元年減 1911 就是民國年，例如 2027 年是民國 116 年。1911 年以前要寫「民國前」，1911 年是民國前 1 年，沒有民國 0 年。</p></details>
+    <details><summary>民國 79 年次，2027 年幾歲？</summary><p>2027 年生日過後是 37 足歲，還沒過生日是 36 歲；虛歲是 38 歲（過了農曆春節才算）。79 年次就是民國 79 年（1990 年）出生。</p></details>
+    <details><summary>足歲、實歲、虛歲差在哪裡？</summary><p>足歲（也叫實歲、週歲）是出生時 0 歲、每過一次生日加 1 歲，法律文件、入學、勞保請領年齡都用足歲。虛歲是傳統算法，出生就算 1 歲、每過一次農曆春節再加 1 歲，所以虛歲通常比足歲多 1～2 歲。</p></details>
+    <details><summary>1 月、2 月出生的人，生肖要算哪一年？</summary><p>生肖跟著農曆年走，一般以農曆正月初一（春節）分界：春節以前出生的人，屬前一年的生肖。例如 2027 年春節是 2/6，2027 年 1 月 1 日到 2/5 出生屬馬，2/6 起屬羊。命理、紫微斗數、八字多以立春（2027 年是 2/4）分界，兩種算法在立春和春節之間出生的人會不一樣。</p></details>
+    <details><summary>2027 年是什麼年？</summary><p>2027 年是民國 116 年，干支丁未年，屬羊。羊年從 2027 年 2/6（春節）開始，到 2028 年 1/25（除夕）結束。</p></details>
+    <details><summary>2 月 29 日出生的人，平年什麼時候滿歲？</summary><p>本頁和 Excel DATEDIF 的算法相同：平年沒有 2 月 29 日，滿歲的日子算 3 月 1 日，閏年才是 2 月 29 日。慶生日期可以自己選 2/28 或 3/1，不影響足歲的計算。</p></details>
+    <details><summary>小孩幾年次可以上小學？</summary><p>國小入學以當年 9 月 1 日滿 6 足歲為準，也就是 9 月 1 日（含）以前出生的孩子，滿 6 歲那年 9 月入學；9 月 2 日以後出生要再晚一年。用上面的年齡計算輸入生日，會顯示入學學年度。</p></details>
+  </section>
+
+  <section>
+    <h2 id="related-reading">相關文章</h2>
+    <div class="related">
+      <a href="/2027/festivals/">2027 傳統節日與 24 節氣<small>春節、元宵、端午、中秋與立春等節氣日期</small></a>
+      <a href="/2027/chunjie/">2027 春節連假攻略<small>請 5 天休 16 天，勞工補假與加班費</small></a>
+      <a href="/news/labor-insurance-old-age/">勞保老年年金怎麼算<small>請領年齡、A 式 B 式、提前或延後領差多少</small></a>
+    </div>
+  </section>
+  <section>
+    <h2>其他試算工具</h2>
+    <div class="tool-groups">
+      <div class="tool-group">
+        <h3>旅遊與排假規劃</h3>
+        <div class="tg-links">
+          <a href="/#planner">請假計算器<small>輸入特休天數，排出最長連休</small></a>
+          <a href="/2027/qingjia/">2027 全年請假攻略<small>9 個連假一次排好</small></a>
+          <a href="/tools/workdays/">工作天數計算<small>扣掉國定假日＋Excel NETWORKDAYS 公式</small></a>
+          <a href="/tools/date/">日期計算機<small>兩個日期差幾天、N 天／N 個工作天後是哪天</small></a>
+          <a href="/tools/currency/">匯率換算<small>日圓、美元、韓元換台幣多少</small></a>
+          <a href="/tools/unit/">單位換算<small>坪、台斤、吋等台灣常用單位</small></a>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>薪資與假別計算</h3>
+        <div class="tg-links">
+          <a href="/tools/annual-leave/">特休計算機<small>輸入到職日，算出今年有幾天特休</small></a>
+          <a href="/tools/overtime/">加班費計算機<small>平日、休息日、國定假日加班費</small></a>
+          <a href="/tools/insurance/">勞健保費計算機<small>勞保、健保、勞退每月扣多少</small></a>
+          <a href="/tools/take-home-pay/">薪資實領計算<small>月薪扣完勞健保、所得稅實際入帳多少</small></a>
+          <a href="/tools/year-end-bonus/">年終獎金計算<small>年終扣稅 5%、補充保費，實拿多少</small></a>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>退休與離職試算</h3>
+        <div class="tg-links">
+          <a href="/tools/severance/">資遣費計算<small>新制、舊制、新舊制併用資遣費</small></a>
+          <a href="/tools/pension/">勞退退休金試算<small>勞退專戶退休時累積多少、月領多少</small></a>
+          <a href="/tools/labor-insurance-pension/">勞保老年年金試算<small>勞保年金月領多少，加上勞退看退休月收入</small></a>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>稅務與借貸存款</h3>
+        <div class="tg-links">
+          <a href="/tools/income-tax/">所得稅試算<small>115 年度綜所稅，2027 年 5 月報稅用</small></a>
+          <a href="/tools/loan/">房貸、信貸試算<small>每月還多少、總利息、寬限期</small></a>
+          <a href="/tools/interest/">存款利息計算<small>定存、存本取息、零存整付利息</small></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><a href="/about/">關於我們</a> · <a href="/privacy/">隱私權政策</a> · <a href="/disclosure/">聯盟連結揭露</a><br>放假日曆｜台灣生活資訊與免費試算工具。<br>本站試算結果僅供參考，實際金額以主管機關規定、公司制度及官方系統計算為準。</footer>
+<script src="/assets/tools/calc.js?v=16"></script>
+<script src="/assets/tools/ui.js?v=27"></script>
+<script src="/assets/tools/fx.js?v=2" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

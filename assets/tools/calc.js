@@ -478,6 +478,48 @@
   };
   const cToF = c => c*9/5 + 32, fToC = f => (f - 32)*5/9;
 
-  const api = {TAX115, INS115, PAY115, SEV115, LOA, legalAge, laborOldAge, laborIns, netPay, yearEndBonus, severance, monthsBetween, PEN, pension, annuityFactor, penLife, taxOf, rateOf, incomeTax, annualLeave, calendarYearLeave, leaveDaysForYears, overtime, TW_HOL, workdays, addWorkdays, weekdayHolidays, key, addMonths, dateDiff, dateAdd, offReason, nextWorkday, inHolRange, loan, loanApr, loanCap, DEP, deposit, UNITS, convertUnit, cToF, fToC};
+  // ---- 民國／西元換算、年齡、生肖 ----
+  // 春節（正月初一）與立春日期表，1900～2100 年，由 _src/build-lunar-table.mjs 產生（Meeus 天文算法，東八區；
+  // 1929 年以前用北京地方平時），已抽年份對照香港天文台「公曆與農曆日期對照表」。不用 Intl 農曆：ICU 把 2027 春節算成 2/7。
+  const LUNAR_Y0 = 1900, LUNAR_Y1 = 2100;
+  const CNY = "ati8qe4nc1k9sg5od2lbui7qf3nc2k9rg5oe3lati6pf4nc1k8rg6od3masi7pf4nc0j9rg6pd2lash7qf4ncuj8rg6pe2kath7qf3mb1j8sh5od2kati7qf4mb1k8rg5nd2lati7pe3mb1k9rg5oc2lbti7pe3mc0j8rf5od2lath6pf3mc1j8rg5od3k9sh6pf4mb0j";   // 1/21 起第幾天（36 進位）
+  const LICHUN = "334443444344433443344334433443344334433443344333433343334333433343334333433343334333333333333333333333333333333333333233323332333233323332333233323332233223322332233223322332233223322232223222322232223";   // 2/1 起第幾天（2/4 ＝ 3）
+  const ZODIAC = "鼠牛虎兔龍蛇馬羊猴雞狗豬", STEM = "甲乙丙丁戊己庚辛壬癸", BRANCH = "子丑寅卯辰巳午未申酉戌亥";
+  const mod = (a, n) => ((a % n) + n) % n;
+  const inLunar = y => y >= LUNAR_Y0 && y <= LUNAR_Y1;
+  const springFestival = y => inLunar(y) ? new Date(y, 0, 21 + parseInt(CNY[y - LUNAR_Y0], 36)) : null;
+  const lichun = y => inLunar(y) ? new Date(y, 1, 1 + +LICHUN[y - LUNAR_Y0]) : null;
+  const zodiac = y => ZODIAC[mod(y - 4, 12)];
+  const ganzhi = y => STEM[mod(y - 4, 10)] + BRANCH[mod(y - 4, 12)];
+  // 西元 → 民國：1912 年 = 民國 1 年；1911 年以前是「民國前 N 年」（沒有民國 0 年），roc 用負數表示
+  const toRoc = y => y >= 1912 ? {roc: y - 1911, label: `民國 ${y - 1911} 年`} : {roc: y - 1912, label: `民國前 ${1912 - y} 年`};
+  // 民國 → 西元：n ≥ 1 為民國 n 年，n ≤ −1 為民國前 |n| 年
+  const fromRoc = n => n >= 1 ? n + 1911 : n + 1912;
+  // 某天屬於哪個農曆年（以春節分界）、哪個節氣年（以立春分界）；表外年份回傳 null
+  const lunarYearOf = d => { const y = d.getFullYear(), sf = springFestival(y); return sf ? (d < sf ? y - 1 : y) : null; };
+  const lichunYearOf = d => { const y = d.getFullYear(), lc = lichun(y); return lc ? (d < lc ? y - 1 : y) : null; };
+  function zodiacOf(d){
+    const y = d.getFullYear(), ly = lunarYearOf(d), cy = lichunYearOf(d);
+    if(ly === null) return null;
+    const lc = lichun(y);
+    return {lunarYear: ly, animal: zodiac(ly), gz: ganzhi(ly), spring: springFestival(y), lichun: lc,
+            lichunYear: cy, lichunAnimal: zodiac(cy), onLichun: dayNum(d) === dayNum(lc)};
+  }
+  // 滿 k 歲那天：生日加 k 年；2/29 出生、平年沒有 2/29 時是 3/1（和 Excel DATEDIF 相同）
+  const turnDay = (birth, k) => { const t = addMonths(birth, 12*k); if(t.getDate() !== birth.getDate()) t.setDate(t.getDate() + 1); return t; };
+  // 年齡。full＝足歲（實歲、週歲）；nominal＝虛歲（出生算 1 歲，每過一次農曆春節加 1 歲）；simple＝國曆年相減 +1 的簡化虛歲
+  function ageOf(birth, ref){
+    if(ref < birth) return null;
+    const r = dateDiff(birth, ref), ly = lunarYearOf(birth), lr = lunarYearOf(ref);
+    const next = turnDay(birth, r.y + 1);
+    return {full: r.y, m: r.m, d: r.d, days: r.abs, months: r.months,
+            nominal: ly !== null && lr !== null ? lr - ly + 1 : null, simple: ref.getFullYear() - birth.getFullYear() + 1,
+            birthday: r.y > 0 && dayNum(turnDay(birth, r.y)) === dayNum(ref), next, toNext: dayNum(next) - dayNum(ref)};
+  }
+  // 國小入學：當年 9 月 1 日以前（含）出生、滿 6 足歲，那年 9 月入學；學年度用民國年
+  const schoolEntry = birth => { const late = birth.getMonth() > 8 || (birth.getMonth() === 8 && birth.getDate() > 1);
+    const y = birth.getFullYear() + (late ? 7 : 6); return {year: y, schoolYear: y - 1911}; };
+
+  const api = {TAX115, INS115, PAY115, SEV115, LOA, legalAge, laborOldAge, laborIns, netPay, yearEndBonus, severance, monthsBetween, PEN, pension, annuityFactor, penLife, taxOf, rateOf, incomeTax, annualLeave, calendarYearLeave, leaveDaysForYears, overtime, TW_HOL, workdays, addWorkdays, weekdayHolidays, key, addMonths, dateDiff, dateAdd, offReason, nextWorkday, inHolRange, loan, loanApr, loanCap, DEP, deposit, UNITS, convertUnit, cToF, fToC, LUNAR_Y0, LUNAR_Y1, springFestival, lichun, zodiac, ganzhi, toRoc, fromRoc, lunarYearOf, lichunYearOf, zodiacOf, turnDay, ageOf, schoolEntry};
   if(typeof module !== "undefined") module.exports = api; else root.Calc = api;
 })(this);

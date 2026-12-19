@@ -130,8 +130,8 @@ ${path === "/tools/" ? "" : related(path)}
 </main>
 
 <footer><a href="/about/">關於我們</a> · <a href="/privacy/">隱私權政策</a> · <a href="/disclosure/">聯盟連結揭露</a><br>放假日曆｜台灣生活資訊與免費試算工具。<br>${disclaimer || "本站試算結果僅供參考，實際金額以主管機關規定、公司制度及官方系統計算為準。"}</footer>
-${scripts ? `<script src="/assets/tools/calc.js?v=15"></script>
-<script src="/assets/tools/ui.js?v=26"></script>` : ""}${isTool ? `\n<script src="/assets/tools/fx.js?v=2" defer></script>` : ""}${tail ? "\n" + tail : ""}
+${scripts ? `<script src="/assets/tools/calc.js?v=16"></script>
+<script src="/assets/tools/ui.js?v=27"></script>` : ""}${isTool ? `\n<script src="/assets/tools/fx.js?v=2" defer></script>` : ""}${tail ? "\n" + tail : ""}
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -153,6 +153,8 @@ const TOOLS = [
     xls: "fangjiatw-workdays.xlsx", xlsName: "工作天數計算表", xlsFor: "算交期、請款天數，內建台灣國定假日" },
   { path: "/tools/date/", name: "日期計算機", sub: "兩個日期差幾天、N 天／N 個工作天後是哪天", pill: "生活",
     ask: "距離過年還有幾天？", cta: "計算日期" },
+  { path: "/tools/roc-year/", name: "民國西元換算", sub: "民國年次、年齡虛歲、生肖對照表", pill: "生活",
+    ask: "民國 79 年次今年幾歲？", cta: "換算年份與年齡" },
   { path: "/tools/insurance/", name: "勞健保費計算機", sub: "勞保、健保、勞退每月扣多少", pill: "薪資",
     ask: "薪水每個月被扣多少勞健保？", cta: "計算勞健保費",
     xls: "fangjiatw-insurance-115.xlsx", xlsName: "115年勞健保勞退計算表", xlsFor: "人資一次算全公司的勞健保、勞退與人事成本" },
@@ -203,10 +205,11 @@ const ART = {
   studentWork: ["/news/student-part-time-work/", "寒假打工注意事項", "2027 年時薪不得低於 205 元，勞保勞退與未成年工作限制"],
   laborInsRate: ["/news/2027-labor-insurance-rate/", "2027 勞保費率 13%", "分級表剩 10 級，勞工、雇主每月保費怎麼分攤"],
   parentalLeave: ["/news/2027-parental-leave-reform/", "2027 產假 14 週、陪產假 14 天", "育兒留停放寬到子女滿 9 歲前，新舊制怎麼銜接"],
+  festivals: ["/2027/festivals/", "2027 傳統節日與 24 節氣", "春節、元宵、端午、中秋與立春等節氣日期"],
   electionDay: ["/news/2026-election-day-leave/", "投票日放假嗎", "勞工放假規定與出勤工資怎麼算"],
 };
 const TOOL_ART = {
-  "/tools/annual-leave/": ["leaveYearEnd", "leaveRules", "qingjia", "chunjie", "parentalLeave"], "/tools/overtime/": ["overtimeComp", "restDay", "minWage", "chunjie"], "/tools/workdays/": ["workdays2027", "qingjia", "electionDay"], "/tools/date/": ["workdays2027", "qingjia", "chunjie"],
+  "/tools/annual-leave/": ["leaveYearEnd", "leaveRules", "qingjia", "chunjie", "parentalLeave"], "/tools/overtime/": ["overtimeComp", "restDay", "minWage", "chunjie"], "/tools/workdays/": ["workdays2027", "qingjia", "electionDay"], "/tools/date/": ["workdays2027", "qingjia", "chunjie"], "/tools/roc-year/": ["festivals", "chunjie", "laborOldAge"],
   "/tools/income-tax/": ["taxChanges", "yearEndRefund", "yearEndCalc", "yearEndRules"], "/tools/take-home-pay/": ["wagePayment", "studentWork", "minWage", "taxChanges", "yearEndRules"], "/tools/year-end-bonus/": ["yearEndRefund", "civilYearEnd", "yearEndRules", "chunjie"], "/tools/insurance/": ["laborInsRate", "parentalLeave", "minWage", "studentWork"], "/tools/loan/": ["landTax"], "/tools/unit/": ["landTax"],
   "/tools/currency/": ["qingjia", "chunjie"], "/tools/severance/": ["severance", "unemployment"],
   "/tools/pension/": ["laborPension", "laborOldAge"], "/tools/labor-insurance-pension/": ["laborOldAge", "laborPension"],
@@ -241,7 +244,7 @@ const EXTRA_LINKS = {
   "/2027/qingjia/": ["2027 全年請假攻略", "9 個連假一次排好"],
 };
 const TOOL_GROUPS = [
-  ["旅遊與排假規劃", ["/#planner", "/2027/qingjia/", "/tools/workdays/", "/tools/date/", "/tools/currency/", "/tools/unit/"]],
+  ["旅遊與排假規劃", ["/#planner", "/2027/qingjia/", "/tools/workdays/", "/tools/date/", "/tools/roc-year/", "/tools/currency/", "/tools/unit/"]],
   ["薪資與假別計算", ["/tools/annual-leave/", "/tools/overtime/", "/tools/insurance/", "/tools/take-home-pay/", "/tools/year-end-bonus/"]],
   ["退休與離職試算", ["/tools/severance/", "/tools/pension/", "/tools/labor-insurance-pension/"]],
   ["稅務與借貸存款", ["/tools/income-tax/", "/tools/loan/", "/tools/interest/"]],
@@ -283,7 +286,7 @@ const hub = page({
   path: "/tools/", crumb: "試算工具",
   title: "生活計算工具｜報稅、薪資、退休金、房貸、利息、匯率一次搞定", updated: "2026-12-04",
   h1: "生活計算工具<br>報稅、薪資、房貸、匯率一次搞定",
-  desc: "不用下載軟體、不用自己研究公式：綜所稅、特休、加班費、薪資實領、勞健保、資遣費、勞退與勞保年金、房貸、存款利息、匯率、單位換算與日期計算。每項工具附計算說明與 Excel 公式。",
+  desc: "不用下載軟體、不用自己研究公式：綜所稅、特休、加班費、薪資實領、勞健保、資遣費、勞退與勞保年金、房貸、存款利息、匯率、單位換算、日期計算與民國西元換算。每項工具附計算說明與 Excel 公式。",
   body: `
   <div class="answer">不用下載軟體、不用自己研究公式，<b>輸入資料就能快速算出結果</b>。每項工具都附計算說明與 Excel 公式，其中 9 項另提供<b>免費 Excel 範本</b>下載。</div>
 
@@ -879,6 +882,160 @@ ${wdExRows}
       <li>工作天：週休二日，扣除行政院人事行政總處「115 年、116 年政府行政機關辦公日曆表」的國定假日與補假，和<a href="/tools/workdays/">工作天數計算</a>共用同一份假日資料，假日清單也列在那一頁。</li>
       <li>期間與期限的法律規定：民法第 120 條（始日不算入）、第 122 條（末日遇休息日順延），可在<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=B0000001" rel="nofollow">全國法規資料庫</a>查閱。</li>
     </ul>
+  </section>`,
+});
+
+// ---------------- 民國西元換算、年齡、生肖 ----------------
+const RY = 2027;   // 對照表的年齡以這一年計算（頁面上可切換 2026～2028）
+const rocMd = d => `${d.getMonth() + 1}/${d.getDate()}`;
+const ryRows = Array.from({ length: RY - 1911 }, (_, i) => RY - i).map(y => {
+  const r = DC.toRoc(y), sf = DC.springFestival(y);
+  return `        <tr data-y="${y}"><td class="num">${y}</td><td class="num">${r.roc} 年次</td><td class="num ry-full">${RY - y}</td><td class="num ry-nom">${RY - y + 1}</td><td>${DC.ganzhi(y)}・${DC.zodiac(y)}</td><td class="num">${rocMd(sf)}</td></tr>`;
+}).join("\n");
+const zyRows = [..."鼠牛虎兔龍蛇馬羊猴雞狗豬"].map((a, i) => {
+  const ys = []; for (let y = 1936 + i; y <= 2031; y += 12) ys.push(y);
+  return `        <tr><td><b>${a}</b></td><td>${ys.map(y => `${y}<small>（${DC.toRoc(y).roc}）</small>`).join("、")}</td></tr>`;
+}).join("\n");
+const lcRows = Array.from({ length: 12 }, (_, i) => 2020 + i).map(y => {
+  const sf = DC.springFestival(y), lc = DC.lichun(y), early = lc < sf;
+  const a = new Date(early ? lc : sf), b = new Date(early ? sf : lc); b.setDate(b.getDate() - 1);
+  const gap = Math.round((b - a) / 864e5) + 1;
+  return `        <tr><td class="num">${y}（${DC.toRoc(y).roc}）</td><td>${DC.zodiac(y)}</td><td class="num">${rocMd(sf)}</td><td class="num">${rocMd(lc)}</td><td>${early ? `${rocMd(a)}～${rocMd(b)} 出生：春節算${DC.zodiac(y - 1)}、立春算${DC.zodiac(y)}` : `${rocMd(a)}～${rocMd(b)} 出生：春節算${DC.zodiac(y)}、立春算${DC.zodiac(y - 1)}`}（${gap} 天）</td></tr>`;
+}).join("\n");
+const rySf = DC.springFestival(RY), ryLc = DC.lichun(RY);
+const rocFaq = [
+  ["民國年怎麼換算成西元年？", `民國年加 1911 就是西元年，例如民國 79 年是 1990 年；反過來西元年減 1911 就是民國年，例如 ${RY} 年是民國 ${RY - 1911} 年。1911 年以前要寫「民國前」，1911 年是民國前 1 年，沒有民國 0 年。`],
+  [`民國 79 年次，${RY} 年幾歲？`, `${RY} 年生日過後是 ${RY - 1990} 足歲，還沒過生日是 ${RY - 1991} 歲；虛歲是 ${RY - 1990 + 1} 歲（過了農曆春節才算）。79 年次就是民國 79 年（1990 年）出生。`],
+  ["足歲、實歲、虛歲差在哪裡？", "足歲（也叫實歲、週歲）是出生時 0 歲、每過一次生日加 1 歲，法律文件、入學、勞保請領年齡都用足歲。虛歲是傳統算法，出生就算 1 歲、每過一次農曆春節再加 1 歲，所以虛歲通常比足歲多 1～2 歲。"],
+  ["1 月、2 月出生的人，生肖要算哪一年？", `生肖跟著農曆年走，一般以農曆正月初一（春節）分界：春節以前出生的人，屬前一年的生肖。例如 ${RY} 年春節是 ${rocMd(rySf)}，${RY} 年 1 月 1 日到 ${rocMd(new Date(rySf.getTime() - 864e5))} 出生屬${DC.zodiac(RY - 1)}，${rocMd(rySf)} 起屬${DC.zodiac(RY)}。命理、紫微斗數、八字多以立春（${RY} 年是 ${rocMd(ryLc)}）分界，兩種算法在立春和春節之間出生的人會不一樣。`],
+  [`${RY} 年是什麼年？`, `${RY} 年是民國 ${RY - 1911} 年，干支${DC.ganzhi(RY)}年，屬${DC.zodiac(RY)}。${DC.zodiac(RY)}年從 ${RY} 年 ${rocMd(rySf)}（春節）開始，到 ${RY + 1} 年 ${rocMd(new Date(DC.springFestival(RY + 1).getTime() - 864e5))}（除夕）結束。`],
+  ["2 月 29 日出生的人，平年什麼時候滿歲？", "本頁和 Excel DATEDIF 的算法相同：平年沒有 2 月 29 日，滿歲的日子算 3 月 1 日，閏年才是 2 月 29 日。慶生日期可以自己選 2/28 或 3/1，不影響足歲的計算。"],
+  ["小孩幾年次可以上小學？", "國小入學以當年 9 月 1 日滿 6 足歲為準，也就是 9 月 1 日（含）以前出生的孩子，滿 6 歲那年 9 月入學；9 月 2 日以後出生要再晚一年。用上面的年齡計算輸入生日，會顯示入學學年度。"],
+];
+const rocPage = page({
+  path: "/tools/roc-year/", crumb: "民國西元換算",
+  title: `民國西元換算｜年齡、虛歲、生肖對照表（${RY} 民國 ${RY - 1911} 年）`,
+  h1: "民國西元換算<br>年齡、虛歲、生肖一次查",
+  desc: `民國年＋1911＝西元年。輸入年份或生日，馬上換算民國、西元、民國前，算出足歲、虛歲、幾年次、生肖與干支（以農曆春節分界，附立春），另有民國 1～${RY - 1911} 年年齡生肖對照表與 Excel 公式。`,
+  faq: rocFaq, app: "民國西元換算", updated: "2026-12-19",
+  body: `
+  <div class="answer"><b>民國年 ＋ 1911 ＝ 西元年</b>，西元年 − 1911 ＝ 民國年。${RY} 年是<b>民國 ${RY - 1911} 年</b>，干支${DC.ganzhi(RY)}、屬<b>${DC.zodiac(RY)}</b>，${DC.zodiac(RY)}年從 ${RY} 年 ${rocMd(rySf)} 春節開始。輸入生日還能算出足歲、虛歲、幾年次與生肖；1、2 月出生的人，生肖以農曆春節分界。</div>
+
+  <section>
+    <h2>民國西元換算</h2>
+    ${scen("rocyear", [[`民國 ${RY - 1911} 年`, { cal: "roc", y: RY - 1911 }], ["民國 79 年", { cal: "roc", y: 79 }], ["西元 2000 年", { cal: "ad", y: 2000 }], ["民國前 1 年", { cal: "pre", y: 1 }]])}
+    <form class="tool" data-tool="rocyear" autocomplete="off">
+      <fieldset>
+        <legend>輸入年份，換算民國、西元與生肖</legend>
+        <div class="fields">
+          <label class="field">年制<select name="cal"><option value="roc">民國</option><option value="ad">西元</option><option value="pre">民國前</option></select></label>
+          ${field("y", "年份", `value="${RY - 1911}"`)}
+        </div>
+      </fieldset>
+      <div class="result" id="ryOut" aria-live="polite"></div>
+    </form>
+
+    <h3 id="age-calc" style="margin-top:28px">輸入生日，算足歲、虛歲、幾年次與生肖</h3>
+    ${scen("rocage", [["民國 79 年 5 月 10 日", { cal: "roc", by: 79, bm: 5, bd: 10, ref: "@today" }], ["春節前出生（1990/1/20）", { cal: "ad", by: 1990, bm: 1, bd: 20, ref: "@today" }], ["立春後、春節前（2024/2/6）", { cal: "ad", by: 2024, bm: 2, bd: 6, ref: "@today" }], ["2 月 29 日出生", { cal: "ad", by: 2000, bm: 2, bd: 29, ref: "@today" }], ["今年要上小學嗎（2020/9/2）", { cal: "ad", by: 2020, bm: 9, bd: 2, ref: "@today" }]])}
+    <form class="tool" data-tool="rocage" autocomplete="off">
+      <fieldset>
+        <legend>生日（民國或西元都可以）</legend>
+        <div class="fields">
+          <label class="field">年制<select name="cal"><option value="roc">民國</option><option value="ad">西元</option></select></label>
+          ${field("by", "出生年", 'value="79"')}
+          ${field("bm", "月", 'value="5"')}
+          ${field("bd", "日", 'value="10"')}
+          <label class="field">算到哪一天<input type="date" name="ref" min="1900-01-01" max="2200-12-31"></label>
+        </div>
+        <p class="note" style="margin:8px 0 0">「算到哪一天」預設是今天，改成其他日期可以查那天幾歲（例如報名截止日）。</p>
+      </fieldset>
+      <div class="result" id="raOut" aria-live="polite"></div>
+    </form>
+    ${guide("「足歲」是滿幾歲，填表、入學、勞保和退休年齡都用這個；「虛歲」是傳統算法，出生就 1 歲、每過一次農曆春節加 1 歲。「幾年次」就是出生那年的民國年。生肖跟著農曆年，1、2 月出生的人要先看出生日在不在春節前。",
+      ["1、2 月出生的人，直接用國曆年份查生肖，有一半機率會查錯，要看那年春節是哪天。", "民國前沒有 0 年：1911 年是民國前 1 年，1912 年才是民國 1 年。", "虛歲有兩種說法：嚴格的以農曆春節加歲，簡化的用「今年 − 出生年 + 1」，1、2 月時兩者可能差 1 歲。", "命理、八字以立春分界，和一般說的生肖不一定相同；本頁兩種都列出來。"],
+      [["/tools/date/", "日期計算機", "兩個日期差幾天、幾年幾個月"], ["/tools/labor-insurance-pension/", "勞保老年年金試算", "依出生年次查幾歲可以請領勞保年金"], ["/2027/festivals/", "2027 傳統節日與 24 節氣", "春節、立春等日期一覽"]])}
+  </section>
+
+  <section>
+    <h2>民國年次、年齡、生肖對照表（${RY} 年）</h2>
+    <p>從民國 1 年到民國 ${RY - 1911} 年。「足歲」是 <b><span class="ry-th">${RY}</span> 年生日當天以後</b>的年齡，生日前要減 1；「虛歲」以 <span class="ry-th">${RY}</span> 年 <span id="rySf">${rocMd(rySf)}</span> 春節以後計算。生肖欄是那一個農曆年的生肖，<b>在「春節」那天以前出生的人屬前一年</b>。</p>
+    <div class="seg" role="group" aria-label="年齡以哪一年計算" id="rySeg">${[RY - 1, RY, RY + 1].map(y => `<button type="button" data-ty="${y}" aria-pressed="${y === RY}">${y} 年幾歲</button>`).join("")}</div>
+    <div class="tbl" style="margin-top:12px"><table id="ryTable">
+      <thead><tr><th>西元</th><th>民國年次</th><th><span class="ry-th">${RY}</span> 足歲</th><th><span class="ry-th">${RY}</span> 虛歲</th><th>干支・生肖</th><th>春節（生肖開始）</th></tr></thead>
+      <tbody>
+${ryRows}
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>十二生肖年份表（民國年次）</h2>
+    <p>括號是民國年次。表上是農曆年的年份，1、2 月出生的人請對照上表的春節日期。</p>
+    <div class="tbl"><table>
+      <thead><tr><th>生肖</th><th>出生年（民國年次）</th></tr></thead>
+      <tbody>
+${zyRows}
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>生肖要看春節還是立春？</h2>
+    <p>一般說的「屬什麼」以<b>農曆正月初一（春節）</b>換生肖，戶政、學校、親友間的習慣都是這樣；命理上排八字、紫微斗數則以<b>立春</b>為一年的開始。立春固定在國曆 2 月 3～5 日左右，春節則在 1 月 21 日到 2 月 20 日之間移動，所以在兩者之間出生的人，兩種算法的生肖會差一年：</p>
+    <div class="tbl"><table>
+      <thead><tr><th>年（民國）</th><th>生肖</th><th>春節</th><th>立春</th><th>兩種算法不同的出生日</th></tr></thead>
+      <tbody>
+${lcRows}
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:8px">立春是太陽到達黃經 315 度的時刻，在立春當天出生的人，命理上還要看出生時間是在交節之前或之後。</p>
+  </section>
+
+  <section>
+    <h2>足歲、實歲、虛歲怎麼算？</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>說法</th><th>算法</th><th>民國 79 年 5 月 10 日出生，${RY} 年 3 月時</th></tr></thead>
+      <tbody>
+        <tr><td>足歲（實歲、週歲）</td><td>出生 0 歲，每過一次生日加 1 歲</td><td class="num">${RY - 1991} 歲</td></tr>
+        <tr><td>虛歲（傳統）</td><td>出生就 1 歲，每過一次農曆春節加 1 歲</td><td class="num">${RY - 1990 + 1} 歲</td></tr>
+        <tr><td>虛歲（簡化）</td><td>今年 − 出生年 ＋ 1</td><td class="num">${RY - 1990 + 1} 歲</td></tr>
+      </tbody>
+    </table></div>
+    <p>法律上的年齡依民法第 124 條「自出生之日起算」，也就是足歲；成年（18 歲）、國小入學、勞保老年年金的請領年齡都用足歲。虛歲多用在傳統習俗，例如做壽、命理。兩種虛歲算法只在國曆 1 月 1 日到春節之間可能不同。</p>
+  </section>
+
+  <section>
+    <h2>用 Excel 換算民國年、算年齡和生肖</h2>
+    <p>日期放在 A2（例如 1990/5/10）：</p>
+    <p><b>西元日期換成民國日期文字</b>（例如 79/5/10）：</p>
+    ${formula("ryRoc", '=YEAR(A2)-1911&"/"&MONTH(A2)&"/"&DAY(A2)')}
+    <p style="margin-top:12px"><b>民國年、月、日分別在 B2、C2、D2，換成西元日期</b>：</p>
+    ${formula("ryDate", "=DATE(B2+1911,C2,D2)")}
+    <p style="margin-top:12px"><b>到今天的足歲</b>：</p>
+    ${formula("ryAge", '=DATEDIF(A2,TODAY(),"Y")')}
+    <p style="margin-top:12px"><b>幾年次</b>：</p>
+    ${formula("ryNth", "=YEAR(A2)-1911")}
+    <p style="margin-top:12px"><b>生肖、干支</b>（以國曆年計算，1、2 月春節前出生要自己減一年）：</p>
+    ${formula("ryZod", '=MID("鼠牛虎兔龍蛇馬羊猴雞狗豬",MOD(YEAR(A2)-4,12)+1,1)')}
+    ${formula("ryGz", '=MID("甲乙丙丁戊己庚辛壬癸",MOD(YEAR(A2)-4,10)+1,1)&MID("子丑寅卯辰巳午未申酉戌亥",MOD(YEAR(A2)-4,12)+1,1)')}
+    <p class="note" style="margin-top:6px">Excel 沒有內建農曆，要精確到春節分界，需要另外建一張各年春節日期的表再查表。</p>
+  </section>
+
+  <section>
+    <h2>計算依據與資料來源</h2>
+    <ul>
+      <li>民國紀元：民國元年為西元 1912 年，民國年 ＝ 西元年 − 1911；1911 年以前稱民國前，沒有民國 0 年。</li>
+      <li>足歲：民法第 124 條，年齡自出生之日起算；2 月 29 日出生者平年以 3 月 1 日滿歲，和 Excel DATEDIF 相同。</li>
+      <li>春節與立春日期（1900～2100 年）：以天文算法計算朔日與太陽黃經（東八區），並抽查 21 個容易差一天的年份，和香港天文台「公曆與農曆日期對照表」（例如 <a href="https://www.hko.gov.hk/tc/gts/time/calendar/text/files/T${RY}c.txt" rel="nofollow">${RY} 年</a>）一致。</li>
+      <li>國小入學：依各縣市國小新生入學公告，當年 9 月 1 日（含）以前出生、滿 6 足歲的孩子入學，例如 115 學年度是 108 年 9 月 2 日到 109 年 9 月 1 日出生。</li>
+      <li>所有計算都在你的瀏覽器裡完成，輸入的生日不會傳到本站。</li>
+    </ul>
+    <div class="tbl"><table>
+      <thead><tr><th>日期</th><th>更新內容</th></tr></thead>
+      <tbody>
+        <tr><td>2026/12/19</td><td>上線：民國西元換算、足歲虛歲、幾年次、生肖與干支（春節分界附立春）、國小入學年、民國 1～${RY - 1911} 年對照表、十二生肖年份表與 Excel 公式</td></tr>
+      </tbody>
+    </table></div>
   </section>`,
 });
 
@@ -2375,7 +2532,7 @@ ${diskRows}
   </section>`,
 });
 
-const out = { "tools/year-end-bonus/index.html": bonusPage, "tools/loan/index.html": loanPage, "tools/interest/index.html": depositPage, "tools/currency/index.html": fxPage, "tools/unit/index.html": unitPage, "tools/labor-insurance-pension/index.html": laborInsPensionPage, "tools/index.html": hub, "tools/insurance/index.html": insurance, "tools/take-home-pay/index.html": takeHome, "tools/severance/index.html": severancePage, "tools/pension/index.html": pensionPage, "tools/income-tax/index.html": tax, "tools/annual-leave/index.html": leave, "tools/overtime/index.html": overtime, "tools/workdays/index.html": workdays, "tools/date/index.html": datePage };
+const out = { "tools/year-end-bonus/index.html": bonusPage, "tools/loan/index.html": loanPage, "tools/interest/index.html": depositPage, "tools/currency/index.html": fxPage, "tools/unit/index.html": unitPage, "tools/labor-insurance-pension/index.html": laborInsPensionPage, "tools/index.html": hub, "tools/insurance/index.html": insurance, "tools/take-home-pay/index.html": takeHome, "tools/severance/index.html": severancePage, "tools/pension/index.html": pensionPage, "tools/income-tax/index.html": tax, "tools/annual-leave/index.html": leave, "tools/overtime/index.html": overtime, "tools/workdays/index.html": workdays, "tools/date/index.html": datePage, "tools/roc-year/index.html": rocPage };
 for (const [f, html] of Object.entries(out)) {
   mkdirSync(f.replace(/\/[^/]+$/, ""), { recursive: true });
   writeFileSync(f, html);
@@ -2387,7 +2544,7 @@ for (const [f, html] of Object.entries(out)) {
 const GROUPS = [
   ["薪資與勞工", ["/tools/take-home-pay/", "/tools/year-end-bonus/", "/tools/insurance/", "/tools/overtime/", "/tools/annual-leave/", "/tools/severance/", "/tools/workdays/"]],
   ["退休與財務", ["/tools/labor-insurance-pension/", "/tools/pension/", "/tools/loan/", "/tools/interest/", "/tools/income-tax/"]],
-  ["旅遊與生活", ["/tools/date/", "/tools/currency/", "/tools/unit/"]],
+  ["旅遊與生活", ["/tools/date/", "/tools/roc-year/", "/tools/currency/", "/tools/unit/"]],
 ];
 {
   const byPath = Object.fromEntries(TOOLS.map(t => [t.path, t]));
@@ -2395,7 +2552,7 @@ const GROUPS = [
   if (missing.length) throw new Error("首頁工具分類缺少：" + missing.map(t => t.path).join(", "));
   // 首頁卡片的圖示字（每個工具一個字，放在綠色方塊裡）
   const GLYPH = { "/tools/take-home-pay/": "薪", "/tools/year-end-bonus/": "獎", "/tools/insurance/": "保", "/tools/overtime/": "加", "/tools/annual-leave/": "休", "/tools/severance/": "遣",
-    "/tools/income-tax/": "稅", "/tools/workdays/": "日", "/tools/date/": "曆", "/tools/pension/": "退", "/tools/labor-insurance-pension/": "年", "/tools/loan/": "貸",
+    "/tools/income-tax/": "稅", "/tools/workdays/": "日", "/tools/date/": "曆", "/tools/roc-year/": "歲", "/tools/pension/": "退", "/tools/labor-insurance-pension/": "年", "/tools/loan/": "貸",
     "/tools/interest/": "息", "/tools/currency/": "匯", "/tools/unit/": "量" };
   const noGlyph = TOOLS.filter(t => !GLYPH[t.path]);
   if (noGlyph.length) throw new Error("首頁工具圖示字缺少：" + noGlyph.map(t => t.path).join(", "));

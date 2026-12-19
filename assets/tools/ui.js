@@ -1095,6 +1095,122 @@
     run();
   }
 
+  // ---- 民國西元換算、年齡、生肖 ----
+  const rocLabel = y => C.toRoc(y).label;
+  const nth = y => y >= 1912 ? `民國 ${y - 1911} 年次` : `民國前 ${1912 - y} 年出生`;
+  const dayBefore = d => { const r = new Date(d); r.setDate(r.getDate() - 1); return r; };
+  // 切換年制時，把已填的年份換成新的年制（民國 79 ⇄ 西元 1990 ⇄ 民國前）
+  const toAd = (cal, y) => cal === "roc" ? C.fromRoc(y) : cal === "pre" ? 1912 - y : y;
+  const fromAd = (cal, ad) => cal === "roc" ? ad - 1911 : cal === "pre" ? 1912 - ad : ad;
+  const calSwitch = (f, yName) => {
+    let prev = f.cal.value;
+    f.cal.addEventListener("change", e => {
+      const v = Math.floor(num(f[yName]));
+      if(e.isTrusted && v){ const n = fromAd(f.cal.value, toAd(prev, v)); if(n > 0) f[yName].value = n; }
+      prev = f.cal.value;
+    });
+    f.cal.addEventListener("focus", () => { prev = f.cal.value; });
+  };
+  const ryf = $('form[data-tool="rocyear"]');
+  if(ryf){
+    const f = ryf.elements, out = $("#ryOut");
+    calSwitch(f, "y");
+    function run(){
+      const v = Math.floor(num(f.y)), cal = f.cal.value;
+      if(!v){ out.innerHTML = `<div class="note">請輸入年份，例如民國 79 或西元 1990。</div>`; return; }
+      const ad = toAd(cal, v);
+      if(ad < 1 || ad > 9999 || (cal === "roc" && ad < 1912)){ out.innerHTML = `<div class="warn">年份超出範圍，請確認年制是否選對。</div>`; return; }
+      const t = new Date().getFullYear(), sf = C.springFestival(ad), sf2 = C.springFestival(ad + 1);
+      const head = cal === "ad" ? rocLabel(ad) : `西元 ${ad} 年`;
+      let ageHtml = "";
+      if(ad < t) ageHtml = `<dt>${ad} 年出生的人，${t} 年</dt><dd>生日過後 ${t - ad} 歲，生日前 ${t - ad - 1} 歲（虛歲 ${t - ad + 1} 歲）</dd>`;
+      else if(ad === t) ageHtml = `<dt>今年出生</dt><dd>未滿 1 歲（虛歲 1 歲）</dd>`;
+      else ageHtml = `<dt>今年</dt><dd>${t} 年（${rocLabel(t)}），再過 ${ad - t} 年</dd>`;
+      const text = `西元 ${ad} 年＝${rocLabel(ad)}，${C.ganzhi(ad)}年，屬${C.zodiac(ad)}`;
+      out.innerHTML = `
+        <div>${cal === "ad" ? `西元 ${ad} 年是` : `${cal === "roc" ? "民國" : "民國前"} ${v} 年是`}</div>
+        <div class="big">${head}</div>
+        <dl class="kv">
+          <dt>西元</dt><dd>${ad} 年</dd>
+          <dt>民國</dt><dd>${rocLabel(ad).replace(/^民國/, "")}${ad >= 1912 ? `（${ad - 1911} 年次）` : ""}</dd>
+          <dt>干支・生肖</dt><dd>${C.ganzhi(ad)}年・屬${C.zodiac(ad)}</dd>
+          ${sf && sf2 ? `<dt>${C.zodiac(ad)}年期間</dt><dd>${ymd(sf)}～${ymd(dayBefore(sf2))}</dd>` : ""}
+          ${ageHtml}
+        </dl>
+        ${sf ? `<div class="note">${ad} 年 1/1～${md(C.key(dayBefore(sf)))} 出生的人還沒過春節，屬前一年的<b>${C.zodiac(ad - 1)}</b>。</div>` : `<div class="note">春節日期資料涵蓋 1900～2100 年，這一年只顯示干支和生肖。</div>`}
+        <span id="ryText" hidden>${text}</span>
+        <p style="margin:10px 0 0"><button type="button" class="copy" data-copy="ryText">複製結果</button> <a href="#age-calc">輸入生日算足歲、虛歲 →</a></p>`;
+    }
+    ryf.addEventListener("input", run); ryf.addEventListener("change", run); ryf.addEventListener("submit", e => { e.preventDefault(); run(); });
+    run();
+  }
+  const raf = $('form[data-tool="rocage"]');
+  if(raf){
+    const f = raf.elements, out = $("#raOut");
+    calSwitch(f, "by");
+    function run(){
+      const v = Math.floor(num(f.by)), m = Math.floor(num(f.bm)), d = Math.floor(num(f.bd));
+      if(!v || !m || !d){ out.innerHTML = `<div class="note">請輸入出生的年、月、日。</div>`; return; }
+      const y = toAd(f.cal.value, v), b = new Date(y, m - 1, d);
+      if(y < 1900 || y > 2100){ out.innerHTML = `<div class="warn">出生年請在西元 1900～2100 年（民國前 12 年～民國 189 年）之間，並確認年制是否選對。</div>`; return; }
+      if(b.getMonth() !== m - 1 || b.getDate() !== d){ out.innerHTML = `<div class="warn">${y} 年 ${m} 月沒有 ${d} 日，請確認日期。</div>`; return; }
+      const ref = parseDate(f.ref.value) || parseDate(todayIso());
+      if(!dateOk(ref)){ out.innerHTML = `<div class="note">「算到哪一天」請選 1900～2200 年之間的日期。</div>`; return; }
+      const a = C.ageOf(b, ref), z = C.zodiacOf(b), isToday = C.key(ref) === todayIso();
+      if(!a){ out.innerHTML = `<div class="warn">生日比「算到哪一天」還晚，請確認日期。</div>`; return; }
+      const sfB = C.springFestival(y), refTxt = isToday ? "今天" : ymd(ref);
+      const notes = [];
+      if(z.lunarYear !== y) notes.push(`出生在 ${y} 年春節（${md(C.key(sfB))}）以前，屬前一年的生肖，干支也是前一年的${z.gz}年。`);
+      if(z.onLichun) notes.push(`這天是立春。命理上以立春分界時，要看出生時刻：交節之前屬${C.zodiac(y - 1)}，之後屬${C.zodiac(y)}。`);
+      else if(z.lichunAnimal !== z.animal) notes.push(`命理、八字以立春（${md(C.key(z.lichun))}）分界，這樣算是屬<b>${z.lichunAnimal}</b>；一般說法以春節分界屬${z.animal}。`);
+      if(a.nominal !== null && a.nominal !== a.simple){
+        const ry = ref.getFullYear(), why = [];
+        if(z.lunarYear !== y) why.push("出生在春節前，出生後第一次過春節就加 1 歲");
+        if(C.lunarYearOf(ref) !== ry) why.push(`${refTxt}還沒過 ${ry} 年春節（${md(C.key(C.springFestival(ry)))}），這一歲還沒加上`);
+        notes.push(`簡化的虛歲算法（${ry} − ${y} ＋ 1）是 ${a.simple} 歲；傳統算法以農曆春節加歲，因為${why.join("，而且")}，所以是 ${a.nominal} 歲。`);
+      }
+      const se = C.schoolEntry(b), adult = C.turnDay(b, 18);
+      const rows = [
+        ["虛歲", a.nominal !== null ? `${a.nominal} 歲` : "—"],
+        ["生日", `${dlong(b)}${y >= 1912 ? `，${roc(b)}` : ""}`],
+        ["幾年次", nth(y)],
+        ["生肖", `屬<b>${z.animal}</b>（${z.gz}年）`],
+        [a.birthday ? "今天生日" : "下次生日", a.birthday ? `滿 ${a.full} 歲` : `${dlong(a.next)} 滿 ${a.full + 1} 歲，還有 ${fmtN(a.toNext)} 天`],
+        ["出生到" + refTxt, `${fmtN(a.days)} 天`],
+      ];
+      if(a.full < 18) rows.push(["滿 18 歲成年", `${dlong(adult)}`]);
+      if(a.full <= 12) rows.push(["國小入學", `${se.year} 年 9 月（${se.schoolYear} 學年度）`]);
+      const text = `${ymd(b)} 出生（${nth(y)}），到 ${ymd(ref)} 足歲 ${a.full} 歲${a.nominal !== null ? `、虛歲 ${a.nominal} 歲` : ""}，屬${z.animal}`;
+      out.innerHTML = `
+        <div>${refTxt}${isToday ? "" : " 時"}的足歲</div>
+        <div class="big">${a.full} <small>歲</small></div>
+        <div class="note" style="margin-top:0">${a.full} 歲 ${a.m} 個月 ${a.d} 天${a.birthday ? "，今天剛好滿歲" : ""}</div>
+        <dl class="kv">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+        ${notes.map(n => `<div class="note">${n}</div>`).join("")}
+        <span id="raText" hidden>${text}</span>
+        <p style="margin:10px 0 0"><button type="button" class="copy" data-copy="raText">複製結果</button></p>`;
+    }
+    raf.addEventListener("input", run); raf.addEventListener("change", run); raf.addEventListener("submit", e => { e.preventDefault(); run(); });
+    f.ref.value = todayIso();
+    run();
+  }
+  // 對照表：切換以哪一年計算年齡
+  const rySeg = $("#rySeg");
+  if(rySeg){
+    rySeg.addEventListener("click", e => {
+      const btn = e.target.closest("button[data-ty]"); if(!btn) return;
+      const ty = +btn.dataset.ty;
+      rySeg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === btn)));
+      document.querySelectorAll(".ry-th").forEach(x => { x.textContent = ty; });
+      const sf = C.springFestival(ty), sfEl = $("#rySf"); if(sf && sfEl) sfEl.textContent = `${sf.getMonth()+1}/${sf.getDate()}`;
+      document.querySelectorAll("#ryTable tbody tr").forEach(tr => {
+        const y = +tr.dataset.y;
+        tr.querySelector(".ry-full").textContent = ty - y >= 0 ? ty - y : "—";
+        tr.querySelector(".ry-nom").textContent = ty - y + 1 >= 1 ? ty - y + 1 : "—";
+      });
+    });
+  }
+
   // ---- 常見情境按鈕（薪資實領、年終、特休、加班費共用）----
   // 帶入欄位後送出程式產生的 input／change 事件讓工具重算；使用者自己動欄位（isTrusted）時清掉按鈕的選取狀態
   document.querySelectorAll(".scen[data-for]").forEach(box => {
