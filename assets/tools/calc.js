@@ -331,11 +331,53 @@
     const total = Math.round((e - s)/864e5) + 1;
     return {total, workdays:n, weekends:we, holidays:hol, extra, outOfRange: s < RANGE[0] || e > RANGE[1]};
   }
+  // n 可為負數（往前數）；起始日本身不算，和 Excel WORKDAY 相同
   function addWorkdays(start, n, opt){
-    const d = new Date(start); let left = n;
-    while(left > 0){ d.setDate(d.getDate()+1); if(!isOffDay(d, opt)) left--; }
+    const d = new Date(start), step = n < 0 ? -1 : 1; let left = Math.abs(n);
+    while(left > 0){ d.setDate(d.getDate()+step); if(!isOffDay(d, opt)) left--; }
     return d;
   }
+
+  // ---- 日期計算機 ----
+  // 加月數：月底自動對齊（1/31 加 1 個月 = 2/28），和 Excel EDATE 相同
+  function addMonths(d, n){
+    const y = d.getFullYear(), m = d.getMonth() + n, last = new Date(y, m + 1, 0).getDate();
+    const r = new Date(d); r.setFullYear(y, m, Math.min(d.getDate(), last)); return r;
+  }
+  const dayNum = d => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  // 兩個日期相差幾天。days = 結束日 − 開始日（Excel =B2-A2）；年月日的「月」和 DATEDIF(…,"M") 相同，
+  // 剩下的天數 = 結束日 − EDATE(開始日, 總月數)
+  function dateDiff(a, b){
+    const neg = b < a, s = neg ? b : a, e = neg ? a : b;
+    const abs = dayNum(e) - dayNum(s);
+    let months = (e.getFullYear() - s.getFullYear())*12 + e.getMonth() - s.getMonth();
+    if(e.getDate() < s.getDate()) months--;
+    const rest = dayNum(e) - dayNum(addMonths(s, months));
+    return {days: neg ? -abs : abs, abs, inclusive: abs + 1, weeks: Math.floor(abs/7), weekRem: abs % 7,
+            months, y: Math.floor(months/12), m: months % 12, d: rest, neg};
+  }
+  // unit：day 日曆天、workday 工作天、week 週、month 月、year 年；n 可為負數（往前）
+  // inclusive：起始日當天算第 1 天（只影響 day、workday）
+  function dateAdd(start, n, unit, opt = {}){
+    const s = new Date(start), sign = n < 0 ? -1 : 1;
+    if(unit === "month") return addMonths(s, n);
+    if(unit === "year") return addMonths(s, n*12);
+    if(unit === "week"){ s.setDate(s.getDate() + n*7); return s; }
+    if(unit === "workday"){
+      if(opt.inclusive && n) s.setDate(s.getDate() - sign);   // 往回退一天，起始日若是工作天就會被數到
+      return addWorkdays(s, n, opt);
+    }
+    s.setDate(s.getDate() + (opt.inclusive && n ? n - sign : n)); return s;
+  }
+  // 某天是不是放假：回傳原因（週末、國定假日名稱），上班日回傳空字串
+  function offReason(d, opt){
+    if(TW_HOL[key(d)]) return TW_HOL[key(d)];
+    if(isRest(d, opt)) return d.getDay() === 0 ? "週日" : "週六";
+    if(opt && opt.extra && opt.extra.has(key(d))) return "公司放假日";
+    return "";
+  }
+  const nextWorkday = (d, opt) => { const r = new Date(d); while(isOffDay(r, opt)) r.setDate(r.getDate()+1); return r; };
+  const inHolRange = d => d >= RANGE[0] && d <= RANGE[1];
   const weekdayHolidays = () => Object.keys(TW_HOL).filter(k => !isWeekend(new Date(k+"T00:00")));
 
   // ---- 貸款（房貸、信貸）----
@@ -436,6 +478,6 @@
   };
   const cToF = c => c*9/5 + 32, fToC = f => (f - 32)*5/9;
 
-  const api = {TAX115, INS115, PAY115, SEV115, LOA, legalAge, laborOldAge, laborIns, netPay, yearEndBonus, severance, monthsBetween, PEN, pension, annuityFactor, penLife, taxOf, rateOf, incomeTax, annualLeave, calendarYearLeave, leaveDaysForYears, overtime, TW_HOL, workdays, addWorkdays, weekdayHolidays, key, loan, loanApr, loanCap, DEP, deposit, UNITS, convertUnit, cToF, fToC};
+  const api = {TAX115, INS115, PAY115, SEV115, LOA, legalAge, laborOldAge, laborIns, netPay, yearEndBonus, severance, monthsBetween, PEN, pension, annuityFactor, penLife, taxOf, rateOf, incomeTax, annualLeave, calendarYearLeave, leaveDaysForYears, overtime, TW_HOL, workdays, addWorkdays, weekdayHolidays, key, addMonths, dateDiff, dateAdd, offReason, nextWorkday, inHolRange, loan, loanApr, loanCap, DEP, deposit, UNITS, convertUnit, cToF, fToC};
   if(typeof module !== "undefined") module.exports = api; else root.Calc = api;
 })(this);

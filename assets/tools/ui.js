@@ -9,6 +9,9 @@
   const parseDate = v => v ? new Date(v + "T00:00") : null;
   const save = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
   const load = k => { try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } };
+  // 今天以後第一個名稱含 name 的國定假日（YYYY-MM-DD），找不到回傳 undefined
+  const nextHol = (name = "") => { const t = new Date(); t.setHours(0,0,0,0); const k0 = C.key(t);
+    return Object.keys(C.TW_HOL).sort().find(k => k > k0 && C.TW_HOL[k].includes(name)); };
 
   document.addEventListener("click", e => {
     const b = e.target.closest(".copy[data-copy]"); if(!b) return;   // 只處理有複製目標的按鈕（.copy 也被拿來當一般按鈕樣式）
@@ -988,12 +991,128 @@
     }));
     drawHist(); run();
   }
+  // ---- 日期計算機：兩個日期差幾天、N 天／N 個工作天後是哪天 ----
+  const roc = d => d.getFullYear() >= 1912 ? `民國 ${d.getFullYear()-1911} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日` : "";
+  const dlong = d => `${ymd(d)}（${W[d.getDay()]}）`;
+  const md = k => `${+k.slice(5,7)}/${+k.slice(8)}`;
+  const fmtN = n => n.toLocaleString("zh-TW");
+  const dateOk = d => d && !isNaN(d) && d.getFullYear() >= 1900 && d.getFullYear() <= 2200;
+  const todayIso = () => { const t = new Date(); t.setHours(0,0,0,0); return C.key(t); };
+  const ddf = $('form[data-tool="datediff"]');
+  if(ddf){
+    const f = ddf.elements, out = $("#ddOut");
+    function run(){
+      const a = parseDate(f.from.value), b = parseDate(f.to.value);
+      if(!dateOk(a) || !dateOk(b)){ out.innerHTML = `<div class="note">請選擇 1900～2200 年之間的開始日和結束日。</div>`; return; }
+      const r = C.dateDiff(a, b), s = r.neg ? b : a, e = r.neg ? a : b;
+      const ymdText = [r.y && `${r.y} 年`, r.m && `${r.m} 個月`, `${r.d} 天`].filter(Boolean).join(" ");
+      let wdHtml = "", wdWarn = "";
+      if(r.abs <= 36600){
+        const w = C.workdays(s, e);
+        wdHtml = `<dt>其中工作天（含頭尾）</dt><dd>${fmtN(w.workdays)} 天</dd>
+            <dt>週六、週日</dt><dd>${fmtN(w.weekends)} 天</dd>
+            <dt>平日國定假日、補假</dt><dd>${w.holidays.length} 天</dd>`;
+        wdWarn = w.outOfRange ? `<div class="warn">國定假日資料只涵蓋 2026～2027 年，範圍外只扣週末，工作天數僅供參考。</div>` : "";
+      }
+      const text = `${ymd(a)} 到 ${ymd(b)} ${r.neg ? "倒回" : "相差"} ${fmtN(r.abs)} 天（含頭尾 ${fmtN(r.inclusive)} 天）`;
+      out.innerHTML = `
+        <div>${r.neg ? "結束日比開始日早" : "兩個日期相差"}</div>
+        <div class="big">${fmtN(r.abs)} <small>天</small></div>
+        <div class="note" style="margin-top:0">不含開始日，和 Excel <code>=B2-A2</code> 相同；連開始日一起算是 <b>${fmtN(r.inclusive)} 天</b>。</div>
+        <dl class="kv">
+          <dt>含頭尾天數</dt><dd>${fmtN(r.inclusive)} 天</dd>
+          <dt>換算成週</dt><dd>${r.weeks ? `${fmtN(r.weeks)} 週${r.weekRem ? ` ${r.weekRem} 天` : ""}` : "不到 1 週"}</dd>
+          <dt>換算成年月日</dt><dd>${ymdText}</dd>
+          ${r.months ? `<dt>總月數</dt><dd>${fmtN(r.months)} 個月</dd>` : ""}
+          ${wdHtml}
+        </dl>
+        <div class="note">${dlong(s)}${roc(s) ? `，${roc(s)}` : ""} → ${dlong(e)}${roc(e) ? `，${roc(e)}` : ""}</div>
+        ${wdWarn}${r.abs > 36600 ? `<div class="note">區間超過 100 年，不計算工作天數。</div>` : ""}
+        <span id="ddText" hidden>${text}</span>
+        <p style="margin:10px 0 0"><button type="button" class="copy" data-copy="ddText">複製結果</button> <a href="/tools/workdays/">扣公司放假日、單休 →</a></p>`;
+    }
+    ddf.addEventListener("input", run); ddf.addEventListener("change", run); ddf.addEventListener("submit", e => { e.preventDefault(); run(); });
+    $("[data-swap]", ddf)?.addEventListener("click", () => { [f.from.value, f.to.value] = [f.to.value, f.from.value]; run(); });
+    // 預設：今天到下一個國定假日（沒有資料時到年底）
+    const nh = nextHol();
+    f.from.value = todayIso(); f.to.value = nh || `${new Date().getFullYear()}-12-31`;
+    // 快速帶入按鈕標上實際日期，找不到資料的按鈕藏起來
+    document.querySelectorAll('.scen[data-for="datediff"] button[data-fill]').forEach(b => {
+      const m = (b.dataset.fill.match(/"@hol:([^"]*)"/) || [])[1];
+      if(m === undefined) return;
+      const k = nextHol(m);
+      if(!k){ b.hidden = true; return; }
+      b.textContent += `（${md(k)} ${C.TW_HOL[k]}）`;
+    });
+    run();
+  }
+  const daf = $('form[data-tool="dateadd"]');
+  if(daf){
+    const f = daf.elements, out = $("#daOut");
+    const unitName = {day:"天", workday:"個工作天", week:"週", month:"個月", year:"年"};
+    const sync = () => { const u = f.unit.value; $("#daIncl").hidden = !(u === "day" || u === "workday"); };
+    function run(){
+      sync();
+      const s = parseDate(f.start.value), raw = Math.floor(num(f.n)), u = f.unit.value, back = f.dir.value === "-1";
+      if(!dateOk(s)){ out.innerHTML = `<div class="note">請選擇 1900～2200 年之間的起始日。</div>`; return; }
+      const lim = {day:36600, workday:10000, week:5200, month:1200, year:100}[u];
+      if(raw > lim){ out.innerHTML = `<div class="warn">單次最多 ${fmtN(lim)} ${unitName[u]}，請縮小數字。</div>`; return; }
+      const incl = f.inclusive.checked && (u === "day" || u === "workday");
+      const n = back ? -raw : raw, d = C.dateAdd(s, n, u, {inclusive: incl});
+      if(!dateOk(d)){ out.innerHTML = `<div class="warn">結果超出 1900～2200 年，請縮小數字。</div>`; return; }
+      const label = `${ymd(s)}${incl ? "（當天算第 1 天）" : ""} ${back ? "往前" : "之後"} ${fmtN(raw)} ${unitName[u]}`;
+      const span = Math.abs(C.dateDiff(s, d).days);
+      let extra = "", holNote = "";
+      if(u === "workday"){
+        const lo = back ? d : s, hi = back ? s : d;
+        const hol = raw && span <= 36600 ? C.workdays(lo, hi).holidays.filter(([k]) => k !== C.key(s)) : [];
+        extra += `<dt>實際經過</dt><dd>${fmtN(span)} 個日曆天</dd>`;
+        if(hol.length) extra += `<dt>跳過的國定假日</dt><dd>${hol.length} 天</dd>`;
+        holNote = hol.length ? `<div class="note">跳過：${hol.slice(0, 12).map(([k, nm]) => `${md(k)}（${W[new Date(k+"T00:00").getDay()]}）${nm}`).join("、")}${hol.length > 12 ? ` 等 ${hol.length} 天` : ""}</div>` : "";
+        if(!C.inHolRange(s) || !C.inHolRange(d)) holNote += `<div class="warn">國定假日資料只涵蓋 2026～2027 年，範圍外只排除週末，結果可能不準，請再核對官方行事曆。</div>`;
+      } else {
+        extra += `<dt>相差</dt><dd>${fmtN(span)} 天</dd>`;
+      }
+      const off = u === "workday" ? "" : C.offReason(d);
+      let offNote = "";
+      if(off){
+        const nw = C.nextWorkday(d);
+        offNote = `<div class="warn">這天是<b>${off}</b>${C.inHolRange(d) ? "" : "（只判斷週末）"}。如果是繳費、申請、回覆的期限，很多規定遇到假日會順延到下一個上班日：<b>${dlong(nw)}</b>，實際以各單位公告為準。</div>`;
+      }
+      out.innerHTML = `
+        <div>${label}是</div>
+        <div class="big">${ymd(d)} <small>（${W[d.getDay()]}）</small></div>
+        <dl class="kv">
+          ${roc(d) ? `<dt>民國</dt><dd>${roc(d).replace("民國 ", "")}</dd>` : ""}
+          ${extra}
+        </dl>
+        ${holNote}${offNote}
+        <span id="daText" hidden>${label}是 ${dlong(d)}</span>
+        <p style="margin:10px 0 0"><button type="button" class="copy" data-copy="daText">複製結果</button></p>`;
+    }
+    daf.addEventListener("input", run); daf.addEventListener("change", run); daf.addEventListener("submit", e => { e.preventDefault(); run(); });
+    f.start.value = todayIso();
+    run();
+  }
+
   // ---- 常見情境按鈕（薪資實領、年終、特休、加班費共用）----
   // 帶入欄位後送出程式產生的 input／change 事件讓工具重算；使用者自己動欄位（isTrusted）時清掉按鈕的選取狀態
   document.querySelectorAll(".scen[data-for]").forEach(box => {
     const form = document.querySelector(`form[data-tool="${box.dataset.for}"]`); if(!form) return;
     const btns = box.querySelectorAll("button[data-fill]");
     const ago = n => { const t = new Date(); const d = new Date(t.getFullYear(), t.getMonth() - n, t.getDate() - 1); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+    // 日期代號：@today 今天、@yearStart／@yearEnd 今年 1/1、12/31、@hol:名稱 今天以後第一個名稱含該字的國定假日（空白＝任何假日）
+    const isoOf = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    const token = v => {
+      if(typeof v !== "string" || v[0] !== "@") return v;
+      const t = new Date(); t.setHours(0,0,0,0);
+      if(v.startsWith("@ago:")) return ago(+v.slice(5));
+      if(v === "@today") return isoOf(t);
+      if(v === "@yearStart") return `${t.getFullYear()}-01-01`;
+      if(v === "@yearEnd") return `${t.getFullYear()}-12-31`;
+      if(v.startsWith("@hol:")) return nextHol(v.slice(5)) || v;
+      return v;
+    };
     box.addEventListener("click", e => {
       const b = e.target.closest("button[data-fill]"); if(!b) return;
       if(b.dataset.click){ const c = form.querySelector(b.dataset.click); if(c && c.getAttribute("aria-pressed") !== "true") c.click(); }
@@ -1001,7 +1120,7 @@
       Object.entries(fill).forEach(([k, v]) => {
         const el = form.elements[k]; if(!el) return;
         if(el.type === "checkbox") el.checked = !!v;
-        else el.value = typeof v === "string" && v.startsWith("@ago:") ? ago(+v.slice(5)) : v;
+        else el.value = token(v);
       });
       form.dispatchEvent(new Event("input", {bubbles:true}));
       form.dispatchEvent(new Event("change", {bubbles:true}));

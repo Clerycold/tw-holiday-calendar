@@ -130,8 +130,8 @@ ${path === "/tools/" ? "" : related(path)}
 </main>
 
 <footer><a href="/about/">關於我們</a> · <a href="/privacy/">隱私權政策</a> · <a href="/disclosure/">聯盟連結揭露</a><br>放假日曆｜台灣生活資訊與免費試算工具。<br>${disclaimer || "本站試算結果僅供參考，實際金額以主管機關規定、公司制度及官方系統計算為準。"}</footer>
-${scripts ? `<script src="/assets/tools/calc.js?v=14"></script>
-<script src="/assets/tools/ui.js?v=25"></script>` : ""}${isTool ? `\n<script src="/assets/tools/fx.js?v=1" defer></script>` : ""}${tail ? "\n" + tail : ""}
+${scripts ? `<script src="/assets/tools/calc.js?v=15"></script>
+<script src="/assets/tools/ui.js?v=26"></script>` : ""}${isTool ? `\n<script src="/assets/tools/fx.js?v=2" defer></script>` : ""}${tail ? "\n" + tail : ""}
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -151,6 +151,8 @@ const TOOLS = [
   { path: "/tools/workdays/", name: "工作天數計算", sub: "扣掉國定假日＋Excel NETWORKDAYS 公式", pill: "Excel",
     ask: "扣掉國定假日，還有幾個工作天？", cta: "計算工作天數",
     xls: "fangjiatw-workdays.xlsx", xlsName: "工作天數計算表", xlsFor: "算交期、請款天數，內建台灣國定假日" },
+  { path: "/tools/date/", name: "日期計算機", sub: "兩個日期差幾天、N 天／N 個工作天後是哪天", pill: "生活",
+    ask: "距離過年還有幾天？", cta: "計算日期" },
   { path: "/tools/insurance/", name: "勞健保費計算機", sub: "勞保、健保、勞退每月扣多少", pill: "薪資",
     ask: "薪水每個月被扣多少勞健保？", cta: "計算勞健保費",
     xls: "fangjiatw-insurance-115.xlsx", xlsName: "115年勞健保勞退計算表", xlsFor: "人資一次算全公司的勞健保、勞退與人事成本" },
@@ -204,7 +206,7 @@ const ART = {
   electionDay: ["/news/2026-election-day-leave/", "投票日放假嗎", "勞工放假規定與出勤工資怎麼算"],
 };
 const TOOL_ART = {
-  "/tools/annual-leave/": ["leaveYearEnd", "leaveRules", "qingjia", "chunjie", "parentalLeave"], "/tools/overtime/": ["overtimeComp", "restDay", "minWage", "chunjie"], "/tools/workdays/": ["workdays2027", "qingjia", "electionDay"],
+  "/tools/annual-leave/": ["leaveYearEnd", "leaveRules", "qingjia", "chunjie", "parentalLeave"], "/tools/overtime/": ["overtimeComp", "restDay", "minWage", "chunjie"], "/tools/workdays/": ["workdays2027", "qingjia", "electionDay"], "/tools/date/": ["workdays2027", "qingjia", "chunjie"],
   "/tools/income-tax/": ["taxChanges", "yearEndRefund", "yearEndCalc", "yearEndRules"], "/tools/take-home-pay/": ["wagePayment", "studentWork", "minWage", "taxChanges", "yearEndRules"], "/tools/year-end-bonus/": ["yearEndRefund", "civilYearEnd", "yearEndRules", "chunjie"], "/tools/insurance/": ["laborInsRate", "parentalLeave", "minWage", "studentWork"], "/tools/loan/": ["landTax"], "/tools/unit/": ["landTax"],
   "/tools/currency/": ["qingjia", "chunjie"], "/tools/severance/": ["severance", "unemployment"],
   "/tools/pension/": ["laborPension", "laborOldAge"], "/tools/labor-insurance-pension/": ["laborOldAge", "laborPension"],
@@ -239,7 +241,7 @@ const EXTRA_LINKS = {
   "/2027/qingjia/": ["2027 全年請假攻略", "9 個連假一次排好"],
 };
 const TOOL_GROUPS = [
-  ["旅遊與排假規劃", ["/#planner", "/2027/qingjia/", "/tools/workdays/", "/tools/currency/", "/tools/unit/"]],
+  ["旅遊與排假規劃", ["/#planner", "/2027/qingjia/", "/tools/workdays/", "/tools/date/", "/tools/currency/", "/tools/unit/"]],
   ["薪資與假別計算", ["/tools/annual-leave/", "/tools/overtime/", "/tools/insurance/", "/tools/take-home-pay/", "/tools/year-end-bonus/"]],
   ["退休與離職試算", ["/tools/severance/", "/tools/pension/", "/tools/labor-insurance-pension/"]],
   ["稅務與借貸存款", ["/tools/income-tax/", "/tools/loan/", "/tools/interest/"]],
@@ -281,7 +283,7 @@ const hub = page({
   path: "/tools/", crumb: "試算工具",
   title: "生活計算工具｜報稅、薪資、退休金、房貸、利息、匯率一次搞定", updated: "2026-12-04",
   h1: "生活計算工具<br>報稅、薪資、房貸、匯率一次搞定",
-  desc: "不用下載軟體、不用自己研究公式：綜所稅、特休、加班費、薪資實領、勞健保、資遣費、勞退與勞保年金、房貸、存款利息、匯率與單位換算。每項工具附計算說明與 Excel 公式。",
+  desc: "不用下載軟體、不用自己研究公式：綜所稅、特休、加班費、薪資實領、勞健保、資遣費、勞退與勞保年金、房貸、存款利息、匯率、單位換算與日期計算。每項工具附計算說明與 Excel 公式。",
   body: `
   <div class="answer">不用下載軟體、不用自己研究公式，<b>輸入資料就能快速算出結果</b>。每項工具都附計算說明與 Excel 公式，其中 9 項另提供<b>免費 Excel 範本</b>下載。</div>
 
@@ -751,6 +753,132 @@ ${Object.entries(TW_HOL).sort().map(([k, n]) => { const d = new Date(k + "T00:00
     <h2>為什麼不能只用 NETWORKDAYS？</h2>
     <p>NETWORKDAYS 預設只會扣掉週六、週日，<b>不知道台灣的國定假日</b>。像 2027 年 2 月有春節，如果不加假日清單，會多算 5 個工作天，算交期、請款天數就會出錯。</p>
     <p>另外，以前有補班日的年份，NETWORKDAYS 無法把「週六要上班」加回來，要另外處理。好消息是 <b>2026、2027 年都沒有補班日</b>，照上面的做法就能算準。</p>
+  </section>`,
+});
+
+// ---------------- 日期計算機 ----------------
+const DC = require_("../assets/tools/calc.js");
+const dD = s => new Date(s + "T00:00");
+const dSlash = d => `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
+const dWk = d => "日一二三四五六"[d.getDay()];
+const eveKey = Object.keys(TW_HOL).find(k => k.startsWith("2027") && TW_HOL[k] === "除夕");
+const exNewYear = DC.dateDiff(dD("2027-01-01"), dD(eveKey));
+// 2027/2/1（春節前）起算：工作天和日曆天差多少
+const wdExRows = [3, 5, 10, 15, 20].map(n => {
+  const w = DC.dateAdd(dD("2027-02-01"), n, "workday"), c = DC.dateAdd(dD("2027-02-01"), n, "day");
+  return `        <tr><td class="num">${n}</td><td class="num">${dSlash(c)}（${dWk(c)}）</td><td class="num"><b>${dSlash(w)}（${dWk(w)}）</b></td><td class="num">${DC.dateDiff(c, w).days}</td></tr>`;
+}).join("\n");
+const exIncl = DC.dateAdd(dD("2027-03-08"), 7, "workday", { inclusive: true }), exExcl = DC.dateAdd(dD("2027-03-08"), 7, "workday");
+const exMonthEnd = DC.dateAdd(dD("2027-01-31"), 1, "month"), exLeap = DC.dateAdd(dD("2028-01-31"), 1, "month");
+const dateFaq = [
+  ["兩個日期相差幾天怎麼算？", "用結束日減開始日，例如 3/1 到 3/7 相差 6 天，這是不含開始日的算法，和 Excel 的 =B2-A2 相同。如果開始那天也要算進去（例如活動、請假從 3/1 到 3/7 共幾天），要再加 1，也就是 7 天。"],
+  ["「7 天內」包含今天嗎？", "看是哪種期限。法律上的期間依民法第 120 條，以日定期間的始日不算入，從隔天開始數；公司規定、活動辦法或購物鑑賞期則依各自的條文或公告。本頁的「起始日當天算第 1 天」可以切換兩種算法比較。"],
+  ["N 個工作天後是哪一天，會扣掉國定假日嗎？", "會。選「工作天」時，週六、週日和 2026～2027 年政府行政機關的國定假日、補假都會跳過，起始日當天不算，和 Excel 的 WORKDAY 相同。這兩年沒有補班日。民間企業的補假日期可能不同，可以到工作天數計算頁加入公司放假日。"],
+  ["1 月 31 日加一個月是幾號？", `${dSlash(exMonthEnd)}。加月數時，如果目標月份沒有同一天，就取那個月的最後一天（閏年是 ${exLeap.getMonth() + 1}/${exLeap.getDate()}），和 Excel 的 EDATE 函數相同。`],
+  ["期限的最後一天遇到週末或國定假日怎麼辦？", "很多規定會順延。民法第 122 條規定期間末日是星期日、紀念日或其他休息日時，以休息日的次日代替；行政程序法第 48 條也有類似規定。本頁算出的日期如果是假日，會另外顯示下一個上班日。實際期限仍以各機關、公司公告為準。"],
+  ["Excel 兩個日期相減，為什麼顯示成一個日期？", "因為儲存格沿用了日期格式。把結果儲存格的格式改成「通用格式」或「數值」，就會顯示天數。"],
+];
+const datePage = page({
+  path: "/tools/date/", crumb: "日期計算機",
+  title: "日期計算機｜兩個日期差幾天、N 天後、N 個工作天後是哪天",
+  h1: "日期計算機<br>差幾天、N 個工作天後是哪天",
+  desc: "輸入兩個日期，算出相差幾天、含頭尾天數、幾週幾天與幾年幾個月；也能算 N 天後、N 個月後、N 個工作天後是哪一天，自動扣除週末與台灣國定假日，附 Excel 公式。",
+  faq: dateFaq, app: "日期計算機", updated: "2026-12-19",
+  body: `
+  <div class="answer">兩個日期相差幾天＝<b>結束日 − 開始日</b>（不含開始日）；開始那天也要算的話再 <b>+1</b>。例如 2027/1/1 到 2027 除夕 ${dSlash(dD(eveKey))} 相差 <b>${exNewYear.days} 天</b>，含頭尾是 ${exNewYear.inclusive} 天。下面兩個計算機分別算「差幾天」和「N 天／N 個工作天後是哪天」，工作天會自動跳過週末與 2026～2027 年國定假日。</div>
+
+  <section>
+    <h2>日期計算機</h2>
+    ${scen("datediff", [["到下一個國定假日", { from: "@today", to: "@hol:" }], ["到除夕", { from: "@today", to: "@hol:除夕" }], ["到今年底", { from: "@today", to: "@yearEnd" }], ["今年已經過了幾天", { from: "@yearStart", to: "@today" }]])}
+    <form class="tool" data-tool="datediff" autocomplete="off">
+      <fieldset>
+        <legend>兩個日期相差幾天？</legend>
+        <div class="fields">
+          <label class="field">開始日<input type="date" name="from" value="2027-01-01" min="1900-01-01" max="2200-12-31"></label>
+          <label class="field">結束日<input type="date" name="to" value="${eveKey}" min="1900-01-01" max="2200-12-31"></label>
+        </div>
+        <p style="margin:8px 0 0"><button type="button" class="copy" data-swap>⇄ 對調開始日和結束日</button></p>
+      </fieldset>
+      <div class="result" id="ddOut" aria-live="polite"></div>
+    </form>
+
+    <h3 style="margin-top:28px">N 天後、N 個工作天後是哪一天？</h3>
+    ${scen("dateadd", [["30 天後", { start: "@today", dir: "1", n: 30, unit: "day", inclusive: false }], ["90 天後", { start: "@today", dir: "1", n: 90, unit: "day", inclusive: false }], ["10 個工作天後", { start: "@today", dir: "1", n: 10, unit: "workday", inclusive: false }], ["7 個工作天內（含今天）", { start: "@today", dir: "1", n: 7, unit: "workday", inclusive: true }], ["3 個月後", { start: "@today", dir: "1", n: 3, unit: "month" }], ["往前 30 天", { start: "@today", dir: "-1", n: 30, unit: "day", inclusive: false }]])}
+    <form class="tool" data-tool="dateadd" autocomplete="off">
+      <fieldset>
+        <legend>從哪天開始，往後或往前算多久？</legend>
+        <div class="fields">
+          <label class="field">起始日<input type="date" name="start" value="2027-02-01" min="1900-01-01" max="2200-12-31"></label>
+          <label class="field">方向<select name="dir"><option value="1">之後</option><option value="-1">往前</option></select></label>
+          ${field("n", "數字", 'value="10"')}
+          <label class="field">單位<select name="unit"><option value="day">天（日曆天）</option><option value="workday" selected>工作天</option><option value="week">週</option><option value="month">個月</option><option value="year">年</option></select></label>
+        </div>
+        <label class="check" id="daIncl"><input type="checkbox" name="inclusive">起始日當天算第 1 天（例如「含今天 7 天內」）</label>
+      </fieldset>
+      <div class="result" id="daOut" aria-live="polite"></div>
+    </form>
+    <p class="note" style="margin-top:8px">工作天以人事行政總處辦公日曆表計算（週休二日，涵蓋 2026～2027 年）。要加入公司額外放假日或只休週日，請用<a href="/tools/workdays/">工作天數計算</a>。</p>
+    ${guide("「相差幾天」是結束日減開始日，不含開始那天；「含頭尾」再加 1，適合算活動、請假、出差共幾天。「N 個工作天後」從起始日的下一個上班日開始數，遇到週末和國定假日會跳過，所以遇到春節可能比日曆天晚一個多星期。",
+      ["住宿算「晚」用相減就好：3/1 入住、3/4 退房是 3 晚，不是 4 天。", "「7 天內」各家定義不同：法律期間通常不含當天，公司或店家的規定要看條文。", "1/31 加 1 個月會落在 2 月底，不會跳到 3 月；連續加月數時要從原始日期算，不要一個月一個月疊加。", "國定假日資料只到 2027 年底，跨到 2028 年的工作天只扣週末，結果要再核對。"],
+      [["/tools/workdays/", "工作天數計算", "加入公司放假日、單休，算區間內有幾個上班日"], ["/2027/qingjia/", "2027 全年請假攻略", "知道還剩幾天後，排連假最划算的請法"]])}
+  </section>
+
+  <section>
+    <h2>「差幾天」要不要含頭尾？</h2>
+    <p>同樣是 3/1 到 3/7，答案可能是 6 天，也可能是 7 天，差別在開始那天算不算：</p>
+    <div class="tbl"><table>
+      <thead><tr><th>情境</th><th>算法</th><th>3/1 → 3/7</th></tr></thead>
+      <tbody>
+        <tr><td>倒數幾天、距離某天還有多久</td><td>相減（不含開始日）</td><td class="num">6 天</td></tr>
+        <tr><td>住飯店幾晚</td><td>相減（入住日到退房日）</td><td class="num">6 晚</td></tr>
+        <tr><td>活動、請假、出差共幾天</td><td>含頭尾（相減 +1）</td><td class="num">7 天</td></tr>
+        <tr><td>法律上的期間（例如 10 日內）</td><td>始日不算入（民法第 120 條）</td><td class="num">從 3/2 起算</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:8px">算年資、年齡這類「幾年幾個月」，本頁的年月日換算和 Excel DATEDIF 的月數相同：日期還沒到同一天，就不滿一個月。</p>
+  </section>
+
+  <section>
+    <h2>N 個工作天和 N 天差多少？</h2>
+    <p>以 2027 年 2 月 1 日（春節前）為起始日，往後數幾天：遇到春節連假，工作天會比日曆天晚很多。</p>
+    <div class="tbl"><table>
+      <thead><tr><th>往後數</th><th>N 天後（日曆天）</th><th>N 個工作天後</th><th>晚幾天</th></tr></thead>
+      <tbody>
+${wdExRows}
+      </tbody>
+    </table></div>
+    <p>「含當天」也會影響結果：2027/3/8（週一）起算 7 個工作天，不含當天是 ${dSlash(exExcl)}（${dWk(exExcl)}），把 3/8 當第 1 天就是 ${dSlash(exIncl)}（${dWk(exIncl)}）。合約或公文寫「N 個工作天內」時，記得先確認從哪天開始數。</p>
+  </section>
+
+  <section>
+    <h2>用 Excel 算日期（差幾天、N 天後、N 個工作天後）</h2>
+    <p>開始日放 A2、結束日放 B2：</p>
+    <p><b>相差幾天</b>（結果儲存格要設成「通用格式」，不然會顯示成日期）：</p>
+    ${formula("dfDays", "=B2-A2")}
+    <p style="margin-top:12px"><b>含頭尾天數</b>：</p>
+    ${formula("dfIncl", "=B2-A2+1")}
+    <p style="margin-top:12px"><b>幾年幾個月幾天</b>（A2 要早於 B2，否則 DATEDIF 會出現 #NUM!）：</p>
+    ${formula("dfYmd", '=DATEDIF(A2,B2,"Y")&"年"&DATEDIF(A2,B2,"YM")&"個月"&(B2-EDATE(A2,DATEDIF(A2,B2,"M")))&"天"')}
+    <p class="note" style="margin-top:6px">天數不用 DATEDIF 的 "MD" 參數，因為微軟官方說明它有已知問題，月底日期可能算錯；改用 EDATE 補回月數後再相減。</p>
+    <p style="margin-top:12px"><b>30 天後、3 個月後</b>：</p>
+    ${formula("dfAdd", "=A2+30")}
+    ${formula("dfEdate", "=EDATE(A2,3)")}
+    <p style="margin-top:12px"><b>10 個工作天後、往前 10 個工作天</b>（先照<a href="/tools/workdays/">工作天數計算</a>頁的第 1 步，把台灣國定假日貼到「假日」工作表）：</p>
+    ${formula("dfWork", "=WORKDAY(A2,10,假日!A:A)")}
+    ${formula("dfWorkBack", "=WORKDAY(A2,-10,假日!A:A)")}
+    <p style="margin-top:12px"><b>距離今天還有幾天、換成民國年</b>：</p>
+    ${formula("dfToday", "=B2-TODAY()")}
+    ${formula("dfRoc", '=YEAR(A2)-1911&"/"&MONTH(A2)&"/"&DAY(A2)')}
+  </section>
+
+  <section>
+    <h2>計算依據</h2>
+    <ul>
+      <li>日期相減、加減天數與週數：以日曆天計算，閏年 2 月 29 日會自動算進去。</li>
+      <li>加減月數、年數：目標月份沒有同一天時取月底，和 Excel EDATE 相同。</li>
+      <li>工作天：週休二日，扣除行政院人事行政總處「115 年、116 年政府行政機關辦公日曆表」的國定假日與補假，和<a href="/tools/workdays/">工作天數計算</a>共用同一份假日資料，假日清單也列在那一頁。</li>
+      <li>期間與期限的法律規定：民法第 120 條（始日不算入）、第 122 條（末日遇休息日順延），可在<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=B0000001" rel="nofollow">全國法規資料庫</a>查閱。</li>
+    </ul>
   </section>`,
 });
 
@@ -2247,7 +2375,7 @@ ${diskRows}
   </section>`,
 });
 
-const out = { "tools/year-end-bonus/index.html": bonusPage, "tools/loan/index.html": loanPage, "tools/interest/index.html": depositPage, "tools/currency/index.html": fxPage, "tools/unit/index.html": unitPage, "tools/labor-insurance-pension/index.html": laborInsPensionPage, "tools/index.html": hub, "tools/insurance/index.html": insurance, "tools/take-home-pay/index.html": takeHome, "tools/severance/index.html": severancePage, "tools/pension/index.html": pensionPage, "tools/income-tax/index.html": tax, "tools/annual-leave/index.html": leave, "tools/overtime/index.html": overtime, "tools/workdays/index.html": workdays };
+const out = { "tools/year-end-bonus/index.html": bonusPage, "tools/loan/index.html": loanPage, "tools/interest/index.html": depositPage, "tools/currency/index.html": fxPage, "tools/unit/index.html": unitPage, "tools/labor-insurance-pension/index.html": laborInsPensionPage, "tools/index.html": hub, "tools/insurance/index.html": insurance, "tools/take-home-pay/index.html": takeHome, "tools/severance/index.html": severancePage, "tools/pension/index.html": pensionPage, "tools/income-tax/index.html": tax, "tools/annual-leave/index.html": leave, "tools/overtime/index.html": overtime, "tools/workdays/index.html": workdays, "tools/date/index.html": datePage };
 for (const [f, html] of Object.entries(out)) {
   mkdirSync(f.replace(/\/[^/]+$/, ""), { recursive: true });
   writeFileSync(f, html);
@@ -2259,7 +2387,7 @@ for (const [f, html] of Object.entries(out)) {
 const GROUPS = [
   ["薪資與勞工", ["/tools/take-home-pay/", "/tools/year-end-bonus/", "/tools/insurance/", "/tools/overtime/", "/tools/annual-leave/", "/tools/severance/", "/tools/workdays/"]],
   ["退休與財務", ["/tools/labor-insurance-pension/", "/tools/pension/", "/tools/loan/", "/tools/interest/", "/tools/income-tax/"]],
-  ["旅遊與生活", ["/tools/currency/", "/tools/unit/"]],
+  ["旅遊與生活", ["/tools/date/", "/tools/currency/", "/tools/unit/"]],
 ];
 {
   const byPath = Object.fromEntries(TOOLS.map(t => [t.path, t]));
@@ -2267,7 +2395,7 @@ const GROUPS = [
   if (missing.length) throw new Error("首頁工具分類缺少：" + missing.map(t => t.path).join(", "));
   // 首頁卡片的圖示字（每個工具一個字，放在綠色方塊裡）
   const GLYPH = { "/tools/take-home-pay/": "薪", "/tools/year-end-bonus/": "獎", "/tools/insurance/": "保", "/tools/overtime/": "加", "/tools/annual-leave/": "休", "/tools/severance/": "遣",
-    "/tools/income-tax/": "稅", "/tools/workdays/": "日", "/tools/pension/": "退", "/tools/labor-insurance-pension/": "年", "/tools/loan/": "貸",
+    "/tools/income-tax/": "稅", "/tools/workdays/": "日", "/tools/date/": "曆", "/tools/pension/": "退", "/tools/labor-insurance-pension/": "年", "/tools/loan/": "貸",
     "/tools/interest/": "息", "/tools/currency/": "匯", "/tools/unit/": "量" };
   const noGlyph = TOOLS.filter(t => !GLYPH[t.path]);
   if (noGlyph.length) throw new Error("首頁工具圖示字缺少：" + noGlyph.map(t => t.path).join(", "));

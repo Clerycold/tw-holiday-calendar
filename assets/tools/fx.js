@@ -135,13 +135,19 @@
   });
 
   // ---- 6. 手機：正在填試算欄位、但結果捲出畫面時，底部浮出目前結果 ----
-  var bar = null, barOut = null, formIn = false, outIn = true;
-  var form = main.querySelector(".calc-sec .tool");
+  // 試算區有多個表單（例如日期計算機）時，跟著畫面上正在看的那個表單
+  var bar = null, barOut = null;
+  var forms = [].slice.call(main.querySelectorAll(".calc-sec .tool")).filter(function (f) { return f.querySelector(".result"); });
+  var st = forms.map(function () { return { formIn: false, outIn: true }; });
+  var form = forms[0];
   barOut = form && form.querySelector(".result");
   function updateBar() {
     if (!bar) return;
+    var i = -1;
+    st.forEach(function (s, k) { if (s.formIn) i = k; });
+    if (i >= 0) barOut = forms[i].querySelector(".result");
     var big = barOut.querySelector(".big");
-    var show = !!big && formIn && !outIn && innerWidth < 960;
+    var show = i >= 0 && !!big && !st[i].outIn && innerWidth < 960;
     if (big) {
       var lab = big.previousElementSibling;
       bar.querySelector("span").textContent = lab && lab.textContent.length < 30 ? lab.textContent : "目前試算結果";
@@ -156,8 +162,10 @@
     bar.querySelector("button").addEventListener("click", function () {
       barOut.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
     });
-    new IntersectionObserver(function (es) { es.forEach(function (e) { formIn = e.isIntersecting; }); updateBar(); }).observe(form);
-    new IntersectionObserver(function (es) { es.forEach(function (e) { outIn = e.isIntersecting; }); updateBar(); }, { rootMargin: "0px 0px -90px 0px" }).observe(barOut);
+    forms.forEach(function (f, k) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { st[k].formIn = e.isIntersecting; }); updateBar(); }).observe(f);
+      new IntersectionObserver(function (es) { es.forEach(function (e) { st[k].outIn = e.isIntersecting; }); updateBar(); }, { rootMargin: "0px 0px -90px 0px" }).observe(f.querySelector(".result"));
+    });
     addEventListener("resize", updateBar);
   }
 })();

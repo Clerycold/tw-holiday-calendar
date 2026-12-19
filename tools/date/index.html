@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1876699539464325">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>日期計算機｜兩個日期差幾天、N 天後、N 個工作天後是哪天｜放假日曆</title>
+<meta name="description" content="輸入兩個日期，算出相差幾天、含頭尾天數、幾週幾天與幾年幾個月；也能算 N 天後、N 個月後、N 個工作天後是哪一天，自動扣除週末與台灣國定假日，附 Excel 公式。">
+<link rel="canonical" href="https://fangjiatw.com/tools/date/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="日期計算機｜兩個日期差幾天、N 天後、N 個工作天後是哪天">
+<meta property="og:description" content="輸入兩個日期，算出相差幾天、含頭尾天數、幾週幾天與幾年幾個月；也能算 N 天後、N 個月後、N 個工作天後是哪一天，自動扣除週末與台灣國定假日，附 Excel 公式。">
+<meta property="og:url" content="https://fangjiatw.com/tools/date/">
+<meta property="og:image" content="https://fangjiatw.com/assets/og/tools-date.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..900&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/site.css?v=11">
+<link rel="stylesheet" href="/assets/tools/tools.css?v=13">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "name": "日期計算機｜兩個日期差幾天、N 天後、N 個工作天後是哪天",
+   "url": "https://fangjiatw.com/tools/date/",
+   "inLanguage": "zh-Hant-TW",
+   "dateModified": "2026-12-19",
+   "publisher": {
+    "@type": "Organization",
+    "name": "放假日曆",
+    "url": "https://fangjiatw.com/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "日期計算機",
+   "url": "https://fangjiatw.com/tools/date/",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Any",
+   "inLanguage": "zh-Hant-TW",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "TWD"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "放假日曆",
+     "item": "https://fangjiatw.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "試算工具",
+     "item": "https://fangjiatw.com/tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "日期計算機",
+     "item": "https://fangjiatw.com/tools/date/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "兩個日期相差幾天怎麼算？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "用結束日減開始日，例如 3/1 到 3/7 相差 6 天，這是不含開始日的算法，和 Excel 的 =B2-A2 相同。如果開始那天也要算進去（例如活動、請假從 3/1 到 3/7 共幾天），要再加 1，也就是 7 天。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "「7 天內」包含今天嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "看是哪種期限。法律上的期間依民法第 120 條，以日定期間的始日不算入，從隔天開始數；公司規定、活動辦法或購物鑑賞期則依各自的條文或公告。本頁的「起始日當天算第 1 天」可以切換兩種算法比較。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "N 個工作天後是哪一天，會扣掉國定假日嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "會。選「工作天」時，週六、週日和 2026～2027 年政府行政機關的國定假日、補假都會跳過，起始日當天不算，和 Excel 的 WORKDAY 相同。這兩年沒有補班日。民間企業的補假日期可能不同，可以到工作天數計算頁加入公司放假日。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "1 月 31 日加一個月是幾號？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "2027/2/28。加月數時，如果目標月份沒有同一天，就取那個月的最後一天（閏年是 2/29），和 Excel 的 EDATE 函數相同。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "期限的最後一天遇到週末或國定假日怎麼辦？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "很多規定會順延。民法第 122 條規定期間末日是星期日、紀念日或其他休息日時，以休息日的次日代替；行政程序法第 48 條也有類似規定。本頁算出的日期如果是假日，會另外顯示下一個上班日。實際期限仍以各機關、公司公告為準。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Excel 兩個日期相減，為什麼顯示成一個日期？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "因為儲存格沿用了日期格式。把結果儲存格的格式改成「通用格式」或「數值」，就會顯示天數。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+<header class="site-head">
+  <div class="head-in">
+    <a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#176B50"/><rect x="6.5" y="9.5" width="19" height="16" rx="2.5" fill="#FFFFFF"/><rect x="6.5" y="9.5" width="19" height="4.5" rx="2" fill="#A8E6CC"/><rect x="10.5" y="6.5" width="3" height="6" rx="1.5" fill="#FFFFFF"/><rect x="18.5" y="6.5" width="3" height="6" rx="1.5" fill="#FFFFFF"/><rect x="9.6" y="16.2" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="14.4" y="16.2" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="19.2" y="16.2" width="3.2" height="3.2" rx=".8" fill="#C8102E"/><rect x="9.6" y="20.6" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="14.4" y="20.6" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="19.2" y="20.6" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/></svg><span class="lt">放假<span>日曆</span><small>台灣生活資訊與免費試算工具</small></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="開啟選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="site-nav" id="siteNav" aria-label="主選單">
+      <a href="/#calendar">行事曆</a><a href="/#long">連假攻略</a><a href="/tools/">生活工具</a><a href="/news/">生活時事</a><a href="/2027/chunjie/">春節攻略</a><a href="/concert/">演唱會住宿</a><a href="https://fangjiatw-island.holiday-island-multiplayer.workers.dev/chill/?room=breeze">等放假小島</a><a href="/#faq">常見問題</a>
+    </nav>
+  </div>
+</header>
+<nav class="bottom-nav" aria-label="快速導覽"><a href="/" data-bn="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>首頁</span></a><a href="/#calendar" data-bn="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>行事曆</span></a><a href="/#planner" data-bn="planner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>計算器</span></a><a href="/tools/" data-bn="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>生活工具</span></a></nav>
+<script src="/assets/nav.js?v=3" defer></script>
+
+<main class="article tool-page g1">
+  <header class="tool-hero">
+    <div class="crumb"><a href="/">放假日曆</a> › <a href="/tools/">試算工具</a> › 日期計算機</div>
+    <div class="th-main">
+      <span class="th-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span>
+      <div>
+        <h1><span class="th-k">日期計算機</span>差幾天、N 個工作天後是哪天</h1>
+        <div class="meta">更新日期：2026 年 12 月 19 日</div>
+      </div>
+    </div>
+    <ul class="th-badges"><li>免費・免註冊</li><li>在你的瀏覽器裡計算</li><li>附 Excel 公式</li></ul>
+    <span class="th-bg" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span>
+  </header>
+  <nav class="tool-nav" aria-label="本頁導覽"><div class="tn-in"><a href="#calculator">開始試算</a><a href="#sec-1">「差幾天」要不要含頭尾？</a><a href="#sec-2">N 個工作天和 N 天差多少？</a><a href="#sec-3">Excel 公式</a><a href="#sec-4">計算依據</a><a href="#faq">常見問題</a><a href="#related-reading">相關文章</a></div></nav>
+
+  <div class="answer">兩個日期相差幾天＝<b>結束日 − 開始日</b>（不含開始日）；開始那天也要算的話再 <b>+1</b>。例如 2027/1/1 到 2027 除夕 2027/2/5 相差 <b>35 天</b>，含頭尾是 36 天。下面兩個計算機分別算「差幾天」和「N 天／N 個工作天後是哪天」，工作天會自動跳過週末與 2026～2027 年國定假日。</div>
+
+  <section class="calc-sec">
+    <h2 id="calculator">日期計算機</h2>
+    
+    <div class="scen" data-for="datediff">
+      <div class="scen-head"><b>常見情境</b><span>點一下帶入常見範例，也可直接改填你的實際數字</span></div>
+      <div class="scen-btns" role="group" aria-label="常見情境範例"><button type="button" aria-pressed="false" data-fill='{"from":"@today","to":"@hol:"}'>到下一個國定假日</button><button type="button" aria-pressed="false" data-fill='{"from":"@today","to":"@hol:除夕"}'>到除夕</button><button type="button" aria-pressed="false" data-fill='{"from":"@today","to":"@yearEnd"}'>到今年底</button><button type="button" aria-pressed="false" data-fill='{"from":"@yearStart","to":"@today"}'>今年已經過了幾天</button></div>
+    </div>
+    <form class="tool two" data-tool="datediff" autocomplete="off">
+      <div class="tool-in">
+      <fieldset>
+        <legend>兩個日期相差幾天？</legend>
+        <div class="fields">
+          <label class="field">開始日<input type="date" name="from" value="2027-01-01" min="1900-01-01" max="2200-12-31"></label>
+          <label class="field">結束日<input type="date" name="to" value="2027-02-05" min="1900-01-01" max="2200-12-31"></label>
+        </div>
+        <p style="margin:8px 0 0"><button type="button" class="copy" data-swap>⇄ 對調開始日和結束日</button></p>
+      </fieldset>
+      </div>
+      <div class="result" id="ddOut" aria-live="polite"></div>
+    </form>
+
+    <h3 style="margin-top:28px">N 天後、N 個工作天後是哪一天？</h3>
+    
+    <div class="scen" data-for="dateadd">
+      <div class="scen-head"><b>常見情境</b><span>點一下帶入常見範例，也可直接改填你的實際數字</span></div>
+      <div class="scen-btns" role="group" aria-label="常見情境範例"><button type="button" aria-pressed="false" data-fill='{"start":"@today","dir":"1","n":30,"unit":"day","inclusive":false}'>30 天後</button><button type="button" aria-pressed="false" data-fill='{"start":"@today","dir":"1","n":90,"unit":"day","inclusive":false}'>90 天後</button><button type="button" aria-pressed="false" data-fill='{"start":"@today","dir":"1","n":10,"unit":"workday","inclusive":false}'>10 個工作天後</button><button type="button" aria-pressed="false" data-fill='{"start":"@today","dir":"1","n":7,"unit":"workday","inclusive":true}'>7 個工作天內（含今天）</button><button type="button" aria-pressed="false" data-fill='{"start":"@today","dir":"1","n":3,"unit":"month"}'>3 個月後</button><button type="button" aria-pressed="false" data-fill='{"start":"@today","dir":"-1","n":30,"unit":"day","inclusive":false}'>往前 30 天</button></div>
+    </div>
+    <form class="tool two" data-tool="dateadd" autocomplete="off">
+      <div class="tool-in">
+      <fieldset>
+        <legend>從哪天開始，往後或往前算多久？</legend>
+        <div class="fields">
+          <label class="field">起始日<input type="date" name="start" value="2027-02-01" min="1900-01-01" max="2200-12-31"></label>
+          <label class="field">方向<select name="dir"><option value="1">之後</option><option value="-1">往前</option></select></label>
+          <label class="field">數字<input name="n" inputmode="numeric" value="10"></label>
+          <label class="field">單位<select name="unit"><option value="day">天（日曆天）</option><option value="workday" selected>工作天</option><option value="week">週</option><option value="month">個月</option><option value="year">年</option></select></label>
+        </div>
+        <label class="check" id="daIncl"><input type="checkbox" name="inclusive">起始日當天算第 1 天（例如「含今天 7 天內」）</label>
+      </fieldset>
+      </div>
+      <div class="result" id="daOut" aria-live="polite"></div>
+    </form>
+    <p class="note" style="margin-top:8px">工作天以人事行政總處辦公日曆表計算（週休二日，涵蓋 2026～2027 年）。要加入公司額外放假日或只休週日，請用<a href="/tools/workdays/">工作天數計算</a>。</p>
+    
+    <div class="read-card">
+      <div><h3>這筆結果代表什麼</h3><p>「相差幾天」是結束日減開始日，不含開始那天；「含頭尾」再加 1，適合算活動、請假、出差共幾天。「N 個工作天後」從起始日的下一個上班日開始數，遇到週末和國定假日會跳過，所以遇到春節可能比日曆天晚一個多星期。</p></div>
+      <div><h3>容易踩的坑</h3><ul><li>住宿算「晚」用相減就好：3/1 入住、3/4 退房是 3 晚，不是 4 天。</li><li>「7 天內」各家定義不同：法律期間通常不含當天，公司或店家的規定要看條文。</li><li>1/31 加 1 個月會落在 2 月底，不會跳到 3 月；連續加月數時要從原始日期算，不要一個月一個月疊加。</li><li>國定假日資料只到 2027 年底，跨到 2028 年的工作天只扣週末，結果要再核對。</li></ul></div>
+    </div>
+    <div class="next-card">
+      <h3>算完下一步</h3>
+      <div class="next-links"><a href="/tools/workdays/"><b>工作天數計算 →</b><small>加入公司放假日、單休，算區間內有幾個上班日</small></a><a href="/2027/qingjia/"><b>2027 全年請假攻略 →</b><small>知道還剩幾天後，排連假最划算的請法</small></a></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="sec-1">「差幾天」要不要含頭尾？</h2>
+    <p>同樣是 3/1 到 3/7，答案可能是 6 天，也可能是 7 天，差別在開始那天算不算：</p>
+    <div class="tbl"><table>
+      <thead><tr><th>情境</th><th>算法</th><th>3/1 → 3/7</th></tr></thead>
+      <tbody>
+        <tr><td>倒數幾天、距離某天還有多久</td><td>相減（不含開始日）</td><td class="num">6 天</td></tr>
+        <tr><td>住飯店幾晚</td><td>相減（入住日到退房日）</td><td class="num">6 晚</td></tr>
+        <tr><td>活動、請假、出差共幾天</td><td>含頭尾（相減 +1）</td><td class="num">7 天</td></tr>
+        <tr><td>法律上的期間（例如 10 日內）</td><td>始日不算入（民法第 120 條）</td><td class="num">從 3/2 起算</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:8px">算年資、年齡這類「幾年幾個月」，本頁的年月日換算和 Excel DATEDIF 的月數相同：日期還沒到同一天，就不滿一個月。</p>
+  </section>
+
+  <section>
+    <h2 id="sec-2">N 個工作天和 N 天差多少？</h2>
+    <p>以 2027 年 2 月 1 日（春節前）為起始日，往後數幾天：遇到春節連假，工作天會比日曆天晚很多。</p>
+    <div class="tbl"><table>
+      <thead><tr><th>往後數</th><th>N 天後（日曆天）</th><th>N 個工作天後</th><th>晚幾天</th></tr></thead>
+      <tbody>
+        <tr><td class="num">3</td><td class="num">2027/2/4（四）</td><td class="num"><b>2027/2/11（四）</b></td><td class="num">7</td></tr>
+        <tr><td class="num">5</td><td class="num">2027/2/6（六）</td><td class="num"><b>2027/2/15（一）</b></td><td class="num">9</td></tr>
+        <tr><td class="num">10</td><td class="num">2027/2/11（四）</td><td class="num"><b>2027/2/22（一）</b></td><td class="num">11</td></tr>
+        <tr><td class="num">15</td><td class="num">2027/2/16（二）</td><td class="num"><b>2027/3/2（二）</b></td><td class="num">14</td></tr>
+        <tr><td class="num">20</td><td class="num">2027/2/21（日）</td><td class="num"><b>2027/3/9（二）</b></td><td class="num">16</td></tr>
+      </tbody>
+    </table></div>
+    <p>「含當天」也會影響結果：2027/3/8（週一）起算 7 個工作天，不含當天是 2027/3/17（三），把 3/8 當第 1 天就是 2027/3/16（二）。合約或公文寫「N 個工作天內」時，記得先確認從哪天開始數。</p>
+  </section>
+
+  <section>
+    <h2 id="sec-3">用 Excel 算日期（差幾天、N 天後、N 個工作天後）</h2>
+    <p>開始日放 A2、結束日放 B2：</p>
+    <p><b>相差幾天</b>（結果儲存格要設成「通用格式」，不然會顯示成日期）：</p>
+    <div class="formula"><code id="dfDays">=B2-A2</code><button type="button" class="copy" data-copy="dfDays">複製</button></div>
+    <p style="margin-top:12px"><b>含頭尾天數</b>：</p>
+    <div class="formula"><code id="dfIncl">=B2-A2+1</code><button type="button" class="copy" data-copy="dfIncl">複製</button></div>
+    <p style="margin-top:12px"><b>幾年幾個月幾天</b>（A2 要早於 B2，否則 DATEDIF 會出現 #NUM!）：</p>
+    <div class="formula"><code id="dfYmd">=DATEDIF(A2,B2,"Y")&"年"&DATEDIF(A2,B2,"YM")&"個月"&(B2-EDATE(A2,DATEDIF(A2,B2,"M")))&"天"</code><button type="button" class="copy" data-copy="dfYmd">複製</button></div>
+    <p class="note" style="margin-top:6px">天數不用 DATEDIF 的 "MD" 參數，因為微軟官方說明它有已知問題，月底日期可能算錯；改用 EDATE 補回月數後再相減。</p>
+    <p style="margin-top:12px"><b>30 天後、3 個月後</b>：</p>
+    <div class="formula"><code id="dfAdd">=A2+30</code><button type="button" class="copy" data-copy="dfAdd">複製</button></div>
+    <div class="formula"><code id="dfEdate">=EDATE(A2,3)</code><button type="button" class="copy" data-copy="dfEdate">複製</button></div>
+    <p style="margin-top:12px"><b>10 個工作天後、往前 10 個工作天</b>（先照<a href="/tools/workdays/">工作天數計算</a>頁的第 1 步，把台灣國定假日貼到「假日」工作表）：</p>
+    <div class="formula"><code id="dfWork">=WORKDAY(A2,10,假日!A:A)</code><button type="button" class="copy" data-copy="dfWork">複製</button></div>
+    <div class="formula"><code id="dfWorkBack">=WORKDAY(A2,-10,假日!A:A)</code><button type="button" class="copy" data-copy="dfWorkBack">複製</button></div>
+    <p style="margin-top:12px"><b>距離今天還有幾天、換成民國年</b>：</p>
+    <div class="formula"><code id="dfToday">=B2-TODAY()</code><button type="button" class="copy" data-copy="dfToday">複製</button></div>
+    <div class="formula"><code id="dfRoc">=YEAR(A2)-1911&"/"&MONTH(A2)&"/"&DAY(A2)</code><button type="button" class="copy" data-copy="dfRoc">複製</button></div>
+  </section>
+
+  <section>
+    <h2 id="sec-4">計算依據</h2>
+    <ul>
+      <li>日期相減、加減天數與週數：以日曆天計算，閏年 2 月 29 日會自動算進去。</li>
+      <li>加減月數、年數：目標月份沒有同一天時取月底，和 Excel EDATE 相同。</li>
+      <li>工作天：週休二日，扣除行政院人事行政總處「115 年、116 年政府行政機關辦公日曆表」的國定假日與補假，和<a href="/tools/workdays/">工作天數計算</a>共用同一份假日資料，假日清單也列在那一頁。</li>
+      <li>期間與期限的法律規定：民法第 120 條（始日不算入）、第 122 條（末日遇休息日順延），可在<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=B0000001" rel="nofollow">全國法規資料庫</a>查閱。</li>
+    </ul>
+  </section>
+  <section class="faq">
+    <h2 id="faq">常見問題</h2>
+    <details open><summary>兩個日期相差幾天怎麼算？</summary><p>用結束日減開始日，例如 3/1 到 3/7 相差 6 天，這是不含開始日的算法，和 Excel 的 =B2-A2 相同。如果開始那天也要算進去（例如活動、請假從 3/1 到 3/7 共幾天），要再加 1，也就是 7 天。</p></details>
+    <details><summary>「7 天內」包含今天嗎？</summary><p>看是哪種期限。法律上的期間依民法第 120 條，以日定期間的始日不算入，從隔天開始數；公司規定、活動辦法或購物鑑賞期則依各自的條文或公告。本頁的「起始日當天算第 1 天」可以切換兩種算法比較。</p></details>
+    <details><summary>N 個工作天後是哪一天，會扣掉國定假日嗎？</summary><p>會。選「工作天」時，週六、週日和 2026～2027 年政府行政機關的國定假日、補假都會跳過，起始日當天不算，和 Excel 的 WORKDAY 相同。這兩年沒有補班日。民間企業的補假日期可能不同，可以到工作天數計算頁加入公司放假日。</p></details>
+    <details><summary>1 月 31 日加一個月是幾號？</summary><p>2027/2/28。加月數時，如果目標月份沒有同一天，就取那個月的最後一天（閏年是 2/29），和 Excel 的 EDATE 函數相同。</p></details>
+    <details><summary>期限的最後一天遇到週末或國定假日怎麼辦？</summary><p>很多規定會順延。民法第 122 條規定期間末日是星期日、紀念日或其他休息日時，以休息日的次日代替；行政程序法第 48 條也有類似規定。本頁算出的日期如果是假日，會另外顯示下一個上班日。實際期限仍以各機關、公司公告為準。</p></details>
+    <details><summary>Excel 兩個日期相減，為什麼顯示成一個日期？</summary><p>因為儲存格沿用了日期格式。把結果儲存格的格式改成「通用格式」或「數值」，就會顯示天數。</p></details>
+  </section>
+
+  <section>
+    <h2 id="related-reading">相關文章</h2>
+    <div class="related">
+      <a href="/2027/workdays/">2027 每月工作天數<small>1～12 月上班天數、標準工時、國定假日一覽</small></a>
+      <a href="/2027/qingjia/">2027 全年請假攻略<small>9 個連假、特休 3～14 天怎麼排</small></a>
+      <a href="/2027/chunjie/">2027 春節連假攻略<small>請 5 天休 16 天，勞工補假與加班費</small></a>
+    </div>
+  </section>
+  <section>
+    <h2>其他試算工具</h2>
+    <div class="tool-groups">
+      <div class="tool-group">
+        <h3>旅遊與排假規劃</h3>
+        <div class="tg-links">
+          <a href="/#planner">請假計算器<small>輸入特休天數，排出最長連休</small></a>
+          <a href="/2027/qingjia/">2027 全年請假攻略<small>9 個連假一次排好</small></a>
+          <a href="/tools/workdays/">工作天數計算<small>扣掉國定假日＋Excel NETWORKDAYS 公式</small></a>
+          <a href="/tools/currency/">匯率換算<small>日圓、美元、韓元換台幣多少</small></a>
+          <a href="/tools/unit/">單位換算<small>坪、台斤、吋等台灣常用單位</small></a>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>薪資與假別計算</h3>
+        <div class="tg-links">
+          <a href="/tools/annual-leave/">特休計算機<small>輸入到職日，算出今年有幾天特休</small></a>
+          <a href="/tools/overtime/">加班費計算機<small>平日、休息日、國定假日加班費</small></a>
+          <a href="/tools/insurance/">勞健保費計算機<small>勞保、健保、勞退每月扣多少</small></a>
+          <a href="/tools/take-home-pay/">薪資實領計算<small>月薪扣完勞健保、所得稅實際入帳多少</small></a>
+          <a href="/tools/year-end-bonus/">年終獎金計算<small>年終扣稅 5%、補充保費，實拿多少</small></a>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>退休與離職試算</h3>
+        <div class="tg-links">
+          <a href="/tools/severance/">資遣費計算<small>新制、舊制、新舊制併用資遣費</small></a>
+          <a href="/tools/pension/">勞退退休金試算<small>勞退專戶退休時累積多少、月領多少</small></a>
+          <a href="/tools/labor-insurance-pension/">勞保老年年金試算<small>勞保年金月領多少，加上勞退看退休月收入</small></a>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>稅務與借貸存款</h3>
+        <div class="tg-links">
+          <a href="/tools/income-tax/">所得稅試算<small>115 年度綜所稅，2027 年 5 月報稅用</small></a>
+          <a href="/tools/loan/">房貸、信貸試算<small>每月還多少、總利息、寬限期</small></a>
+          <a href="/tools/interest/">存款利息計算<small>定存、存本取息、零存整付利息</small></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><a href="/about/">關於我們</a> · <a href="/privacy/">隱私權政策</a> · <a href="/disclosure/">聯盟連結揭露</a><br>放假日曆｜台灣生活資訊與免費試算工具。<br>本站試算結果僅供參考，實際金額以主管機關規定、公司制度及官方系統計算為準。</footer>
+<script src="/assets/tools/calc.js?v=15"></script>
+<script src="/assets/tools/ui.js?v=26"></script>
+<script src="/assets/tools/fx.js?v=2" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
