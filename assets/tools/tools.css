@@ -296,3 +296,37 @@
 @keyframes fx-ok{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:none}}
 @keyframes fx-float{50%{transform:translateY(-4px) rotate(-3deg)}}
 .fx-ok{background:var(--c)!important;border-color:var(--c)!important;color:var(--on-brand,#fff)!important}
+/* 分帳計算機（/tools/split-bill/）：聚餐各點各的、旅遊成員與花費列 */
+.sm-rows,.st-mems,.st-exps{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.sm-row,.st-m{display:grid;gap:8px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 44px;align-items:end}
+.st-mems{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.st-del{font:inherit;font-size:1.2rem;line-height:1;width:44px;height:44px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--muted);cursor:pointer}
+.st-del:hover:not(:disabled){border-color:var(--makeup);color:var(--makeup)}
+.st-del:disabled{opacity:.35;cursor:default}
+.st-exp{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--paper);display:grid;gap:8px}
+.st-row{display:grid;gap:8px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) 44px;align-items:end}
+.st-row.has-f{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr) 44px}
+.st-among{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem;color:var(--muted)}
+.st-chip{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 10px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);cursor:pointer;user-select:none}
+.st-chip input{width:16px;height:16px;margin:0;accent-color:var(--leave)}
+.st-chip:has(input:checked){border-color:var(--leave);background:var(--leave-soft)}
+.st-chip:has(input:focus-visible){outline:2px solid var(--leave);outline-offset:1px}
+.st-all{font:inherit;font-size:.8rem;border:0;background:none;color:var(--leave);text-decoration:underline;cursor:pointer;min-height:36px!important;padding:0 4px}
+.st-acts{display:flex;flex-wrap:wrap;gap:8px}
+.st-h{margin:4px 0 0;font-size:1rem}
+.st-tx{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.st-tx li{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:baseline;padding:10px 12px;border:1px solid var(--leave);border-radius:8px;background:var(--leave-soft)}
+.st-tx .num{margin-left:auto;font-family:var(--f-num);font-weight:700;font-size:1.1rem;color:var(--leave)}
+.st-get{color:var(--leave);font-weight:700}
+.st-pay{color:var(--makeup);font-weight:700}
+.st-trip .tbl td small{color:var(--muted);font-size:.78rem}
+@media (max-width:620px){
+  .st-row,.st-row.has-f{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
+  .st-row .st-item{grid-column:1/-1}
+  .st-row.has-f .st-item{grid-column:1/-1}
+  .st-row.has-f{grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr) 44px}
+}
+@media (max-width:400px){
+  .st-row.has-f{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .st-row.has-f .st-del{justify-self:end}
+}

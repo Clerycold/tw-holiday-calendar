@@ -110,7 +110,7 @@ ${faq.map(([q, a], i) => `    <details${i === 0 ? " open" : ""}><summary>${q}</s
 <meta name="twitter:card" content="summary_large_image">
 ${FONT_LINKS}
 <link rel="stylesheet" href="/assets/site.css?v=13">
-<link rel="stylesheet" href="/assets/tools/tools.css?v=13">${head ? "\n" + head : ""}
+<link rel="stylesheet" href="/assets/tools/tools.css?v=14">${head ? "\n" + head : ""}
 <script type="application/ld+json">
 ${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 1)}
 </script>
@@ -130,8 +130,8 @@ ${path === "/tools/" ? "" : related(path)}
 </main>
 
 <footer><a href="/about/">關於我們</a> · <a href="/privacy/">隱私權政策</a> · <a href="/disclosure/">聯盟連結揭露</a><br>放假日曆｜台灣生活資訊與免費試算工具。<br>${disclaimer || "本站試算結果僅供參考，實際金額以主管機關規定、公司制度及官方系統計算為準。"}</footer>
-${scripts ? `<script src="/assets/tools/calc.js?v=18"></script>
-<script src="/assets/tools/ui.js?v=29"></script>` : ""}${isTool ? `\n<script src="/assets/tools/fx.js?v=2" defer></script>` : ""}${tail ? "\n" + tail : ""}
+${scripts ? `<script src="/assets/tools/calc.js?v=19"></script>
+<script src="/assets/tools/ui.js?v=30"></script>` : ""}${isTool ? `\n<script src="/assets/tools/fx.js?v=2" defer></script>` : ""}${tail ? "\n" + tail : ""}
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -178,6 +178,8 @@ const TOOLS = [
     ask: "貸款 1,000 萬，每月要還多少？", cta: "試算每月還款" },
   { path: "/tools/interest/", name: "存款利息計算", sub: "定存、存本取息、零存整付利息", pill: "存款",
     ask: "定存一年可以拿多少利息？", cta: "計算存款利息" },
+  { path: "/tools/split-bill/", name: "分帳計算機", sub: "聚餐均分、服務費、旅遊代墊誰該付誰", pill: "旅遊",
+    ask: "出國大家輪流付錢，最後誰該給誰？", cta: "開始分帳" },
   { path: "/tools/currency/", name: "匯率換算", sub: "日圓、美元、韓元換台幣多少", pill: "旅遊",
     ask: "1 萬日圓是多少台幣？", cta: "換算匯率" },
   { path: "/tools/unit/", name: "單位換算", sub: "坪、台斤、吋等台灣常用單位", pill: "生活",
@@ -212,7 +214,7 @@ const ART = {
   electionDay: ["/news/2026-election-day-leave/", "投票日放假嗎", "勞工放假規定與出勤工資怎麼算"],
 };
 const TOOL_ART = {
-  "/tools/annual-leave/": ["leaveYearEnd", "leaveRules", "qingjia", "chunjie", "parentalLeave"], "/tools/overtime/": ["overtimeComp", "restDay", "minWage", "chunjie"], "/tools/workdays/": ["workdays2027", "qingjia", "electionDay"], "/tools/date/": ["workdays2027", "qingjia", "chunjie"], "/tools/roc-year/": ["festivals", "chunjie", "laborOldAge"], "/tools/lunar/": ["festivals", "chunjie", "qingjia"],
+  "/tools/annual-leave/": ["leaveYearEnd", "leaveRules", "qingjia", "chunjie", "parentalLeave"], "/tools/overtime/": ["overtimeComp", "restDay", "minWage", "chunjie"], "/tools/workdays/": ["workdays2027", "qingjia", "electionDay"], "/tools/date/": ["workdays2027", "qingjia", "chunjie"], "/tools/roc-year/": ["festivals", "chunjie", "laborOldAge"], "/tools/lunar/": ["festivals", "chunjie", "qingjia"], "/tools/split-bill/": ["qingjia", "chunjie"],
   "/tools/income-tax/": ["taxChanges", "taxCal", "yearEndRefund", "yearEndCalc", "yearEndRules"], "/tools/take-home-pay/": ["wagePayment", "studentWork", "minWage", "taxChanges", "yearEndRules"], "/tools/year-end-bonus/": ["yearEndRefund", "civilYearEnd", "yearEndRules", "chunjie"], "/tools/insurance/": ["laborInsRate", "parentalLeave", "minWage", "studentWork"], "/tools/loan/": ["landTax", "taxCal"], "/tools/unit/": ["landTax"],
   "/tools/currency/": ["qingjia", "chunjie"], "/tools/severance/": ["severance", "unemployment"],
   "/tools/pension/": ["laborPension", "laborOldAge"], "/tools/labor-insurance-pension/": ["laborOldAge", "laborPension"],
@@ -247,7 +249,7 @@ const EXTRA_LINKS = {
   "/2027/qingjia/": ["2027 全年請假攻略", "9 個連假一次排好"],
 };
 const TOOL_GROUPS = [
-  ["旅遊與排假規劃", ["/#planner", "/2027/qingjia/", "/tools/workdays/", "/tools/date/", "/tools/roc-year/", "/tools/lunar/", "/tools/currency/", "/tools/unit/"]],
+  ["旅遊與排假規劃", ["/#planner", "/2027/qingjia/", "/tools/workdays/", "/tools/date/", "/tools/roc-year/", "/tools/lunar/", "/tools/split-bill/", "/tools/currency/", "/tools/unit/"]],
   ["薪資與假別計算", ["/tools/annual-leave/", "/tools/overtime/", "/tools/insurance/", "/tools/take-home-pay/", "/tools/year-end-bonus/"]],
   ["退休與離職試算", ["/tools/severance/", "/tools/pension/", "/tools/labor-insurance-pension/"]],
   ["稅務與借貸存款", ["/tools/income-tax/", "/tools/loan/", "/tools/interest/"]],
@@ -289,7 +291,7 @@ const hub = page({
   path: "/tools/", crumb: "試算工具",
   title: "生活計算工具｜報稅、薪資、退休金、房貸、利息、匯率一次搞定", updated: "2026-12-04",
   h1: "生活計算工具<br>報稅、薪資、房貸、匯率一次搞定",
-  desc: "不用下載軟體、不用自己研究公式：綜所稅、特休、加班費、薪資實領、勞健保、資遣費、勞退與勞保年金、房貸、存款利息、匯率、單位換算、日期計算與民國西元換算。每項工具附計算說明與 Excel 公式。",
+  desc: "不用下載軟體、不用自己研究公式：綜所稅、特休、加班費、薪資實領、勞健保、資遣費、勞退與勞保年金、房貸、存款利息、匯率、單位換算、日期計算、民國西元換算與聚餐旅遊分帳。每項工具附計算說明與 Excel 公式。",
   body: `
   <div class="answer">不用下載軟體、不用自己研究公式，<b>輸入資料就能快速算出結果</b>。每項工具都附計算說明與 Excel 公式，其中 9 項另提供<b>免費 Excel 範本</b>下載。</div>
 
@@ -2715,7 +2717,148 @@ ${leapRows.join("\n")}
   </section>`,
 });
 
-const out = { "tools/year-end-bonus/index.html": bonusPage, "tools/loan/index.html": loanPage, "tools/interest/index.html": depositPage, "tools/currency/index.html": fxPage, "tools/unit/index.html": unitPage, "tools/labor-insurance-pension/index.html": laborInsPensionPage, "tools/index.html": hub, "tools/insurance/index.html": insurance, "tools/take-home-pay/index.html": takeHome, "tools/severance/index.html": severancePage, "tools/pension/index.html": pensionPage, "tools/income-tax/index.html": tax, "tools/annual-leave/index.html": leave, "tools/overtime/index.html": overtime, "tools/workdays/index.html": workdays, "tools/date/index.html": datePage, "tools/roc-year/index.html": rocPage, "tools/lunar/index.html": lunarPage };
+// ---------------- 分帳計算機（聚餐、旅遊）----------------
+{
+  const C = require_("../assets/tools/calc.js");
+  const ex = C.splitEven({ total: 2680, svc: 10, people: 4 });
+  const exB = C.splitEven({ total: 6000, svc: 10, people: 6, free: 1 });
+  if (ex.each !== 737 || exB.each !== 1320) throw new Error("分帳範例數字和頁面文字不符");
+}
+const splitFaq = [
+  ["聚餐的服務費 10% 要怎麼分？", "均分時把服務費加進總額再除以人數，例如 2,680 元加 10% 服務費是 2,948 元，4 個人每人 737 元。各點各的時候，服務費依每個人的消費金額比例分攤，點得多的人服務費也付得多。"],
+  ["壽星免費，其他人要付多少？", "把整筆帳（含服務費）除以「人數 − 壽星人數」。例如 6 個人吃 6,000 元加 10% 服務費共 6,600 元，壽星 1 位不用付，其他 5 人每人 1,320 元。"],
+  ["除不盡的零頭怎麼辦？", "選「剛好湊齊」時，總額除不盡的零頭由前面幾個人各多付 1 元，收到的錢剛好等於帳單。選「每人湊整到 10／50／100 元」時，每人無條件進位，多收的錢可以給結帳的人當找零，或留作下次聚餐的公基金。"],
+  ["出國旅遊大家輪流付錢，最後怎麼結算？", "把每一筆花費記下金額、誰付的、哪些人要分攤，本工具會算出每個人總共多付或少付多少，再列出誰該轉給誰多少錢。不用一筆一筆還，轉帳次數最多是「人數 − 1」筆。"],
+  ["有人沒參加某個行程，費用怎麼算？", "在那筆花費的「分攤」取消勾選沒參加的人，那筆錢就只由有參加的人平分。例如只有兩個人去的門票，只勾那兩個人。"],
+  ["小孩、不喝酒的人可以少付嗎？", "旅遊分帳可以把成員設成「半份」，小孩就只分攤一半；家長帶小孩可以合成一位設 1.5 份，一家兩口當一組設 2 份，轉帳時由家長一起付。聚餐有人不喝酒，可以用「各點各的」，把酒錢記在喝酒的人名下。"],
+  ["日圓、韓元等外幣花費怎麼記？", "先選外幣並填匯率（1 外幣等於多少台幣），每筆花費再選台幣或外幣，結算一律換成台幣。刷卡的花費，用信用卡帳單上的台幣金額直接記成台幣最準，因為已含匯差和海外交易手續費。"],
+  ["輸入的資料會被上傳嗎？", "不會。所有計算都在你的瀏覽器裡完成；旅遊明細只存在這台裝置的瀏覽器，方便旅途中隔天繼續記，換手機或換瀏覽器看不到。按「清空重來」就會刪除。"],
+];
+const splitPage = page({
+  path: "/tools/split-bill/", crumb: "分帳計算機",
+  title: "分帳計算機｜聚餐均分、服務費、壽星免付、旅遊代墊誰該付誰",
+  h1: "分帳計算機<br>聚餐均分、旅遊代墊一次算清",
+  desc: "聚餐分帳含服務費 10%、壽星免付、每人湊整到 10 元，也能各點各的加共享菜；出國旅遊輪流代墊，記下每筆誰付、誰分攤，自動算出誰該轉給誰多少錢，支援日圓等外幣與小孩半份，結果可複製貼到 LINE。",
+  faq: splitFaq, app: "分帳計算機", updated: "2026-12-20",
+  body: `
+  <div class="answer">聚餐均分：<b>每人＝消費金額 ×（1＋服務費）÷ 要付錢的人數</b>。例如 4 個人吃火鍋 2,680 元、加 10% 服務費共 2,948 元，每人 <b>737 元</b>；壽星免費的話，除以「人數 − 壽星」。出國旅遊大家輪流付錢，用下面的旅遊分帳把每筆記下來，最後會列出<b>誰該轉給誰多少錢</b>，轉帳最多只要「人數 − 1」筆。</div>
+
+  <section>
+    <h2>聚餐分帳計算機</h2>
+    <p>大家一起吃飯、唱歌、團購，輸入帳單金額就知道每人要付多少。有人點得特別多，就切到「各點各的」。</p>
+    ${scen("splitmeal", [["4 人火鍋 2,680＋10%", { total: 2680, svc: 10, people: 4, free: 0, discount: 0, round: "exact" }, 'button[data-mode="even"]'], ["6 人慶生，壽星免費", { total: 6000, svc: 10, people: 6, free: 1, discount: 0, round: "exact" }, 'button[data-mode="even"]'], ["8 人聚餐，每人湊整到 100", { total: 5000, svc: 10, people: 8, free: 0, discount: 0, round: "100" }, 'button[data-mode="even"]'], ["12 人尾牙，折價券 500", { total: 15800, svc: 10, people: 12, free: 0, discount: 500, round: "10" }, 'button[data-mode="even"]']])}
+    <form class="tool" data-tool="splitmeal" autocomplete="off">
+      <fieldset>
+        <legend>這一餐怎麼分？</legend>
+        <div class="seg" role="group" aria-label="分帳方式"><button type="button" data-mode="even" aria-pressed="true">大家均分</button><button type="button" data-mode="items" aria-pressed="false">各點各的＋共享菜</button></div>
+        <input type="hidden" name="mode" value="even">
+        <div class="fields" data-show="even">
+          ${field("total", "消費金額（元）", 'value="2680"')}
+          ${field("people", "總人數", 'value="4"')}
+          ${field("free", "壽星（免付）人數", 'value="0"')}
+          <label class="field">尾數<select name="round"><option value="exact">剛好湊齊</option><option value="1">每人進位到 1 元</option><option value="10">每人湊整到 10 元</option><option value="50">每人湊整到 50 元</option><option value="100">每人湊整到 100 元</option></select></label>
+        </div>
+        <div data-show="items" hidden>
+          <div class="sm-rows" id="smRows"></div>
+          <p style="margin:8px 0 0"><button type="button" class="copy" data-sm="add">＋ 新增一個人</button></p>
+          <div class="fields" style="margin-top:10px">${field("shared", "共享菜、白飯、鍋底（大家平分，元）", 'value="600"')}</div>
+        </div>
+        <div class="fields">
+          <label class="field">服務費（%）<input name="svc" inputmode="decimal" value="10"></label>
+          ${field("discount", "折價券、優惠折抵（元）", 'value="0"')}
+        </div>
+      </fieldset>
+      <div class="result" id="smOut" aria-live="polite"></div>
+    </form>
+    ${guide("均分是把整張帳單（含服務費、扣掉折抵）平均分給要付錢的人；各點各的則是每人付自己點的，加上共享菜的平均分，服務費和折抵再依金額比例攤，所以點得多的人服務費也多。",
+      ["服務費一般是按折扣前的消費金額收，折價券是在服務費算好後才扣；店家算法不同時，直接填帳單上的「應付總額」、服務費填 0 最準。", "壽星免費時，壽星那份是其他人平分，記得把壽星算進總人數。", "湊整到 10 元以上，每人會多付一點；多收的錢先講好給誰（結帳的人或公基金），比較不會尷尬。"],
+      [["/tools/currency/", "匯率換算", "出國聚餐用日圓、韓元結帳，先換成台幣"], ["/2027/qingjia/", "2027 全年請假攻略", "揪團出遊前，先排好連假怎麼請"]])}
+
+    <h2>旅遊分帳：誰該付誰多少</h2>
+    <p>出國或國內旅遊大家輪流付錢時，把每筆花費記下來：多少錢、誰付的、哪些人要分攤。最後會算出每個人多付或少付多少，並列出最少的轉帳方式。明細會存在這台裝置，旅途中隔天打開還在。</p>
+    <form class="tool st-trip" data-tool="splittrip" autocomplete="off">
+      <fieldset>
+        <legend>1. 一起出遊的人</legend>
+        <div class="st-mems" id="stMem"></div>
+        <p style="margin:0"><button type="button" class="copy" data-st="addm">＋ 新增成員</button></p>
+        <p class="note" style="margin:0">份數：小孩可以設「半份」，帶一個小孩的家長設「1.5 份」，一家兩口當一組設「2 份」。</p>
+      </fieldset>
+      <fieldset>
+        <legend>2. 有外幣花費嗎？（選填）</legend>
+        <div class="fields">
+          <label class="field">外幣<select name="cur"><option value="">沒有，全部台幣</option><option value="JPY">日圓 JPY</option><option value="KRW">韓元 KRW</option><option value="USD">美元 USD</option><option value="EUR">歐元 EUR</option><option value="THB">泰銖 THB</option><option value="HKD">港幣 HKD</option><option value="CNY">人民幣 CNY</option><option value="SGD">新加坡幣 SGD</option><option value="VND">越南盾 VND</option><option value="GBP">英鎊 GBP</option><option value="AUD">澳幣 AUD</option></select></label>
+          <label class="field" id="stRateF" hidden>匯率（1 外幣＝多少台幣）<input name="rate" inputmode="decimal" placeholder="例如 0.21"></label>
+        </div>
+        <p class="note" id="stRateNote" style="margin:0" hidden>匯率填你換錢或刷卡時的實際匯率，不知道可以先看<a href="/tools/currency/">匯率換算</a>的參考匯率。</p>
+      </fieldset>
+      <fieldset>
+        <legend>3. 花費明細</legend>
+        <div class="st-exps" id="stExp"></div>
+        <p class="st-acts" style="margin:0"><button type="button" class="copy" data-st="adde">＋ 新增一筆花費</button><button type="button" class="copy" data-st="demo">載入範例（東京 3 組 5 天）</button><button type="button" class="copy" data-st="reset">清空重來</button></p>
+      </fieldset>
+      <div class="result" id="stOut" aria-live="polite"></div>
+    </form>
+    ${guide("「已付」是這個人實際掏錢付的總額，「應分攤」是他該負擔的份；已付比應分攤多的人等著收錢，少的人要付錢。轉帳清單是讓欠最多的人先付給被欠最多的人，所以不用照每筆花費一筆一筆還。",
+      ["每筆都要記「誰付的」，現金和刷卡都算；公基金付的錢，可以新增一位叫「公基金」的成員、份數不用分攤（不勾他）。", "刷卡的花費，用帳單上的台幣金額記成台幣最準，已經含匯差和海外交易手續費。", "沒參加的行程要取消勾選，不然那個人會被算進去。", "結算金額四捨五入到元，總和一定對得起來；換手機前先按「複製結算結果」傳到群組。"],
+      [["/tools/currency/", "匯率換算", "查日圓、韓元參考匯率，算刷卡手續費"], ["/2027/qingjia/", "2027 全年請假攻略", "9 個連假怎麼請，出國天數最划算"]])}
+  </section>
+
+  <section>
+    <h2>分帳方式怎麼選？</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>方式</th><th>怎麼算</th><th>適合</th></tr></thead>
+      <tbody>
+        <tr><td>大家均分（AA）</td><td>總額 ÷ 人數</td><td>合菜、火鍋、桌菜，大家點的差不多</td></tr>
+        <tr><td>壽星免費</td><td>總額 ÷（人數 − 壽星）</td><td>慶生聚餐</td></tr>
+        <tr><td>各點各的＋共享菜</td><td>自己點的 ＋ 共享菜 ÷ 人數，服務費依比例</td><td>套餐、個人飲料酒水差很多</td></tr>
+        <tr><td>依份數分攤</td><td>總額 × 自己的份數 ÷ 全部份數</td><td>家庭出遊（小孩半份）、情侶一組</td></tr>
+        <tr><td>輪流代墊再結算</td><td>每人已付 − 應分攤，再互相轉帳</td><td>多天旅遊，大家輪流付住宿、交通、餐費</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>出國旅遊記帳，這樣做最不容易吵架</h2>
+    <ul>
+      <li><b>出發前先講好：</b>哪些費用大家分（住宿、交通、共同餐費），哪些各付各的（購物、伴手禮、自己加點的酒）。</li>
+      <li><b>每筆當天記：</b>付完錢馬上記金額和誰付的，收據拍照。隔幾天才回想，最容易漏掉小額的計程車、便利商店。</li>
+      <li><b>外幣用實際匯率：</b>付現就用換錢時的匯率；刷卡的等帳單出來，用台幣金額記，海外刷卡通常還有約 1.5% 的國外交易服務費。</li>
+      <li><b>機票、住宿先付的人也要記：</b>出發前就付掉的訂金、機票，最容易在結算時忘記。</li>
+      <li><b>回國一週內結清：</b>把結算結果複製貼到群組，大家照清單轉帳，拖越久越難算。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>用 Excel 算分帳</h2>
+    <p>聚餐均分：A1 填消費金額、B1 填服務費（例如 10%）、C1 填人數，每人無條件進位到元：</p>
+    ${formula("fxSplit1", "=ROUNDUP(A1*(1+B1)/C1,0)")}
+    <p>每人湊整到 10 元，把最後的 0 換成 -1；湊整到 100 元用 -2：</p>
+    ${formula("fxSplit2", "=ROUNDUP(A1*(1+B1)/C1,-1)")}
+    <p>旅遊記帳：A 欄項目、B 欄台幣金額、C 欄付款人，D～G 欄每人一欄（有分攤填 1），H 欄 <code>=SUM(D2:G2)</code> 是分攤人數。第一個人（名字在 D1）的已付和應分攤：</p>
+    ${formula("fxSplit3", "=SUMIF($C$2:$C$100,D$1,$B$2:$B$100)")}
+    ${formula("fxSplit4", "=SUMPRODUCT($B$2:$B$100,D$2:D$100/($H$2:$H$100+($H$2:$H$100=0)))")}
+    <p class="note">已付減應分攤就是差額：正數等著收錢，負數要付錢。第二條公式的 <code>+($H$2:$H$100=0)</code> 是避免空白列除以 0。</p>
+  </section>
+
+  <section>
+    <h2>計算依據與更新紀錄</h2>
+    <ul>
+      <li>服務費＝消費金額 × 服務費 %，四捨五入到元；折抵在服務費之後扣除。</li>
+      <li>除不盡的零頭用最大餘數法分配：每人先取整數，剩下的 1 元依小數大小（相同時依順序）分給前面的人，總和剛好等於帳單。</li>
+      <li>旅遊結算：每筆花費換成台幣後，依分攤成員的份數比例分配；每人已付、應分攤都四捨五入到元並保證總和一致，再由欠最多的人先付給被欠最多的人，轉帳筆數最多為「人數 − 1」。</li>
+      <li>匯率由你自行輸入，本頁不提供即時匯率；結果僅供朋友間分帳參考。</li>
+      <li>所有計算都在你的瀏覽器裡完成，旅遊明細只存在這台裝置的瀏覽器（localStorage），不會傳到本站。</li>
+    </ul>
+    <div class="tbl"><table>
+      <thead><tr><th>日期</th><th>更新內容</th></tr></thead>
+      <tbody>
+        <tr><td>2026/12/20</td><td>上線：聚餐均分（服務費、壽星免付、湊整）、各點各的＋共享菜、旅遊多人代墊結算（外幣、半份、轉帳清單）</td></tr>
+      </tbody>
+    </table></div>
+  </section>`,
+});
+
+const out = { "tools/split-bill/index.html": splitPage, "tools/year-end-bonus/index.html": bonusPage, "tools/loan/index.html": loanPage, "tools/interest/index.html": depositPage, "tools/currency/index.html": fxPage, "tools/unit/index.html": unitPage, "tools/labor-insurance-pension/index.html": laborInsPensionPage, "tools/index.html": hub, "tools/insurance/index.html": insurance, "tools/take-home-pay/index.html": takeHome, "tools/severance/index.html": severancePage, "tools/pension/index.html": pensionPage, "tools/income-tax/index.html": tax, "tools/annual-leave/index.html": leave, "tools/overtime/index.html": overtime, "tools/workdays/index.html": workdays, "tools/date/index.html": datePage, "tools/roc-year/index.html": rocPage, "tools/lunar/index.html": lunarPage };
 for (const [f, html] of Object.entries(out)) {
   mkdirSync(f.replace(/\/[^/]+$/, ""), { recursive: true });
   writeFileSync(f, html);
@@ -2727,7 +2870,7 @@ for (const [f, html] of Object.entries(out)) {
 const GROUPS = [
   ["薪資與勞工", ["/tools/take-home-pay/", "/tools/year-end-bonus/", "/tools/insurance/", "/tools/overtime/", "/tools/annual-leave/", "/tools/severance/", "/tools/workdays/"]],
   ["退休與財務", ["/tools/labor-insurance-pension/", "/tools/pension/", "/tools/loan/", "/tools/interest/", "/tools/income-tax/"]],
-  ["旅遊與生活", ["/tools/date/", "/tools/roc-year/", "/tools/lunar/", "/tools/currency/", "/tools/unit/"]],
+  ["旅遊與生活", ["/tools/date/", "/tools/roc-year/", "/tools/lunar/", "/tools/split-bill/", "/tools/currency/", "/tools/unit/"]],
 ];
 {
   const byPath = Object.fromEntries(TOOLS.map(t => [t.path, t]));
@@ -2735,7 +2878,7 @@ const GROUPS = [
   if (missing.length) throw new Error("首頁工具分類缺少：" + missing.map(t => t.path).join(", "));
   // 首頁卡片的圖示字（每個工具一個字，放在綠色方塊裡）
   const GLYPH = { "/tools/take-home-pay/": "薪", "/tools/year-end-bonus/": "獎", "/tools/insurance/": "保", "/tools/overtime/": "加", "/tools/annual-leave/": "休", "/tools/severance/": "遣",
-    "/tools/income-tax/": "稅", "/tools/workdays/": "日", "/tools/date/": "曆", "/tools/roc-year/": "歲", "/tools/lunar/": "農", "/tools/pension/": "退", "/tools/labor-insurance-pension/": "年", "/tools/loan/": "貸",
+    "/tools/income-tax/": "稅", "/tools/workdays/": "日", "/tools/date/": "曆", "/tools/roc-year/": "歲", "/tools/lunar/": "農", "/tools/split-bill/": "分", "/tools/pension/": "退", "/tools/labor-insurance-pension/": "年", "/tools/loan/": "貸",
     "/tools/interest/": "息", "/tools/currency/": "匯", "/tools/unit/": "量" };
   const noGlyph = TOOLS.filter(t => !GLYPH[t.path]);
   if (noGlyph.length) throw new Error("首頁工具圖示字缺少：" + noGlyph.map(t => t.path).join(", "));

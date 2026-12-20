@@ -1338,6 +1338,212 @@
     });
   }
 
+  // ---- 分帳計算機：聚餐 ----
+  const escH = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+  const decN = v => { const x = parseFloat(String(v).replace(/,/g, "")); return isFinite(x) && x > 0 ? x : 0; };
+  const smf = $('form[data-tool="splitmeal"]');
+  if(smf){
+    const f = smf.elements, out = $("#smOut"), rowsBox = $("#smRows");
+    let items = load("splitMealItems");
+    if(!Array.isArray(items) || !items.length) items = [{name:"我", amt:380}, {name:"小明", amt:420}, {name:"小華", amt:260}];
+    const drawRows = () => {
+      rowsBox.innerHTML = items.map((x, i) => `<div class="sm-row" data-i="${i}">
+        <label class="field">名字<input data-k="name" value="${escH(x.name || "")}" maxlength="20"></label>
+        <label class="field">自己點的（元）<input data-k="amt" inputmode="numeric" value="${x.amt || ""}"></label>
+        <button type="button" class="st-del" data-sm="del" aria-label="刪除 ${escH(x.name || "這個人")}"${items.length < 2 ? " disabled" : ""}>×</button></div>`).join("");
+    };
+    const setMode = m => {
+      f.mode.value = m;
+      smf.querySelectorAll("button[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === m)));
+      smf.querySelectorAll("[data-show]").forEach(el => { el.hidden = el.dataset.show !== m; });
+    };
+    function run(){
+      const svc = decN(f.svc.value), discount = num(f.discount);
+      const svcTxt = `服務費 ${+svc.toFixed(2)}%`;
+      if(f.mode.value === "items"){
+        save("splitMealItems", items);
+        const r = C.splitItems({items, shared: num(f.shared), svc, discount});
+        if(r.error){ out.innerHTML = `<div class="note">請至少輸入 1 個人。</div>`; return; }
+        const nm = (x, i) => escH(x.name || `第 ${i + 1} 位`);
+        const lines = r.rows.map((x, i) => `${x.name || `第 ${i + 1} 位`} ${money(x.pay)} 元`);
+        out.innerHTML = `
+          <div>這一餐總共</div>
+          <div class="big">${money(r.grand)} <small>元</small></div>
+          <div class="tbl"><table><thead><tr><th>誰</th><th>自己點的</th><th>共享菜</th><th>要付</th></tr></thead><tbody>
+            ${r.rows.map((x, i) => `<tr><td>${nm(x, i)}</td><td class="num">${money(x.own)}</td><td class="num">${money(x.shared)}</td><td class="num"><b>${money(x.pay)}</b></td></tr>`).join("")}
+          </tbody></table></div>
+          <dl class="kv">
+            <dt>點餐小計（含共享菜 ${money(r.shared)}）</dt><dd>${money(r.base)} 元</dd>
+            <dt>${svcTxt}</dt><dd>${money(r.svcAmt)} 元</dd>
+            ${r.discount ? `<dt>折抵</dt><dd>−${money(r.discount)} 元</dd>` : ""}
+            <dt class="sum">應付總額</dt><dd class="sum">${money(r.grand)} 元</dd>
+          </dl>
+          <div class="note">「要付」已含依金額比例攤的服務費${r.discount ? "和折抵" : ""}，四捨五入到元，加起來剛好等於應付總額。</div>
+          <span id="smText" hidden>【聚餐分帳】總共 ${money(r.grand)} 元（${svcTxt}）\n${escH(lines.join("\n"))}\n— 放假日曆 分帳計算機 fangjiatw.com/tools/split-bill/</span>
+          <p style="margin:0"><button type="button" class="copy" data-copy="smText">複製結果貼到 LINE</button></p>`;
+        return;
+      }
+      const r = C.splitEven({total: num(f.total), svc, discount, people: num(f.people), free: num(f.free), round: f.round.value});
+      if(r.error){ out.innerHTML = `<div class="note">請輸入人數（至少 1 人）。</div>`; return; }
+      const freeTxt = r.free ? `（${r.free} 位壽星免付）` : "";
+      const uneven = r.round === "exact" && r.hiCount;
+      const head = uneven ? `${money(r.hi)} 元 × ${r.hiCount} 人、${money(r.lo)} 元 × ${r.payers - r.hiCount} 人` : `每人 ${money(r.each)} 元 × ${r.payers} 人`;
+      out.innerHTML = `
+        <div>每人要付${freeTxt}</div>
+        <div class="big">${uneven ? `${money(r.lo)}～${money(r.hi)}` : money(r.each)} <small>元</small></div>
+        ${uneven ? `<div class="note" style="margin-top:0">${money(r.grand)} 元除以 ${r.payers} 人除不盡：<b>${r.hiCount} 人付 ${money(r.hi)} 元</b>、其他 ${r.payers - r.hiCount} 人付 ${money(r.lo)} 元，剛好湊齊。</div>` : ""}
+        <dl class="kv">
+          <dt>消費金額</dt><dd>${money(r.base)} 元</dd>
+          <dt>${svcTxt}</dt><dd>${money(r.svcAmt)} 元</dd>
+          ${discount ? `<dt>折抵</dt><dd>−${money(Math.min(discount, r.base + r.svcAmt))} 元</dd>` : ""}
+          <dt class="sum">應付總額</dt><dd class="sum">${money(r.grand)} 元</dd>
+          <dt>付錢的人</dt><dd>${r.payers} 人${r.free ? `（總共 ${r.people} 人）` : ""}</dd>
+          <dt>精確平均</dt><dd>${(Math.round(r.exact * 100) / 100).toLocaleString("zh-TW")} 元</dd>
+          ${r.extra ? `<dt>實收</dt><dd>${money(r.collected)} 元</dd><dt>多收</dt><dd>${money(r.extra)} 元</dd>` : ""}
+        </dl>
+        ${r.extra ? `<div class="note">每人湊整後會多收 ${money(r.extra)} 元，可以給結帳的人當找零，或留作下次公基金。</div>` : ""}
+        ${num(f.free) >= r.people ? `<div class="warn">壽星人數不能等於總人數，已改成至少 1 人付錢。</div>` : ""}
+        <span id="smText" hidden>【聚餐分帳】總共 ${money(r.grand)} 元（${svcTxt}${discount ? `、折抵 ${money(discount)} 元` : ""}）${freeTxt}\n${head}${r.extra ? `\n實收 ${money(r.collected)} 元，多 ${money(r.extra)} 元` : ""}\n— 放假日曆 分帳計算機 fangjiatw.com/tools/split-bill/</span>
+        <p style="margin:0"><button type="button" class="copy" data-copy="smText">複製結果貼到 LINE</button></p>`;
+    }
+    smf.addEventListener("click", e => {
+      const m = e.target.closest("button[data-mode]");
+      if(m){ setMode(m.dataset.mode); run(); return; }
+      const b = e.target.closest("button[data-sm]"); if(!b) return;
+      if(b.dataset.sm === "add"){ items.push({name:"", amt:0}); drawRows(); rowsBox.querySelector(".sm-row:last-child input")?.focus(); }
+      if(b.dataset.sm === "del"){ items.splice(+b.closest(".sm-row").dataset.i, 1); drawRows(); }
+      run();
+    });
+    rowsBox.addEventListener("input", e => {
+      const k = e.target.dataset.k, row = e.target.closest(".sm-row"); if(!k || !row) return;
+      items[+row.dataset.i][k] = k === "amt" ? num(e.target) : e.target.value.slice(0, 20);
+    });
+    smf.addEventListener("input", run); smf.addEventListener("change", run); smf.addEventListener("submit", e => { e.preventDefault(); run(); });
+    drawRows(); setMode("even"); run();
+  }
+
+  // ---- 分帳計算機：旅遊代墊結算 ----
+  const stf = $('form[data-tool="splittrip"]');
+  if(stf){
+    const f = stf.elements, out = $("#stOut"), memBox = $("#stMem"), expBox = $("#stExp");
+    const CUR = {JPY:"日圓", KRW:"韓元", USD:"美元", EUR:"歐元", THB:"泰銖", HKD:"港幣", CNY:"人民幣", SGD:"新加坡幣", VND:"越南盾", GBP:"英鎊", AUD:"澳幣"};
+    const blank = () => ({members:[{name:"我", w:1}, {name:"", w:1}], cur:"", rate:"", exps:[{item:"", amt:"", cur:"TWD", payer:0, among:[0, 1]}]});
+    // 範例：匯率 0.21 只是舉例，不是當日匯率
+    const demo = () => ({members:[{name:"我", w:1}, {name:"小明", w:1}, {name:"阿美（帶小孩）", w:1.5}], cur:"JPY", rate:"0.21",
+      exps:[{item:"機票（出發前刷卡）", amt:"38500", cur:"TWD", payer:0, among:[0, 1, 2]},
+            {item:"飯店 4 晚", amt:"168000", cur:"F", payer:1, among:[0, 1, 2]},
+            {item:"迪士尼門票（小明沒去）", amt:"20800", cur:"F", payer:2, among:[0, 2]},
+            {item:"燒肉晚餐", amt:"32400", cur:"F", payer:0, among:[0, 1, 2]},
+            {item:"西瓜卡加值、計程車", amt:"12000", cur:"F", payer:2, among:[0, 1, 2]}]});
+    let st = load("splitTrip");
+    if(!st || !Array.isArray(st.members) || !st.members.length || !Array.isArray(st.exps)) st = demo();
+    const name = i => (st.members[i] && st.members[i].name.trim()) || `成員 ${i + 1}`;
+    const curName = () => CUR[st.cur] || "外幣";
+    function drawMembers(){
+      memBox.innerHTML = st.members.map((m, i) => `<div class="st-m" data-i="${i}">
+        <label class="field">成員 ${i + 1}<input data-k="name" value="${escH(m.name)}" placeholder="名字" maxlength="20"></label>
+        <label class="field">份數<select data-k="w">${[0.5, 1, 1.5, 2, 2.5, 3].map(w => `<option value="${w}"${+m.w === w ? " selected" : ""}>${w === 0.5 ? "半份" : w + " 份"}</option>`).join("")}</select></label>
+        <button type="button" class="st-del" data-st="delm" aria-label="刪除${escH(name(i))}"${st.members.length < 3 ? " disabled" : ""}>×</button></div>`).join("");
+    }
+    function drawExps(){
+      const hasF = !!st.cur;
+      expBox.innerHTML = st.exps.map((e, i) => `<div class="st-exp" data-i="${i}">
+        <div class="st-row${hasF ? " has-f" : ""}">
+          <label class="field st-item">項目<input data-k="item" value="${escH(e.item)}" placeholder="例如：住宿、晚餐" maxlength="40"></label>
+          <label class="field">金額<input data-k="amt" inputmode="decimal" value="${escH(e.amt)}"></label>
+          ${hasF ? `<label class="field">幣別<select data-k="cur"><option value="TWD"${e.cur !== "F" ? " selected" : ""}>台幣</option><option value="F"${e.cur === "F" ? " selected" : ""}>${curName()}</option></select></label>` : ""}
+          <label class="field">誰付的<select data-k="payer">${st.members.map((m, j) => `<option value="${j}"${+e.payer === j ? " selected" : ""}>${escH(name(j))}</option>`).join("")}</select></label>
+          <button type="button" class="st-del" data-st="dele" aria-label="刪除第 ${i + 1} 筆">×</button>
+        </div>
+        <div class="st-among" role="group" aria-label="第 ${i + 1} 筆由誰分攤"><span>分攤：</span>${st.members.map((m, j) => `<label class="st-chip"><input type="checkbox" data-k="among" value="${j}"${e.among.includes(j) ? " checked" : ""}>${escH(name(j))}</label>`).join("")}<button type="button" class="st-all" data-st="all">${e.among.length === st.members.length ? "全不選" : "全選"}</button></div>
+      </div>`).join("") || `<p class="note" style="margin:0">還沒有花費，按「新增一筆花費」開始記。</p>`;
+    }
+    function drawAll(){
+      f.cur.value = st.cur; f.rate.value = st.rate;
+      $("#stRateF").hidden = $("#stRateNote").hidden = !st.cur;
+      drawMembers(); drawExps(); run();
+    }
+    function run(){
+      save("splitTrip", st);
+      const rate = decN(st.rate), needRate = st.cur && st.exps.some(e => e.cur === "F" && decN(e.amt));
+      const exps = st.exps.map(e => ({amt: decN(e.amt), payer: +e.payer, among: e.among, rate: st.cur && e.cur === "F" ? rate : 1}));
+      const r = C.settle({members: st.members, expenses: exps});
+      const counted = exps.filter((e, i) => e.amt && e.rate && !r.bad.includes(i)).length;
+      const warns = [];
+      if(needRate && !rate) warns.push(`還沒填${curName()}匯率，${curName()}花費先不計算。`);
+      if(r.bad.length) warns.push(`第 ${r.bad.map(i => i + 1).join("、")} 筆沒有勾選分攤的人，先不計算。`);
+      if(!r.total){ out.innerHTML = `<div class="note">輸入花費金額後，這裡會算出誰該付誰多少。</div>${warns.map(w => `<div class="warn">${w}</div>`).join("")}`; return; }
+      const W = st.members.reduce((s, m) => s + (+m.w || 0), 0);
+      const fT = st.cur && rate ? st.exps.filter(e => e.cur === "F").reduce((s, e) => s + decN(e.amt), 0) : 0;
+      const tx = r.transfers.map(t => `<li><b>${escH(name(t.from))}</b> 轉給 <b>${escH(name(t.to))}</b><span class="num">${money(t.amt)} 元</span></li>`).join("");
+      const res = v => v > 0 ? `<span class="st-get">收回 ${money(v)}</span>` : v < 0 ? `<span class="st-pay">要付 ${money(-v)}</span>` : "打平";
+      const txText = r.transfers.map(t => `${name(t.from)} → ${name(t.to)} ${money(t.amt)} 元`).join("\n") || "大家剛好打平，不用轉帳";
+      const perText = st.members.map((m, i) => `${name(i)}：已付 ${money(r.paid[i])}／應分攤 ${money(r.owed[i])}`).join("\n");
+      out.innerHTML = `
+        <div>這趟總花費（${counted} 筆，換成台幣）</div>
+        <div class="big">${money(r.total)} <small>元</small></div>
+        <div class="note" style="margin-top:0">${st.members.length} 人${W !== st.members.length ? `、共 ${+W.toFixed(1)} 份` : ""}，${W !== st.members.length ? "每份" : "平均每人"}約 ${money(r.total / W)} 元${fT ? `；其中${curName()} ${fT.toLocaleString("zh-TW")}，以 1 ${curName()}＝${rate} 台幣換算` : ""}。</div>
+        <h3 class="st-h">轉帳清單${r.transfers.length ? `（${r.transfers.length} 筆）` : ""}</h3>
+        ${tx ? `<ol class="st-tx">${tx}</ol>` : `<p style="margin:0">大家付的剛好等於該分攤的，不用轉帳。</p>`}
+        <div class="tbl"><table><thead><tr><th>成員</th><th>已付</th><th>應分攤</th><th>結果</th></tr></thead><tbody>
+          ${st.members.map((m, i) => `<tr><td>${escH(name(i))}${+m.w !== 1 ? `<small>（${+m.w === 0.5 ? "半份" : m.w + " 份"}）</small>` : ""}</td><td class="num">${money(r.paid[i])}</td><td class="num">${money(r.owed[i])}</td><td class="num">${res(r.net[i])}</td></tr>`).join("")}
+        </tbody></table></div>
+        ${warns.map(w => `<div class="warn">${w}</div>`).join("")}
+        <span id="stText" hidden>【旅遊分帳】總花費 ${money(r.total)} 元（${counted} 筆）\n${escH(txText)}\n\n${escH(perText)}\n— 放假日曆 分帳計算機 fangjiatw.com/tools/split-bill/</span>
+        <p style="margin:0"><button type="button" class="copy" data-copy="stText">複製結算結果貼到 LINE</button></p>`;
+    }
+    stf.addEventListener("click", e => {
+      const b = e.target.closest("button[data-st]"); if(!b) return;
+      const ei = b.closest(".st-exp") ? +b.closest(".st-exp").dataset.i : -1;
+      const a = b.dataset.st;
+      if(a === "addm"){ st.members.push({name:"", w:1}); const j = st.members.length - 1; st.exps.forEach(x => { if(x.among.length === j) x.among.push(j); }); drawMembers(); drawExps(); memBox.querySelector(".st-m:last-child input")?.focus(); }
+      if(a === "delm"){
+        const j = +b.closest(".st-m").dataset.i, paidN = st.exps.filter(x => +x.payer === j && decN(x.amt)).length;
+        if(paidN && !confirm(`${name(j)} 付過 ${paidN} 筆花費，刪除後這些花費會改成由${name(j === 0 ? 1 : 0)}付。確定要刪除嗎？`)) return;
+        st.members.splice(j, 1);
+        st.exps.forEach(x => { x.among = x.among.filter(k => k !== j).map(k => k > j ? k - 1 : k); x.payer = +x.payer === j ? 0 : +x.payer > j ? +x.payer - 1 : +x.payer; });
+        drawMembers(); drawExps();
+      }
+      if(a === "adde"){ const last = st.exps[st.exps.length - 1]; st.exps.push({item:"", amt:"", cur: last ? last.cur : (st.cur ? "F" : "TWD"), payer: last ? last.payer : 0, among: st.members.map((m, j) => j)}); drawExps(); expBox.querySelector(".st-exp:last-child input")?.focus(); }
+      if(a === "dele"){ st.exps.splice(ei, 1); drawExps(); }
+      if(a === "all"){ const x = st.exps[ei]; x.among = x.among.length === st.members.length ? [] : st.members.map((m, j) => j); drawExps(); }
+      if(a === "demo"){ if(st.exps.some(x => decN(x.amt)) && !confirm("載入範例會蓋掉目前的明細，確定嗎？")) return; st = demo(); drawAll(); return; }
+      if(a === "reset"){ if(st.exps.some(x => decN(x.amt)) && !confirm("確定要清空所有成員和花費嗎？")) return; st = blank(); drawAll(); return; }
+      run();
+    });
+    memBox.addEventListener("input", e => {
+      const k = e.target.dataset.k, row = e.target.closest(".st-m"); if(!k || !row) return;
+      const m = st.members[+row.dataset.i];
+      if(k === "name"){ m.name = e.target.value.slice(0, 20); drawExps(); } else m.w = +e.target.value;
+      run();
+    });
+    memBox.addEventListener("change", e => { if(e.target.dataset.k === "w"){ st.members[+e.target.closest(".st-m").dataset.i].w = +e.target.value; run(); } });
+    const onExp = e => {
+      const k = e.target.dataset.k, row = e.target.closest(".st-exp"); if(!k || !row) return;
+      const x = st.exps[+row.dataset.i];
+      if(k === "among"){
+        const j = +e.target.value;
+        x.among = e.target.checked ? [...new Set([...x.among, j])].sort((p, q) => p - q) : x.among.filter(v => v !== j);
+        const all = row.querySelector(".st-all"); if(all) all.textContent = x.among.length === st.members.length ? "全不選" : "全選";
+      }
+      else if(k === "payer") x.payer = +e.target.value;
+      else x[k] = e.target.value.slice(0, k === "item" ? 40 : 20);
+      run();
+    };
+    expBox.addEventListener("input", onExp); expBox.addEventListener("change", onExp);
+    f.cur.addEventListener("change", () => {
+      const had = !!st.cur, fN = st.exps.filter(x => x.cur === "F" && decN(x.amt)).length;
+      if(had && !f.cur.value && fN && !confirm(`有 ${fN} 筆${curName()}花費，改成全部台幣後，這些金額會直接當成台幣計算。確定嗎？`)){ f.cur.value = st.cur; return; }
+      st.cur = f.cur.value;
+      if(!st.cur) st.exps.forEach(x => { x.cur = "TWD"; }); else if(!had) st.exps.forEach(x => { if(!decN(x.amt)) x.cur = "F"; });
+      $("#stRateF").hidden = $("#stRateNote").hidden = !st.cur;
+      drawExps(); run();
+    });
+    f.rate.addEventListener("input", () => { st.rate = f.rate.value.slice(0, 12); run(); });
+    stf.addEventListener("submit", e => { e.preventDefault(); run(); });
+    drawAll();
+  }
+
   // ---- 常見情境按鈕（薪資實領、年終、特休、加班費共用）----
   // 帶入欄位後送出程式產生的 input／change 事件讓工具重算；使用者自己動欄位（isTrusted）時清掉按鈕的選取狀態
   document.querySelectorAll(".scen[data-for]").forEach(box => {

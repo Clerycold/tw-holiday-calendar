@@ -581,6 +581,79 @@
     return new Date(mo.start.getFullYear(), mo.start.getMonth(), mo.start.getDate() + day - 1);
   }
 
-  const api = {TAX115, INS116, INS115, INS, PAY116, SEV116, LOA, legalAge, laborOldAge, laborIns, netPay, yearEndBonus, severance, monthsBetween, PEN, pension, annuityFactor, penLife, taxOf, rateOf, incomeTax, annualLeave, calendarYearLeave, leaveDaysForYears, overtime, TW_HOL, workdays, addWorkdays, weekdayHolidays, key, addMonths, dateDiff, dateAdd, offReason, nextWorkday, inHolRange, loan, loanApr, loanCap, DEP, deposit, UNITS, convertUnit, cToF, fToC, LUNAR_Y0, LUNAR_Y1, springFestival, lichun, zodiac, ganzhi, toRoc, fromRoc, lunarYearOf, lichunYearOf, zodiacOf, turnDay, ageOf, schoolEntry, lunarMonths, leapMonthOf, toLunar, fromLunar, lunarMonthName, lunarDayName};
+  // ---- 分帳（聚餐、旅遊）----
+  // 把整數 total 依 weights 比例分成整數，總和剛好等於 total（最大餘數法；餘數一樣時排前面的人先多分 1 元）
+  function allocInt(weights, total){
+    const w = weights.map(x => Math.max(0, +x || 0)), W = w.reduce((s, x) => s + x, 0);
+    total = Math.round(+total || 0);
+    if(!W) return w.map(() => 0);
+    const exact = w.map(x => total * x / W), out = exact.map(Math.floor);
+    let left = total - out.reduce((s, x) => s + x, 0);
+    exact.map((x, i) => [x - out[i], i]).sort((a, b) => b[0] - a[0] || a[1] - b[1])
+      .forEach(([, i]) => { if(left > 0){ out[i]++; left--; } });
+    return out;
+  }
+  // 聚餐均分。total 消費金額、svc 服務費 %、discount 折抵金額、people 人數、free 免付人數（壽星）
+  // round：exact＝剛好湊齊（有人多 1 元），或 1／10／50／100＝每人無條件進位到這個單位
+  function splitEven({total, svc = 0, discount = 0, people, free = 0, round = "exact"}){
+    const n = v => Math.max(0, +v || 0);
+    const base = Math.round(n(total)), svcAmt = Math.round(base * n(svc) / 100);
+    const grand = Math.max(0, base + svcAmt - Math.round(n(discount)));
+    people = Math.floor(n(people)); free = Math.min(Math.floor(n(free)), Math.max(0, people - 1));
+    const payers = people - free;
+    if(payers < 1) return {error: "people"};
+    const exact = grand / payers;
+    if(round === "exact"){
+      const lo = Math.floor(exact), hiCount = grand - lo * payers;
+      return {base, svcAmt, grand, people, free, payers, exact, round, lo, hi: lo + 1, hiCount, each: hiCount ? lo + 1 : lo, collected: grand, extra: 0};
+    }
+    const step = [1, 10, 50, 100].includes(+round) ? +round : 1;
+    const each = Math.ceil(exact / step - 1e-9) * step, collected = each * payers;
+    return {base, svcAmt, grand, people, free, payers, exact, round: step, each, collected, extra: collected - grand};
+  }
+  // 各點各的：items [{name, amt}] 各自點的金額，shared 大家平分的共享菜，服務費、折抵依金額比例攤
+  function splitItems({items = [], shared = 0, svc = 0, discount = 0}){
+    const n = v => Math.max(0, +v || 0), k = items.length;
+    if(!k) return {error: "people"};
+    const sh = Math.round(n(shared)), shareEach = sh / k;
+    const bases = items.map(x => Math.round(n(x.amt)) + shareEach);
+    const base = Math.round(bases.reduce((s, x) => s + x, 0)), svcAmt = Math.round(base * n(svc) / 100);
+    const grand = Math.max(0, base + svcAmt - Math.round(n(discount)));
+    const pays = allocInt(base ? bases : items.map(() => 1), grand);
+    return {base, shared: sh, svcAmt, grand, discount: Math.round(n(discount)),
+      rows: items.map((x, i) => ({name: x.name, own: Math.round(n(x.amt)), shared: shareEach, pay: pays[i]}))};
+  }
+  // 旅遊多人代墊結算。members [{name, w}]（w＝份數，小孩可填 0.5）；
+  // expenses [{amt, payer, among:[成員索引], rate}]（rate＝1 外幣折合台幣，台幣為 1）
+  // 回傳每人已付、應付、差額（整數台幣，差額總和為 0）與轉帳清單（最多 人數−1 筆）
+  function settle({members = [], expenses = []}){
+    const m = members.length, paid = Array(m).fill(0), owed = Array(m).fill(0), bad = [];
+    let total = 0;
+    expenses.forEach((e, idx) => {
+      const twd = Math.max(0, +e.amt || 0) * (e.rate === undefined ? 1 : Math.max(0, +e.rate || 0));
+      const among = (e.among || []).filter(i => i >= 0 && i < m && (+members[i].w || 0) > 0);
+      if(!twd) return;
+      if(!among.length || !(e.payer >= 0 && e.payer < m)){ bad.push(idx); return; }
+      total += twd; paid[e.payer] += twd;
+      const W = among.reduce((s, i) => s + (+members[i].w), 0);
+      among.forEach(i => { owed[i] += twd * (+members[i].w) / W; });
+    });
+    const T = Math.round(total), paidI = allocInt(paid, T), owedI = allocInt(owed, T);
+    const net = paidI.map((p, i) => p - owedI[i]);
+    // 欠最多的先付給被欠最多的人
+    const cr = net.map((v, i) => [v, i]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+    const db = net.map((v, i) => [-v, i]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+    const transfers = [];
+    for(let a = 0, b = 0; a < db.length && b < cr.length; ){
+      const x = Math.min(db[a][0], cr[b][0]);
+      transfers.push({from: db[a][1], to: cr[b][1], amt: x});
+      db[a][0] -= x; cr[b][0] -= x;
+      if(!db[a][0]) a++;
+      if(!cr[b][0]) b++;
+    }
+    return {total: T, paid: paidI, owed: owedI, net, transfers, bad};
+  }
+
+  const api = {allocInt, splitEven, splitItems, settle, TAX115, INS116, INS115, INS, PAY116, SEV116, LOA, legalAge, laborOldAge, laborIns, netPay, yearEndBonus, severance, monthsBetween, PEN, pension, annuityFactor, penLife, taxOf, rateOf, incomeTax, annualLeave, calendarYearLeave, leaveDaysForYears, overtime, TW_HOL, workdays, addWorkdays, weekdayHolidays, key, addMonths, dateDiff, dateAdd, offReason, nextWorkday, inHolRange, loan, loanApr, loanCap, DEP, deposit, UNITS, convertUnit, cToF, fToC, LUNAR_Y0, LUNAR_Y1, springFestival, lichun, zodiac, ganzhi, toRoc, fromRoc, lunarYearOf, lichunYearOf, zodiacOf, turnDay, ageOf, schoolEntry, lunarMonths, leapMonthOf, toLunar, fromLunar, lunarMonthName, lunarDayName};
   if(typeof module !== "undefined") module.exports = api; else root.Calc = api;
 })(this);
