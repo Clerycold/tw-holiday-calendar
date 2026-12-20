@@ -401,7 +401,7 @@ def page_html():
 <meta property="og:description" content="{esc(DESC)}">
 <meta property="og:url" content="{URL}">
 {fonts}
-<link rel="stylesheet" href="/assets/site.css?v=11">
+<link rel="stylesheet" href="/assets/site.css?v=13">
 <link rel="stylesheet" href="/assets/post.css?v=2">
 <style>
 .dl{{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin:14px 0}}

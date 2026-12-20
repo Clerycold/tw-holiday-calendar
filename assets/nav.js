@@ -5,11 +5,27 @@
   function set(open){ nav.classList.toggle("open",open); btn.setAttribute("aria-expanded",String(open)); btn.setAttribute("aria-label",open?"關閉選單":"開啟選單"); }
   btn.addEventListener("click",function(){ set(btn.getAttribute("aria-expanded")!=="true"); });
   nav.addEventListener("click",function(e){ if(e.target.closest("a")) set(false); });
-  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&nav.classList.contains("open")){ set(false); btn.focus(); } });
-  document.addEventListener("click",function(e){ if(nav.classList.contains("open")&&!e.target.closest(".site-head")) set(false); });
+  // 「連假攻略」下拉選單：點按鈕開關（電腦版滑鼠移過去也會開，由 CSS 處理），點外面或按 Esc 關閉
+  var dd=nav.querySelector(".nav-dd"), ddBtn=dd&&dd.querySelector(".nav-dd-btn");
+  function setDd(open){ if(!dd) return; dd.classList.toggle("open",open); ddBtn.setAttribute("aria-expanded",String(open)); }
+  if(dd) ddBtn.addEventListener("click",function(){ setDd(ddBtn.getAttribute("aria-expanded")!=="true"); });
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Escape") return;
+    if(dd&&dd.classList.contains("open")){ setDd(false); ddBtn.focus(); return; }
+    if(nav.classList.contains("open")){ set(false); btn.focus(); }
+  });
+  document.addEventListener("click",function(e){
+    if(dd&&!e.target.closest(".nav-dd")) setDd(false);
+    if(nav.classList.contains("open")&&!e.target.closest(".site-head")) set(false);
+  });
   var p=location.pathname;
-  [["/tools/","/tools/"],["/news/","/news/"],["/concert/","/concert/"],["/2027/chunjie/","/2027/chunjie/"]].forEach(function(r){
+  [["/tools/","/tools/"],["/news/","/news/"],["/concert/","/concert/"]].forEach(function(r){
     if(p.indexOf(r[0])===0){ var a=nav.querySelector('a[href="'+r[1]+'"]'); if(a) a.setAttribute("aria-current","page"); }
+  });
+  // 正在看的攻略：選單裡那一項變色，「連假攻略」按鈕也標成目前所在區塊
+  if(dd) dd.querySelectorAll(".nav-dd-menu a").forEach(function(a){
+    var h=a.getAttribute("href"); if(h.indexOf("#")>=0) return;
+    if(p===h||p===h+"index.html"){ a.setAttribute("aria-current","page"); dd.classList.add("is-here"); }
   });
 })();
 

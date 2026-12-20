@@ -109,7 +109,7 @@ ${faq.map(([q, a], i) => `    <details${i === 0 ? " open" : ""}><summary>${q}</s
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 ${FONT_LINKS}
-<link rel="stylesheet" href="/assets/site.css?v=11">
+<link rel="stylesheet" href="/assets/site.css?v=13">
 <link rel="stylesheet" href="/assets/tools/tools.css?v=13">${head ? "\n" + head : ""}
 <script type="application/ld+json">
 ${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 1)}

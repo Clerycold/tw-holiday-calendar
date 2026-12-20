@@ -255,7 +255,7 @@ def page_html():
 <meta property="og:description" content="{esc(DESC)}">
 <meta property="og:url" content="{URL}">
 {fonts}
-<link rel="stylesheet" href="/assets/site.css?v=11">
+<link rel="stylesheet" href="/assets/site.css?v=13">
 <link rel="stylesheet" href="/assets/post.css?v=2">
 <style>
 .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:4px 0}}

@@ -151,6 +151,43 @@ main > section:last-child{padding-bottom:var(--gap)}
 .js .site-nav.open{display:flex}
 .js .site-nav a{padding:12px 4px;border-bottom:1px solid var(--border);font-size:1rem}
 .js .site-nav a:last-child{border-bottom:0}
+/* 導覽列「連假攻略」下拉選單：markup 在 _src/header.html（首頁 index.html 另有一份），開關在 nav.js。site.css 與首頁內嵌樣式共用這段 */
+.site-head{--dd-ink:var(--ink,var(--text));--dd-accent:var(--brand,var(--primary));--dd-bg:var(--sheet,var(--surface));--dd-rule:var(--rule,var(--line));--dd-soft:var(--brand-soft,var(--primary-light))}
+.nav-dd{position:relative}
+/* 頁首「等放假小島」獨立按鈕：手機放在漢堡選單左邊，電腦放在導覽列最右邊 */
+.head-island{display:inline-flex;align-items:center;gap:5px;margin-left:auto;padding:5px 12px;min-height:40px;border-radius:999px;background:var(--dd-soft);color:var(--dd-accent);border:1px solid color-mix(in srgb,var(--dd-accent) 28%,transparent);font-weight:700;font-size:.9rem;line-height:1;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.head-island:hover{transform:translateY(-1px);box-shadow:0 8px 16px -10px rgba(0,0,0,.45)}
+.head-island .hi-ico{font-size:1.1rem}
+@media (max-width:480px){ .head-in{gap:10px} .logo small{white-space:nowrap} .head-island{padding:5px 10px} .head-island .hi-pre{display:none} } /* 手機只寫「小島」，logo 小字不換行 */
+@media (max-width:360px){ .head-island{width:40px;padding:0;justify-content:center} .head-island .hi-txt{display:none} } /* 很窄的手機只留圖示 */
+@media (min-width:1024px){ .head-island{order:3;margin-left:0} .site-nav{margin-left:auto} }
+.nav-dd-btn{font:inherit;font-weight:500;color:var(--dd-ink);background:none;border:0;padding:6px 0;margin:0;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.nav-dd-btn svg{width:15px;height:15px;flex:none;transition:transform .2s}
+.nav-dd.open .nav-dd-btn svg{transform:rotate(180deg)}
+.nav-dd-btn:hover,.nav-dd.is-here .nav-dd-btn{color:var(--dd-accent)}
+.nav-dd.is-here .nav-dd-btn{font-weight:700}
+.nav-dd-menu{display:none}
+.nav-dd.open .nav-dd-menu,html:not(.js) .nav-dd:hover .nav-dd-menu,html:not(.js) .nav-dd:focus-within .nav-dd-menu{display:block}
+.site-nav .nav-dd-menu a,.js .site-nav .nav-dd-menu a{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.nav-dd-menu small{color:var(--muted);font-weight:400;font-size:.78rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.site-nav .nav-dd-menu a[aria-current="page"]{color:var(--dd-accent);font-weight:700}
+.nav-dd-h{font-size:.74rem;font-weight:700;color:var(--muted);letter-spacing:.06em;margin:10px 0 2px}
+.js .nav-dd{border-bottom:1px solid var(--dd-rule)}
+.js .nav-dd-btn{width:100%;justify-content:space-between;padding:12px 4px;font-size:1rem}
+.js .nav-dd-menu{padding:0 4px 12px 12px}
+.js .site-nav .nav-dd-menu a{padding:9px 4px;border-bottom:0;font-size:.95rem}
+@media (max-width:1023px){ .js .site-nav{flex-wrap:nowrap;max-height:calc(100vh - var(--head) - 72px);max-height:calc(100dvh - var(--head) - 72px);overflow-y:auto;overscroll-behavior:contain} } /* 子選單展開後面板可能比螢幕長：面板內自己捲，扣掉底部快速導覽列 */
+@media (min-width:1024px){
+  .js .nav-dd{border-bottom:0}
+  .js .nav-dd-btn{width:auto;padding:6px 0;font-size:.95rem;min-height:44px}
+  .nav-dd-menu,.js .nav-dd-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:440px;padding:8px 14px 14px;background:var(--dd-bg);border:1px solid var(--dd-rule);border-radius:14px;box-shadow:0 20px 40px -20px rgba(0,0,0,.35);z-index:30;line-height:1.5}
+  .nav-dd-menu::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px} /* 滑鼠從按鈕移到選單途中不斷開 */
+  .nav-dd-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+  .js .site-nav .nav-dd-menu a,.site-nav .nav-dd-menu a{padding:7px 8px;border-radius:8px;min-height:0;font-size:.92rem}
+  .site-nav .nav-dd-menu a:hover{background:var(--dd-soft)}
+  .nav-dd-h{padding-left:8px}
+}
+@media (min-width:1024px) and (hover:hover){ .nav-dd:hover .nav-dd-menu{display:block} .nav-dd:hover .nav-dd-btn svg{transform:rotate(180deg)} }
 
 /* hero */
 .hero{display:grid;gap:24px;padding-top:32px}
@@ -556,9 +593,10 @@ button.d[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent);position:relati
 <header class="site-head">
   <div class="container head-in">
     <a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#176B50"/><rect x="6.5" y="9.5" width="19" height="16" rx="2.5" fill="#FFFFFF"/><rect x="6.5" y="9.5" width="19" height="4.5" rx="2" fill="#A8E6CC"/><rect x="10.5" y="6.5" width="3" height="6" rx="1.5" fill="#FFFFFF"/><rect x="18.5" y="6.5" width="3" height="6" rx="1.5" fill="#FFFFFF"/><rect x="9.6" y="16.2" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="14.4" y="16.2" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="19.2" y="16.2" width="3.2" height="3.2" rx=".8" fill="#C8102E"/><rect x="9.6" y="20.6" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="14.4" y="20.6" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="19.2" y="20.6" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/></svg><span class="lt">放假<span>日曆</span><small>台灣生活資訊與免費試算工具</small></span></a>
+    <a class="head-island" href="https://fangjiatw-island.holiday-island-multiplayer.workers.dev/chill/?room=breeze" aria-label="等放假小島：一起釣魚、跑圈等放假"><span class="hi-ico" aria-hidden="true">🏝️</span><span class="hi-txt"><span class="hi-pre">等放假</span>小島</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="開啟選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav class="site-nav" id="siteNav" aria-label="主選單">
-      <a href="#calendar">行事曆</a><a href="#long">連假攻略</a><a href="/tools/">生活工具</a><a href="/news/">生活時事</a><a href="/2027/chunjie/">春節攻略</a><a href="/concert/">演唱會住宿</a><a href="https://fangjiatw-island.holiday-island-multiplayer.workers.dev/chill/?room=breeze">等放假小島</a><a href="#faq">常見問題</a>
+      <a href="#calendar">行事曆</a><div class="nav-dd"><button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="navHoliday">連假攻略<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-dd-menu" id="navHoliday"><div class="nav-dd-grid"><a href="/2027/qingjia/">2027 請假總攻略<small>9 大連假</small></a><a href="#long">全年連假一覽<small>首頁</small></a></div><div class="nav-dd-h">各連假攻略</div><div class="nav-dd-grid"><a href="/2026/xingxian/">2026 聖誕節<small>12/25–27</small></a><a href="/2027/yuandan/">跨年元旦<small>1/1–3</small></a><a href="/2027/hanjia/">寒假<small>1/21–2/10</small></a><a href="/2027/chunjie/">春節<small>2/4–10</small></a><a href="/2027/228/">228 連假<small>2/27–3/1</small></a><a href="/2027/qingming/">清明兒童節<small>4/3–6</small></a><a href="/2027/laodong/">勞動節<small>4/30–5/2</small></a><a href="/2027/guoqing/">國慶日<small>10/9–11</small></a><a href="/2027/guangfu/">光復節<small>10/23–25</small></a><a href="/2027/xingxian/">2027 行憲紀念日<small>12/24–26</small></a></div><div class="nav-dd-h">春節周邊</div><div class="nav-dd-grid"><a href="/2027/chunjie-stay/">春節國內住宿<small>訂房</small></a><a href="/2027/chunjie-services/">過年銀行郵局股市<small>封關</small></a></div></div></div><a href="/tools/">生活工具</a><a href="/news/">生活時事</a><a href="/concert/">演唱會住宿</a><a href="#faq">常見問題</a>
     </nav>
   </div>
 </header>
@@ -1497,7 +1535,7 @@ button.d[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent);position:relati
 
 })();
 </script>
-<script src="/assets/nav.js?v=3" defer></script>
+<script src="/assets/nav.js?v=4" defer></script>
 <script src="/assets/home.js?v=1" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

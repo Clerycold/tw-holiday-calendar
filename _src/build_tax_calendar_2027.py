@@ -236,7 +236,7 @@ def page_html():
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="{URL}">
 {fonts}
-<link rel="stylesheet" href="/assets/site.css?v=11">
+<link rel="stylesheet" href="/assets/site.css?v=13">
 <link rel="stylesheet" href="/assets/post.css?v=2">
 <style>
 .tc{{--me:var(--brand);--home:#2370B4;--car:var(--makeup);--biz:var(--muted)}}

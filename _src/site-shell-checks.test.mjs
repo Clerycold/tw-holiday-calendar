@@ -11,13 +11,19 @@ const pages=files.map(file=>({file,html:read(file)})).filter(p=>p.html.includes(
 const island='https://fangjiatw-island.holiday-island-multiplayer.workers.dev/chill/?room=breeze';
 const navigation=html=>html.match(/<nav class="site-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1]||'';
 const links=html=>[...navigation(html).matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m=>({href:m[1],label:m[2]}));
-const expected=['行事曆','連假攻略','生活工具','生活時事','春節攻略','演唱會住宿','等放假小島','常見問題'];
+// 第一層選單（「連假攻略」是下拉按鈕，各篇攻略在 .nav-dd-menu 裡）
+const topLevel=html=>[...navigation(html).replace(/<div class="nav-dd-menu"[\s\S]*?<\/div><\/div>/,'').matchAll(/<(?:a|button)\b[^>]*>([^<]+)</g)].map(m=>m[1]);
+const ddLinks=html=>[...(navigation(html).match(/<div class="nav-dd-menu"[\s\S]*?<\/div><\/div>/)?.[0]||'').matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]);
+const expected=['行事曆','連假攻略','生活工具','生活時事','演唱會住宿','常見問題'];
+// 「等放假小島」在導覽列外面，是頁首的獨立按鈕
+const islandHref=html=>html.match(/<a class="head-island" href="([^"]+)"/)?.[1];
 
 test('every public page has the complete navigation and the same multiplayer room',()=>{
   assert.ok(pages.length>=73);
   for(const{file,html}of pages){
-    const menu=links(html);assert.deepEqual(menu.map(a=>a.label),expected,file);
-    assert.equal(menu.find(a=>a.label==='等放假小島').href,island,file);
+    const menu=links(html);assert.deepEqual(topLevel(html),expected,file);
+    assert.ok(ddLinks(html).includes('/2027/chunjie/')&&ddLinks(html).includes('/2027/qingming/'),file);
+    assert.equal(islandHref(html),island,file);
     assert.equal(menu.find(a=>a.label==='生活工具').href,'/tools/',file);
     assert.equal((html.match(/id="siteNav"/g)||[]).length,1,file);
     assert.equal((html.match(/<script>document.documentElement.classList.add\("js"\)<\/script>/g)||[]).length,1,file);
@@ -42,7 +48,7 @@ test('all pages share a nonblocking variable font request with a no-JavaScript f
 });
 
 test('page generators preserve the shared header and font configuration',()=>{
-  assert.deepEqual(links(read('_src/header.html')).map(a=>a.label),expected);
+  assert.deepEqual(topLevel(read('_src/header.html')),expected);
   for(const name of['tools','news','concert','workdays-2027']){
     const source=read(`_src/build-${name}.mjs`);
     assert.ok(source.includes('./header.html'),name);
@@ -59,7 +65,7 @@ test('the tools directory does not download calculator bundles or exchange-rate 
 
 test('syncing the shared shell is idempotent and covers the 404 page',()=>{
   const before=pages.map(p=>read(p.file));
-  execFileSync('python',['_src/apply_header.py'],{cwd:root});
+  execFileSync(process.env.PYTHON||'python',['_src/apply_header.py'],{cwd:root});
   assert.deepEqual(pages.map(p=>read(p.file)),before);
-  assert.equal(links(read('404.html')).find(a=>a.label==='等放假小島').href,island);
+  assert.equal(islandHref(read('404.html')),island);
 });

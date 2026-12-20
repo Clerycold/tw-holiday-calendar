@@ -49,6 +49,43 @@ html{scroll-padding-top:72px}
   .js .site-nav,.site-nav{display:flex;position:static;flex-direction:row;padding:0;box-shadow:none;border:0;background:none;gap:4px 22px}
   .js .site-nav a{padding:6px 0;border:0;font-size:.95rem;display:inline-flex;align-items:center;min-height:44px}
 }
+/* 導覽列「連假攻略」下拉選單：markup 在 _src/header.html（首頁 index.html 另有一份），開關在 nav.js。site.css 與首頁內嵌樣式共用這段 */
+.site-head{--dd-ink:var(--ink,var(--text));--dd-accent:var(--brand,var(--primary));--dd-bg:var(--sheet,var(--surface));--dd-rule:var(--rule,var(--line));--dd-soft:var(--brand-soft,var(--primary-light))}
+.nav-dd{position:relative}
+/* 頁首「等放假小島」獨立按鈕：手機放在漢堡選單左邊，電腦放在導覽列最右邊 */
+.head-island{display:inline-flex;align-items:center;gap:5px;margin-left:auto;padding:5px 12px;min-height:40px;border-radius:999px;background:var(--dd-soft);color:var(--dd-accent);border:1px solid color-mix(in srgb,var(--dd-accent) 28%,transparent);font-weight:700;font-size:.9rem;line-height:1;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.head-island:hover{transform:translateY(-1px);box-shadow:0 8px 16px -10px rgba(0,0,0,.45)}
+.head-island .hi-ico{font-size:1.1rem}
+@media (max-width:480px){ .head-in{gap:10px} .logo small{white-space:nowrap} .head-island{padding:5px 10px} .head-island .hi-pre{display:none} } /* 手機只寫「小島」，logo 小字不換行 */
+@media (max-width:360px){ .head-island{width:40px;padding:0;justify-content:center} .head-island .hi-txt{display:none} } /* 很窄的手機只留圖示 */
+@media (min-width:1024px){ .head-island{order:3;margin-left:0} .site-nav{margin-left:auto} }
+.nav-dd-btn{font:inherit;font-weight:500;color:var(--dd-ink);background:none;border:0;padding:6px 0;margin:0;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.nav-dd-btn svg{width:15px;height:15px;flex:none;transition:transform .2s}
+.nav-dd.open .nav-dd-btn svg{transform:rotate(180deg)}
+.nav-dd-btn:hover,.nav-dd.is-here .nav-dd-btn{color:var(--dd-accent)}
+.nav-dd.is-here .nav-dd-btn{font-weight:700}
+.nav-dd-menu{display:none}
+.nav-dd.open .nav-dd-menu,html:not(.js) .nav-dd:hover .nav-dd-menu,html:not(.js) .nav-dd:focus-within .nav-dd-menu{display:block}
+.site-nav .nav-dd-menu a,.js .site-nav .nav-dd-menu a{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.nav-dd-menu small{color:var(--muted);font-weight:400;font-size:.78rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.site-nav .nav-dd-menu a[aria-current="page"]{color:var(--dd-accent);font-weight:700}
+.nav-dd-h{font-size:.74rem;font-weight:700;color:var(--muted);letter-spacing:.06em;margin:10px 0 2px}
+.js .nav-dd{border-bottom:1px solid var(--dd-rule)}
+.js .nav-dd-btn{width:100%;justify-content:space-between;padding:12px 4px;font-size:1rem}
+.js .nav-dd-menu{padding:0 4px 12px 12px}
+.js .site-nav .nav-dd-menu a{padding:9px 4px;border-bottom:0;font-size:.95rem}
+@media (max-width:1023px){ .js .site-nav{flex-wrap:nowrap;max-height:calc(100vh - var(--head) - 72px);max-height:calc(100dvh - var(--head) - 72px);overflow-y:auto;overscroll-behavior:contain} } /* 子選單展開後面板可能比螢幕長：面板內自己捲，扣掉底部快速導覽列 */
+@media (min-width:1024px){
+  .js .nav-dd{border-bottom:0}
+  .js .nav-dd-btn{width:auto;padding:6px 0;font-size:.95rem;min-height:44px}
+  .nav-dd-menu,.js .nav-dd-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:440px;padding:8px 14px 14px;background:var(--dd-bg);border:1px solid var(--dd-rule);border-radius:14px;box-shadow:0 20px 40px -20px rgba(0,0,0,.35);z-index:30;line-height:1.5}
+  .nav-dd-menu::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px} /* 滑鼠從按鈕移到選單途中不斷開 */
+  .nav-dd-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+  .js .site-nav .nav-dd-menu a,.site-nav .nav-dd-menu a{padding:7px 8px;border-radius:8px;min-height:0;font-size:.92rem}
+  .site-nav .nav-dd-menu a:hover{background:var(--dd-soft)}
+  .nav-dd-h{padding-left:8px}
+}
+@media (min-width:1024px) and (hover:hover){ .nav-dd:hover .nav-dd-menu{display:block} .nav-dd:hover .nav-dd-btn svg{transform:rotate(180deg)} }
 
 .article{max-width:760px;margin:0 auto;padding-inline:16px;padding-block:24px 64px;display:grid;gap:32px}
 .article > *{min-width:0}
