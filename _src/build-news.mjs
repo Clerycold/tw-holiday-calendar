@@ -165,7 +165,7 @@ function articlePage(a) {
     return `<h2 id="${id}">${heading}</h2>`;
   });
   // seo_title：搜尋結果用的短標題（選填），H1 和結構化資料仍用 title
-  return head(a.seo_title || a.title, a.desc, path, ld, a.img && a.img.jpg, `<link rel="stylesheet" href="/assets/post.css?v=1">`) + `
+  return head(a.seo_title || a.title, a.desc, path, ld, a.img && a.img.jpg, `<link rel="stylesheet" href="/assets/post.css?v=2">`) + `
 <main class="article post post-news">
   <div>
     <div class="crumb"><a href="/">放假日曆</a> › <a href="/news/">生活時事整理</a> › ${a.short}</div>
@@ -218,7 +218,7 @@ ${more.map(o => `      <a href="/news/${o.slug}/">${o.short}<small>${o.cat} · $
     </div>
   </section>
 ` : ""}</main>
-` + foot("本站僅供參考，不構成法律或財務建議。", `<script src="/assets/post.js?v=1" defer></script>`);
+` + foot("本站僅供參考，不構成法律或財務建議。", `<script src="/assets/post.js?v=2" defer></script>`);
 }
 
 function hubPage() {

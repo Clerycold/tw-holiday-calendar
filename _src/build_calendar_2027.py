@@ -402,7 +402,7 @@ def page_html():
 <meta property="og:url" content="{URL}">
 {fonts}
 <link rel="stylesheet" href="/assets/site.css?v=11">
-<link rel="stylesheet" href="/assets/post.css?v=1">
+<link rel="stylesheet" href="/assets/post.css?v=2">
 <style>
 .dl{{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin:14px 0}}
 .dl-card{{border:1px solid var(--rule);border-radius:12px;background:var(--sheet);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}}
@@ -557,7 +557,7 @@ def page_html():
 
 <footer><a href="/about/">關於我們</a> · <a href="/privacy/">隱私權政策</a> · <a href="/disclosure/">聯盟連結揭露</a><br>資料來源：行政院人事行政總處「中華民國 116 年政府行政機關辦公日曆表」、勞動部。本站僅供參考，實際放假以官方及公司公告為準。</footer>
 
-<script src="/assets/post.js?v=1" defer></script>
+<script src="/assets/post.js?v=2" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

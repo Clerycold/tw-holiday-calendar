@@ -256,7 +256,7 @@ def page_html():
 <meta property="og:url" content="{URL}">
 {fonts}
 <link rel="stylesheet" href="/assets/site.css?v=11">
-<link rel="stylesheet" href="/assets/post.css?v=1">
+<link rel="stylesheet" href="/assets/post.css?v=2">
 <style>
 .kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:4px 0}}
 .kpis div{{border:1px solid var(--rule);border-radius:6px;padding:12px;background:var(--sheet)}}
@@ -376,7 +376,7 @@ def page_html():
 
 <footer><a href="/about/">關於我們</a> · <a href="/privacy/">隱私權政策</a> · <a href="/disclosure/">聯盟連結揭露</a><br>資料來源：交通部中央氣象署、臺北市政府、香港天文台、行政院人事行政總處。本站僅供參考，民俗活動日期以各宮廟與單位公告為準。</footer>
 
-<script src="/assets/post.js?v=1" defer></script>
+<script src="/assets/post.js?v=2" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

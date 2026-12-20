@@ -75,14 +75,34 @@
 .post-prog{position:fixed;left:0;right:0;top:60px;z-index:19;height:3px;pointer-events:none;background:var(--c);transform-origin:0 50%;transform:scaleX(var(--p,0))}
 @media (min-width:1024px){.post-prog{top:72px}}
 
-/* 寬螢幕：右側本文目錄（跟著捲動亮起） */
+/* 目錄項目共用：編號圓點（CSS 計數）＋滑過出現箭頭，讓人一眼看出可以點（2026-12-19） */
+.post-side ol,.post-sheet ol{list-style:none;margin:0;padding:0;counter-reset:toc}
+.post-side li,.post-sheet li{counter-increment:toc;margin:0}
+.post-side a::before,.post-sheet nav a::before{content:counter(toc);flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
+  font-size:.74rem;font-weight:800;line-height:1;color:var(--c);background:var(--cs);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.post-side a::after,.post-sheet nav a::after{content:"";flex:none;width:7px;height:7px;margin-left:auto;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
+.post-side a[aria-current="true"]::before,.post-sheet nav a[aria-current="true"]::before{color:var(--sheet);background:var(--c);border-color:var(--c)}
+.toc-hint{display:flex;align-items:center;gap:4px;font-size:.76rem;font-weight:400;letter-spacing:0;color:var(--muted)}
+.toc-hint svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* 寬螢幕：右側本文目錄（卡片外框＋編號＋說明，跟著捲動亮起） */
 .post-side{display:none}
 @media (min-width:1280px){
-  .post-side{display:block;position:fixed;top:120px;left:calc(50% + 400px);width:min(230px,calc(50vw - 430px));max-height:calc(100vh - 160px);overflow:auto;z-index:5;font-size:.86rem}
-  .post-side b{display:block;font-size:.78rem;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
-  .post-side a{display:block;padding:6px 10px;border-left:2px solid var(--rule);color:var(--muted);text-decoration:none;line-height:1.5}
-  .post-side a:hover{color:var(--c)}
-  .post-side a[aria-current="true"]{color:var(--c);border-left-color:var(--c);font-weight:700;background:linear-gradient(90deg,var(--cs),transparent)}
+  .post-side{display:block;position:fixed;top:120px;left:calc(50% + 400px);width:min(240px,calc(50vw - 420px));max-height:calc(100vh - 160px);overflow:auto;z-index:5;font-size:.86rem;
+    background:var(--sheet);border:1px solid var(--rule);border-radius:16px;padding:12px 8px 8px;box-shadow:0 16px 32px -26px color-mix(in srgb,var(--c) 60%,#000)}
+  .post-side .toc-head{padding:0 8px 8px;margin-bottom:6px;border-bottom:1px dashed var(--rule)}
+  .post-side .toc-head b{display:flex;align-items:center;gap:6px;font-size:.9rem;color:var(--ink)}
+  .post-side .toc-head b svg{width:16px;height:16px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .post-side .toc-hint{margin-top:2px}
+  .post-side a{display:flex;align-items:flex-start;gap:8px;padding:7px 8px;margin:1px 0;border-radius:10px;color:var(--ink);text-decoration:none;line-height:1.45;cursor:pointer}
+  .post-side a::before{margin-top:.05em}
+  .post-side a::after{align-self:center;opacity:0;transform:translateX(-4px) rotate(45deg);color:var(--c)}
+  .post-side a:hover{color:var(--c);background:var(--cs)}
+  .post-side a:hover::after,.post-side a:focus-visible::after{opacity:1;transform:translateX(0) rotate(45deg)}
+  .post-side a:focus-visible{outline:2px solid var(--c);outline-offset:-2px;color:var(--c);background:var(--cs)}
+  .post-side a[aria-current="true"]{color:var(--c);font-weight:700;background:var(--cs);box-shadow:inset 3px 0 0 var(--c)}
+  .post-side a[aria-current="true"]::after{opacity:1;transform:none;width:auto;height:auto;border:0;content:"閱讀中";font-size:.68rem;font-weight:700;
+    padding:1px 6px;border-radius:999px;color:var(--sheet);background:var(--c);white-space:nowrap}
 }
 
 /* 右下角：目錄按鈕＋回到頂端（外圈是閱讀進度） */
@@ -97,6 +117,8 @@
 .post-top .ring circle{fill:none;stroke-width:3}
 .post-top .ring .bg{stroke:var(--rule)}
 .post-top .ring .fg{stroke:var(--c);stroke-linecap:round}
+.post-fab .post-toc-btn{color:var(--c);border-color:color-mix(in srgb,var(--c) 45%,var(--rule))}
+.post-fab .post-toc-btn:hover{background:var(--cs)}
 .post-toc-btn:hover,.post-top:hover{color:var(--c);border-color:var(--c)}
 @media (min-width:1280px){.post-toc-btn{display:none!important}}
 @media (max-width:767px){body:has(.bottom-nav) .post-fab{bottom:calc(72px + env(safe-area-inset-bottom))}}
@@ -105,10 +127,16 @@
 .post-sheet{position:fixed;inset:0;z-index:40;display:grid;align-items:end;background:rgba(0,0,0,.35)}
 .post-sheet[hidden]{display:none}
 .post-sheet nav{max-height:70vh;overflow:auto;background:var(--sheet);border-radius:20px 20px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -12px 30px -10px rgba(0,0,0,.35)}
-.post-sheet nav b{display:flex;justify-content:space-between;align-items:center;font-size:1rem;margin-bottom:6px}
-.post-sheet nav b button{border:0;background:none;color:var(--muted);font:inherit;font-size:1.4rem;width:44px;height:44px;cursor:pointer}
-.post-sheet nav a{display:flex;align-items:center;min-height:46px;padding:4px 10px;border-radius:10px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+.post-sheet .toc-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.post-sheet .toc-head b{display:block;font-size:1rem}
+.post-sheet .toc-head button{flex:none;border:0;background:none;color:var(--muted);font:inherit;font-size:1.4rem;width:44px;height:44px;cursor:pointer;border-radius:10px}
+.post-sheet nav a{display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 12px 4px 8px;border-radius:10px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+.post-sheet nav a::after{color:var(--muted)}
+.post-sheet nav a:focus-visible{color:var(--c);background:var(--cs)}
+@media (hover:hover){.post-sheet nav a:hover{color:var(--c);background:var(--cs)}}
+.post-sheet nav a:focus-visible{outline:2px solid var(--c);outline-offset:-2px}
 .post-sheet nav a[aria-current="true"]{color:var(--c);font-weight:700;background:var(--cs);border-bottom-color:transparent}
+.post-sheet nav a[aria-current="true"]::after{color:var(--c)}
 @media (min-width:768px){.post-sheet{align-items:center;justify-items:center}.post-sheet nav{width:min(520px,92vw);border-radius:20px}}
 
 /* 提示訊息 */

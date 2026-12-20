@@ -237,7 +237,7 @@ def page_html():
 <meta property="og:url" content="{URL}">
 {fonts}
 <link rel="stylesheet" href="/assets/site.css?v=11">
-<link rel="stylesheet" href="/assets/post.css?v=1">
+<link rel="stylesheet" href="/assets/post.css?v=2">
 <style>
 .tc{{--me:var(--brand);--home:#2370B4;--car:var(--makeup);--biz:var(--muted)}}
 @media (prefers-color-scheme:dark){{:root:not([data-theme="light"]) .tc{{--home:#7DB8F0}}}}
@@ -416,7 +416,7 @@ tr[class^="c-"] td:nth-child(n){{vertical-align:top}}
 
 <footer><a href="/about/">關於我們</a> · <a href="/privacy/">隱私權政策</a> · <a href="/disclosure/">聯盟連結揭露</a><br>資料來源：財政部、交通部公路局、全國法規資料庫、行政院人事行政總處。本站僅供參考，實際稅額與期限以繳款書及稅務機關公告為準。</footer>
 
-<script src="/assets/post.js?v=1" defer></script>
+<script src="/assets/post.js?v=2" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

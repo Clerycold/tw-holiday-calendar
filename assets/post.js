@@ -46,10 +46,17 @@
   // ---- 目錄：寬螢幕右側固定，其他尺寸用右下角按鈕開面板 ----
   var links = [], sheet = null;
   if (heads.length >= 3) {
-    var listHTML = heads.map(function (h) { return '<a href="#' + h.id + '">' + label(h).replace(/</g, "&lt;") + "</a>"; }).join("");
-    var side = el("nav", "post-side " + kind, "<b>本文目錄</b>" + listHTML); side.setAttribute("aria-label", "本文目錄（側欄）");
+    // 編號（CSS 計數）、滑過箭頭、標題列說明「點標題跳到該段」：讓第一次來的人看得出可以點
+    var esc = function (s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
+    var listHTML = "<ol>" + heads.map(function (h) {
+      var full = h.textContent.replace(/#$/, "").trim();
+      return '<li><a href="#' + h.id + '" title="跳到「' + esc(full) + '」"><span>' + esc(label(h)) + "</span></a></li>";
+    }).join("") + "</ol>";
+    var hint = '<span class="toc-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.6-2.2L4 15.6a1.5 1.5 0 0 1 2.3-1.9L9 16"/></svg>點標題直接跳到該段</span>';
+    var icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>';
+    var side = el("nav", "post-side " + kind, '<div class="toc-head"><b>' + icon + "本文目錄</b>" + hint + "</div>" + listHTML); side.setAttribute("aria-label", "本文目錄（側欄）");
     document.body.appendChild(side);
-    sheet = el("div", "post-sheet " + kind, '<nav aria-label="本文目錄"><b>本文目錄<button type="button" aria-label="關閉目錄">×</button></b>' + listHTML + "</nav>");
+    sheet = el("div", "post-sheet " + kind, '<nav aria-label="本文目錄"><div class="toc-head"><div><b>本文目錄</b>' + hint + '</div><button type="button" aria-label="關閉目錄">×</button></div>' + listHTML + "</nav>");
     sheet.hidden = true; document.body.appendChild(sheet);
     links = [].slice.call(side.querySelectorAll("a")).concat([].slice.call(sheet.querySelectorAll("nav a")));
     sheet.addEventListener("click", function (e) { if (e.target === sheet || e.target.closest("button") || e.target.closest("a")) closeSheet(); });
