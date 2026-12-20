@@ -200,8 +200,10 @@
   if(ins){
     const f = ins.elements, out = $("#insOut");
     function run(){
-      const r = C.laborIns({salary:num(f.salary), deps:num(f.deps), noEI:f.noEI.checked, selfPct:num(f.selfPct)});
+      const q = {salary:num(f.salary), deps:num(f.deps), noEI:f.noEI.checked, selfPct:num(f.selfPct)};
+      const r = C.laborIns(q), old = C.laborIns({...q, year:115});
       if(!r.salary){ out.innerHTML = `<div class="note">輸入月薪，就會算出每月勞保、健保、勞退的金額。</div>`; return; }
+      const dEmp = r.empTotal - old.empTotal, dEr = r.erTotal - old.erTotal, sgn = v => (v > 0 ? "多 " : "少 ") + money(Math.abs(v)) + " 元";
       out.innerHTML = `
         <div>每月個人負擔合計</div>
         <div class="big">${money(r.empTotal)} <small>元</small></div>
@@ -209,15 +211,16 @@
         <div class="tbl"><table>
           <thead><tr><th>項目</th><th>投保級距</th><th>你負擔</th><th>公司負擔</th></tr></thead>
           <tbody>
-            <tr><td>勞保（普通事故 11.5%）</td><td class="num">${money(r.li.grade)}</td><td class="num">${money(r.li.emp)}</td><td class="num">${money(r.li.er)}</td></tr>
+            <tr><td>勞保（普通事故 ${Math.round(r.liRate*1000)/10}%）</td><td class="num">${money(r.li.grade)}</td><td class="num">${money(r.li.emp)}</td><td class="num">${money(r.li.er)}</td></tr>
             <tr><td>就業保險（1%）</td><td class="num">${f.noEI.checked ? "不適用" : money(r.li.grade)}</td><td class="num">${money(r.ei.emp)}</td><td class="num">${money(r.ei.er)}</td></tr>
             <tr><td>健保（5.17%，本人${r.nhi.deps ? `＋眷屬 ${r.nhi.deps} 人` : ""}）</td><td class="num">${money(r.nhi.grade)}</td><td class="num">${money(r.nhi.emp)}</td><td class="num">${money(r.nhi.er)}</td></tr>
             <tr><td>勞退（雇主 6%${r.pen.pct ? `、自提 ${r.pen.pct}%` : ""}）</td><td class="num">${money(r.pen.grade)}</td><td class="num">${money(r.pen.emp)}</td><td class="num">${money(r.pen.er)}</td></tr>
             <tr><td><b>合計</b></td><td></td><td class="num"><b>${money(r.empTotal)}</b></td><td class="num"><b>${money(r.erTotal)}</b></td></tr>
           </tbody>
         </table></div>
+        <div class="note">${dEmp || dEr ? `和 2026 年比：你每月${dEmp ? sgn(dEmp) : "一樣"}，公司每月${dEr ? sgn(dEr) : "一樣"}（2027 年勞保費率 12.5% → 13%${r.salary <= r.minWage ? "，月薪 30,900 元以下一律以第 1 級 30,900 元投保" : ""}）。` : `和 2026 年的金額相同。`}</div>
         <div class="note">公司每月實際人事成本約 ${money(r.salary + r.erTotal)} 元（月薪＋公司負擔，未含職災保險）。${r.pen.emp ? `勞退自提的 ${money(r.pen.emp)} 元會存進你的勞退個人專戶，而且可以從當年度薪資所得中減除。` : ""}</div>
-        ${r.belowMin ? `<div class="warn">月薪低於基本工資 29,500 元。全職勞工的月薪不得低於基本工資；部分工時的投保級距不同，本工具未納入。</div>` : ""}`;
+        ${r.belowMin ? `<div class="warn">月薪低於 2027 年最低工資 ${money(r.minWage)} 元。全職勞工的月薪不得低於最低工資；部分工時的投保級距不同，本工具未納入。</div>` : ""}`;
       save("insForm", [f.salary.value, f.deps.value, f.selfPct.value, f.noEI.checked]);
     }
     const s = load("insForm"); if(s){ f.salary.value = s[0] || ""; f.deps.value = s[1] || "0"; f.selfPct.value = s[2] || "0"; f.noEI.checked = !!s[3]; }
@@ -232,7 +235,7 @@
     const ids = ["salary","overtime","bonus","bonusYTD","deps","selfPct","taxMethod","taxManual","other"];
     function run(){
       const five = f.taxMethod.value === "five";
-      $("#taxManualWrap").hidden = five || num(f.salary) < C.PAY115.threshold;
+      $("#taxManualWrap").hidden = five || num(f.salary) < C.PAY116.threshold;
       const r = C.netPay({salary:num(f.salary), overtime:num(f.overtime), bonus:num(f.bonus), bonusYTD:num(f.bonusYTD), deps:num(f.deps),
         noEI:f.noEI.checked, selfPct:num(f.selfPct), taxMethod:f.taxMethod.value, taxManual:f.taxManual.value, other:num(f.other)});
       if(!num(f.salary)){ out.innerHTML = `<div class="note">輸入月薪，就會算出這個月實際入帳多少。</div>`; return; }
@@ -306,7 +309,7 @@
           <dt class="sum">扣款合計</dt><dd class="sum">${ded ? "−" + money(ded) : "0"}</dd>
         </dl>
         <div class="note">${r.tax ? `單次發放達 90,501 元，公司要先預扣 5% 所得稅。` : `未達 90,501 元，不會預扣所得稅。`}預扣不是最後稅額，報稅時多退少補，可以用<a href="/tools/income-tax/">所得稅試算</a>算全年稅額。</div>
-        <div class="note">健保投保金額 ${money(r.grade)} 元${num(f.grade) ? "" : "（依月薪對應 115 年級距）"}，4 倍是 ${money(r.cap)} 元。${r.supp ? `今年獎金累計 ${money(r.ytd + r.amount)} 元，超過的部分有 ${money(r.suppBase)} 元要扣 2.11%。` : `今年獎金累計 ${money(r.ytd + r.amount)} 元，沒有超過，不扣補充保費。`}</div>
+        <div class="note">健保投保金額 ${money(r.grade)} 元${num(f.grade) ? "" : "（依月薪對應 2027 年級距）"}，4 倍是 ${money(r.cap)} 元。${r.supp ? `今年獎金累計 ${money(r.ytd + r.amount)} 元，超過的部分有 ${money(r.suppBase)} 元要扣 2.11%。` : `今年獎金累計 ${money(r.ytd + r.amount)} 元，沒有超過，不扣補充保費。`}</div>
         <div><button type="button" class="copy" id="ybCopy" style="padding:7px 12px">複製試算結果</button></div>`;
       $("#ybCopy").onclick = e => {
         const b = e.currentTarget;
@@ -362,9 +365,9 @@
         </dl>
         ${r.neu.capped ? `<div class="note">新制資遣費最高 6 個月平均工資。你的新制年資算出來是 ${Math.round(r.neu.raw*100)/100} 個月，以 6 個月為上限。</div>` : ""}
         ${r.noticeDays ? `<div class="note">依年資，公司要在 <b>${r.noticeDays} 天前</b>預告。${notice ? "預告工資以正常工時日薪和日平均工資中較高者估算。" : f.noNotice.checked ? "填入最近一個月正常工時換算的日薪，就能估算公司當天才通知時應補的工資。" : "如果公司當天才通知，可以一併試算預告工資。"}</div>` : `<div class="note">年資未滿 3 個月，公司不用提前預告，但仍要給資遣費。</div>`}
-        ${isNew && hire < C.SEV115.newSince ? `<div class="warn">你在 2005 年 7 月 1 日以前到職。如果選新制時有保留舊制年資，請改選「新舊制併用」，舊制那段年資每年算 1 個月，金額通常比較高。</div>` : ""}
-        ${!isNew && hire >= C.SEV115.newSince ? `<div class="warn">2005 年 7 月 1 日以後到職的本國勞工一律適用新制，請改選「新制」。</div>` : ""}
-        <div class="note">資遣費屬於退職所得。115 年領取時，年資 ${r.taxYears} 年的免稅額度是 ${money(r.free1)} 元${r.taxable ? `，超過的部分要課稅，估計應計入所得的金額約 ${money(r.taxable)} 元` : "，這筆資遣費<b>全額免稅</b>"}。</div>`;
+        ${isNew && hire < C.SEV116.newSince ? `<div class="warn">你在 2005 年 7 月 1 日以前到職。如果選新制時有保留舊制年資，請改選「新舊制併用」，舊制那段年資每年算 1 個月，金額通常比較高。</div>` : ""}
+        ${!isNew && hire >= C.SEV116.newSince ? `<div class="warn">2005 年 7 月 1 日以後到職的本國勞工一律適用新制，請改選「新制」。</div>` : ""}
+        <div class="note">資遣費屬於退職所得。2026、2027 年領取的額度相同，年資 ${r.taxYears} 年的免稅額度是 ${money(r.free1)} 元${r.taxable ? `，超過的部分要課稅，估計應計入所得的金額約 ${money(r.taxable)} 元` : "，這筆資遣費<b>全額免稅</b>"}。</div>`;
     }
     const s = load("sevForm"); if(s){ ids.forEach((k,i) => { if(s[i] != null) f[k].value = s[i]; }); f.noNotice.checked = !!s[ids.length]; f.noticeDaily.value = s[ids.length+1] ?? ""; }
     sev.addEventListener("input", run); sev.addEventListener("change", run); sev.addEventListener("submit", e => { e.preventDefault(); run(); });

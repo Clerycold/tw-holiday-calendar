@@ -118,7 +118,23 @@
     return {hourly:h, rows:out, total};
   }
 
-  // ---- 勞保、就保、健保、勞退（115 年 1 月 1 日起）----
+  // ---- 勞保、就保、健保、勞退（116 年 1 月 1 日起，目前使用）----
+  // 來源：勞工保險投保薪資分級表（115/11/17 勞動保 2 字第 1150092891 號令，116/1/1 施行：第 1 級 30,900、刪 30,300，剩 10 級）、
+  //       勞工退休金月提繳分級表（115/11/20 勞動福 3 字第 1150154418 號令：第 26 級 29,501～30,900 → 30,900）、
+  //       健保署保險費負擔金額表(三)（116.1.1 生效：第 1 級 30,900、刪 30,300，57 級；費率 5.17%、平均眷口數 0.56 未變）、
+  //       勞保局：116/1/1 起勞保費率 13%（普通事故 12%＋就保 1%，勞工保險條例 §13 上限）。最低工資 30,900（勞動部 115/10/16 公告）。
+  const INS116 = {
+    // 勞保：[月薪資上限, 月投保薪資]，第 10 級為 43,901 元以上 → 45,800
+    li: [[30900,30900],[31800,31800],[33300,33300],[34800,34800],[36300,36300],[38200,38200],[40100,40100],[42000,42000],[43900,43900],[Infinity,45800]],
+    nhi: [30900,31800,33300,34800,36300,38200,40100,42000,43900,45800,48200,50600,53000,55400,57800,60800,63800,66800,69800,72800,
+          76500,80200,83900,87600,92100,96600,101100,105600,110100,115500,120900,126300,131700,137100,142500,147900,150000,156400,162800,
+          169200,175600,182000,189500,197000,204500,212000,219500,228200,236900,245600,254300,263000,273000,283000,293000,303000,313000],
+    pension: [1500,3000,4500,6000,7500,8700,9900,11100,12540,13500,15840,16500,17280,17880,19047,20008,21009,22000,23100,24000,25250,26400,
+          27600,28590,29500,30900,31800,33300,34800,36300,38200,40100,42000,43900,45800,48200,50600,53000,55400,57800,60800,63800,66800,
+          69800,72800,76500,80200,83900,87600,92100,96600,101100,105600,110100,115500,120900,126300,131700,137100,142500,147900,150000],
+    liRate:.12, eiRate:.01, nhiRate:.0517, avgDeps:.56, minWage:30900, year:116
+  };
+  // 115 年（2026）級距與費率：只用來算「和 2026 年比多繳多少」。
   // 來源：勞保局勞工保險投保薪資分級表（勞動保 2 字第 1140091863 號）、勞工退休金月提繳分級表（勞動福 3 字第 1140153598 號）、
   //       健保署保險費負擔金額表(三)（115.1.1 生效）。
   const INS115 = {
@@ -130,12 +146,13 @@
     pension: [1500,3000,4500,6000,7500,8700,9900,11100,12540,13500,15840,16500,17280,17880,19047,20008,21009,22000,23100,24000,25250,26400,
           27600,28590,29500,30300,31800,33300,34800,36300,38200,40100,42000,43900,45800,48200,50600,53000,55400,57800,60800,63800,66800,
           69800,72800,76500,80200,83900,87600,92100,96600,101100,105600,110100,115500,120900,126300,131700,137100,142500,147900,150000],
-    liRate:.115, eiRate:.01, nhiRate:.0517, avgDeps:.56, minWage:29500
+    liRate:.115, eiRate:.01, nhiRate:.0517, avgDeps:.56, minWage:29500, year:115
   };
+  const INS = {115: INS115, 116: INS116};
   const gradeUp = (list, v) => list.find(g => v <= g) ?? list[list.length-1];
-  // p = {salary, deps（健保眷屬人數）, noEI（不適用就業保險）, selfPct（勞退自提 %）}
+  // p = {salary, deps（健保眷屬人數）, noEI（不適用就業保險）, selfPct（勞退自提 %）, year（115 或 116，預設 116）}
   function laborIns(p){
-    const I = INS115, n = v => Math.max(0, +v || 0), r = Math.round;
+    const I = INS[p.year] || INS116, n = v => Math.max(0, +v || 0), r = Math.round;
     const s = n(p.salary), deps = Math.min(3, Math.floor(n(p.deps)));
     const liGrade = I.li.find(([cap]) => s <= cap)[1];
     const nhiGrade = gradeUp(I.nhi, s), penGrade = gradeUp(I.pension, s);
@@ -147,16 +164,16 @@
     const pen = {grade: penGrade, er: r(penGrade*.06), emp: r(penGrade*pct/100), pct};
     const empTotal = li.emp + ei.emp + nhi.emp + pen.emp;
     const erTotal = li.er + ei.er + nhi.er + pen.er;
-    return {salary:s, li, ei, nhi, pen, empTotal, erTotal, takeHome: s - empTotal, belowMin: s > 0 && s < I.minWage};
+    return {year:I.year, minWage:I.minWage, liRate:I.liRate, salary:s, li, ei, nhi, pen, empTotal, erTotal, takeHome: s - empTotal, belowMin: s > 0 && s < I.minWage};
   }
 
-  // ---- 薪資實領（115 年）----
-  // 扣繳：財政部稅務入口網「薪資扣繳規定」。稅額表起扣標準（無扶養）90,501；5% 扣繳每月應扣稅額不超過 2,000 免扣；
+  // ---- 薪資實領（116 年）----
+  // 扣繳：財政部稅務入口網「薪資扣繳規定」。稅額表起扣標準（無扶養）90,501（116 年度扣繳稅額表，財政部 115/12/9 台財稅字第 11504684700 號函，與 115 年度相同）；5% 扣繳每月應扣稅額不超過 2,000 免扣；
   //       非固定薪資（獎金）每次達 90,501 扣 5%；加班費每月 46 小時內免稅。二代健保補充保費 2.11%，獎金累計超過投保金額 4 倍的部分。
-  const PAY115 = {threshold:90501, fiveFree:2000, suppRate:.0211};
+  const PAY116 = {threshold:90501, fiveFree:2000, suppRate:.0211};
   // p = {salary, overtime, bonus, bonusYTD, deps, noEI, selfPct, taxMethod:"table"|"five", taxManual, other}
   function netPay(p){
-    const n = v => Math.max(0, +v || 0), r = Math.round, P = PAY115;
+    const n = v => Math.max(0, +v || 0), r = Math.round, P = PAY116;
     const salary = n(p.salary), ot = n(p.overtime), bonus = n(p.bonus), ytd = n(p.bonusYTD);
     const ins = laborIns({salary, deps:p.deps, noEI:p.noEI, selfPct:p.selfPct});
     let salaryTax = 0, needTable = false;
@@ -171,12 +188,12 @@
     return {ins, gross, salaryTax, needTable, bonusTax, supp, suppBase: over(ytd + bonus) - over(ytd), cap, other, deduct, net: gross - deduct};
   }
 
-  // ---- 年終獎金（115 年規定）----
+  // ---- 年終獎金（116 年規定）----
   // 所得稅：單次給付達 90,501 元扣 5%（財政部稅務入口網 1506）。
   // 補充保費：健保署二代健保實例說明「獎金」，費基 ＝ min(本次獎金, 給付時當年度累計獎金 − 當月投保金額 × 4)，費率 2.11%。
   // p = {salary, months, worked（今年工作月數，預設 12）, amount（直接輸入年終金額，優先）, ytd（今年已領獎金）, grade（健保投保金額，選填）}
   function yearEndBonus(p){
-    const n = v => Math.max(0, +v || 0), r = Math.round, P = PAY115;
+    const n = v => Math.max(0, +v || 0), r = Math.round, P = PAY116;
     const salary = n(p.salary), months = n(p.months);
     const worked = p.worked == null || p.worked === "" ? 12 : Math.min(12, n(p.worked));
     const amount = n(p.amount) || r(salary * months * worked / 12);
@@ -193,8 +210,9 @@
   // 舊制（勞基法第 17 條）：每滿 1 年 1 個月平均工資，剩餘月數按比例，未滿 1 個月以 1 個月計。
   // 年資換算依勞動部範例：新制 年＋(月＋日/30)/12；舊制 年＋(月＋1)/12（有零頭日數時）。
   // 年資算到離職日（最後工作日）當天，所以期間的結束點是離職日隔天。
-  // 退職所得（115 年度）：一次領取 206,000 × 年資以下免稅，超過到 414,000 × 年資的部分半數課稅。
-  const SEV115 = {newSince:new Date(2005,6,1), cap:6, tax1:206000, tax2:414000};
+  // 退職所得（115、116 年度相同）：一次領取 206,000 × 年資以下免稅，超過到 414,000 × 年資的部分半數課稅。
+  // 財政部 115/12/1 公告 116 年度物價累計上漲 1.87%，未達 3%，免予調整。
+  const SEV116 = {newSince:new Date(2005,6,1), cap:6, tax1:206000, tax2:414000};
   function monthsBetween(a, b){ // 滿幾個月＋零頭日數（a 起算、b 不含）
     if(b <= a) return {m:0, d:0};
     let k = (b.getFullYear()-a.getFullYear())*12 + b.getMonth()-a.getMonth();
@@ -203,7 +221,7 @@
   }
   // p = {hire, leave: Date, avg: 月平均工資, noticeDaily: 最近一個月正常工時換算日薪, scheme:"new"|"old"|"mixed", switchDate}
   function severance(p){
-    const S = SEV115, avg = Math.max(0, +p.avg || 0);
+    const S = SEV116, avg = Math.max(0, +p.avg || 0);
     const end = new Date(p.leave); end.setDate(end.getDate()+1);
     const hire = p.hire;
     const sw = p.scheme === "new" ? hire : p.scheme === "old" ? end
@@ -242,7 +260,7 @@
     const rows = [];
     const yrs = Math.max(0, claim - age);
     for(let k = 0; k < yrs; k++){
-      const wage = n(p.salary)*Math.pow(1+g, k), grade = gradeUp(INS115.pension, wage);
+      const wage = n(p.salary)*Math.pow(1+g, k), grade = gradeUp(INS116.pension, wage);
       const cEr = Math.round(grade*erPct/100), cSelf = Math.round(grade*selfPct/100);
       bal = bal*(1+r) + cEr*fvf; base = base*(1+r) + cEr*fvf;
       bal += cSelf*fvf;
@@ -254,7 +272,7 @@
     const years = n(p.years) + yrs;
     return {years:yrs, total, noSelf, selfGain: total - noSelf, er, self, principal: n(p.balance) + er + self, gain: total - n(p.balance) - er - self,
             T, factor, monthly: Math.round(total/factor/12), monthlyNoSelf: Math.round(noSelf/factor/12), endAge: claim + T,
-            contribYears: years, canMonthly: years >= PEN.monthlyYears, rows, claim, firstGrade: rows.length ? rows[0].grade : gradeUp(INS115.pension, n(p.salary))};
+            contribYears: years, canMonthly: years >= PEN.monthlyYears, rows, claim, firstGrade: rows.length ? rows[0].grade : gradeUp(INS116.pension, n(p.salary))};
   }
 
   // ---- 勞保老年給付（勞工保險條例第 58～59 條）----
@@ -276,7 +294,7 @@
     const legal = legalAge(birth);
     const add = p.working ? Math.max(0, claim - age) : 0;
     const years = n(p.years) + add;
-    const grade = n(p.avg) ? Math.min(L.maxGrade, n(p.avg)) : INS115.li.find(([cap]) => n(p.salary) <= cap)[1];
+    const grade = n(p.avg) ? Math.min(L.maxGrade, n(p.avg)) : INS116.li.find(([cap]) => n(p.salary) <= cap)[1];
     const rawA = grade*years*L.a + L.aPlus, rawB = grade*years*L.b;
     const formula = rawB >= rawA ? "B" : "A";
     const diff = claim - legal, adjYears = Math.max(-L.maxYears, Math.min(L.maxYears, diff));
@@ -520,6 +538,6 @@
   const schoolEntry = birth => { const late = birth.getMonth() > 8 || (birth.getMonth() === 8 && birth.getDate() > 1);
     const y = birth.getFullYear() + (late ? 7 : 6); return {year: y, schoolYear: y - 1911}; };
 
-  const api = {TAX115, INS115, PAY115, SEV115, LOA, legalAge, laborOldAge, laborIns, netPay, yearEndBonus, severance, monthsBetween, PEN, pension, annuityFactor, penLife, taxOf, rateOf, incomeTax, annualLeave, calendarYearLeave, leaveDaysForYears, overtime, TW_HOL, workdays, addWorkdays, weekdayHolidays, key, addMonths, dateDiff, dateAdd, offReason, nextWorkday, inHolRange, loan, loanApr, loanCap, DEP, deposit, UNITS, convertUnit, cToF, fToC, LUNAR_Y0, LUNAR_Y1, springFestival, lichun, zodiac, ganzhi, toRoc, fromRoc, lunarYearOf, lichunYearOf, zodiacOf, turnDay, ageOf, schoolEntry};
+  const api = {TAX115, INS116, INS115, INS, PAY116, SEV116, LOA, legalAge, laborOldAge, laborIns, netPay, yearEndBonus, severance, monthsBetween, PEN, pension, annuityFactor, penLife, taxOf, rateOf, incomeTax, annualLeave, calendarYearLeave, leaveDaysForYears, overtime, TW_HOL, workdays, addWorkdays, weekdayHolidays, key, addMonths, dateDiff, dateAdd, offReason, nextWorkday, inHolRange, loan, loanApr, loanCap, DEP, deposit, UNITS, convertUnit, cToF, fToC, LUNAR_Y0, LUNAR_Y1, springFestival, lichun, zodiac, ganzhi, toRoc, fromRoc, lunarYearOf, lichunYearOf, zodiacOf, turnDay, ageOf, schoolEntry};
   if(typeof module !== "undefined") module.exports = api; else root.Calc = api;
 })(this);

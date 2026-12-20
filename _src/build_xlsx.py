@@ -225,12 +225,14 @@ def workdays():
 
 # ---------------- 5. 勞健保勞退 ----------------
 INS = json.loads(subprocess.check_output(
-    ["node", "-e", "const I=require('./assets/tools/calc.js').INS115;process.stdout.write(JSON.stringify({li:I.li.map(([c,g])=>[c===Infinity?null:c,g]),nhi:I.nhi,pension:I.pension}))"]))
+    ["node", "-e", "const I=require('./assets/tools/calc.js').INS116;process.stdout.write(JSON.stringify({li:I.li.map(([c,g])=>[c===Infinity?null:c,g]),nhi:I.nhi,pension:I.pension,liRate:I.liRate}))"]))
+LI_END, NHI_END, PEN_END = len(INS["li"]) + 1, len(INS["nhi"]) + 1, len(INS["pension"]) + 1   # 級距工作表最後一列
+LI_PCT = f"{round(INS['liRate'] * 100, 2):g}%"   # 勞保普通事故費率（116 年 12%）
 
 
 def insurance():
     wb = book(); ws = wb.active; ws.title = "勞健保"
-    base(ws, "115 年勞保、健保、勞退計算表（2026 年 1 月 1 日起）",
+    base(ws, "116 年勞保、健保、勞退計算表（2027 年 1 月 1 日起）",
          "一般全職受僱勞工適用。月薪請填含固定津貼的經常性薪資；職災保險由公司全額負擔，未列入。")
     heads = ["員工", "月薪", "健保眷屬", "勞退自提%", "適用就保", "勞保級距", "健保級距", "勞退級距",
              "勞保自付", "就保自付", "健保自付", "勞退自提", "個人合計", "約實領",
@@ -242,16 +244,16 @@ def insurance():
         if i < len(samples):
             for c, v in zip("ABCDE", samples[i]): ws[f"{c}{r}"] = v
         e = f'B{r}=""'
-        ws[f"F{r}"] = f'=IF({e},"",VLOOKUP(B{r},級距!$A$2:$B$12,2,TRUE))'
-        ws[f"G{r}"] = f'=IF({e},"",IF(B{r}>級距!$C$59,級距!$C$59,INDEX(級距!$C$2:$C$59,MATCH(TRUE,INDEX(級距!$C$2:$C$59>=B{r},0),0))))'
-        ws[f"H{r}"] = f'=IF({e},"",IF(B{r}>級距!$D$63,級距!$D$63,INDEX(級距!$D$2:$D$63,MATCH(TRUE,INDEX(級距!$D$2:$D$63>=B{r},0),0))))'
-        ws[f"I{r}"] = f'=IF({e},"",ROUND(F{r}*11.5%*20%,0))'
+        ws[f"F{r}"] = f'=IF({e},"",VLOOKUP(B{r},級距!$A$2:$B${LI_END},2,TRUE))'
+        ws[f"G{r}"] = f'=IF({e},"",IF(B{r}>級距!$C${NHI_END},級距!$C${NHI_END},INDEX(級距!$C$2:$C${NHI_END},MATCH(TRUE,INDEX(級距!$C$2:$C${NHI_END}>=B{r},0),0))))'
+        ws[f"H{r}"] = f'=IF({e},"",IF(B{r}>級距!$D${PEN_END},級距!$D${PEN_END},INDEX(級距!$D$2:$D${PEN_END},MATCH(TRUE,INDEX(級距!$D$2:$D${PEN_END}>=B{r},0),0))))'
+        ws[f"I{r}"] = f'=IF({e},"",ROUND(F{r}*{LI_PCT}*20%,0))'
         ws[f"J{r}"] = f'=IF({e},"",IF(E{r}="否",0,ROUND(F{r}*1%*20%,0)))'
         ws[f"K{r}"] = f'=IF({e},"",ROUND(G{r}*5.17%*30%,0)*(1+MIN(3,N(C{r}))))'
         ws[f"L{r}"] = f'=IF({e},"",ROUND(H{r}*MIN(6,N(D{r}))/100,0))'
         ws[f"M{r}"] = f'=IF({e},"",I{r}+J{r}+K{r}+L{r})'
         ws[f"N{r}"] = f'=IF({e},"",B{r}-M{r})'
-        ws[f"O{r}"] = f'=IF({e},"",ROUND(F{r}*11.5%*70%,0))'
+        ws[f"O{r}"] = f'=IF({e},"",ROUND(F{r}*{LI_PCT}*70%,0))'
         ws[f"P{r}"] = f'=IF({e},"",IF(E{r}="否",0,ROUND(F{r}*1%*70%,0)))'
         ws[f"Q{r}"] = f'=IF({e},"",ROUND(G{r}*5.17%*60%*1.56,0))'
         ws[f"R{r}"] = f'=IF({e},"",ROUND(H{r}*6%,0))'
@@ -262,11 +264,11 @@ def insurance():
     dv = DataValidation(type="list", formula1='"是,否"', allow_blank=True); ws.add_data_validation(dv); dv.add("E6:E35")
     dv2 = DataValidation(type="list", formula1='"0,1,2,3"', allow_blank=True); ws.add_data_validation(dv2); dv2.add("C6:C35")
     ws.freeze_panes = "C6"
-    ws["A37"] = "勞保 11.5%＋就保 1%（勞工 20%、公司 70%）；健保 5.17%（勞工 30% × 本人＋眷屬，最多 3 口；公司 60% × 1.56）；勞退公司 6%、自提 0～6%。適用就保填「否」：65 歲以上、已領勞保老年給付或外籍人士等。"
+    ws["A37"] = f"勞保 {LI_PCT}＋就保 1%（勞工 20%、公司 70%）；健保 5.17%（勞工 30% × 本人＋眷屬，最多 3 口；公司 60% × 1.56）；勞退公司 6%、自提 0～6%。適用就保填「否」：65 歲以上、已領勞保老年給付或外籍人士等。"
     ws["A37"].font = Font(name=FONT, size=10, color="6B6F78")
 
     grade_sheet(wb)
-    wb.save(f"{OUT}/fangjiatw-insurance-115.xlsx")
+    wb.save(f"{OUT}/fangjiatw-insurance-116.xlsx")
 
 
 def grade_sheet(wb):
@@ -279,13 +281,13 @@ def grade_sheet(wb):
         lo = (cap or 0) + 1
     for i, g in enumerate(INS["nhi"], start=2): lv.cell(row=i, column=3, value=g).number_format = MONEY
     for i, g in enumerate(INS["pension"], start=2): lv.cell(row=i, column=4, value=g).number_format = MONEY
-    lv["F1"] = "來源：勞保局勞工保險投保薪資分級表、勞工退休金月提繳分級表、健保署投保金額分級表，皆自 115 年 1 月 1 日起適用。"
+    lv["F1"] = "來源：勞保局勞工保險投保薪資分級表、勞工退休金月提繳分級表、健保署投保金額分級表，皆自 116 年 1 月 1 日起適用。"
 
 
 # ---------------- 6. 薪資條 ----------------
 def payroll():
     wb = book(); ws = wb.active; ws.title = "薪資條"
-    base(ws, "115 年薪資條試算表（2026 年）",
+    base(ws, "116 年薪資條試算表（2027 年）",
          "所得稅預扣方式填「稅額表」或「5%」。月薪 90,501 元以上且用稅額表時，請在「稅額表金額」填入扣繳稅額表的金額。")
     heads = ["員工", "月薪", "加班費", "本月獎金", "今年已領獎金", "健保眷屬", "勞退自提%", "適用就保", "預扣方式", "稅額表金額", "其他扣款",
              "勞保級距", "健保級距", "勞退級距", "勞保＋就保", "健保", "勞退自提", "薪資預扣稅", "獎金預扣稅", "補充保費", "扣款合計", "實領"]
@@ -299,10 +301,10 @@ def payroll():
             for c, v in zip("ABCDEFGHIJK", samples[i]):
                 if v != "": ws[f"{c}{r}"] = v
         e = f'B{r}=""'
-        ws[f"L{r}"] = f'=IF({e},"",VLOOKUP(B{r},級距!$A$2:$B$12,2,TRUE))'
-        ws[f"M{r}"] = f'=IF({e},"",IF(B{r}>級距!$C$59,級距!$C$59,INDEX(級距!$C$2:$C$59,MATCH(TRUE,INDEX(級距!$C$2:$C$59>=B{r},0),0))))'
-        ws[f"N{r}"] = f'=IF({e},"",IF(B{r}>級距!$D$63,級距!$D$63,INDEX(級距!$D$2:$D$63,MATCH(TRUE,INDEX(級距!$D$2:$D$63>=B{r},0),0))))'
-        ws[f"O{r}"] = f'=IF({e},"",ROUND(L{r}*11.5%*20%,0)+IF(H{r}="否",0,ROUND(L{r}*1%*20%,0)))'
+        ws[f"L{r}"] = f'=IF({e},"",VLOOKUP(B{r},級距!$A$2:$B${LI_END},2,TRUE))'
+        ws[f"M{r}"] = f'=IF({e},"",IF(B{r}>級距!$C${NHI_END},級距!$C${NHI_END},INDEX(級距!$C$2:$C${NHI_END},MATCH(TRUE,INDEX(級距!$C$2:$C${NHI_END}>=B{r},0),0))))'
+        ws[f"N{r}"] = f'=IF({e},"",IF(B{r}>級距!$D${PEN_END},級距!$D${PEN_END},INDEX(級距!$D$2:$D${PEN_END},MATCH(TRUE,INDEX(級距!$D$2:$D${PEN_END}>=B{r},0),0))))'
+        ws[f"O{r}"] = f'=IF({e},"",ROUND(L{r}*{LI_PCT}*20%,0)+IF(H{r}="否",0,ROUND(L{r}*1%*20%,0)))'
         ws[f"P{r}"] = f'=IF({e},"",ROUND(M{r}*5.17%*30%,0)*(1+MIN(3,N(F{r}))))'
         ws[f"Q{r}"] = f'=IF({e},"",ROUND(N{r}*MIN(6,N(G{r}))/100,0))'
         ws[f"R{r}"] = f'=IF({e},"",IF(I{r}="5%",IF(ROUND(B{r}*5%,0)>2000,ROUND(B{r}*5%,0),0),IF(B{r}>=90501,N(J{r}),0)))'
@@ -320,7 +322,7 @@ def payroll():
                  "預扣稅只是先繳，報稅時多退少補。")
     ws["A37"].font = Font(name=FONT, size=10, color="6B6F78")
     grade_sheet(wb)
-    wb.save(f"{OUT}/fangjiatw-payroll-115.xlsx")
+    wb.save(f"{OUT}/fangjiatw-payroll-116.xlsx")
 
 
 # ---------------- 7. 資遣費 ----------------
@@ -422,7 +424,7 @@ def pension():
         ws[f"A{r}"] = f'=IF({i}<$B$15,{i},"")'
         ws[f"B{r}"] = f'=IF(A{r}="","",$B$5+A{r})'
         ws[f"C{r}"] = f'=IF(A{r}="","",$B$7*(1+$B$12)^A{r})'
-        ws[f"D{r}"] = f'=IF(A{r}="","",IFERROR(INDEX(級距!$D$2:$D$63,MATCH(TRUE,INDEX(級距!$D$2:$D$63>=C{r},0),0)),150000))'
+        ws[f"D{r}"] = f'=IF(A{r}="","",IFERROR(INDEX(級距!$D$2:$D${PEN_END},MATCH(TRUE,INDEX(級距!$D$2:$D${PEN_END}>=C{r},0),0)),150000))'
         ws[f"E{r}"] = f'=IF(A{r}="","",ROUND(D{r}*MAX(6%,$B$11),0))'
         ws[f"F{r}"] = f'=IF(A{r}="","",ROUND(D{r}*MIN(6%,$B$10),0))'
         prev_g = "$B$8" if i == 0 else f"G{r - 1}"
