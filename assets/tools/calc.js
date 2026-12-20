@@ -537,7 +537,50 @@
   // 國小入學：當年 9 月 1 日以前（含）出生、滿 6 足歲，那年 9 月入學；學年度用民國年
   const schoolEntry = birth => { const late = birth.getMonth() > 8 || (birth.getMonth() === 8 && birth.getDate() > 1);
     const y = birth.getFullYear() + (late ? 7 : 6); return {year: y, schoolYear: y - 1911}; };
+  // ---- 國曆 ⇄ 農曆 ----
+  // 農曆月表 1900～2100 年，由 _src/build-lunar-table.mjs 產生（和上面的春節表同一套天文算法）。
+  // 每年 4 字元（36 進位）＝ 大小月位元（第 i 個月 30 天則第 i 位為 1）× 16 ＋ 閏幾月（0 ＝ 無閏月）。
+  // 1901～2100 年已和香港天文台「公曆與農曆日期對照表」逐日比對，全部一致（1906、1917、1922 三年依官方表修正，原因見產生程式）。
+  const LMONTH = "204o0n4w1aa81yg50jw00xio1vfo0h400zv421pe0n4w2dsm0z800wj41tbp08gg0h4g102a17682lgn1a1s15jk2b4l0wo008kg1wlw0lkw1ac02oma1a1s15k60gc00wog1n510zvk0lkw1aqb0n0w1zcn0xf40gc00wqe0xqo0h402edw10sg0zo02bzm0xg01uxj0ggw0xqo1wh10i00174g2kkj16000xg80xgw0gv40xue0y8g0lk01aac1aa80jvk13sj0xio1vhj0h40102821ph0zs00z801ygk0wj41tbs08gg0h5c102e176816w02k4415jk2b4q0wo008kg0i1i0llc1ac02omd1a1s15k00wo30wog1tuw0alc0llc200l0n0w0ks01uwk0gc00wq81vhe0h402edz10sg0zo02bzp0xg00gcw0xqs0xu81wh50ie8174g2kkm160013rk1uxw0gv40xu81wki0lk01aae0mkw0jw013sl141c0gww0y8z102821pn0zs00z802b3q0wj40er40gxh0hxs102o2eci16w02k4715jk0wnk1tcl0ew00i1c176r1aq82omg1a1s15k00wo60wog0gv40llg0n680n0w1a2b0ks01uwn0gc00wq81vhh0h40100g21lw0zog2c0o0xg00gcw0xqu0xu80hwg10t0174g16002ic313s027zb0gv40xu81wkl0lk01aa8195w0kog13so0er40gxc0y92102o0n4w215g0zm80xbk1t4i0er4";
+  const LMN = ["正", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二"];
+  const lunarMonthName = (m, leap) => (leap ? "閏" : "") + LMN[m - 1] + "月";
+  const lunarDayName = d => d === 10 ? "初十" : d === 20 ? "二十" : d === 30 ? "三十" : ["初", "十", "廿"][Math.floor(d / 10)] + "一二三四五六七八九"[d % 10 - 1];
+  // 某個農曆年（以正月初一所在的西元年表示）的每個月：{month, leap, len, start}；表外回傳 null
+  function lunarMonths(y){
+    if(!inLunar(y)) return null;
+    const v = parseInt(LMONTH.substr((y - LUNAR_Y0) * 4, 4), 36), leap = v % 16, bits = Math.floor(v / 16), out = [];
+    const sf = springFestival(y);
+    let day = 0;
+    for(let i = 0; i < (leap ? 13 : 12); i++){
+      const len = (bits >> i) & 1 ? 30 : 29;
+      out.push({month: leap && i >= leap ? i : i + 1, leap: leap > 0 && i === leap, len, start: new Date(sf.getFullYear(), sf.getMonth(), sf.getDate() + day)});
+      day += len;
+    }
+    return out;
+  }
+  const leapMonthOf = y => { const ms = lunarMonths(y); const l = ms && ms.find(x => x.leap); return l ? l.month : 0; };
+  // 國曆 → 農曆；範圍是 1900/1/31（1900 年正月初一）到 2100 年農曆年底，其餘回傳 null
+  function toLunar(d){
+    const ly = lunarYearOf(d), ms = ly === null ? null : lunarMonths(ly);
+    if(!ms) return null;
+    const n = dayNum(d);
+    for(const m of ms){
+      const s = dayNum(m.start);
+      if(n < s + m.len){
+        const day = n - s + 1;
+        return {year: ly, month: m.month, leap: m.leap, day, len: m.len, gz: ganzhi(ly), animal: zodiac(ly),
+                label: lunarMonthName(m.month, m.leap) + lunarDayName(day)};
+      }
+    }
+    return null;
+  }
+  // 農曆 → 國曆。y 是農曆年（正月初一所在的西元年）；沒有這個月（例如不存在的閏月）或這個月沒有那一天（小月的三十）回傳 null
+  function fromLunar(y, m, leap, day){
+    const ms = lunarMonths(y), mo = ms && ms.find(x => x.month === m && x.leap === !!leap);
+    if(!mo || day < 1 || day > mo.len) return null;
+    return new Date(mo.start.getFullYear(), mo.start.getMonth(), mo.start.getDate() + day - 1);
+  }
 
-  const api = {TAX115, INS116, INS115, INS, PAY116, SEV116, LOA, legalAge, laborOldAge, laborIns, netPay, yearEndBonus, severance, monthsBetween, PEN, pension, annuityFactor, penLife, taxOf, rateOf, incomeTax, annualLeave, calendarYearLeave, leaveDaysForYears, overtime, TW_HOL, workdays, addWorkdays, weekdayHolidays, key, addMonths, dateDiff, dateAdd, offReason, nextWorkday, inHolRange, loan, loanApr, loanCap, DEP, deposit, UNITS, convertUnit, cToF, fToC, LUNAR_Y0, LUNAR_Y1, springFestival, lichun, zodiac, ganzhi, toRoc, fromRoc, lunarYearOf, lichunYearOf, zodiacOf, turnDay, ageOf, schoolEntry};
+  const api = {TAX115, INS116, INS115, INS, PAY116, SEV116, LOA, legalAge, laborOldAge, laborIns, netPay, yearEndBonus, severance, monthsBetween, PEN, pension, annuityFactor, penLife, taxOf, rateOf, incomeTax, annualLeave, calendarYearLeave, leaveDaysForYears, overtime, TW_HOL, workdays, addWorkdays, weekdayHolidays, key, addMonths, dateDiff, dateAdd, offReason, nextWorkday, inHolRange, loan, loanApr, loanCap, DEP, deposit, UNITS, convertUnit, cToF, fToC, LUNAR_Y0, LUNAR_Y1, springFestival, lichun, zodiac, ganzhi, toRoc, fromRoc, lunarYearOf, lichunYearOf, zodiacOf, turnDay, ageOf, schoolEntry, lunarMonths, leapMonthOf, toLunar, fromLunar, lunarMonthName, lunarDayName};
   if(typeof module !== "undefined") module.exports = api; else root.Calc = api;
 })(this);

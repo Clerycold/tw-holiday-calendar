@@ -348,6 +348,7 @@ def page_html():
       <a href="/2027/chunjie-services/">2027 過年銀行、郵局、股市怎麼放<small>封關 2/1、開紅盤 2/11</small></a>
       <a href="/#planner">請假攻略計算器<small>輸入特休天數，排出最長連休</small></a>
       <a href="/tools/roc-year/">民國西元換算、生肖查詢<small>幾年次、足歲虛歲，1、2 月出生看春節分界</small></a>
+      <a href="/tools/lunar/">農曆國曆轉換<small>農曆生日今年是幾號、每月初一十五對照表</small></a>
       <a href="/2027/tax-calendar/">2027 繳稅繳費行事曆<small>牌照稅 4 月、綜所稅房屋稅 5 月、地價稅 11 月</small></a>
     </div>
   </section>

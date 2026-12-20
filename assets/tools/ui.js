@@ -1214,6 +1214,130 @@
     });
   }
 
+  // ---- 農曆國曆轉換 ----
+  const LFEST = {"1-1": "春節（正月初一）", "1-15": "元宵節", "5-5": "端午節", "7-7": "七夕", "7-15": "中元節", "8-15": "中秋節", "9-9": "重陽節"};
+  const lunarYearTxt = y => `${y} 年（${C.toRoc(y).label}）${C.ganzhi(y)}年`;
+  const daysBetween = (a, b) => Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5);
+  const today0 = () => { const t = new Date(); t.setHours(0,0,0,0); return t; };
+  const fromNow = d => { const n = daysBetween(today0(), d); return n === 0 ? "就是今天" : n > 0 ? `還有 ${fmtN(n)} 天` : `已經過了 ${fmtN(-n)} 天`; };
+  const bindRun = (form, run) => { form.addEventListener("input", run); form.addEventListener("change", run); form.addEventListener("submit", e => { e.preventDefault(); run(); }); };
+  const slf = $('form[data-tool="solar2lunar"]');
+  if(slf){
+    const f = slf.elements, out = $("#slOut");
+    function run(){
+      const d = parseDate(f.d.value);
+      if(!d || isNaN(d)){ out.innerHTML = `<div class="note">請選一個國曆日期。</div>`; return; }
+      const r = C.toLunar(d);
+      if(!r){ out.innerHTML = `<div class="warn">可以查的範圍是 1900/1/31 到 2100/12/31，請換一個日期。</div>`; return; }
+      const start = C.fromLunar(r.year, r.month, r.leap, 1), next = new Date(d); next.setDate(next.getDate() + 1);
+      const rn = C.toLunar(next), sf = C.springFestival(r.year + 1);
+      const notes = [];
+      const fest = !r.leap && LFEST[`${r.month}-${r.day}`];
+      if(fest) notes.push(`這天是<b>${fest}</b>。`);
+      if(rn && rn.month === 1 && rn.day === 1 && !rn.leap) notes.push(`這天是<b>除夕</b>（農曆十二月的最後一天${r.day === 29 ? "，這一年十二月是小月，沒有三十" : ""}）。`);
+      if(r.leap) notes.push(`這是<b>閏${C.lunarMonthName(r.month, false)}</b>，是接在${C.lunarMonthName(r.month, false)}後面多出來的一個月。端午、中秋這類節日都在不閏的那個月過。`);
+      if(!fest && (r.day === 1 || r.day === 15)) notes.push(`農曆${r.day === 1 ? "初一" : "十五"}，很多人這天會拜拜。`);
+      if(r.year !== d.getFullYear()) notes.push(`國曆已經是 ${d.getFullYear()} 年，但還沒過春節，農曆仍是 ${r.year} 年（${r.gz}年，屬${r.animal}）。`);
+      const text = `國曆 ${ymd(d)}（${W[d.getDay()]}）＝ 農曆${r.gz}年${r.label}`;
+      out.innerHTML = `
+        <div>國曆 ${dlong(d)}是農曆</div>
+        <div class="big">${r.label}</div>
+        <dl class="kv">
+          <dt>農曆年</dt><dd>${lunarYearTxt(r.year)}・屬${r.animal}</dd>
+          <dt>這個月</dt><dd>${C.lunarMonthName(r.month, r.leap)}是${r.len === 30 ? "大月，有 30 天" : "小月，只有 29 天"}，初一是 ${ymd(start)}</dd>
+          ${d.getFullYear() >= 1912 ? `<dt>民國</dt><dd>${roc(d)}</dd>` : ""}
+          <dt>距離今天</dt><dd>${fromNow(d)}</dd>
+          ${sf ? `<dt>下一個春節</dt><dd>${dlong(sf)}（${C.ganzhi(r.year + 1)}${C.zodiac(r.year + 1)}年）</dd>` : ""}
+        </dl>
+        ${notes.map(n => `<div class="note">${n}</div>`).join("")}
+        <span id="slText" hidden>${text}</span>
+        <p style="margin:10px 0 0"><button type="button" class="copy" data-copy="slText">複製結果</button></p>`;
+    }
+    bindRun(slf, run);
+    f.d.value = todayIso();
+    run();
+  }
+  const lsf = $('form[data-tool="lunar2solar"]');
+  if(lsf){
+    const f = lsf.elements, out = $("#lsOut");
+    calSwitch(f, "y");
+    function run(){
+      const v = Math.floor(num(f.y)), m = +f.m.value, dd = +f.dd.value, leap = f.leap.checked;
+      if(!v){ out.innerHTML = `<div class="note">請輸入農曆年份，例如民國 ${new Date().getFullYear() - 1911} 或西元 ${new Date().getFullYear()}。</div>`; return; }
+      const y = toAd(f.cal.value, v);
+      if(y < 1900 || y > 2100){ out.innerHTML = `<div class="warn">農曆年請在西元 1900～2100 年（民國前 12 年～民國 189 年）之間，並確認年制是否選對。</div>`; return; }
+      const lm = C.leapMonthOf(y), mName = C.lunarMonthName(m, leap), d = C.fromLunar(y, m, leap, dd);
+      if(!d){
+        if(leap && lm !== m){ out.innerHTML = `<div class="warn">${lunarYearTxt(y)}沒有閏${C.lunarMonthName(m, false)}${lm ? `，那年閏的是${C.lunarMonthName(lm, false)}` : "，那年沒有閏月"}。請取消「閏月」或換一個月份。</div>`; return; }
+        const last = C.fromLunar(y, m, leap, 29);
+        out.innerHTML = `<div class="warn">${lunarYearTxt(y)}農曆${mName}是小月，只有 29 天，沒有三十。</div>${last ? `<div class="note">那個月最後一天（廿九）是國曆 ${dlong(last)}。生日、忌日是三十的人，一般在這天過。</div>` : ""}`;
+        return;
+      }
+      const len = C.toLunar(d).len, notes = [];
+      if(!leap && lm === m) notes.push(`這一年也有閏${C.lunarMonthName(m, false)}，閏月的${C.lunarDayName(dd)}是國曆 ${(dd2 => dd2 ? dlong(dd2) : "（閏月是小月，沒有這天）")(C.fromLunar(y, m, true, dd))}。勾選「閏月」可以查閏月的日期。`);
+      if(m === 12 || d.getFullYear() !== y) notes.push(`農曆 ${y} 年${mName}，國曆已經是 ${d.getFullYear()} 年。`);
+      const fest = !leap && LFEST[`${m}-${dd}`];
+      const text = `農曆${C.ganzhi(y)}年（${y}）${mName}${C.lunarDayName(dd)} ＝ 國曆 ${ymd(d)}（${W[d.getDay()]}）`;
+      out.innerHTML = `
+        <div>農曆 ${lunarYearTxt(y)}${mName}${C.lunarDayName(dd)}${fest ? `（${fest}）` : ""}是國曆</div>
+        <div class="big">${ymd(d)} <small>星期${W[d.getDay()]}</small></div>
+        <dl class="kv">
+          ${d.getFullYear() >= 1912 ? `<dt>民國</dt><dd>${roc(d)}</dd>` : ""}
+          <dt>這個月</dt><dd>${mName}是${len === 30 ? "大月，有 30 天" : "小月，只有 29 天"}</dd>
+          <dt>距離今天</dt><dd>${fromNow(d)}</dd>
+        </dl>
+        ${notes.map(n => `<div class="note">${n}</div>`).join("")}
+        <span id="lsText" hidden>${text}</span>
+        <p style="margin:10px 0 0"><button type="button" class="copy" data-copy="lsText">複製結果</button></p>`;
+    }
+    bindRun(lsf, run);
+    run();
+  }
+  const lbf = $('form[data-tool="lunarbday"]');
+  if(lbf){
+    const f = lbf.elements, out = $("#lbOut");
+    function run(){
+      const m = +f.m.value, dd = +f.dd.value, t = today0(), cur = C.toLunar(t);
+      if(!cur){ out.innerHTML = `<div class="warn">今天不在資料範圍內。</div>`; return; }
+      const name = `農曆${C.lunarMonthName(m, false)}${C.lunarDayName(dd)}`, rows = [];
+      let next = null;
+      for(let y = cur.year; y <= Math.min(cur.year + 10, C.LUNAR_Y1); y++){
+        let d = C.fromLunar(y, m, false, dd), memo = [];
+        if(!d){ d = C.fromLunar(y, m, false, 29); memo.push("小月沒有三十，列廿九"); }
+        const n = daysBetween(t, d);
+        if(n < 0) memo.push("已過");
+        else if(n === 0) memo.push("今天");
+        if(n >= 0 && !next) next = {d, n};
+        if(C.leapMonthOf(y) === m){ const ld = C.fromLunar(y, m, true, dd) || C.fromLunar(y, m, true, 29); memo.push(`這年有閏${C.lunarMonthName(m, false)}，閏月那天是 ${ld.getMonth()+1}/${ld.getDate()}`); }
+        const dTxt = `${d.getFullYear() !== y ? d.getFullYear() + "/" : ""}${d.getMonth()+1}/${d.getDate()}（${W[d.getDay()]}）`;
+        rows.push(`<tr${n < 0 ? ' style="opacity:.55"' : ""}><td class="num" style="white-space:nowrap">${y}<br><small>民國 ${y - 1911}</small></td><td><span class="num" style="white-space:nowrap">${dTxt}</span>${memo.length ? `<br><small>${memo.join("；")}</small>` : ""}</td></tr>`);
+      }
+      const plain = [];
+      for(let y = cur.year; y <= Math.min(cur.year + 10, C.LUNAR_Y1); y++){ const d = C.fromLunar(y, m, false, dd) || C.fromLunar(y, m, false, 29); plain.push(`${y}：${ymd(d)}（${W[d.getDay()]}）`); }
+      out.innerHTML = `
+        <div>${name}的下一次生日</div>
+        <div class="big">${next ? `${ymd(next.d)} <small>星期${W[next.d.getDay()]}</small>` : "—"}</div>
+        ${next ? `<div class="note" style="margin-top:0">${next.n === 0 ? "就是今天，生日快樂！" : `還有 ${fmtN(next.n)} 天`}</div>` : ""}
+        <div class="tbl" style="margin-top:12px"><table>
+          <thead><tr><th>農曆年</th><th>國曆日期</th></tr></thead>
+          <tbody>${rows.join("")}</tbody>
+        </table></div>
+        <span id="lbText" hidden>${name}生日的國曆日期&#10;${plain.join("&#10;")}</span>
+        <p style="margin:10px 0 0"><button type="button" class="copy" data-copy="lbText">複製這張表</button></p>`;
+    }
+    bindRun(lbf, run);
+    run();
+  }
+  // 每月初一對照表：切換年份
+  const lmSeg = $("#lmSeg");
+  if(lmSeg){
+    lmSeg.addEventListener("click", e => {
+      const btn = e.target.closest("button[data-ly]"); if(!btn) return;
+      lmSeg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === btn)));
+      document.querySelectorAll(".lm-year").forEach(x => { x.hidden = x.dataset.ly !== btn.dataset.ly; });
+    });
+  }
+
   // ---- 常見情境按鈕（薪資實領、年終、特休、加班費共用）----
   // 帶入欄位後送出程式產生的 input／change 事件讓工具重算；使用者自己動欄位（isTrusted）時清掉按鈕的選取狀態
   document.querySelectorAll(".scen[data-for]").forEach(box => {

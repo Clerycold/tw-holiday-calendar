@@ -66,7 +66,7 @@ function page({ path, title, h1, desc, crumb, faq = [], body, scripts = true, ap
         <div class="meta">更新日期：${(([y, m, d]) => `${+y} 年 ${+m} 月 ${+d} 日`)(updated.split("-"))}</div>
       </div>
     </div>
-    <ul class="th-badges"><li>免費・免註冊</li><li>在你的瀏覽器裡計算</li><li>附 Excel 公式</li>${t.xls ? "<li>可下載 Excel 範本</li>" : ""}</ul>
+    <ul class="th-badges"><li>免費・免註冊</li><li>在你的瀏覽器裡計算</li>${body.includes('class="formula"') ? "<li>附 Excel 公式</li>" : ""}${t.xls ? "<li>可下載 Excel 範本</li>" : ""}</ul>
     <span class="th-bg" aria-hidden="true">${HUB_ICON[gi]}</span>
   </header>`;
     mainClass = `tool-page g${gi + 1}${mainClass ? " " + mainClass : ""}`;
@@ -130,8 +130,8 @@ ${path === "/tools/" ? "" : related(path)}
 </main>
 
 <footer><a href="/about/">關於我們</a> · <a href="/privacy/">隱私權政策</a> · <a href="/disclosure/">聯盟連結揭露</a><br>放假日曆｜台灣生活資訊與免費試算工具。<br>${disclaimer || "本站試算結果僅供參考，實際金額以主管機關規定、公司制度及官方系統計算為準。"}</footer>
-${scripts ? `<script src="/assets/tools/calc.js?v=17"></script>
-<script src="/assets/tools/ui.js?v=28"></script>` : ""}${isTool ? `\n<script src="/assets/tools/fx.js?v=2" defer></script>` : ""}${tail ? "\n" + tail : ""}
+${scripts ? `<script src="/assets/tools/calc.js?v=18"></script>
+<script src="/assets/tools/ui.js?v=29"></script>` : ""}${isTool ? `\n<script src="/assets/tools/fx.js?v=2" defer></script>` : ""}${tail ? "\n" + tail : ""}
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -155,6 +155,8 @@ const TOOLS = [
     ask: "距離過年還有幾天？", cta: "計算日期" },
   { path: "/tools/roc-year/", name: "民國西元換算", sub: "民國年次、年齡虛歲、生肖對照表", pill: "生活",
     ask: "民國 79 年次今年幾歲？", cta: "換算年份與年齡" },
+  { path: "/tools/lunar/", name: "農曆國曆轉換", sub: "國曆農曆互查、農曆生日每年是哪天", pill: "生活",
+    ask: "農曆生日今年是國曆幾號？", cta: "換算農曆國曆" },
   { path: "/tools/insurance/", name: "勞健保費計算機", sub: "勞保、健保、勞退每月扣多少", pill: "薪資",
     ask: "薪水每個月被扣多少勞健保？", cta: "計算勞健保費",
     xls: "fangjiatw-insurance-116.xlsx", xlsName: "116年勞健保勞退計算表", xlsFor: "人資一次算全公司的勞健保、勞退與人事成本" },
@@ -210,7 +212,7 @@ const ART = {
   electionDay: ["/news/2026-election-day-leave/", "投票日放假嗎", "勞工放假規定與出勤工資怎麼算"],
 };
 const TOOL_ART = {
-  "/tools/annual-leave/": ["leaveYearEnd", "leaveRules", "qingjia", "chunjie", "parentalLeave"], "/tools/overtime/": ["overtimeComp", "restDay", "minWage", "chunjie"], "/tools/workdays/": ["workdays2027", "qingjia", "electionDay"], "/tools/date/": ["workdays2027", "qingjia", "chunjie"], "/tools/roc-year/": ["festivals", "chunjie", "laborOldAge"],
+  "/tools/annual-leave/": ["leaveYearEnd", "leaveRules", "qingjia", "chunjie", "parentalLeave"], "/tools/overtime/": ["overtimeComp", "restDay", "minWage", "chunjie"], "/tools/workdays/": ["workdays2027", "qingjia", "electionDay"], "/tools/date/": ["workdays2027", "qingjia", "chunjie"], "/tools/roc-year/": ["festivals", "chunjie", "laborOldAge"], "/tools/lunar/": ["festivals", "chunjie", "qingjia"],
   "/tools/income-tax/": ["taxChanges", "taxCal", "yearEndRefund", "yearEndCalc", "yearEndRules"], "/tools/take-home-pay/": ["wagePayment", "studentWork", "minWage", "taxChanges", "yearEndRules"], "/tools/year-end-bonus/": ["yearEndRefund", "civilYearEnd", "yearEndRules", "chunjie"], "/tools/insurance/": ["laborInsRate", "parentalLeave", "minWage", "studentWork"], "/tools/loan/": ["landTax", "taxCal"], "/tools/unit/": ["landTax"],
   "/tools/currency/": ["qingjia", "chunjie"], "/tools/severance/": ["severance", "unemployment"],
   "/tools/pension/": ["laborPension", "laborOldAge"], "/tools/labor-insurance-pension/": ["laborOldAge", "laborPension"],
@@ -245,7 +247,7 @@ const EXTRA_LINKS = {
   "/2027/qingjia/": ["2027 全年請假攻略", "9 個連假一次排好"],
 };
 const TOOL_GROUPS = [
-  ["旅遊與排假規劃", ["/#planner", "/2027/qingjia/", "/tools/workdays/", "/tools/date/", "/tools/roc-year/", "/tools/currency/", "/tools/unit/"]],
+  ["旅遊與排假規劃", ["/#planner", "/2027/qingjia/", "/tools/workdays/", "/tools/date/", "/tools/roc-year/", "/tools/lunar/", "/tools/currency/", "/tools/unit/"]],
   ["薪資與假別計算", ["/tools/annual-leave/", "/tools/overtime/", "/tools/insurance/", "/tools/take-home-pay/", "/tools/year-end-bonus/"]],
   ["退休與離職試算", ["/tools/severance/", "/tools/pension/", "/tools/labor-insurance-pension/"]],
   ["稅務與借貸存款", ["/tools/income-tax/", "/tools/loan/", "/tools/interest/"]],
@@ -2542,7 +2544,178 @@ ${diskRows}
   </section>`,
 });
 
-const out = { "tools/year-end-bonus/index.html": bonusPage, "tools/loan/index.html": loanPage, "tools/interest/index.html": depositPage, "tools/currency/index.html": fxPage, "tools/unit/index.html": unitPage, "tools/labor-insurance-pension/index.html": laborInsPensionPage, "tools/index.html": hub, "tools/insurance/index.html": insurance, "tools/take-home-pay/index.html": takeHome, "tools/severance/index.html": severancePage, "tools/pension/index.html": pensionPage, "tools/income-tax/index.html": tax, "tools/annual-leave/index.html": leave, "tools/overtime/index.html": overtime, "tools/workdays/index.html": workdays, "tools/date/index.html": datePage, "tools/roc-year/index.html": rocPage };
+// ---------------- 農曆國曆轉換 ----------------
+const LY = 2027;   // 對照表預設年份（頁面上可切換前後一年）
+const lmd = d => `${d.getMonth() + 1}/${d.getDate()}`;
+const lymd = d => `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
+const WK = "日一二三四五六";
+const lwk = d => `${lmd(d)}（${WK[d.getDay()]}）`;
+const lunarTable = y => DC.lunarMonths(y).map(m => {
+  const end = new Date(m.start); end.setDate(end.getDate() + m.len - 1);
+  const mid = new Date(m.start); mid.setDate(mid.getDate() + 14);
+  return `        <tr><td>${DC.lunarMonthName(m.month, m.leap)}</td><td class="num">${m.start.getFullYear() !== y ? m.start.getFullYear() + "/" : ""}${lwk(m.start)}</td><td class="num">${mid.getFullYear() !== y ? mid.getFullYear() + "/" : ""}${lwk(mid)}</td><td class="num">${end.getFullYear() !== y ? end.getFullYear() + "/" : ""}${lmd(end)}</td><td>${m.len === 30 ? "大月 30 天" : "小月 29 天"}</td></tr>`;
+}).join("\n");
+// 傳統節日：[名稱, 農曆月, 日]；除夕是十二月最後一天，另外算
+const FEST = [["春節", 1, 1], ["元宵", 1, 15], ["端午", 5, 5], ["七夕", 7, 7], ["中元", 7, 15], ["中秋", 8, 15], ["重陽", 9, 9]];
+const eveOf = y => { const sf = DC.springFestival(y + 1); return new Date(sf.getFullYear(), sf.getMonth(), sf.getDate() - 1); };
+const festRows = [2026, 2027, 2028, 2029, 2030].map(y => `        <tr><td class="num">${y}（${y - 1911}）</td>${FEST.map(([, m, d]) => `<td class="num">${lwk(DC.fromLunar(y, m, false, d))}</td>`).join("")}<td class="num">${eveOf(y).getFullYear()}/${lwk(eveOf(y))}</td></tr>`).join("\n");
+// 端午、中秋和行事曆（TW_HOL）對得上，避免兩邊資料不一致
+for (const [k, name] of Object.entries(DC.TW_HOL)) {
+  const r = DC.toLunar(new Date(k + "T00:00"));
+  const want = { "端午節": [5, 5], "中秋節": [8, 15], "春節 初一": [1, 1] }[name];
+  if (want && !(r.month === want[0] && r.day === want[1] && !r.leap)) throw new Error(`${k} ${name} 換成農曆是 ${r.label}`);
+}
+const leapRows = [];
+for (let y = 2001; y <= 2050; y++) {
+  const m = DC.lunarMonths(y).find(x => x.leap); if (!m) continue;
+  const end = new Date(m.start); end.setDate(end.getDate() + m.len - 1);
+  leapRows.push(`        <tr><td class="num">${y}（${y - 1911}）</td><td>${DC.lunarMonthName(m.month, true)}</td><td class="num">${lymd(m.start)}～${lmd(end)}</td><td>${m.len} 天</td></tr>`);
+}
+const lyLeap = DC.leapMonthOf(LY), nextLeapY = (() => { let y = LY; while (!DC.leapMonthOf(y)) y++; return y; })();
+const lyEve = eveOf(LY - 1), mz = DC.fromLunar(LY, 8, false, 15), dw = DC.fromLunar(LY, 5, false, 5);
+// 範例：農曆八月三十，在小月的年份沒有三十
+const smallAug = (() => { for (let y = LY; ; y++) { const m = DC.lunarMonths(y).find(x => x.month === 8 && !x.leap); if (m.len === 29) return y; } })();
+const lunarFaq = [
+  ["農曆生日怎麼換算成國曆？", `用上面的「農曆生日每年是哪天」輸入農曆的月和日，就會列出今年起 10 年的國曆日期。農曆一年大約比國曆少 11 天，又每 2～3 年多一個閏月，所以同一個農曆生日，每年的國曆日期都不一樣，前後可以差到將近一個月。`],
+  ["農曆生日是三十，但今年那個月只有 29 天怎麼辦？", `農曆的月有大月 30 天、小月 29 天，小月沒有三十。例如 ${smallAug} 年農曆八月是小月，八月三十生日的人那年沒有三十，一般就在當月最後一天（廿九）過，也有人在隔天九月初一過，依家裡習慣。本頁遇到這種情況會改列廿九，並標出來。`],
+  ["閏月出生的人，生日怎麼過？", `閏月是在某個月後面多加的一個月，名稱和前一個月相同，例如 2025 年有閏六月。閏月出生的人，大多數年份沒有閏月，一般就在同名的月份（例如六月）過生日；遇到又有同一個閏月的年份，有人選閏月那天過，依家裡習慣。本頁的農曆生日表以同名的月份列出。`],
+  [`${LY} 年有閏月嗎？`, lyLeap ? `${LY} 年（農曆${DC.ganzhi(LY)}年）有閏${DC.lunarMonthName(lyLeap, false)}。` : `沒有。${LY} 年（農曆${DC.ganzhi(LY)}年）從 ${LY} 年 ${lmd(DC.springFestival(LY))} 春節到 ${LY + 1} 年 ${lmd(eveOf(LY))} 除夕共 12 個月。下一次閏月是 ${nextLeapY} 年的閏${DC.lunarMonthName(DC.leapMonthOf(nextLeapY), false)}。`],
+  ["什麼是大月、小月？為什麼每年不一樣？", "農曆的每個月從新月（朔）那天開始，兩次新月平均相隔約 29.53 天，所以一個月有時 30 天（大月）、有時 29 天（小月）。哪個月大、哪個月小是依每年實際的天文時刻決定的，沒有固定規則，同一個月今年是大月，明年可能是小月。"],
+  ["閏月是怎麼來的？", "12 個農曆月大約 354 天，比一年的季節（約 365.24 天）少 11 天左右。為了讓農曆月份不要和季節脫節，大約每 19 年要加 7 個閏月。加在哪裡由節氣決定：一個月裡如果沒有「中氣」（雨水、春分、穀雨等 12 個節氣），那個月就是閏月。"],
+  ["為什麼有些地方查到的農曆日期差一天？", "新月的時刻剛好接近午夜時，用不同的時區或不同精確度的算法，初一就可能落在前一天或後一天。台灣、香港、中國大陸都用東八區（UTC+8）計算，結果相同；本頁 1901～2100 年的每一天都和香港天文台的對照表比對過。有些手機或程式內建的農曆用的算法不同，像 2027 年春節就可能顯示成 2/7，實際是 2/6。"],
+];
+const lunarPage = page({
+  path: "/tools/lunar/", crumb: "農曆國曆轉換",
+  title: `農曆國曆轉換｜農曆生日查詢、${LY} 農曆對照表（1900～2100）`,
+  h1: "農曆國曆轉換<br>農曆生日今年是幾月幾號",
+  desc: `國曆查農曆、農曆查國曆，支援閏月與大小月；輸入農曆生日，一次列出未來 10 年的國曆日期。附 ${LY} 年農曆每月初一對照表、春節端午中秋等傳統節日日期與近年閏月一覽，1900～2100 年資料已和香港天文台逐日比對。`,
+  faq: lunarFaq, app: "農曆國曆轉換", updated: "2026-12-20",
+  body: `
+  <div class="answer">${LY} 年（民國 ${LY - 1911} 年）是農曆<b>${DC.ganzhi(LY)}年、屬${DC.zodiac(LY)}</b>，正月初一（春節）是國曆 <b>${lwk(DC.springFestival(LY))}</b>，除夕是 ${LY + 1} 年 ${lwk(eveOf(LY))}。${LY} 年${lyLeap ? `有閏${DC.lunarMonthName(lyLeap, false)}` : `<b>沒有閏月</b>，下一次閏月是 ${nextLeapY} 年閏${DC.lunarMonthName(DC.leapMonthOf(nextLeapY), false)}`}。端午節（五月初五）是 ${lwk(dw)}，中秋節（八月十五）是 ${lwk(mz)}。下面可以查任何一天的農曆，或把農曆生日換成每年的國曆日期。</div>
+
+  <section>
+    <h2>國曆查農曆</h2>
+    ${scen("solar2lunar", [["今天", { d: "@today" }], [`${LY} 春節`, { d: DC.key(DC.springFestival(LY)) }], [`${LY} 中秋`, { d: DC.key(mz) }], ["2025 閏六月", { d: "2025-07-25" }]])}
+    <form class="tool" data-tool="solar2lunar" autocomplete="off">
+      <fieldset>
+        <legend>選國曆日期，查農曆幾月幾日</legend>
+        <div class="fields">
+          <label class="field">國曆日期<input type="date" name="d" min="1900-01-31" max="2100-12-31" required></label>
+        </div>
+        <p class="note" style="margin:8px 0 0">可以查 1900/1/31（1900 年正月初一）到 2100/12/31。</p>
+      </fieldset>
+      <div class="result" id="slOut" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section>
+    <h2>農曆查國曆</h2>
+    ${scen("lunar2solar", [[`${LY} 端午（五月初五）`, { cal: "ad", y: LY, m: 5, leap: false, dd: 5 }], [`${LY} 中秋（八月十五）`, { cal: "ad", y: LY, m: 8, leap: false, dd: 15 }], [`${LY} 元宵（正月十五）`, { cal: "ad", y: LY, m: 1, leap: false, dd: 15 }], ["2025 閏六月初一", { cal: "ad", y: 2025, m: 6, leap: true, dd: 1 }]])}
+    <form class="tool" data-tool="lunar2solar" autocomplete="off">
+      <fieldset>
+        <legend>輸入農曆年、月、日</legend>
+        <div class="fields">
+          <label class="field">年制<select name="cal"><option value="roc">民國</option><option value="ad">西元</option></select></label>
+          ${field("y", "農曆年", `value="${LY - 1911}"`)}
+          <label class="field">月<select name="m">${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}"${i === 7 ? " selected" : ""}>${DC.lunarMonthName(i + 1, false)}</option>`).join("")}</select></label>
+          <label class="field">日<select name="dd">${Array.from({ length: 30 }, (_, i) => `<option value="${i + 1}"${i === 14 ? " selected" : ""}>${DC.lunarDayName(i + 1)}</option>`).join("")}</select></label>
+          <label class="check"><input type="checkbox" name="leap">閏月</label>
+        </div>
+        <p class="note" style="margin:8px 0 0">農曆年以正月初一所在的年份計算：例如民國 ${LY - 1911} 年（${LY} 年）十二月的日子，國曆已經是 ${LY + 1} 年 1～2 月。</p>
+      </fieldset>
+      <div class="result" id="lsOut" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section>
+    <h2 id="birthday">農曆生日每年是哪天</h2>
+    ${scen("lunarbday", [["農曆正月初一", { m: 1, dd: 1 }], ["農曆八月十五", { m: 8, dd: 15 }], ["農曆十二月三十", { m: 12, dd: 30 }], ["農曆八月三十", { m: 8, dd: 30 }]])}
+    <form class="tool" data-tool="lunarbday" autocomplete="off">
+      <fieldset>
+        <legend>輸入農曆生日，列出未來 10 年的國曆日期</legend>
+        <div class="fields">
+          <label class="field">農曆月<select name="m">${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}"${i === 4 ? " selected" : ""}>${DC.lunarMonthName(i + 1, false)}</option>`).join("")}</select></label>
+          <label class="field">日<select name="dd">${Array.from({ length: 30 }, (_, i) => `<option value="${i + 1}"${i === 9 ? " selected" : ""}>${DC.lunarDayName(i + 1)}</option>`).join("")}</select></label>
+        </div>
+        <p class="note" style="margin:8px 0 0">閏月出生的人，請選同名的月份（例如閏六月選六月）。</p>
+      </fieldset>
+      <div class="result" id="lbOut" aria-live="polite"></div>
+    </form>
+    ${guide("農曆日期是跟著月亮走的：每個月從新月那天開始算初一，十五前後是滿月。農曆一年比國曆少 11 天左右，所以同一個農曆日期，每年的國曆日期會往前移，每隔 2～3 年遇到閏月再往後跳回來。",
+      ["農曆十二月的日子，國曆通常已經是下一年的 1、2 月，查的時候年份要選「正月初一所在的那一年」。", "小月沒有三十：農曆生日或忌日是三十的人，遇到小月一般在廿九過。", "除夕不一定是十二月三十，十二月是小月的年份，除夕是十二月廿九（例如 2026 年除夕是 2/16，那天是廿九）。", "閏月和前一個月同名，例如閏六月跟在六月後面；節日（端午、中秋等）都在不閏的那個月過。"],
+      [["/tools/roc-year/", "民國西元換算", "幾年次、足歲虛歲、生肖以春節分界"], ["/2027/festivals/", `${LY} 傳統節日與 24 節氣`, "春節、元宵、端午、中秋與立春等節氣"], ["/tools/date/", "日期計算機", "距離中秋、過年還有幾天"]])}
+  </section>
+
+  <section>
+    <h2>農曆每月初一對照表</h2>
+    <p>每個農曆月的初一、十五是國曆哪天，以及這個月是大月還是小月。初一、十五也是很多人拜拜的日子。</p>
+    <div class="seg" role="group" aria-label="選擇農曆年" id="lmSeg">${[LY - 1, LY, LY + 1].map(y => `<button type="button" data-ly="${y}" aria-pressed="${y === LY}">${y}（${DC.ganzhi(y)}${DC.zodiac(y)}年）</button>`).join("")}</div>
+${[LY - 1, LY, LY + 1].map(y => `    <div class="tbl lm-year" data-ly="${y}" style="margin-top:12px"${y === LY ? "" : " hidden"}><table>
+      <caption style="caption-side:top;text-align:left;font-weight:700;padding:0 0 6px">${y} 年（民國 ${y - 1911} 年）農曆${DC.ganzhi(y)}年${DC.leapMonthOf(y) ? `，有閏${DC.lunarMonthName(DC.leapMonthOf(y), false)}` : "，沒有閏月"}</caption>
+      <thead><tr><th>農曆月</th><th>初一（國曆）</th><th>十五</th><th>月底</th><th>大小月</th></tr></thead>
+      <tbody>
+${lunarTable(y)}
+      </tbody>
+    </table></div>`).join("\n")}
+  </section>
+
+  <section>
+    <h2>傳統節日國曆日期（2026～2030）</h2>
+    <p>傳統節日都是農曆固定日期，換成國曆每年不同。括號是民國年；除夕是農曆十二月的最後一天，國曆在下一年。國定假日的放假與補假請看<a href="/2027/festivals/">${LY} 傳統節日與節氣</a>和各節日攻略。</p>
+    <div class="tbl"><table>
+      <thead><tr><th>年（民國）</th><th>春節<br><small>正月初一</small></th><th>元宵<br><small>正月十五</small></th><th>端午<br><small>五月初五</small></th><th>七夕<br><small>七月初七</small></th><th>中元<br><small>七月十五</small></th><th>中秋<br><small>八月十五</small></th><th>重陽<br><small>九月初九</small></th><th>除夕<br><small>十二月最後一天</small></th></tr></thead>
+      <tbody>
+${festRows}
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>近年閏月一覽（2001～2050）</h2>
+    <p>大約每 19 年有 7 個閏月，平均 2～3 年一次。閏月跟在同名的月份後面，例如閏六月在六月之後。</p>
+    <div class="tbl"><table>
+      <thead><tr><th>年（民國）</th><th>閏月</th><th>國曆期間</th><th>天數</th></tr></thead>
+      <tbody>
+${leapRows.join("\n")}
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>農曆月份的別名</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>農曆月</th><th>常見別名</th><th>農曆月</th><th>常見別名</th></tr></thead>
+      <tbody>
+        <tr><td>正月（一月）</td><td>元月、端月</td><td>七月</td><td>鬼月、巧月</td></tr>
+        <tr><td>二月</td><td>花月</td><td>八月</td><td>桂月</td></tr>
+        <tr><td>三月</td><td>桃月</td><td>九月</td><td>菊月</td></tr>
+        <tr><td>四月</td><td>梅月</td><td>十月</td><td>陽月</td></tr>
+        <tr><td>五月</td><td>榴月、蒲月</td><td>十一月</td><td>冬月</td></tr>
+        <tr><td>六月</td><td>荔月</td><td>十二月</td><td>臘月</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:8px">日期的叫法：一到十日是「初一」到「初十」，二十一到二十九日是「廿一」到「廿九」，三十日寫「三十」。</p>
+  </section>
+
+  <section>
+    <h2>計算依據與資料來源</h2>
+    <ul>
+      <li>農曆規則：每個月從朔（新月）所在的那天開始；含冬至的月是十一月；兩個冬至之間有 13 個月時，第一個沒有中氣的月是閏月。一律以東八區（UTC+8）計算，1929 年以前用北京地方平時。</li>
+      <li>朔和節氣的時刻：依 Meeus《Astronomical Algorithms》天文算法計算，涵蓋 1900～2100 年。</li>
+      <li>驗證：1901～2100 年共 73,000 多天，每一天都和香港天文台「公曆與農曆日期對照表」（例如 <a href="https://www.hko.gov.hk/tc/gts/time/calendar/text/files/T${LY}c.txt" rel="nofollow">${LY} 年</a>）比對，全部一致；國曆換農曆再換回來也都回到同一天。其中 1906、1917、1922 年早年曆書的算法和現代不同（1906 年四月初一、1917 年閏二月、1922 年閏五月），本頁照官方表。</li>
+      <li>月份別名是民間常見說法，各地不完全相同。</li>
+      <li>所有計算都在你的瀏覽器裡完成，輸入的日期不會傳到本站。</li>
+    </ul>
+    <div class="tbl"><table>
+      <thead><tr><th>日期</th><th>更新內容</th></tr></thead>
+      <tbody>
+        <tr><td>2026/12/20</td><td>上線：國曆查農曆、農曆查國曆（含閏月）、農曆生日未來 10 年、${LY - 1}～${LY + 1} 年每月初一對照表、2026～2030 傳統節日、2001～2050 閏月一覽</td></tr>
+      </tbody>
+    </table></div>
+  </section>`,
+});
+
+const out = { "tools/year-end-bonus/index.html": bonusPage, "tools/loan/index.html": loanPage, "tools/interest/index.html": depositPage, "tools/currency/index.html": fxPage, "tools/unit/index.html": unitPage, "tools/labor-insurance-pension/index.html": laborInsPensionPage, "tools/index.html": hub, "tools/insurance/index.html": insurance, "tools/take-home-pay/index.html": takeHome, "tools/severance/index.html": severancePage, "tools/pension/index.html": pensionPage, "tools/income-tax/index.html": tax, "tools/annual-leave/index.html": leave, "tools/overtime/index.html": overtime, "tools/workdays/index.html": workdays, "tools/date/index.html": datePage, "tools/roc-year/index.html": rocPage, "tools/lunar/index.html": lunarPage };
 for (const [f, html] of Object.entries(out)) {
   mkdirSync(f.replace(/\/[^/]+$/, ""), { recursive: true });
   writeFileSync(f, html);
@@ -2554,7 +2727,7 @@ for (const [f, html] of Object.entries(out)) {
 const GROUPS = [
   ["薪資與勞工", ["/tools/take-home-pay/", "/tools/year-end-bonus/", "/tools/insurance/", "/tools/overtime/", "/tools/annual-leave/", "/tools/severance/", "/tools/workdays/"]],
   ["退休與財務", ["/tools/labor-insurance-pension/", "/tools/pension/", "/tools/loan/", "/tools/interest/", "/tools/income-tax/"]],
-  ["旅遊與生活", ["/tools/date/", "/tools/roc-year/", "/tools/currency/", "/tools/unit/"]],
+  ["旅遊與生活", ["/tools/date/", "/tools/roc-year/", "/tools/lunar/", "/tools/currency/", "/tools/unit/"]],
 ];
 {
   const byPath = Object.fromEntries(TOOLS.map(t => [t.path, t]));
@@ -2562,7 +2735,7 @@ const GROUPS = [
   if (missing.length) throw new Error("首頁工具分類缺少：" + missing.map(t => t.path).join(", "));
   // 首頁卡片的圖示字（每個工具一個字，放在綠色方塊裡）
   const GLYPH = { "/tools/take-home-pay/": "薪", "/tools/year-end-bonus/": "獎", "/tools/insurance/": "保", "/tools/overtime/": "加", "/tools/annual-leave/": "休", "/tools/severance/": "遣",
-    "/tools/income-tax/": "稅", "/tools/workdays/": "日", "/tools/date/": "曆", "/tools/roc-year/": "歲", "/tools/pension/": "退", "/tools/labor-insurance-pension/": "年", "/tools/loan/": "貸",
+    "/tools/income-tax/": "稅", "/tools/workdays/": "日", "/tools/date/": "曆", "/tools/roc-year/": "歲", "/tools/lunar/": "農", "/tools/pension/": "退", "/tools/labor-insurance-pension/": "年", "/tools/loan/": "貸",
     "/tools/interest/": "息", "/tools/currency/": "匯", "/tools/unit/": "量" };
   const noGlyph = TOOLS.filter(t => !GLYPH[t.path]);
   if (noGlyph.length) throw new Error("首頁工具圖示字缺少：" + noGlyph.map(t => t.path).join(", "));

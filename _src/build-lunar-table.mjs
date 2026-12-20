@@ -111,6 +111,41 @@ for (let y = Y0; y <= Y1; y++) {
   cny += offA.toString(36); lc += offB;
   rows.push([y, dayIso(a), dayIso(b)]);
 }
+// ---- 每個農曆年的大小月與閏月（給 /tools/lunar/ 國曆農曆互換用）----
+// 每一「歲」（含冬至的十一月到下一個十一月之前）幫每個朔望月編號，再依正月切成農曆年。
+const monthsOfSui = Y => {   // 回傳 [{k, num, leap}]，從含 Y−1 年冬至的十一月開始
+  const k11 = kAfter(solstice(Y - 1)) - 1, k11b = kAfter(solstice(Y)) - 1, n = k11b - k11, out = [];
+  let num = 11, leapDone = n !== 13;
+  for (let k = k11; k < k11b; k++) {
+    if (k > k11 && !leapDone && !hasZhongqi(nmDay(k), nmDay(k + 1))) { out.push({ k, num, leap: true }); leapDone = true; continue; }
+    if (k > k11) num = num % 12 + 1;
+    out.push({ k, num, leap: false });
+  }
+  return out;
+};
+const allMonths = [];
+for (let Y = Y0; Y <= Y1 + 2; Y++) allMonths.push(...monthsOfSui(Y));
+let lmonth = "";
+for (let y = Y0; y <= Y1; y++) {
+  const start = allMonths.findIndex(m => m.num === 1 && !m.leap && dayIso(nmDay(m.k)).startsWith(String(y)));
+  const end = allMonths.findIndex((m, i) => i > start && m.num === 1 && !m.leap);
+  const ms = allMonths.slice(start, end);
+  if (dayIso(nmDay(ms[0].k)) !== rows[y - Y0][1]) throw new Error(`${y} 月表的正月初一 ${dayIso(nmDay(ms[0].k))} 和春節表 ${rows[y - Y0][1]} 不同`);
+  if (ms.length !== 12 && ms.length !== 13) throw new Error(`${y} 有 ${ms.length} 個月`);
+  const lens = ms.map(m => nmDay(m.k + 1) - nmDay(m.k));
+  let leap = (ms.find(m => m.leap) || { num: 0 }).num;
+  // 依香港天文台官方表修正的 3 年（1901～2100 逐日比對只有這 3 處不同，都是 1929 年以前）：
+  // 1906：四月朔接近午夜，官方四月初一是 4/24（算出 4/23），三月改大月、四月改小月
+  // 1917、1922：當年曆書用舊算法置閏，官方是閏二月、閏五月（天文規則算出閏三月、閏六月），朔日不變只改月名
+  if (y === 1906) { lens[2] += 1; lens[3] -= 1; }
+  if (y === 1917) leap = 2;
+  if (y === 1922) leap = 5;
+  let bits = 0;
+  lens.forEach((len, i) => { if (len === 30) bits |= 1 << i; else if (len !== 29) throw new Error(`${y} 月長 ${len}`); });
+  if ((ms.length === 13) !== (leap > 0)) throw new Error(`${y} 閏月判斷不一致`);
+  lmonth += (bits * 16 + leap).toString(36).padStart(4, "0");
+}
 console.log(`// 春節：1/21 起第幾天（36 進位），${Y0}～${Y1}\nconst CNY = "${cny}";\n// 立春：2/1 起第幾天（2/4 ＝ 3）\nconst LICHUN = "${lc}";`);
+console.log(`// 農曆月表：每年 4 字元（36 進位）＝ 大小月位元（第 i 個月 30 天則第 i 位為 1）× 16 ＋ 閏幾月（0 ＝ 無閏月）\nconst LMONTH = "${lmonth}";`);
 if (process.argv.includes("--rows")) rows.forEach(r => console.log(r.join(" ")));
 console.error(flags.length ? "要再核對：\n" + flags.join("\n") : "沒有接近午夜的年份");
