@@ -55,3 +55,18 @@ a.venue:hover{border-color:var(--brand)}
 .hotels li a{font-weight:700;color:var(--ink)}
 .hotels li small{color:var(--muted);font-size:.8rem}
 .hotels li span{font-size:.86rem}
+
+/* 場館段落（2026-12-26 併入總覽） */
+.venue-sec{border-top:1px solid var(--rule);padding-top:20px}
+.venue-sec h3{font-size:1.05rem;margin:18px 0 8px}
+.venue-sec .facts{margin:12px 0}
+@media (min-width:641px){.zone-table table{min-width:46rem}}
+/* 手機：每個住宿區疊成一張卡，不用橫向捲動 */
+@media (max-width:640px){.zone-table thead{display:none}.zone-table table,.zone-table tbody,.zone-table tr,.zone-table td{display:block;width:auto}
+  .zone-table tr{padding:12px 14px;border-bottom:1px solid var(--rule)}.zone-table tr:last-child{border-bottom:0}
+  .zone-table.tbl td{border:0;padding:2px 0;min-width:0}.zone-table td[data-l]{display:grid;grid-template-columns:4em 1fr}
+  .zone-table td[data-l]::before{content:attr(data-l);color:var(--muted);font-size:.85rem}}
+.zone-table td{white-space:normal;vertical-align:top;min-width:5.5rem}
+.zone-table td:nth-child(4){min-width:14rem}
+.zone-table td small{display:block;color:var(--muted);font-size:.78rem}
+.stay-more .hotels{border-top:0;padding:0 0 14px}

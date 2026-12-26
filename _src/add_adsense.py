@@ -14,6 +14,7 @@ for f in glob.glob("**/*.html", recursive=True):
     f = f.replace("\\", "/")
     if f.startswith("_") or f.startswith("google"): continue
     s = io.open(f, encoding="utf-8", newline="").read()
+    if 'http-equiv="refresh"' in s: continue  # 舊網址轉址頁
     s2 = re.sub(r'<meta name="google-adsense-account"[^>]*>\n', "", s)
     s2 = s2.replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n' + META, 1)
     if s2 != s:

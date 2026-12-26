@@ -12,6 +12,7 @@ for f in glob.glob("**/*.html", recursive=True):
     f = f.replace("\\", "/")
     if f.startswith("_") or f.startswith("google"): continue
     s = io.open(f, encoding="utf-8", newline="").read()
+    if 'http-equiv="refresh"' in s: continue  # 舊網址轉址頁
     s2 = re.sub(r"<!-- Cloudflare Web Analytics -->.*?<!-- End Cloudflare Web Analytics -->\n", "", s, flags=re.S)
     s2 = s2.replace("</body>", TAG + "</body>", 1)
     if s2 != s:

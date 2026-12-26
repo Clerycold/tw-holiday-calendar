@@ -19,7 +19,7 @@ const expected=['行事曆','連假攻略','生活工具','生活時事','演唱
 const islandHref=html=>html.match(/<a class="head-island" href="([^"]+)"/)?.[1];
 
 test('every public page has the complete navigation and the same multiplayer room',()=>{
-  assert.ok(pages.length>=73);
+  assert.ok(pages.length>=65); // 2026-12-26：18 個單月頁、場館頁改成轉址頁後的頁數
   for(const{file,html}of pages){
     const menu=links(html);assert.deepEqual(topLevel(html),expected,file);
     assert.ok(ddLinks(html).includes('/2027/chunjie/')&&ddLinks(html).includes('/2027/qingming/'),file);

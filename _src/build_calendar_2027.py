@@ -377,7 +377,7 @@ def page_html():
         d = D(k)
         rows += f'<tr><td>{d.month}/{d.day}</td><td>{wd(d)}</td><td>{n}</td><td>{"國定假日" if t == "h" else "補假"}</td></tr>'
     blk = "".join(f"<tr><td>{BLOCK_NAME[iso(a)]}</td><td>{short_date(a)}（{wd(a)}）～{short_date(b)}（{wd(b)}）</td><td>{(b-a).days+1} 天</td></tr>" for a, b in BLOCKS)
-    wdr = "".join(f'<tr><td><a href="/2027/workdays/{m:02d}/">{m} 月</a></td><td>{month_workdays(m)} 天</td>'
+    wdr = "".join(f'<tr><td><a href="/2027/workdays/#m{m}">{m} 月</a></td><td>{month_workdays(m)} 天</td>'
                   f'<td>{"、".join(n for _, n, _t in month_holidays(m)) or "—"}</td></tr>' for m in range(1, 13))
     walls = "".join(f'<a href="/downloads/calendar-2027/fangjiatw-2027-wallpaper-{m:02d}.png" download>'
                     f'<img src="/assets/cal2027/wall-{m:02d}.webp" width="360" height="780" loading="lazy" alt="2027 年 {m} 月手機桌布預覽">{m} 月</a>'

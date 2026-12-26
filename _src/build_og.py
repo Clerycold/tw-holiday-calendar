@@ -108,6 +108,7 @@ for f in sorted(glob.glob("**/index.html", recursive=True)):
     path = "/" + f[:-len("index.html")]
     s = io.open(f, encoding="utf-8", newline="").read()
     if re.search(r'<meta name="robots" content="[^"]*noindex', s): continue
+    if 'http-equiv="refresh"' in s: continue  # 舊網址轉址頁
     m = re.search(r'<meta property="og:title" content="([^"]*)"', s) or re.search(r"<title>([^<]*)</title>", s)
     main, sub = split_title(html.unescape(m.group(1)))
     if path == "/":
