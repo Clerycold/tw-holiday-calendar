@@ -1,6 +1,7 @@
 // 產生 /tools/ 試算工具頁。執行：node _src/build-tools.mjs（在 repo 根目錄）
 import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { lifePages } from "./tools-life.mjs";
 const require_ = createRequire(import.meta.url);
 const { TW_HOL } = require_("../assets/tools/calc.js");
 
@@ -180,6 +181,12 @@ const TOOLS = [
     ask: "定存一年可以拿多少利息？", cta: "計算存款利息" },
   { path: "/tools/split-bill/", name: "分帳計算機", sub: "聚餐均分、服務費、旅遊代墊誰該付誰", pill: "旅遊",
     ask: "出國大家輪流付錢，最後誰該給誰？", cta: "開始分帳" },
+  { path: "/tools/invoice/", name: "統一發票對獎", sub: "輸入末 3 碼連續對獎、領獎期限", pill: "發票",
+    ask: "這疊發票有沒有中獎？", cta: "開始對發票" },
+  { path: "/tools/electricity/", name: "電費計算機", sub: "一度電多少錢、夏月、時間電價", pill: "帳單",
+    ask: "這期電費為什麼這麼貴？", cta: "試算電費" },
+  { path: "/tools/maternity-leave/", name: "產假計算機", sub: "產假 14 週休到哪天、陪產假期限", pill: "家庭",
+    ask: "產假 14 週可以休到什麼時候？", cta: "排出產假" },
   { path: "/tools/currency/", name: "匯率換算", sub: "日圓、美元、韓元換台幣多少", pill: "旅遊",
     ask: "1 萬日圓是多少台幣？", cta: "換算匯率" },
   { path: "/tools/unit/", name: "單位換算", sub: "坪、台斤、吋等台灣常用單位", pill: "生活",
@@ -215,7 +222,7 @@ const ART = {
 };
 const TOOL_ART = {
   "/tools/annual-leave/": ["leaveYearEnd", "leaveRules", "qingjia", "chunjie", "parentalLeave"], "/tools/overtime/": ["overtimeComp", "restDay", "minWage", "chunjie"], "/tools/workdays/": ["workdays2027", "qingjia", "electionDay"], "/tools/date/": ["workdays2027", "qingjia", "chunjie"], "/tools/roc-year/": ["festivals", "chunjie", "laborOldAge"], "/tools/lunar/": ["festivals", "chunjie", "qingjia"], "/tools/split-bill/": ["qingjia", "chunjie"],
-  "/tools/income-tax/": ["taxChanges", "taxCal", "yearEndRefund", "yearEndCalc", "yearEndRules"], "/tools/take-home-pay/": ["wagePayment", "studentWork", "minWage", "taxChanges", "yearEndRules"], "/tools/year-end-bonus/": ["yearEndRefund", "civilYearEnd", "yearEndRules", "chunjie"], "/tools/insurance/": ["laborInsRate", "parentalLeave", "minWage", "studentWork"], "/tools/loan/": ["landTax", "taxCal"], "/tools/unit/": ["landTax"],
+  "/tools/income-tax/": ["taxChanges", "taxCal", "yearEndRefund", "yearEndCalc", "yearEndRules"], "/tools/take-home-pay/": ["wagePayment", "studentWork", "minWage", "taxChanges", "yearEndRules"], "/tools/year-end-bonus/": ["yearEndRefund", "civilYearEnd", "yearEndRules", "chunjie"], "/tools/insurance/": ["laborInsRate", "parentalLeave", "minWage", "studentWork"], "/tools/loan/": ["landTax", "taxCal"], "/tools/unit/": ["landTax"], "/tools/invoice/": ["taxCal", "taxChanges"], "/tools/electricity/": ["taxCal"], "/tools/maternity-leave/": ["parentalLeave", "leaveRules", "leaveYearEnd", "qingjia"],
   "/tools/currency/": ["qingjia", "chunjie"], "/tools/severance/": ["severance", "unemployment"],
   "/tools/pension/": ["laborPension", "laborOldAge"], "/tools/labor-insurance-pension/": ["laborOldAge", "laborPension"],
 };
@@ -250,9 +257,9 @@ const EXTRA_LINKS = {
 };
 const TOOL_GROUPS = [
   ["旅遊與排假規劃", ["/#planner", "/2027/qingjia/", "/tools/workdays/", "/tools/date/", "/tools/roc-year/", "/tools/lunar/", "/tools/split-bill/", "/tools/currency/", "/tools/unit/"]],
-  ["薪資與假別計算", ["/tools/annual-leave/", "/tools/overtime/", "/tools/insurance/", "/tools/take-home-pay/", "/tools/year-end-bonus/"]],
+  ["薪資與假別計算", ["/tools/annual-leave/", "/tools/maternity-leave/", "/tools/overtime/", "/tools/insurance/", "/tools/take-home-pay/", "/tools/year-end-bonus/"]],
   ["退休與離職試算", ["/tools/severance/", "/tools/pension/", "/tools/labor-insurance-pension/"]],
-  ["稅務與借貸存款", ["/tools/income-tax/", "/tools/loan/", "/tools/interest/"]],
+  ["稅務、帳單與存款", ["/tools/invoice/", "/tools/electricity/", "/tools/income-tax/", "/tools/loan/", "/tools/interest/"]],
 ];
 // 新增工具時忘了放進分組，就會在這裡擋下來，避免連結默默消失
 { const grouped = TOOL_GROUPS.flatMap(([, p]) => p);
@@ -289,9 +296,9 @@ const HUB_ICON = [
 ];
 const hub = page({
   path: "/tools/", crumb: "試算工具",
-  title: "生活計算工具｜報稅、薪資、退休金、房貸、利息、匯率一次搞定", updated: "2026-12-04",
+  title: "生活計算工具｜報稅、薪資、退休金、房貸、利息、匯率一次搞定", updated: "2026-12-26",
   h1: "生活計算工具<br>報稅、薪資、房貸、匯率一次搞定",
-  desc: "不用下載軟體、不用自己研究公式：綜所稅、特休、加班費、薪資實領、勞健保、資遣費、勞退與勞保年金、房貸、存款利息、匯率、單位換算、日期計算、民國西元換算與聚餐旅遊分帳。每項工具附計算說明與 Excel 公式。",
+  desc: "不用下載軟體、不用自己研究公式：綜所稅、特休、加班費、薪資實領、勞健保、資遣費、勞退與勞保年金、房貸、存款利息、匯率、單位換算、日期計算、統一發票對獎、電費、產假與聚餐旅遊分帳。每項工具附計算說明與 Excel 公式。",
   body: `
   <div class="answer">不用下載軟體、不用自己研究公式，<b>輸入資料就能快速算出結果</b>。每項工具都附計算說明與 Excel 公式，其中 9 項另提供<b>免費 Excel 範本</b>下載。</div>
 
@@ -2858,7 +2865,7 @@ const splitPage = page({
   </section>`,
 });
 
-const out = { "tools/split-bill/index.html": splitPage, "tools/year-end-bonus/index.html": bonusPage, "tools/loan/index.html": loanPage, "tools/interest/index.html": depositPage, "tools/currency/index.html": fxPage, "tools/unit/index.html": unitPage, "tools/labor-insurance-pension/index.html": laborInsPensionPage, "tools/index.html": hub, "tools/insurance/index.html": insurance, "tools/take-home-pay/index.html": takeHome, "tools/severance/index.html": severancePage, "tools/pension/index.html": pensionPage, "tools/income-tax/index.html": tax, "tools/annual-leave/index.html": leave, "tools/overtime/index.html": overtime, "tools/workdays/index.html": workdays, "tools/date/index.html": datePage, "tools/roc-year/index.html": rocPage, "tools/lunar/index.html": lunarPage };
+const out = { ...lifePages({ page, scen, guide, field, formula }), "tools/split-bill/index.html": splitPage, "tools/year-end-bonus/index.html": bonusPage, "tools/loan/index.html": loanPage, "tools/interest/index.html": depositPage, "tools/currency/index.html": fxPage, "tools/unit/index.html": unitPage, "tools/labor-insurance-pension/index.html": laborInsPensionPage, "tools/index.html": hub, "tools/insurance/index.html": insurance, "tools/take-home-pay/index.html": takeHome, "tools/severance/index.html": severancePage, "tools/pension/index.html": pensionPage, "tools/income-tax/index.html": tax, "tools/annual-leave/index.html": leave, "tools/overtime/index.html": overtime, "tools/workdays/index.html": workdays, "tools/date/index.html": datePage, "tools/roc-year/index.html": rocPage, "tools/lunar/index.html": lunarPage };
 for (const [f, html] of Object.entries(out)) {
   mkdirSync(f.replace(/\/[^/]+$/, ""), { recursive: true });
   writeFileSync(f, html);
@@ -2868,9 +2875,9 @@ for (const [f, html] of Object.entries(out)) {
 // 首頁「生活試算工具」區塊：依 TOOLS 產生，寫進 index.html 的 tools:start／tools:end 之間
 // 首頁分 3 類：桌機 3 欄並排（每類一欄），手機上下排
 const GROUPS = [
-  ["薪資與勞工", ["/tools/take-home-pay/", "/tools/year-end-bonus/", "/tools/insurance/", "/tools/overtime/", "/tools/annual-leave/", "/tools/severance/", "/tools/workdays/"]],
+  ["薪資與勞工", ["/tools/take-home-pay/", "/tools/year-end-bonus/", "/tools/insurance/", "/tools/overtime/", "/tools/annual-leave/", "/tools/maternity-leave/", "/tools/severance/", "/tools/workdays/"]],
   ["退休與財務", ["/tools/labor-insurance-pension/", "/tools/pension/", "/tools/loan/", "/tools/interest/", "/tools/income-tax/"]],
-  ["旅遊與生活", ["/tools/date/", "/tools/roc-year/", "/tools/lunar/", "/tools/split-bill/", "/tools/currency/", "/tools/unit/"]],
+  ["旅遊與生活", ["/tools/invoice/", "/tools/electricity/", "/tools/date/", "/tools/roc-year/", "/tools/lunar/", "/tools/split-bill/", "/tools/currency/", "/tools/unit/"]],
 ];
 {
   const byPath = Object.fromEntries(TOOLS.map(t => [t.path, t]));
@@ -2879,7 +2886,7 @@ const GROUPS = [
   // 首頁卡片的圖示字（每個工具一個字，放在綠色方塊裡）
   const GLYPH = { "/tools/take-home-pay/": "薪", "/tools/year-end-bonus/": "獎", "/tools/insurance/": "保", "/tools/overtime/": "加", "/tools/annual-leave/": "休", "/tools/severance/": "遣",
     "/tools/income-tax/": "稅", "/tools/workdays/": "日", "/tools/date/": "曆", "/tools/roc-year/": "歲", "/tools/lunar/": "農", "/tools/split-bill/": "分", "/tools/pension/": "退", "/tools/labor-insurance-pension/": "年", "/tools/loan/": "貸",
-    "/tools/interest/": "息", "/tools/currency/": "匯", "/tools/unit/": "量" };
+    "/tools/interest/": "息", "/tools/currency/": "匯", "/tools/unit/": "量", "/tools/invoice/": "票", "/tools/electricity/": "電", "/tools/maternity-leave/": "孕" };
   const noGlyph = TOOLS.filter(t => !GLYPH[t.path]);
   if (noGlyph.length) throw new Error("首頁工具圖示字缺少：" + noGlyph.map(t => t.path).join(", "));
   const block = `  <!-- tools:start -->

@@ -1,0 +1,29 @@
+/* 發票對獎、電費、產假排程 專用樣式 */
+.inv-num input{font-family:var(--f-num);font-size:2rem;letter-spacing:.18em;text-align:center;padding:12px 10px;font-variant-numeric:tabular-nums}
+.inv-num input::placeholder{font-size:1.1rem;letter-spacing:0;color:var(--muted)}
+.tool-page .tool .inv-res.hit{background:var(--leave-soft);border-color:var(--leave)}
+.tool-page .tool .inv-res.hit .big{color:var(--leave)}
+.tool-page .tool .inv-res.maybe .big{color:var(--makeup)}
+.tool-page .tool .inv-res.miss .big{color:var(--muted)}
+.inv-log{display:grid;gap:8px;justify-items:start}
+.inv-hits{list-style:none;margin:0;padding:0;display:grid;gap:6px;width:100%}
+.inv-hits li{display:flex;gap:12px;align-items:baseline;border-bottom:1px dashed var(--rule);padding-bottom:6px}
+.inv-hits span{font-family:var(--f-num);font-weight:700;letter-spacing:.06em}
+.inv-stale{border:1.5px solid var(--makeup);border-radius:10px;padding:12px 14px;margin-bottom:14px;background:var(--sheet)}
+.inv-win td b{font-family:var(--f-num);font-size:1.12rem;letter-spacing:.08em;display:block}
+.inv-win em{font-style:normal;color:var(--makeup)}
+.tool textarea{font:inherit;font-family:var(--f-num);width:100%;box-sizing:border-box;min-height:110px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);padding:10px}
+.mt-line{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--c,var(--leave));display:grid;gap:12px}
+.mt-line li{position:relative;display:grid;gap:1px}
+.mt-line li::before{content:"";position:absolute;left:-24px;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--c,var(--leave))}
+.mt-line b{font-size:.88rem;color:var(--muted);font-weight:500}
+.mt-line span{font-weight:700;font-variant-numeric:tabular-nums}
+.mt-line small{color:var(--muted);font-size:.82rem}
+#mtIcs,#invReset{justify-self:start;padding:0 16px;min-height:44px}
+.inv-log{margin-top:14px}
+.inv-log:empty{display:none}
+#pwOut td:last-child,#pwOut td:first-child{white-space:nowrap}
+#pwOut th,#pwOut td{padding-left:8px;padding-right:8px}
+.inv-win td b{white-space:nowrap}
+@media(max-width:560px){.inv-win th,.inv-win td{padding-left:8px;padding-right:8px}.inv-win td:first-child{width:4.6em}.inv-win td:last-child{width:5.6em}.inv-win td b{letter-spacing:.04em}}
+.tool-page .tool #mtOut,.tool-page .tool #pwOut{max-height:none;overflow:visible;position:static}

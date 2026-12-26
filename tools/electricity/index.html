@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1876699539464325">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>電費計算機｜一度電多少錢、夏月級距、時間電價划不划算｜放假日曆</title>
+<meta name="description" content="輸入用電度數和計費期間，依台電現行 6 級累進電價算出電費，跨夏月自動按天數拆算。再比較二段式時間電價划不划算、單一電器花多少電費，附級距表與 Excel 公式。">
+<link rel="canonical" href="https://fangjiatw.com/tools/electricity/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="電費計算機｜一度電多少錢、夏月級距、時間電價划不划算">
+<meta property="og:description" content="輸入用電度數和計費期間，依台電現行 6 級累進電價算出電費，跨夏月自動按天數拆算。再比較二段式時間電價划不划算、單一電器花多少電費，附級距表與 Excel 公式。">
+<meta property="og:url" content="https://fangjiatw.com/tools/electricity/">
+<meta property="og:image" content="https://fangjiatw.com/assets/og/tools-electricity.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..900&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/site.css?v=13">
+<link rel="stylesheet" href="/assets/tools/tools.css?v=14">
+<link rel="stylesheet" href="/assets/tools/life.css?v=1">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "name": "電費計算機｜一度電多少錢、夏月級距、時間電價划不划算",
+   "url": "https://fangjiatw.com/tools/electricity/",
+   "inLanguage": "zh-Hant-TW",
+   "dateModified": "2026-12-26",
+   "publisher": {
+    "@type": "Organization",
+    "name": "放假日曆",
+    "url": "https://fangjiatw.com/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "電費計算機",
+   "url": "https://fangjiatw.com/tools/electricity/",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Any",
+   "inLanguage": "zh-Hant-TW",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "TWD"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "放假日曆",
+     "item": "https://fangjiatw.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "試算工具",
+     "item": "https://fangjiatw.com/tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "電費計算機",
+     "item": "https://fangjiatw.com/tools/electricity/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "一度電多少錢？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "住宅用電是用越多越貴。每月 120 度以內每度 1.78 元，最高一級（1,001 度以上）夏月每度 8.86 元、非夏月 7.03 元。只有超過的度數才用較貴的單價計算。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "夏月電費是哪幾個月？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "6 月 1 日到 9 月 30 日。帳單如果跨到夏月和非夏月，會依兩邊的天數比例分開計算。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "兩個月用 700 度，電費是多少？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "全部在非夏月約 1,502 元，全部在夏月約 1,650 元。兩個月抄表一次的住戶，每一級的度數都乘以 2。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "2027 年電費會漲嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "經濟部 2026 年 12 月 16 日的電價審議會決定，2026 年 10 月到 2027 年 3 月的電價不調整。4 月之後要看下一次審議會，有調整時本頁會更新。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "時間電價比較省嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "要看用電量和用電時段。每月 300 度左右的家庭換了通常沒有比較便宜；用電多、而且可以把洗衣、充電移到晚上或週末的家庭才有機會省。上面的計算機會直接算出你家的尖峰占比要低於多少。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "電費怎麼分攤給室友？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "先扣掉公共用電，再依各房間分電表的度數比例分帳單總額，比用固定單價乘度數公平，因為總用電越多，單價越高。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+<header class="site-head">
+  <div class="head-in">
+    <a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#176B50"/><rect x="6.5" y="9.5" width="19" height="16" rx="2.5" fill="#FFFFFF"/><rect x="6.5" y="9.5" width="19" height="4.5" rx="2" fill="#A8E6CC"/><rect x="10.5" y="6.5" width="3" height="6" rx="1.5" fill="#FFFFFF"/><rect x="18.5" y="6.5" width="3" height="6" rx="1.5" fill="#FFFFFF"/><rect x="9.6" y="16.2" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="14.4" y="16.2" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="19.2" y="16.2" width="3.2" height="3.2" rx=".8" fill="#C8102E"/><rect x="9.6" y="20.6" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="14.4" y="20.6" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="19.2" y="20.6" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/></svg><span class="lt">放假<span>日曆</span><small>台灣生活資訊與免費試算工具</small></span></a>
+    <a class="head-island" href="https://fangjiatw-island.holiday-island-multiplayer.workers.dev/chill/?room=breeze" aria-label="等放假小島：一起釣魚、跑圈等放假"><span class="hi-ico" aria-hidden="true">🏝️</span><span class="hi-txt"><span class="hi-pre">等放假</span>小島</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="開啟選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="site-nav" id="siteNav" aria-label="主選單">
+      <a href="/#calendar">行事曆</a><div class="nav-dd"><button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="navHoliday">連假攻略<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-dd-menu" id="navHoliday"><div class="nav-dd-grid"><a href="/2027/qingjia/">2027 請假總攻略<small>9 大連假</small></a><a href="/#long">全年連假一覽<small>首頁</small></a></div><div class="nav-dd-h">各連假攻略</div><div class="nav-dd-grid"><a href="/2026/xingxian/">2026 聖誕節<small>12/25–27</small></a><a href="/2027/yuandan/">跨年元旦<small>1/1–3</small></a><a href="/2027/hanjia/">寒假<small>1/21–2/10</small></a><a href="/2027/chunjie/">春節<small>2/4–10</small></a><a href="/2027/228/">228 連假<small>2/27–3/1</small></a><a href="/2027/qingming/">清明兒童節<small>4/3–6</small></a><a href="/2027/laodong/">勞動節<small>4/30–5/2</small></a><a href="/2027/duanwu/">端午節<small>6/9</small></a><a href="/2027/zhongqiu/">中秋節<small>9/15</small></a><a href="/2027/guoqing/">國慶日<small>10/9–11</small></a><a href="/2027/guangfu/">光復節<small>10/23–25</small></a><a href="/2027/xingxian/">2027 行憲紀念日<small>12/24–26</small></a></div><div class="nav-dd-h">春節周邊</div><div class="nav-dd-grid"><a href="/2027/chunjie-stay/">春節國內住宿<small>訂房</small></a><a href="/2027/chunjie-services/">過年銀行郵局股市<small>封關</small></a></div></div></div><a href="/tools/">生活工具</a><a href="/news/">生活時事</a><a href="/concert/">演唱會住宿</a><a href="/#faq">常見問題</a>
+    </nav>
+  </div>
+</header>
+<nav class="bottom-nav" aria-label="快速導覽"><a href="/" data-bn="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>首頁</span></a><a href="/#calendar" data-bn="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>行事曆</span></a><a href="/#planner" data-bn="planner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>計算器</span></a><a href="/tools/" data-bn="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>生活工具</span></a></nav>
+<script src="/assets/nav.js?v=4" defer></script>
+
+<main class="article tool-page g4">
+  <header class="tool-hero">
+    <div class="crumb"><a href="/">放假日曆</a> › <a href="/tools/">試算工具</a> › 電費計算機</div>
+    <div class="th-main">
+      <span class="th-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></span>
+      <div>
+        <h1><span class="th-k">電費計算機</span>輸入度數，算出這期電費</h1>
+        <div class="meta">更新日期：2026 年 12 月 26 日</div>
+      </div>
+    </div>
+    <ul class="th-badges"><li>免費・免註冊</li><li>在你的瀏覽器裡計算</li><li>附 Excel 公式</li></ul>
+    <span class="th-bg" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></span>
+  </header>
+  <nav class="tool-nav" aria-label="本頁導覽"><div class="tn-in"><a href="#calculator">開始試算</a><a href="#sec-1">這台電器花多少電費？</a><a href="#sec-2">住宅電價級距表</a><a href="#sec-3">換時間電價划算嗎？</a><a href="#sec-4">常見電器一個月的電費</a><a href="#sec-5">Excel 公式</a><a href="#sec-6">計算依據與資料來源</a><a href="#faq">常見問題</a><a href="#related-reading">相關文章</a></div></nav>
+
+  <div class="answer">住宅電費採<b>累進計價</b>：每月 120 度以內每度 <b>1.78 元</b>，用越多，超過的部分越貴，最高一級夏月每度 <b>8.86 元</b>。兩個月用 700 度，非夏月約 <b>1,502 元</b>、夏月約 <b>1,650 元</b>。電價到 2027 年 3 月都不調整。</div>
+
+  <section class="calc-sec">
+    <h2 id="calculator">電費試算</h2>
+    
+    <div class="scen" data-for="power">
+      <div class="scen-head"><b>常見情境</b><span>點一下帶入常見範例，也可直接改填你的實際數字</span></div>
+      <div class="scen-btns" role="group" aria-label="常見情境範例"><button type="button" aria-pressed="false" data-fill='{"kwh":600,"months":2,"start":"2026-11-01","end":"2026-12-30","peak":60}'>小家庭 冬天 600 度</button><button type="button" aria-pressed="false" data-fill='{"kwh":1200,"months":2,"start":"2027-07-01","end":"2027-08-29","peak":60}'>夏天開冷氣 1,200 度</button><button type="button" aria-pressed="false" data-fill='{"kwh":900,"months":2,"start":"2027-05-10","end":"2027-07-08","peak":60}'>跨夏月的帳單</button><button type="button" aria-pressed="false" data-fill='{"kwh":2400,"months":2,"start":"2026-11-01","end":"2026-12-30","peak":25}'>有電動車 2,400 度</button></div>
+    </div>
+    <form class="tool two" data-tool="power" autocomplete="off">
+      <div class="tool-in">
+      <fieldset>
+        <legend>照著帳單填</legend>
+        <div class="fields">
+          <label class="field">計費度數<input name="kwh" inputmode="numeric" value="600"></label>
+          <label class="field">抄表方式<select name="months"><option value="2">每兩個月（多數住戶）</option><option value="1">每個月</option></select></label>
+          <label class="field">計費期間 開始<input type="date" name="start"></label>
+          <label class="field">計費期間 結束<input type="date" name="end"></label>
+          <label class="field">尖峰時段用電占比（%）<input name="peak" inputmode="numeric" value="60"></label>
+        </div>
+        <p class="note" style="margin:0">尖峰占比只用來比較時間電價，不知道可以先用 60%。夏月尖峰是平日 9～24 點，非夏月是平日 6～11 點和 14～24 點。</p>
+      </fieldset>
+      </div>
+      <div class="result" id="pwOut" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section>
+    <h2 id="sec-1">這台電器花多少電費？</h2>
+    <p>冷氣、電暖器這類電器花的錢，取決於家裡本來用了多少電。這裡會用上面填的度數當基礎，把電器加上去重算一次。</p>
+    <form class="tool two" data-tool="appliance" autocomplete="off">
+      <div class="tool-in">
+      <fieldset>
+        <legend>選電器，或直接填銘牌上的瓦數</legend>
+        <div class="fields">
+          <label class="field">常見電器<select name="kind"><option value="">自己填</option><option value="900,8" selected>冷氣（1 噸左右）</option><option value="1200,4">電暖器</option><option value="300,8">除濕機</option><option value="40,24">電熱水瓶（保溫）</option><option value="800,0.5">電鍋煮一餐</option><option value="1200,0.25">吹風機</option><option value="120,4">電視</option><option value="50,8">電風扇</option></select></label>
+          <label class="field">耗電功率（瓦 W）<input name="watt" inputmode="numeric" value="900"></label>
+          <label class="field">每天使用（小時）<input name="hours" inputmode="decimal" value="8"></label>
+          <label class="field">使用天數<input name="days" inputmode="numeric" value="30"></label>
+        </div>
+      </fieldset>
+      </div>
+      <div class="result" id="apOut" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section>
+    <h2 id="sec-2">住宅電價級距表</h2>
+    <p>台電 2025 年 10 月 1 日起實施的非時間電價，一般住家都適用。單位是每度幾元，度數以每月計算；兩個月抄表一次，級距度數加倍。</p>
+    <div class="tbl"><table>
+      <thead><tr><th>每月用電</th><th>夏月</th><th>非夏月</th></tr></thead>
+      <tbody>
+        <tr><td>1～120 度</td><td class="num">1.78</td><td class="num">1.78</td></tr>
+        <tr><td>121～330 度</td><td class="num">2.55</td><td class="num">2.26</td></tr>
+        <tr><td>331～500 度</td><td class="num">3.80</td><td class="num">3.13</td></tr>
+        <tr><td>501～700 度</td><td class="num">5.14</td><td class="num">4.24</td></tr>
+        <tr><td>701～1,000 度</td><td class="num">6.44</td><td class="num">5.27</td></tr>
+        <tr><td>1,001 度以上</td><td class="num">8.86</td><td class="num">7.03</td></tr>
+      </tbody>
+    </table></div>
+    <h3>用幾度大約繳多少？</h3>
+    <p>一個月的電費。兩個月帳單請把度數除以 2 查表，再把金額乘以 2。</p>
+    <div class="tbl"><table>
+      <thead><tr><th>每月度數</th><th>夏月</th><th>非夏月</th></tr></thead>
+      <tbody>
+        <tr><td>100 度</td><td class="num">178 元</td><td class="num">178 元</td></tr>
+        <tr><td>200 度</td><td class="num">418 元</td><td class="num">394 元</td></tr>
+        <tr><td>300 度</td><td class="num">673 元</td><td class="num">620 元</td></tr>
+        <tr><td>400 度</td><td class="num">1,015 元</td><td class="num">907 元</td></tr>
+        <tr><td>500 度</td><td class="num">1,395 元</td><td class="num">1,220 元</td></tr>
+        <tr><td>700 度</td><td class="num">2,423 元</td><td class="num">2,068 元</td></tr>
+        <tr><td>1,000 度</td><td class="num">4,355 元</td><td class="num">3,649 元</td></tr>
+        <tr><td>1,500 度</td><td class="num">8,785 元</td><td class="num">7,164 元</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2 id="sec-3">換時間電價划算嗎？</h2>
+    <p>二段式時間電價每月多收 75 元基本費，換來離峰每度約 2 元。平日白天在家、常開冷氣的人反而會變貴。下表是<b>尖峰用電占比</b>要壓到多少以下，才會比原本便宜。</p>
+    <div class="tbl"><table>
+      <thead><tr><th>每月用電</th><th>夏月</th><th>非夏月</th></tr></thead>
+      <tbody>
+        <tr><td>200 度</td><td>不會比較省</td><td>不會比較省</td></tr>
+        <tr><td>300 度</td><td>不會比較省</td><td>不會比較省</td></tr>
+        <tr><td>400 度</td><td>低於 9%</td><td>低於 3%</td></tr>
+        <tr><td>500 度</td><td>低於 18%</td><td>低於 10%</td></tr>
+        <tr><td>700 度</td><td>低於 41%</td><td>低於 29%</td></tr>
+        <tr><td>1,000 度</td><td>低於 71%</td><td>低於 53%</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tbl"><table>
+      <thead><tr><th>二段式</th><th>夏月</th><th>非夏月</th></tr></thead>
+      <tbody>
+        <tr><td>尖峰每度</td><td class="num">5.16</td><td class="num">4.93</td></tr>
+        <tr><td>離峰每度</td><td class="num">2.06</td><td class="num">1.99</td></tr>
+        <tr><td>平日尖峰時段</td><td>9～24 點</td><td>6～11 點、14～24 點</td></tr>
+        <tr><td>離峰</td><td>平日其他時段、週末和離峰日整天</td><td>平日其他時段、週末和離峰日整天</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:8px">每月總用電超過 2,000 度的部分，每度再加 1.04 元。離峰日以台電公告的時間電價日曆為準。</p>
+    
+    <div class="read-card">
+      <div><h3>這筆結果代表什麼</h3><p>帳單上的平均單價會低於你「多用一度」的單價。想知道省電能省多少錢，要看後者：用到第三級的家庭，夏天少用一度省 3.8 元，不是 1.78 元。</p></div>
+      <div><h3>容易踩的坑</h3><ul><li>兩個月帳單直接拿去對每月級距，會把電費算得太高，級距要先乘以 2。</li><li>跨 6 月 1 日或 9 月 30 日的帳單，不能整張都用夏月單價。</li><li>房東用固定單價收電費時，可以拿帳單的平均每度電價來比對。</li><li>店面、營業場所的電價不同，本頁只適用一般住家。</li></ul></div>
+    </div>
+    <div class="next-card">
+      <h3>算完下一步</h3>
+      <div class="next-links"><a href="/tools/split-bill/"><b>分帳計算機 →</b><small>電費算出來，室友怎麼分</small></a><a href="/2027/tax-calendar/"><b>2027 繳稅繳費行事曆 →</b><small>一整年要繳的稅費截止日</small></a><a href="/tools/unit/"><b>單位換算 →</b><small>房間坪數、冷氣適用坪數換算</small></a></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="sec-4">常見電器一個月的電費</h2>
+    <p>以家裡原本每月用 350 度為例，每天使用、用 30 天，加上這台之後會多繳的金額。功率是常見數字，變頻機種通常更低。</p>
+    <div class="tbl"><table>
+      <thead><tr><th>電器（每天使用）</th><th>夏月</th><th>非夏月</th></tr></thead>
+      <tbody>
+        <tr><td>冷氣（1 噸左右）<br><small>900 W × 8 小時</small></td><td class="num">909 元</td><td class="num">749 元</td></tr>
+        <tr><td>電暖器<br><small>1,200 W × 4 小時</small></td><td class="num">547 元</td><td class="num">451 元</td></tr>
+        <tr><td>除濕機<br><small>300 W × 8 小時</small></td><td class="num">274 元</td><td class="num">225 元</td></tr>
+        <tr><td>電熱水瓶（保溫）<br><small>40 W × 24 小時</small></td><td class="num">109 元</td><td class="num">90 元</td></tr>
+        <tr><td>電鍋煮一餐<br><small>800 W × 0.5 小時</small></td><td class="num">46 元</td><td class="num">38 元</td></tr>
+        <tr><td>吹風機<br><small>1,200 W × 0.25 小時</small></td><td class="num">34 元</td><td class="num">28 元</td></tr>
+        <tr><td>電視<br><small>120 W × 4 小時</small></td><td class="num">55 元</td><td class="num">45 元</td></tr>
+        <tr><td>電風扇<br><small>50 W × 8 小時</small></td><td class="num">46 元</td><td class="num">38 元</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2 id="sec-5">用 Excel 算電費</h2>
+    <p>B2 填兩個月的總度數。第一個公式算夏月，第二個算非夏月。</p>
+    <div class="formula"><code id="fxPwS">=ROUND(SUMPRODUCT((B2>{0,240,660,1000,1400,2000})*(B2-{0,240,660,1000,1400,2000})*{1.78,0.77,1.25,1.34,1.3,2.42}),0)</code><button type="button" class="copy" data-copy="fxPwS">複製</button></div>
+    <div style="height:10px"></div>
+    <div class="formula"><code id="fxPwW">=ROUND(SUMPRODUCT((B2>{0,240,660,1000,1400,2000})*(B2-{0,240,660,1000,1400,2000})*{1.78,0.48,0.87,1.11,1.03,1.76}),0)</code><button type="button" class="copy" data-copy="fxPwW">複製</button></div>
+    <p class="note" style="margin-top:8px">大括號裡第一組是兩個月的級距門檻，第二組是每一級比前一級多出來的單價。跨夏月的帳單，把兩個結果依天數比例相加。</p>
+  </section>
+
+  <section>
+    <h2 id="sec-6">計算依據與資料來源</h2>
+    <ul>
+      <li>電價與計算範例：<a href="https://www.taipower.com.tw/2289/2290/46940/46945/normalPost">台灣電力公司電價表</a>（2025 年 10 月 1 日起實施）。官方範例「8 月用電 400 度＝1,015 元」和二段式範例「8,535 元」都和本頁算法一致。</li>
+      <li>跨夏月依天數比例拆算：<a href="https://www.taipower.com.tw/2289/2558/2705/22997/normalPost">台電常見問答：電費如何計算</a>。</li>
+      <li>電價不調整：<a href="https://www.cna.com.tw/news/afe/202612160338.aspx">中央社 2026/12/16 報導</a>電價費率審議會決議，適用到 2027 年 3 月。</li>
+      <li>沒有計入：最低用電度數、節電獎勵、電器補助、逾期罰金和公共設施分攤，所以會和帳單有些差距。</li>
+      <li>計算都在你的瀏覽器裡完成，輸入的用電資料不會傳到本站。</li>
+    </ul>
+    <div class="tbl"><table>
+      <thead><tr><th>日期</th><th>更新內容</th></tr></thead>
+      <tbody>
+        <tr><td>2026/12/26</td><td>上線：累進電費、跨夏月拆算、二段式時間電價比較、單一電器電費、Excel 公式</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="faq">
+    <h2 id="faq">常見問題</h2>
+    <details open><summary>一度電多少錢？</summary><p>住宅用電是用越多越貴。每月 120 度以內每度 1.78 元，最高一級（1,001 度以上）夏月每度 8.86 元、非夏月 7.03 元。只有超過的度數才用較貴的單價計算。</p></details>
+    <details><summary>夏月電費是哪幾個月？</summary><p>6 月 1 日到 9 月 30 日。帳單如果跨到夏月和非夏月，會依兩邊的天數比例分開計算。</p></details>
+    <details><summary>兩個月用 700 度，電費是多少？</summary><p>全部在非夏月約 1,502 元，全部在夏月約 1,650 元。兩個月抄表一次的住戶，每一級的度數都乘以 2。</p></details>
+    <details><summary>2027 年電費會漲嗎？</summary><p>經濟部 2026 年 12 月 16 日的電價審議會決定，2026 年 10 月到 2027 年 3 月的電價不調整。4 月之後要看下一次審議會，有調整時本頁會更新。</p></details>
+    <details><summary>時間電價比較省嗎？</summary><p>要看用電量和用電時段。每月 300 度左右的家庭換了通常沒有比較便宜；用電多、而且可以把洗衣、充電移到晚上或週末的家庭才有機會省。上面的計算機會直接算出你家的尖峰占比要低於多少。</p></details>
+    <details><summary>電費怎麼分攤給室友？</summary><p>先扣掉公共用電，再依各房間分電表的度數比例分帳單總額，比用固定單價乘度數公平，因為總用電越多，單價越高。</p></details>
+  </section>
+
+  <section>
+    <h2 id="related-reading">相關文章</h2>
+    <div class="related">
+      <a href="/2027/tax-calendar/">2027 繳稅繳費行事曆<small>牌照稅 4 月、綜所稅與房屋稅 5 月、地價稅 11 月截止日</small></a>
+    </div>
+  </section>
+  <section>
+    <h2>其他試算工具</h2>
+    <div class="tool-groups">
+      <div class="tool-group">
+        <h3>旅遊與排假規劃</h3>
+        <div class="tg-links">
+          <a href="/#planner">請假計算器<small>輸入特休天數，排出最長連休</small></a>
+          <a href="/2027/qingjia/">2027 全年請假攻略<small>9 個連假一次排好</small></a>
+          <a href="/tools/workdays/">工作天數計算<small>扣掉國定假日＋Excel NETWORKDAYS 公式</small></a>
+          <a href="/tools/date/">日期計算機<small>兩個日期差幾天、N 天／N 個工作天後是哪天</small></a>
+          <a href="/tools/roc-year/">民國西元換算<small>民國年次、年齡虛歲、生肖對照表</small></a>
+          <a href="/tools/lunar/">農曆國曆轉換<small>國曆農曆互查、農曆生日每年是哪天</small></a>
+          <a href="/tools/split-bill/">分帳計算機<small>聚餐均分、服務費、旅遊代墊誰該付誰</small></a>
+          <a href="/tools/currency/">匯率換算<small>日圓、美元、韓元換台幣多少</small></a>
+          <a href="/tools/unit/">單位換算<small>坪、台斤、吋等台灣常用單位</small></a>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>薪資與假別計算</h3>
+        <div class="tg-links">
+          <a href="/tools/annual-leave/">特休計算機<small>輸入到職日，算出今年有幾天特休</small></a>
+          <a href="/tools/maternity-leave/">產假計算機<small>產假 14 週休到哪天、陪產假期限</small></a>
+          <a href="/tools/overtime/">加班費計算機<small>平日、休息日、國定假日加班費</small></a>
+          <a href="/tools/insurance/">勞健保費計算機<small>勞保、健保、勞退每月扣多少</small></a>
+          <a href="/tools/take-home-pay/">薪資實領計算<small>月薪扣完勞健保、所得稅實際入帳多少</small></a>
+          <a href="/tools/year-end-bonus/">年終獎金計算<small>年終扣稅 5%、補充保費，實拿多少</small></a>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>退休與離職試算</h3>
+        <div class="tg-links">
+          <a href="/tools/severance/">資遣費計算<small>新制、舊制、新舊制併用資遣費</small></a>
+          <a href="/tools/pension/">勞退退休金試算<small>勞退專戶退休時累積多少、月領多少</small></a>
+          <a href="/tools/labor-insurance-pension/">勞保老年年金試算<small>勞保年金月領多少，加上勞退看退休月收入</small></a>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>稅務、帳單與存款</h3>
+        <div class="tg-links">
+          <a href="/tools/invoice/">統一發票對獎<small>輸入末 3 碼連續對獎、領獎期限</small></a>
+          <a href="/tools/income-tax/">所得稅試算<small>115 年度綜所稅，2027 年 5 月報稅用</small></a>
+          <a href="/tools/loan/">房貸、信貸試算<small>每月還多少、總利息、寬限期</small></a>
+          <a href="/tools/interest/">存款利息計算<small>定存、存本取息、零存整付利息</small></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><a href="/about/">關於我們</a> · <a href="/privacy/">隱私權政策</a> · <a href="/disclosure/">聯盟連結揭露</a><br>放假日曆｜台灣生活資訊與免費試算工具。<br>本站試算結果僅供參考，實際電費以台灣電力公司帳單為準。</footer>
+<script src="/assets/tools/calc.js?v=19"></script>
+<script src="/assets/tools/ui.js?v=30"></script>
+<script src="/assets/tools/fx.js?v=2" defer></script>
+<script src="/assets/tools/life.js?v=1"></script>
+<script src="/assets/tools/life-ui.js?v=1"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
