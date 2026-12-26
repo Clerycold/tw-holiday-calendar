@@ -49,3 +49,6 @@
 
 // 全站節日氣氛：每頁都有載入 nav.js，所以由這裡帶入 season.js（換氣氛只改 season.js，改了記得把 v 加 1）
 (function(){ var s=document.createElement("script"); s.src="/assets/season.js?v=1"; s.async=true; document.head.appendChild(s); })();
+
+// 跨年倒數細條（內頁用，首頁是大看板）：台灣時間 2027/1/1 01:00 後不再載入，過完年可連同 nye.js 一起刪掉
+(function(){ if(Date.now()>=Date.parse("2027-01-01T01:00:00+08:00")) return; var s=document.createElement("script"); s.src="/assets/nye.js?v=1"; s.async=true; document.head.appendChild(s); })();
