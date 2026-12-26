@@ -3,9 +3,9 @@
 // 抓不到或格式不對就停下來，不會改動現有檔案。加 --check 只比對、不寫檔。
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 const SRC = "https://invoice.etax.nat.gov.tw/invoice.xml", OUT = "assets/tools/invoice-data.js";
-const res = await fetch(SRC, { signal: AbortSignal.timeout(30000) });
-if (!res.ok) throw new Error(`財政部資料讀取失敗：HTTP ${res.status}`);
-const xml = await res.text();
+// INVOICE_XML＝本機檔案，只給測試用
+const get = async () => { const r = await fetch(SRC, { signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error(`財政部資料讀取失敗：HTTP ${r.status}`); return r.text(); };
+const xml = process.env.INVOICE_XML ? readFileSync(process.env.INVOICE_XML, "utf8") : await get();
 const draws = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, it]) => {
   const t = it.match(/(\d{3})年\s*(\d{2})~(\d{2})月/), n = k => (it.match(new RegExp(`<p>${k}：([\\d、]+)</p>`)) || [])[1]?.split("、");
   if (!t) throw new Error("看不懂期別：" + it.slice(0, 120));

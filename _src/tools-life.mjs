@@ -22,6 +22,7 @@ export function lifePages({ page, scen, guide, field, formula }) {
   const last3 = d0.first.map(x => x.slice(-3)), wan = a => a >= 10000 ? `${a / 10000} 萬` : n0(a);
   const HOW = { special: "8 碼和特別獎號碼全部相同", grand: "8 碼和特獎號碼全部相同", first: "8 碼和頭獎號碼全部相同", second: "末 7 碼和頭獎相同", third: "末 6 碼和頭獎相同", fourth: "末 5 碼和頭獎相同", fifth: "末 4 碼和頭獎相同", sixth: "末 3 碼和頭獎相同" };
   const sched = []; for (let y = ny; sched.length < 7; y = L.nextYm(y)) sched.push(y);
+  const drawn = L.key(t0.draw), upd = drawn > "2026-12-26" ? drawn : "2026-12-26";   // 更新日跟著最新一期開獎日
   const invFaq = [
     [`${lab(d0.ym)}統一發票的中獎號碼是多少？`, `特別獎 ${d0.special}（1,000 萬元）、特獎 ${d0.grand}（200 萬元）、頭獎 ${d0.first.join("、")}（20 萬元）。末 3 碼是 ${last3.join("、")} 的發票，至少中六獎 200 元。`],
     [`${lab(ny)}的發票什麼時候開獎？`, `${zd(nt.draw)} 開獎，${zd(nt.from)} 到 ${zd(nt.to)} 可以領獎。統一發票固定在單月 25 日，開出前兩個月的中獎號碼。`],
@@ -31,10 +32,10 @@ export function lifePages({ page, scen, guide, field, formula }) {
     ["雲端發票還要自己對獎嗎？", "存在手機條碼等載具裡的發票，可以由財政部的平台和統一發票兌獎 APP 查詢中獎，設定領獎帳戶後會直接匯款。雲端發票另外有專屬獎，號碼要連前面兩個英文字母一起比對，本頁的對獎工具沒有包含。"],
   ];
   const invoice = page({
-    path: "/tools/invoice/", crumb: "統一發票對獎", updated: "2026-12-26", app: "統一發票對獎",
+    path: "/tools/invoice/", crumb: "統一發票對獎", updated: upd, app: "統一發票對獎",
     title: `統一發票對獎｜${lab(d0.ym)}中獎號碼、末 3 碼快速對獎`,
     h1: `統一發票對獎<br>輸入末 3 碼就知道中不中`,
-    desc: `${lab(d0.ym)}統一發票中獎號碼：特別獎 ${d0.special}、特獎 ${d0.grand}、頭獎 ${d0.first.join("、")}。輸入末 3 碼連續對獎，也能一次貼上很多張，附領獎期限、扣稅後金額和 2027 年開獎日程。`,
+    desc: `${lab(d0.ym)}統一發票中獎號碼：特別獎 ${d0.special}、特獎 ${d0.grand}、頭獎 ${d0.first.join("、")}。輸入末 3 碼連續對獎，也能一次貼上很多張，附領獎期限、扣稅後金額和接下來的開獎日程。`,
     faq: invFaq, head: HEAD, tail: TAIL(`<script src="/assets/tools/invoice-data.js?v=${d0.ym}"></script>\n`),
     disclaimer: "中獎號碼依財政部公布資料整理，對獎結果僅供參考，實際以財政部公告及兌獎單位核對為準。",
     body: `
@@ -98,7 +99,7 @@ ${DRAWS.map(d => `        <tr><td>${lab(d.ym)}</td><td>特別獎<b>${d.special}<
   </section>
 
   <section>
-    <h2>2027 年開獎日和領獎期限</h2>
+    <h2>接下來的開獎日和領獎期限</h2>
     <p>開獎固定在單月 25 日，遇到週末也一樣。可以把領獎最後一天記進行事曆。</p>
     ${tbl(["發票月份", "開獎日", "領獎期間"], sched.map(y => { const t = L.invoiceDates(y); return [lab(y), zd(t.draw), `${md(t.from)}～${zd(t.to)}`]; }))}
   </section>
@@ -111,7 +112,7 @@ ${DRAWS.map(d => `        <tr><td>${lab(d.ym)}</td><td>特別獎<b>${d.special}<
       <li>兌獎據點與扣稅：<a href="https://www.fisc.com.tw/TC/News/Content?CAID=8c3e35f6-30d4-4a87-9c16-da80241c1be1&amp;CTID=4f6dccd9-fccd-4ebb-b2ee-2e925bf4fe0f">財金公司統一發票兌獎服務</a>、財政部中獎號碼單的領獎注意事項。</li>
       <li>對獎在你的瀏覽器裡完成，輸入的發票號碼不會傳到本站。</li>
     </ul>
-    ${tbl(["日期", "更新內容"], [["2026/12/26", `上線：末 3 碼連續對獎、整批對獎、最近 ${DRAWS.length} 期號碼、扣稅後金額、2027 年開獎日程`]])}
+    ${tbl(["日期", "更新內容"], [...(upd === drawn ? [[drawn.replace(/-/g, "/"), `中獎號碼更新到 ${lab(d0.ym)}`]] : []), ["2026/12/26", `上線：末 3 碼連續對獎、整批對獎、最近 ${DRAWS.length} 期號碼、扣稅後金額、2027 年開獎日程`]])}
   </section>`,
   });
 
