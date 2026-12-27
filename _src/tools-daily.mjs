@@ -1,8 +1,8 @@
-// 日常小工具十頁的內容，由 build-tools.mjs 呼叫。能算的數字一律由 assets/tools/daily.js 算出，不手打。
+// 日常小工具的內容，由 build-tools.mjs 呼叫。能算的數字一律由 assets/tools/daily.js 算出，不手打。
 import { createRequire } from "node:module";
 const require_ = createRequire(import.meta.url);
 const D = require_("../assets/tools/daily.js"), ZIP = require_("../assets/tools/zip-data.js"), FUEL = require_("../assets/tools/fuel-data.js");
-const V = 1;   // daily.js、daily-ui.js、daily.css 有改就加 1
+const V = 2;   // daily.js、daily-ui.js、daily.css 有改就加 1
 const DAY = "2026-12-27", n0 = v => Math.round(v).toLocaleString("en-US"), W = "日一二三四五六", p2 = v => String(v).padStart(2, "0");
 const zd = s => { const d = new Date(s + "T00:00Z"); return `${d.getUTCFullYear()}/${d.getUTCMonth() + 1}/${d.getUTCDate()}（${W[d.getUTCDay()]}）`; };
 const tbl = (head, rows) => `<div class="tbl"><table>
@@ -624,7 +624,7 @@ ${KAO.map(([n, k, l]) => grid(n, k, l, true)).join("\n")}
     ${tbl(["情境", "用哪個功能", "小提醒"], [["投履歷要附作品和證書", "合併 PDF", "履歷放第一份，檔名寫「姓名_應徵職稱」"], ["手機拍的收據要報帳", "圖片轉 PDF", "依日期排好再轉，會計比較好核對"], ["租屋、貸款要送財力證明", "合併 PDF", "影本上先註明「僅供某某用途使用」再合併"], ["銀行對帳單只要其中一頁", "取出頁面", "頁碼看 PDF 軟體的頁數，不是紙上印的頁碼"], ["雙面掃描順序相反", "取出頁面", "輸入 6-1 會倒著排，第 6 頁變成第一頁"]])}
     ${cards("為什麼不上傳比較好", "很多免費的線上 PDF 服務要先把檔案傳到對方主機。證件、薪資單和合約上有身分證字號和帳號，傳出去後就很難確定有沒有被留下來。在自己的瀏覽器處理，就沒有這個問題。",
       "送出前檢查", ["打開成品從頭翻一次，看有沒有漏頁或頁面方向不對。", "電子簽章在合併後會失效，有簽章的合約請保留原始檔。", "可以填寫的表單欄位，合併後可能變成空白，請先填好、列印成 PDF 再合併。", "照片轉檔時會把長邊縮到 2,600 像素，一般列印足夠清楚。"],
-      "常一起用的工具", [["/tools/income-tax/", "所得稅試算", "整理扣除額單據前，先看要繳多少"], ["/tools/qr-code/", "QR code 產生器", "把雲端連結做成圖案放進文件"]])}
+      "常一起用的工具", [["/tools/income-tax/", "所得稅試算", "整理扣除額單據前，先看要繳多少"], ["/tools/image-converter/", "圖片轉檔", "WebP、PNG、JFIF 轉成 JPG"]])}
   </section>
 
   <section>
@@ -634,6 +634,82 @@ ${KAO.map(([n, k, l]) => grid(n, k, l, true)).join("\n")}
   </section>`,
   });
 
-  const file = { zip: "zip-code", fuel: "oil-price", calc: "calculator", speed: "speed-test", draw: "lucky-draw", qr: "qr-code", bmi: "bmi", tz: "time-zone", sym: "symbols", pdf: "pdf" };
+  // ================= 圖片轉檔 =================
+  out.image = make({
+    path: "/tools/image-converter/", crumb: "圖片轉檔", app: "圖片轉檔工具", start: "開始轉檔", badges: [LOCAL, "圖片不會上傳", "一次 50 張"],
+    title: "圖片轉檔｜WebP、JFIF、PNG 轉 JPG，AI 圖片一次轉好，不上傳",
+    h1: "圖片轉檔<br>AI 圖片、WebP 轉成 JPG 或 PNG",
+    desc: "ChatGPT 下載的 WebP、Gemini 的 JFIF 打不開或傳不上去？選檔案就能轉成 JPG、PNG 或 WebP，一次 50 張，還能指定檔案大小上限。圖片只在瀏覽器裡處理，不會上傳。",
+    disclaimer: "轉檔前請保留原始檔案。各家 AI 服務的下載格式隨時可能調整，以你實際下載到的檔案為準。",
+    faq: [
+      ["WebP 直接把副檔名改成 .jpg 可以嗎？", "不行。改檔名不會改變內容，有些軟體能開，有些會說檔案損壞。把檔案丟進這個工具，會顯示它真正的格式，再幫你轉成真的 JPG。"],
+      ["JFIF 是什麼？和 JPG 一樣嗎？", "內容一樣，都是 JPEG 圖片，只是 Windows 有時會存成 .jfif。畫質選「高」、不縮小時，這個工具只換副檔名，不重新壓縮，畫質完全不變。"],
+      ["轉成 PNG，畫質會變好嗎？", "不會。WebP 或 JPG 壓縮時丟掉的細節回不來，轉成 PNG 只是之後再編輯、存檔時不會繼續變差，檔案通常會大好幾倍。"],
+      ["iPhone 的 HEIC 照片可以轉嗎？", "要用 iPhone、iPad 或 Mac 的 Safari 開這一頁。Windows 和 Android 的瀏覽器多半打不開 HEIC，這時會直接告訴你，不會產生壞掉的檔案。"],
+      ["動態 GIF 或動態 WebP 可以轉嗎？", "可以轉，但只會留下第一格畫面，因為 JPG 不支援動畫。"],
+      ["轉檔後，還看得出是 AI 做的圖嗎？", "重新轉檔後，檔案裡附的來源資料（例如 C2PA 內容憑證、拍攝資訊）通常會消失，畫面本身的隱形浮水印則不一定。需要標示 AI 生成的場合，請自己加註。"],
+    ],
+    body: `
+  <div class="answer">把圖片拖進來、選 <b>JPG</b>，按一下就轉好。最近 ChatGPT 下載的圖很多是 <b>WebP</b>，Gemini 是 <b>JPG</b>，但在 Windows 上有時會變成 <b>.jfif</b>，這些都能轉。圖片<b>不會上傳</b>。</div>
+
+  <section>
+    <h2>轉檔</h2>
+    <form class="tool" data-tool="image" autocomplete="off">
+      <label class="pdf-drop" id="imgDrop"><b>點這裡選圖片</b><span class="note">WebP、JFIF、PNG、JPG、AVIF、GIF、BMP、SVG，最多 50 張</span><span class="note">也可以拖進來，或在電腦上按 Ctrl＋V 貼上複製的圖片</span><input type="file" id="imgFile" accept="image/*,.webp,.jfif,.avif,.heic,.heif,.svg,.bmp" multiple></label>
+      <ol class="pdf-list" id="imgList"></ol>
+      ${seg("轉成什麼格式", [["image/jpeg", "JPG"], ["image/png", "PNG"], ["image/webp", "WebP"]])}
+      <div class="fields">
+        <label class="field" id="imgQ">畫質<select name="q"><option value="0.92">高（建議）</option><option value="0.82">中，檔案較小</option><option value="0.7">低，檔案最小</option></select></label>
+        <label class="field">長邊<select name="max"><option value="0">維持原尺寸</option><option value="3000">最多 3,000 像素</option><option value="1920">最多 1,920 像素</option><option value="1080">最多 1,080 像素</option></select></label>
+        <label class="field">每張檔案大小<select name="limit"><option value="0">不限制</option><option value="5000">5 MB 以內</option><option value="2000">2 MB 以內</option><option value="1000">1 MB 以內</option><option value="500">500 KB 以內</option><option value="200">200 KB 以內</option></select></label>
+        <label class="field" id="imgBg">透明的地方補成<select name="bg"><option value="#ffffff">白色</option><option value="#000000">黑色</option></select></label>
+      </div>
+      <div class="dy-row"><button type="button" class="dy-main" id="imgGo" disabled>轉成 JPG</button><button type="button" class="copy" id="imgAll" hidden>全部下載（ZIP）</button><button type="button" class="copy" id="imgShare" hidden>分享或存到相簿</button><button type="button" class="copy" id="imgClear">清空</button></div>
+      <div class="note" id="imgMsg" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section>
+    <h2>AI 圖片下載後是什麼格式？</h2>
+    <p>2026 年 12 月 27 日整理。各家常常改，而且「按下載」和「按右鍵另存」拿到的可能不一樣。</p>
+    ${tbl(["服務", "下載到的格式", "要注意"], [
+      ["ChatGPT", "<b>WebP</b>，也有人仍拿到 PNG", "2026 年 11 月中起，不少使用者回報從 PNG 變成 WebP，設定裡沒有選項可以改回來"],
+      ["Gemini（Nano Banana）", "<b>JPG</b>，副檔名是 .jpeg 或 .jfif", "我們實際下載的檔案，內容都是 JPG。透明背景的圖，Google 說明會下載成 PNG"],
+      ["Midjourney", "<b>PNG</b> 或 <b>WebP</b>", "用網站的下載鈕多半是 PNG；在縮圖上按右鍵另存，常拿到較小的 WebP"],
+      ["Adobe Firefly", "<b>JPG</b> 或 <b>PNG</b>", "依 Adobe 產品頁說明"],
+      ["Grok、Copilot 等其他服務", "多半是 JPG 或 PNG", "沒有查到官方說明，把檔案丟進上面的工具就能看到真正的格式"],
+    ])}
+    <p>不管來源是哪一家，把檔案選進來後，檔名下方都會顯示<b>真正的格式</b>。副檔名寫 .png、內容卻是 WebP 時也會提醒你。</p>
+  </section>
+
+  <section>
+    <h2>該轉成哪一種？</h2>
+    ${tbl(["用途", "選這個", "原因"], [
+      ["上傳政府網站、報名表、購物賣場", "JPG", "相容性最好。對方有大小限制時，用「每張檔案大小」直接指定"],
+      ["放進 Word、PowerPoint 或舊版軟體", "JPG 或 PNG", "舊版 Office 和部分修圖軟體打不開 WebP"],
+      ["去背圖、標誌、貼圖", "PNG", "保留透明背景。轉成 JPG，透明處會補上白色或黑色"],
+      ["文字多的截圖、圖表", "PNG", "字的邊緣比較銳利，JPG 容易出現雜點"],
+      ["還要繼續修圖", "PNG", "反覆存檔不會變差"],
+      ["自己的網站、部落格", "WebP", "同樣看起來的畫質，檔案通常比 JPG 小"],
+      ["送印", "PNG 或畫質「高」的 JPG", "不要縮小尺寸，先問印刷廠收哪種格式"],
+    ])}
+    ${cards("為什麼不上傳比較好", "很多線上轉檔網站要先把圖片傳到對方主機。證件照、客戶的設計稿、還沒公開的作品傳出去後，很難確定有沒有被留下來。這個工具用你的瀏覽器轉檔，本站收不到圖片。",
+      "轉檔前先知道", ["重新轉檔會移除照片裡的拍攝地點等資訊。工具註明「沒有重新壓縮」的檔案，這些資訊會留著。", "指定檔案大小時，會先降低畫質，還不夠才縮小尺寸，並告訴你縮成多少。", "手機一次處理太多大圖可能會變慢，建議一次 10 張以內。", "iPhone 想存進相簿，轉好後按「分享或存到相簿」，再選「儲存影像」。"],
+      "常一起用的工具", [["/tools/pdf/", "圖片轉 PDF", "好幾張圖合成一個 PDF 檔"], ["/tools/qr-code/", "QR code 產生器", "把網址做成圖案放進海報"]])}
+  </section>
+
+  <section>
+    <h2>資料來源與更新紀錄</h2>
+    <ul>
+      <li>ChatGPT：<a href="https://www.datastudios.org/post/chatgpt-images-download-webp-instead-of-png-causes-fixes">Data Studios 2026/12/5 整理的使用者回報</a>，OpenAI 沒有正式公告。</li>
+      <li>Gemini：<a href="https://discuss.ai.google.dev/t/nano-banana-2-pro-output-jpeg/135955">Google AI 開發者論壇</a>、<a href="https://support.google.com/gemini/answer/14286560">Gemini 說明中心</a>，以及本站查看 2026 年 11～12 月下載的檔案。</li>
+      <li>Adobe Firefly：<a href="https://www.adobe.com/products/firefly/features/sketch-to-image.html">Adobe 產品頁</a>。Midjourney 依使用者教學整理，沒有查到官方說明。</li>
+      <li>轉檔用瀏覽器內建的功能完成，不連到第三方。</li>
+    </ul>
+    ${tbl(["日期", "更新內容"], [["2026/12/27", "上線：JPG、PNG、WebP 互轉，讀取 AVIF、GIF、BMP、SVG、JFIF，指定檔案大小"]])}
+  </section>`,
+  });
+
+  const file = { zip: "zip-code", fuel: "oil-price", calc: "calculator", speed: "speed-test", draw: "lucky-draw", qr: "qr-code", bmi: "bmi", tz: "time-zone", sym: "symbols", pdf: "pdf", image: "image-converter" };
   return Object.fromEntries(Object.entries(file).map(([k, d]) => [`tools/${d}/index.html`, out[k]]));
 }

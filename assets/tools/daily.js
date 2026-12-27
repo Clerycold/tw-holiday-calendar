@@ -191,5 +191,47 @@
     code.dark.forEach((row, y) => row.forEach((d, x) => { if (d) p += `M${x + quiet} ${y + quiet}h1v1h-1z`; }));
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${w}" shape-rendering="crispEdges"><rect width="${w}" height="${w}" fill="${light}"/><path d="${p}" fill="${dark}"/></svg>`;
   }
-  return { calc, taxFromNet, taxFromGross, BMI_CUTS, bmi, bmr, zipFind, rnd, shuffle, pick, groups, names, pages, offset, wall, toUtc, shifts, diffText, fuelFill, fuelTrip, qr, wifi, qrSvg, dataWords };
+
+  // ---- 圖片：看檔案開頭判斷真正的格式（副檔名常常不準）；anim＝動態圖 ----
+  function imgKind(u) {
+    const s = (a, n) => String.fromCharCode(...u.subarray(a, a + n)), r = (type, label, anim) => ({ type, label, anim: !!anim });
+    const count = (sig, stop) => { let c = 0; for (let i = 0; i + sig.length <= u.length && c < stop; i++) if (sig.every((v, j) => u[i + j] === v)) c++; return c; };
+    if (u[0] === 0x89 && s(1, 3) === "PNG") return r("image/png", "PNG", s(37, 4) === "acTL");
+    if (u[0] === 0xFF && u[1] === 0xD8 && u[2] === 0xFF) return r("image/jpeg", "JPG");
+    if (s(0, 4) === "RIFF" && s(8, 4) === "WEBP") return { ...r("image/webp", "WebP", s(12, 4) === "VP8X" && u[20] & 2), need: new DataView(u.buffer, u.byteOffset).getUint32(4, true) + 8 };   // need＝完整檔案該有的大小
+    if (s(0, 4) === "GIF8") return r("image/gif", "GIF", count([0x21, 0xF9, 4], 2) > 1);
+    if (s(4, 4) === "ftyp") { const b = s(8, Math.min(56, ((u[2] << 8) | u[3]) - 8)); return /avi[fs]/.test(b) ? r("image/avif", "AVIF", b.startsWith("avis")) : /hei|hev|mif1|msf1/.test(b) ? r("image/heic", "HEIC") : null; }
+    if (s(0, 2) === "BM") return r("image/bmp", "BMP");
+    if (s(0, 4) === "II*\0" || s(0, 4) === "MM\0*") return r("image/tiff", "TIFF");
+    if (s(0, 4) === "8BPS") return r("image/vnd.adobe.photoshop", "PSD");
+    if (u[0] === 0 && u[1] === 0 && u[2] === 1 && u[3] === 0) return r("image/x-icon", "ICO");
+    if (/^\uFEFF?\s*(<\?xml|<!--|<!DOCTYPE svg|<svg)/i.test(new TextDecoder().decode(u.subarray(0, 200))) && /<svg[\s>]/i.test(new TextDecoder().decode(u.subarray(0, 4000)))) return r("image/svg+xml", "SVG");
+    return null;
+  }
+  // 長邊縮到 max 以內（0＝不縮，也不放大）
+  function imgFit(w, h, max) { const k = max ? Math.min(1, max / Math.max(w, h)) : 1; return [Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k))]; }
+  // 換副檔名；同名的加 (2)、(3)
+  function imgNames(list, ext) {
+    const used = new Set();
+    return list.map(n => {
+      const base = String(n).replace(/\.(jpe?g|jfif|pjpeg|pjp|png|apng|webp|avif|hei[cf]|gif|bmp|tiff?|svg|ico)$/i, "").replace(/[\\/:*?"<>|\x00-\x1f]/g, "_").trim() || "圖片";
+      let out = base + "." + ext; for (let i = 2; used.has(out.toLowerCase()); i++) out = base + " (" + i + ")." + ext;
+      used.add(out.toLowerCase()); return out;
+    });
+  }
+  // 不壓縮的 ZIP（圖片本來就壓過了）。files = [{ name, data: Uint8Array }]，檔名用 UTF-8
+  function zip(files, when = new Date()) {
+    const T = zip.t || (zip.t = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; }));
+    const crc = d => { let c = 0xFFFFFFFF; for (let i = 0; i < d.length; i++) c = T[(c ^ d[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+    const time = when.getHours() << 11 | when.getMinutes() << 5 | when.getSeconds() >> 1, date = (when.getFullYear() - 1980) << 9 | (when.getMonth() + 1) << 5 | when.getDate();
+    const rec = (n, f) => { const v = new DataView(new ArrayBuffer(n)); f(v); return new Uint8Array(v.buffer); }, parts = [], dir = []; let at = 0, size = 0;
+    for (const { name, data } of files) {
+      const nm = new TextEncoder().encode(name), c = crc(data), off = at;
+      const common = (v, p) => { v.setUint16(p, 20, true); v.setUint16(p + 2, 0x0800, true); v.setUint16(p + 6, time, true); v.setUint16(p + 8, date, true); v.setUint32(p + 10, c, true); v.setUint32(p + 14, data.length, true); v.setUint32(p + 18, data.length, true); v.setUint16(p + 22, nm.length, true); };
+      parts.push(rec(30, v => { v.setUint32(0, 0x04034B50, true); common(v, 4); }), nm, data); at += 30 + nm.length + data.length;
+      dir.push(rec(46, v => { v.setUint32(0, 0x02014B50, true); v.setUint16(4, 20, true); common(v, 6); v.setUint32(42, off, true); }), nm); size += 46 + nm.length;
+    }
+    return [...parts, ...dir, rec(22, v => { v.setUint32(0, 0x06054B50, true); v.setUint16(8, files.length, true); v.setUint16(10, files.length, true); v.setUint32(12, size, true); v.setUint32(16, at, true); })];
+  }
+  return { imgKind, imgFit, imgNames, zip, calc, taxFromNet, taxFromGross, BMI_CUTS, bmi, bmr, zipFind, rnd, shuffle, pick, groups, names, pages, offset, wall, toUtc, shifts, diffText, fuelFill, fuelTrip, qr, wifi, qrSvg, dataWords };
 });

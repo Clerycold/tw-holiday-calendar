@@ -212,6 +212,8 @@ const TOOLS = [
     ask: "平方公尺和打勾符號怎麼打？", cta: "複製符號" },
   { path: "/tools/pdf/", name: "PDF 合併、圖片轉 PDF", sub: "檔案不上傳、沒有浮水印", pill: "文件",
     ask: "好幾個 PDF 怎麼合成一個？", cta: "處理 PDF" },
+  { path: "/tools/image-converter/", name: "圖片轉檔", sub: "WebP、AI 圖片轉 JPG、PNG", pill: "圖片",
+    ask: "ChatGPT 的圖打不開，怎麼轉成 JPG？", cta: "轉圖片格式" },
 ];
 // 工具頁 → 相關文章（文章也要連回工具，見 2026/、2027/ 各頁的延伸閱讀）
 const ART = {
@@ -281,7 +283,7 @@ const TOOL_GROUPS = [
   ["薪資與假別計算", ["/tools/annual-leave/", "/tools/maternity-leave/", "/tools/overtime/", "/tools/insurance/", "/tools/take-home-pay/", "/tools/year-end-bonus/"]],
   ["退休與離職試算", ["/tools/severance/", "/tools/pension/", "/tools/labor-insurance-pension/"]],
   ["稅務、帳單與存款", ["/tools/invoice/", "/tools/electricity/", "/tools/income-tax/", "/tools/loan/", "/tools/interest/"]],
-  ["日常小工具", ["/tools/zip-code/", "/tools/oil-price/", "/tools/calculator/", "/tools/speed-test/", "/tools/lucky-draw/", "/tools/qr-code/", "/tools/bmi/", "/tools/time-zone/", "/tools/symbols/", "/tools/pdf/"]],
+  ["日常小工具", ["/tools/zip-code/", "/tools/oil-price/", "/tools/calculator/", "/tools/speed-test/", "/tools/lucky-draw/", "/tools/qr-code/", "/tools/bmi/", "/tools/time-zone/", "/tools/symbols/", "/tools/pdf/", "/tools/image-converter/"]],
 ];
 // 新增工具時忘了放進分組，就會在這裡擋下來，避免連結默默消失
 { const grouped = TOOL_GROUPS.flatMap(([, p]) => p);
@@ -321,7 +323,7 @@ const hub = page({
   path: "/tools/", crumb: "試算工具",
   title: "生活計算工具｜報稅、薪資、退休金、房貸、匯率、郵遞區號一次搞定", updated: "2026-12-27",
   h1: "生活計算工具<br>報稅、薪資、房貸、匯率一次搞定",
-  desc: "不用下載軟體、不用自己研究公式：綜所稅、特休、加班費、薪資實領、勞健保、資遣費、勞退與勞保年金、房貸、存款利息、匯率、單位換算、日期計算、統一發票對獎、電費、產假、分帳，還有郵遞區號、油價、QR code、抽籤與 PDF 合併。每項工具都附說明。",
+  desc: "不用下載軟體、不用自己研究公式：綜所稅、特休、加班費、薪資實領、勞健保、資遣費、勞退與勞保年金、房貸、存款利息、匯率、單位換算、日期計算、統一發票對獎、電費、產假、分帳，還有郵遞區號、油價、QR code、抽籤、PDF 合併與圖片轉檔。每項工具都附說明。",
   body: `
   <div class="answer">不用下載軟體、不用自己研究公式，<b>輸入資料就能快速算出結果</b>。每項工具都附說明，薪資、稅務類另附 Excel 公式，其中 9 項另提供<b>免費 Excel 範本</b>下載。</div>
 
@@ -2901,7 +2903,7 @@ const GROUPS = [
   ["薪資與勞工", ["/tools/take-home-pay/", "/tools/year-end-bonus/", "/tools/insurance/", "/tools/overtime/", "/tools/annual-leave/", "/tools/maternity-leave/", "/tools/severance/", "/tools/workdays/"]],
   ["退休與財務", ["/tools/labor-insurance-pension/", "/tools/pension/", "/tools/loan/", "/tools/interest/", "/tools/income-tax/"]],
   ["旅遊與生活", ["/tools/invoice/", "/tools/electricity/", "/tools/date/", "/tools/roc-year/", "/tools/lunar/", "/tools/split-bill/", "/tools/currency/", "/tools/unit/"]],
-  ["日常小工具", ["/tools/zip-code/", "/tools/oil-price/", "/tools/calculator/", "/tools/speed-test/", "/tools/lucky-draw/", "/tools/qr-code/", "/tools/bmi/", "/tools/time-zone/", "/tools/symbols/", "/tools/pdf/"]],
+  ["日常小工具", ["/tools/zip-code/", "/tools/oil-price/", "/tools/calculator/", "/tools/speed-test/", "/tools/lucky-draw/", "/tools/qr-code/", "/tools/bmi/", "/tools/time-zone/", "/tools/symbols/", "/tools/pdf/", "/tools/image-converter/"]],
 ];
 {
   const byPath = Object.fromEntries(TOOLS.map(t => [t.path, t]));
@@ -2911,7 +2913,7 @@ const GROUPS = [
   const GLYPH = { "/tools/take-home-pay/": "薪", "/tools/year-end-bonus/": "獎", "/tools/insurance/": "保", "/tools/overtime/": "加", "/tools/annual-leave/": "休", "/tools/severance/": "遣",
     "/tools/income-tax/": "稅", "/tools/workdays/": "日", "/tools/date/": "曆", "/tools/roc-year/": "歲", "/tools/lunar/": "農", "/tools/split-bill/": "分", "/tools/pension/": "退", "/tools/labor-insurance-pension/": "年", "/tools/loan/": "貸",
     "/tools/interest/": "息", "/tools/currency/": "匯", "/tools/unit/": "量", "/tools/invoice/": "票", "/tools/electricity/": "電", "/tools/maternity-leave/": "孕",
-    "/tools/zip-code/": "郵", "/tools/oil-price/": "油", "/tools/calculator/": "算", "/tools/speed-test/": "速", "/tools/lucky-draw/": "抽", "/tools/qr-code/": "碼", "/tools/bmi/": "身", "/tools/time-zone/": "時", "/tools/symbols/": "符", "/tools/pdf/": "檔" };
+    "/tools/zip-code/": "郵", "/tools/oil-price/": "油", "/tools/calculator/": "算", "/tools/speed-test/": "速", "/tools/lucky-draw/": "抽", "/tools/qr-code/": "碼", "/tools/bmi/": "身", "/tools/time-zone/": "時", "/tools/symbols/": "符", "/tools/pdf/": "檔", "/tools/image-converter/": "圖" };
   const noGlyph = TOOLS.filter(t => !GLYPH[t.path]);
   if (noGlyph.length) throw new Error("首頁工具圖示字缺少：" + noGlyph.map(t => t.path).join(", "));
   const block = `  <!-- tools:start -->

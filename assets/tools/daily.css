@@ -82,3 +82,10 @@
 .tool textarea:focus{outline:2px solid var(--leave);outline-offset:1px}
 [data-sym]+[data-sym]{margin-top:20px}
 [data-sym] h3{margin:0 0 8px}
+/* 圖片轉檔 */
+.im-th{width:48px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--rule);background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/12px 12px;flex:none}
+.pdf-list .im-dl{width:auto;padding:0 12px;color:var(--leave);font-weight:700}
+.pf-t .im-ok{color:var(--leave);font-weight:700}.pf-t .im-bad{color:var(--makeup);font-weight:700}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:480px){.pdf-list li{flex-wrap:wrap}.pdf-list li:has(.im-dl) .pf-t{flex-basis:calc(100% - 70px)}.pdf-list .im-dl{flex:1}}
+.tool-page .tbl+p{margin-top:14px}

@@ -61,3 +61,20 @@ test("QR code：版本容量符合標準，Wi-Fi 特殊字元有跳脫", () => {
   assert.throws(() => D.qr("a".repeat(2954), "L"), /太長/);
   assert.equal(D.wifi('My;Net', 'p:"1,\\', "WPA"), 'WIFI:T:WPA;S:My\\;Net;P:p\\:\\"1\\,\\\\;;');
 });
+
+test("圖片：看檔頭判斷真正格式，副檔名不準也不會認錯", () => {
+  const b = (...x) => new Uint8Array(Buffer.concat(x.map(v => Buffer.from(v)))), k = u => { const r = D.imgKind(u); return r && r.label + (r.anim ? "動" : ""); };
+  const box = (brand, more = "") => b([0, 0, 0, 16 + more.length], "ftyp" + brand, [0, 0, 0, 0], more);
+  assert.equal(k(b([0x89], "PNG\r\n\x1a\n", new Uint8Array(40))), "PNG"); assert.equal(k(b([0xFF, 0xD8, 0xFF, 0xE0])), "JPG");
+  assert.equal(k(b("RIFF", [0, 0, 0, 0], "WEBPVP8 ", new Uint8Array(9))), "WebP"); assert.equal(k(b("RIFF", [0, 0, 0, 0], "WEBPVP8X", [10, 0, 0, 0, 2, 0])), "WebP動");
+  assert.equal(k(b("GIF89a", [0x21, 0xF9, 4, 0], [0x21, 0xF9, 4, 0])), "GIF動"); assert.equal(k(b("GIF89a", [0x21, 0xF9, 4, 0])), "GIF");
+  assert.equal(k(box("avif")), "AVIF"); assert.equal(k(box("mif1", "miafavif")), "AVIF"); assert.equal(k(box("heic", "mif1heic")), "HEIC"); assert.equal(k(box("mp42", "isom")), null);
+  assert.equal(k(b('<?xml version="1.0"?>\n<svg xmlns="x">')), "SVG"); assert.equal(k(b("<html><body>")), null); assert.equal(k(b("%PDF-1.7")), null); assert.equal(k(new Uint8Array(0)), null);
+});
+test("圖片：縮放、檔名、ZIP", async () => {
+  assert.deepEqual(D.imgFit(4000, 3000, 1920), [1920, 1440]); assert.deepEqual(D.imgFit(800, 600, 1920), [800, 600]); assert.deepEqual(D.imgFit(4000, 1, 1000), [1000, 1]);
+  assert.deepEqual(D.imgNames(["a.webp", "A.png", "圖.v2.jfif", "x<y>.PNG", ".png", "無副檔名"], "jpg"), ["a.jpg", "A (2).jpg", "圖.v2.jpg", "x_y_.jpg", "圖片.jpg", "無副檔名.jpg"]);
+  const { crc32 } = await import("node:zlib"), data = Buffer.from("你好 zip"), z = Buffer.concat(D.zip([{ name: "圖.jpg", data: new Uint8Array(data) }, { name: "b.jpg", data: new Uint8Array(0) }], new Date(2026, 11, 27, 9, 30)));
+  assert.equal(z.readUInt32LE(14), crc32(data)); const end = z.length - 22; assert.equal(z.readUInt32LE(end), 0x06054B50); assert.equal(z.readUInt16LE(end + 10), 2);
+  const dir = z.readUInt32LE(end + 16); assert.equal(z.readUInt32LE(dir), 0x02014B50); assert.equal(z.readUInt32LE(end + 12) + dir, end);
+});
