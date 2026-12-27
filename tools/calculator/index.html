@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1876699539464325">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>線上計算機｜可以改算式、留紀錄，附含稅未稅與折扣計算｜放假日曆</title>
+<meta name="description" content="免安裝的線上計算機，可以直接輸入整串算式、修改中間的數字，自動保留計算紀錄。另附營業稅 5% 含稅未稅換算和幾折計算，開發票、報價、買東西都用得到。">
+<link rel="canonical" href="https://fangjiatw.com/tools/calculator/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="線上計算機｜可以改算式、留紀錄，附含稅未稅與折扣計算">
+<meta property="og:description" content="免安裝的線上計算機，可以直接輸入整串算式、修改中間的數字，自動保留計算紀錄。另附營業稅 5% 含稅未稅換算和幾折計算，開發票、報價、買東西都用得到。">
+<meta property="og:url" content="https://fangjiatw.com/tools/calculator/">
+<meta property="og:image" content="https://fangjiatw.com/assets/og/tools-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..900&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/site.css?v=13">
+<link rel="stylesheet" href="/assets/tools/tools.css?v=15">
+<link rel="stylesheet" href="/assets/tools/daily.css?v=1">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "name": "線上計算機｜可以改算式、留紀錄，附含稅未稅與折扣計算",
+   "url": "https://fangjiatw.com/tools/calculator/",
+   "inLanguage": "zh-Hant-TW",
+   "dateModified": "2026-12-27",
+   "publisher": {
+    "@type": "Organization",
+    "name": "放假日曆",
+    "url": "https://fangjiatw.com/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "線上計算機",
+   "url": "https://fangjiatw.com/tools/calculator/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": "zh-Hant-TW",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "TWD"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "放假日曆",
+     "item": "https://fangjiatw.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "試算工具",
+     "item": "https://fangjiatw.com/tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "線上計算機",
+     "item": "https://fangjiatw.com/tools/calculator/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "含稅價怎麼換算成未稅價？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "含稅價除以 1.05，再四捨五入到元。例如含稅 1,050 元，未稅是 1,000 元、稅額 50 元。直接用含稅價乘以 95% 會算錯，1,050 × 0.95 是 997.5 元。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "計算機的 % 要怎麼用？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "接在加減後面時，% 是以前面的數字為基準。輸入 200+10% 會得到 220，輸入 200-10% 會得到 180。接在乘號後面就是單純的百分比，200×10% 等於 20。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "85 折和 8.5 折一樣嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "一樣，都是付原價的 85%。本頁的折扣欄填 85 或 8.5 都可以。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "為什麼有些計算機 0.1+0.2 不等於 0.3？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "電腦用二進位存小數，會產生很小的誤差。本頁把結果整理到 12 位有效數字，所以 0.1+0.2 會顯示 0.3。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "計算紀錄會被別人看到嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不會。最近 12 筆紀錄只存在這台裝置的瀏覽器裡，按「清除紀錄」就會刪掉。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+<header class="site-head">
+  <div class="head-in">
+    <a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#176B50"/><rect x="6.5" y="9.5" width="19" height="16" rx="2.5" fill="#FFFFFF"/><rect x="6.5" y="9.5" width="19" height="4.5" rx="2" fill="#A8E6CC"/><rect x="10.5" y="6.5" width="3" height="6" rx="1.5" fill="#FFFFFF"/><rect x="18.5" y="6.5" width="3" height="6" rx="1.5" fill="#FFFFFF"/><rect x="9.6" y="16.2" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="14.4" y="16.2" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="19.2" y="16.2" width="3.2" height="3.2" rx=".8" fill="#C8102E"/><rect x="9.6" y="20.6" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="14.4" y="20.6" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="19.2" y="20.6" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/></svg><span class="lt">放假<span>日曆</span><small>台灣生活資訊與免費試算工具</small></span></a>
+    <a class="head-island" href="https://fangjiatw-island.holiday-island-multiplayer.workers.dev/chill/?room=breeze" aria-label="等放假小島：一起釣魚、跑圈等放假"><span class="hi-ico" aria-hidden="true">🏝️</span><span class="hi-txt"><span class="hi-pre">等放假</span>小島</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="開啟選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="site-nav" id="siteNav" aria-label="主選單">
+      <a href="/#calendar">行事曆</a><div class="nav-dd"><button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="navHoliday">連假攻略<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-dd-menu" id="navHoliday"><div class="nav-dd-grid"><a href="/2027/qingjia/">2027 請假總攻略<small>9 大連假</small></a><a href="/#long">全年連假一覽<small>首頁</small></a></div><div class="nav-dd-h">各連假攻略</div><div class="nav-dd-grid"><a href="/2026/xingxian/">2026 聖誕節<small>12/25–27</small></a><a href="/2027/yuandan/">跨年元旦<small>1/1–3</small></a><a href="/2027/hanjia/">寒假<small>1/21–2/10</small></a><a href="/2027/chunjie/">春節<small>2/4–10</small></a><a href="/2027/228/">228 連假<small>2/27–3/1</small></a><a href="/2027/qingming/">清明兒童節<small>4/3–6</small></a><a href="/2027/laodong/">勞動節<small>4/30–5/2</small></a><a href="/2027/duanwu/">端午節<small>6/9</small></a><a href="/2027/zhongqiu/">中秋節<small>9/15</small></a><a href="/2027/guoqing/">國慶日<small>10/9–11</small></a><a href="/2027/guangfu/">光復節<small>10/23–25</small></a><a href="/2027/xingxian/">2027 行憲紀念日<small>12/24–26</small></a></div><div class="nav-dd-h">春節周邊</div><div class="nav-dd-grid"><a href="/2027/chunjie-stay/">春節國內住宿<small>訂房</small></a><a href="/2027/chunjie-services/">過年銀行郵局股市<small>封關</small></a></div></div></div><a href="/tools/">生活工具</a><a href="/news/">生活時事</a><a href="/concert/">演唱會住宿</a><a href="/#faq">常見問題</a>
+    </nav>
+  </div>
+</header>
+<nav class="bottom-nav" aria-label="快速導覽"><a href="/" data-bn="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>首頁</span></a><a href="/#calendar" data-bn="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>行事曆</span></a><a href="/#planner" data-bn="planner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>計算器</span></a><a href="/tools/" data-bn="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>生活工具</span></a></nav>
+<script src="/assets/nav.js?v=4" defer></script>
+
+<main class="article tool-page g5">
+  <header class="tool-hero">
+    <div class="crumb"><a href="/">放假日曆</a> › <a href="/tools/">試算工具</a> › 線上計算機</div>
+    <div class="th-main">
+      <span class="th-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75H20"/></svg></span>
+      <div>
+        <h1><span class="th-k">線上計算機</span>打錯可以改，算過的留得住</h1>
+        <div class="meta">更新日期：2026 年 12 月 27 日</div>
+      </div>
+    </div>
+    <ul class="th-badges"><li>免費・免註冊</li><li>在你的瀏覽器裡計算</li></ul>
+    <span class="th-bg" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75H20"/></svg></span>
+  </header>
+  <nav class="tool-nav" aria-label="本頁導覽"><div class="tn-in"><a href="#calculator">計算機</a><a href="#sec-1">含稅、未稅換算</a><a href="#sec-2">幾折是多少錢？</a><a href="#sec-3">計算依據與更新紀錄</a><a href="#faq">常見問題</a></div></nav>
+
+  <div class="answer">可以用按鈕，也可以直接用鍵盤打<b>整串算式</b>，例如 <b>(1280+350)×3</b>。算錯不用重來，點進算式改掉那個數字就好。</div>
+
+  <section class="calc-sec">
+    <h2 id="calculator">計算機</h2>
+    <form class="tool" data-tool="calculator" autocomplete="off">
+      <div class="calc-box">
+        <div>
+          <div class="calc-screen"><input name="expr" inputmode="none" aria-label="算式" placeholder="輸入算式"><div id="calcBig" aria-live="polite">0</div></div>
+          <div class="calc-keys" id="calcKeys" style="margin-top:10px"><button type="button" aria-label="全部清除">C</button><button type="button" class="op" aria-label="刪除一個字">⌫</button><button type="button" class="op">%</button><button type="button" class="op">÷</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button" class="op">×</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button" class="op">-</button><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button" class="op">+</button><button type="button">0</button><button type="button">.</button><button type="button" class="op">(</button><button type="button" class="op">)</button><button type="button" class="eq">=</button></div>
+        </div>
+        <div><div class="dy-row" style="justify-content:space-between"><b>計算紀錄</b><button type="button" class="copy" id="calcClear" hidden>清除紀錄</button></div><ul class="calc-log" id="calcLog"></ul></div>
+      </div>
+    </form>
+  </section>
+
+  <section>
+    <h2 id="sec-1">含稅、未稅換算（營業稅 5%）</h2>
+    <p>報價單寫「未稅」、收據要開「含稅」時用這個。稅額四捨五入到元，未稅加稅額一定等於含稅。</p>
+    <form class="tool" data-tool="vat" autocomplete="off">
+      <fieldset>
+        <div class="seg" role="group" aria-label="已知金額"><button type="button" data-v="net" aria-pressed="true">我有未稅金額</button><button type="button" data-v="gross" aria-pressed="false">我有含稅金額</button></div>
+        <label class="field" id="vatLab">未稅金額（元）<input name="amt" inputmode="decimal" value="1000"></label>
+      </fieldset>
+      <div class="result" id="vatOut" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section>
+    <h2 id="sec-2">幾折是多少錢？</h2>
+    <form class="tool two" data-tool="discount" autocomplete="off">
+      <div class="tool-in">
+      <fieldset><div class="fields"><label class="field">原價（元）<input name="price" inputmode="decimal" value="1280"></label><label class="field">打幾折（8 折填 8，85 折填 85）<input name="off" inputmode="decimal" value="85"></label></div></fieldset>
+      </div>
+      <div class="result" id="discOut" aria-live="polite"></div>
+    </form>
+    <div class="tbl"><table>
+      <thead><tr><th>常見促銷</th><th>等於打幾折</th><th>注意</th></tr></thead>
+      <tbody>
+        <tr><td>買一送一</td><td>5 折</td><td>要真的需要兩件才划算</td></tr>
+        <tr><td>第二件 5 折</td><td>75 折</td><td>平均兩件的價格，不是整單 5 折</td></tr>
+        <tr><td>第二件 6 折</td><td>8 折</td><td>（1 + 0.6）÷ 2</td></tr>
+        <tr><td>買三送一</td><td>75 折</td><td>付 3 件的錢拿 4 件</td></tr>
+        <tr><td>滿 1,000 折 100</td><td>最低 9 折</td><td>買 1,900 元時只剩約 95 折</td></tr>
+      </tbody>
+    </table></div>
+    
+    <div class="read-card">
+      <div><h3>含稅和未稅，為什麼不能直接加減 5%</h3><p>營業稅是用未稅金額去乘 5%。所以從含稅往回算要除以 1.05，不是乘以 0.95。1 萬元的含稅價，兩種算法差 24 元，金額越大差越多。</p></div>
+      <div><h3>算錢時容易出錯的地方</h3><ul><li>先乘除後加減：100+50×2 是 200，想先加要加上括號。</li><li>連續打折要相乘：8 折再 9 折是 72 折，不是 7 折。</li><li>開給公司的三聯式發票，銷售額和稅額要分開寫。</li></ul></div>
+    </div>
+    <div class="next-card">
+      <h3>再算下一筆</h3>
+      <div class="next-links"><a href="/tools/split-bill/"><b>分帳計算機 →</b><small>聚餐服務費、壽星免付、旅遊代墊</small></a><a href="/tools/loan/"><b>房貸計算機 →</b><small>每月還款、總利息、提前還款</small></a></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="sec-3">計算依據與更新紀錄</h2>
+    <ul>
+      <li>營業稅稅率：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340080">加值型及非加值型營業稅法</a>第 10 條，一般營業人目前適用 5%。小規模營業人和免稅項目不適用這個換算。</li>
+      <li>計算機先乘除後加減，結果保留 12 位有效數字。</li>
+    </ul>
+    <div class="tbl"><table>
+      <thead><tr><th>日期</th><th>更新內容</th></tr></thead>
+      <tbody>
+        <tr><td>2026/12/27</td><td>上線：算式計算機、計算紀錄、含稅未稅換算、折扣計算</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="faq">
+    <h2 id="faq">常見問題</h2>
+    <details open><summary>含稅價怎麼換算成未稅價？</summary><p>含稅價除以 1.05，再四捨五入到元。例如含稅 1,050 元，未稅是 1,000 元、稅額 50 元。直接用含稅價乘以 95% 會算錯，1,050 × 0.95 是 997.5 元。</p></details>
+    <details><summary>計算機的 % 要怎麼用？</summary><p>接在加減後面時，% 是以前面的數字為基準。輸入 200+10% 會得到 220，輸入 200-10% 會得到 180。接在乘號後面就是單純的百分比，200×10% 等於 20。</p></details>
+    <details><summary>85 折和 8.5 折一樣嗎？</summary><p>一樣，都是付原價的 85%。本頁的折扣欄填 85 或 8.5 都可以。</p></details>
+    <details><summary>為什麼有些計算機 0.1+0.2 不等於 0.3？</summary><p>電腦用二進位存小數，會產生很小的誤差。本頁把結果整理到 12 位有效數字，所以 0.1+0.2 會顯示 0.3。</p></details>
+    <details><summary>計算紀錄會被別人看到嗎？</summary><p>不會。最近 12 筆紀錄只存在這台裝置的瀏覽器裡，按「清除紀錄」就會刪掉。</p></details>
+  </section>
+
+  <section>
+    <h2>其他試算工具</h2>
+    <div class="tool-groups">
+      <div class="tool-group">
+        <h3>旅遊與排假規劃</h3>
+        <div class="tg-links">
+          <a href="/#planner">請假計算器<small>輸入特休天數，排出最長連休</small></a>
+          <a href="/2027/qingjia/">2027 全年請假攻略<small>9 個連假一次排好</small></a>
+          <a href="/tools/workdays/">工作天數計算<small>扣掉國定假日＋Excel NETWORKDAYS 公式</small></a>
+          <a href="/tools/date/">日期計算機<small>兩個日期差幾天、N 天／N 個工作天後是哪天</small></a>
+          <a href="/tools/roc-year/">民國西元換算<small>民國年次、年齡虛歲、生肖對照表</small></a>
+          <a href="/tools/lunar/">農曆國曆轉換<small>國曆農曆互查、農曆生日每年是哪天</small></a>
+          <a href="/tools/split-bill/">分帳計算機<small>聚餐均分、服務費、旅遊代墊誰該付誰</small></a>
+          <a href="/tools/currency/">匯率換算<small>日圓、美元、韓元換台幣多少</small></a>
+          <a href="/tools/unit/">單位換算<small>坪、台斤、吋等台灣常用單位</small></a>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>薪資與假別計算</h3>
+        <div class="tg-links">
+          <a href="/tools/annual-leave/">特休計算機<small>輸入到職日，算出今年有幾天特休</small></a>
+          <a href="/tools/maternity-leave/">產假計算機<small>產假 14 週休到哪天、陪產假期限</small></a>
+          <a href="/tools/overtime/">加班費計算機<small>平日、休息日、國定假日加班費</small></a>
+          <a href="/tools/insurance/">勞健保費計算機<small>勞保、健保、勞退每月扣多少</small></a>
+          <a href="/tools/take-home-pay/">薪資實領計算<small>月薪扣完勞健保、所得稅實際入帳多少</small></a>
+          <a href="/tools/year-end-bonus/">年終獎金計算<small>年終扣稅 5%、補充保費，實拿多少</small></a>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>退休與離職試算</h3>
+        <div class="tg-links">
+          <a href="/tools/severance/">資遣費計算<small>新制、舊制、新舊制併用資遣費</small></a>
+          <a href="/tools/pension/">勞退退休金試算<small>勞退專戶退休時累積多少、月領多少</small></a>
+          <a href="/tools/labor-insurance-pension/">勞保老年年金試算<small>勞保年金月領多少，加上勞退看退休月收入</small></a>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>稅務、帳單與存款</h3>
+        <div class="tg-links">
+          <a href="/tools/invoice/">統一發票對獎<small>輸入末 3 碼連續對獎、領獎期限</small></a>
+          <a href="/tools/electricity/">電費計算機<small>一度電多少錢、夏月、時間電價</small></a>
+          <a href="/tools/income-tax/">所得稅試算<small>115 年度綜所稅，2027 年 5 月報稅用</small></a>
+          <a href="/tools/loan/">房貸、信貸試算<small>每月還多少、總利息、寬限期</small></a>
+          <a href="/tools/interest/">存款利息計算<small>定存、存本取息、零存整付利息</small></a>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>日常小工具</h3>
+        <div class="tg-links">
+          <a href="/tools/zip-code/">郵遞區號查詢<small>貼上地址查區號，附英文地名</small></a>
+          <a href="/tools/oil-price/">油價與油錢計算<small>中油牌價、加滿和出遊要多少錢</small></a>
+          <a href="/tools/speed-test/">網速測試<small>下載、上傳、延遲，看 4K 夠不夠</small></a>
+          <a href="/tools/lucky-draw/">線上抽籤<small>轉盤、尾牙抽獎、分組、排順序</small></a>
+          <a href="/tools/qr-code/">QR code 產生器<small>網址、Wi-Fi、電話，不會過期</small></a>
+          <a href="/tools/bmi/">BMI 計算機<small>台灣標準、健康體重是幾公斤</small></a>
+          <a href="/tools/time-zone/">時差換算<small>世界時間、日光節約、兩地換算</small></a>
+          <a href="/tools/symbols/">顏文字與特殊符號<small>打勾、箭頭、注音，點一下複製</small></a>
+          <a href="/tools/pdf/">PDF 合併、圖片轉 PDF<small>檔案不上傳、沒有浮水印</small></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><a href="/about/">關於我們</a> · <a href="/privacy/">隱私權政策</a> · <a href="/disclosure/">聯盟連結揭露</a><br>放假日曆｜台灣生活資訊與免費試算工具。<br>計算結果僅供參考，開立發票的稅額請以營業人開立系統與稅捐機關規定為準。</footer>
+
+<script src="/assets/tools/fx.js?v=2" defer></script>
+<script src="/assets/tools/daily.js?v=1"></script>
+<script src="/assets/tools/daily-ui.js?v=1"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -161,16 +161,19 @@
 .g2{--c:#176B50;--cs:#E7F4ED}
 .g3{--c:#B5541C;--cs:#FBEDE3}
 .g4{--c:#7445AA;--cs:#F1EAF9}
+.g5{--c:#0F7480;--cs:#E2F2F4}
 .gx,#excel-downloads{--c:#1D6F42;--cs:#E6F3EB}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) .g1{--c:#7DB8F0;--cs:#172636}
   :root:not([data-theme="light"]) .g2{--c:#4FBF93;--cs:#163328}
   :root:not([data-theme="light"]) .g3{--c:#F0A060;--cs:#352418}
-  :root:not([data-theme="light"]) .g4{--c:#C0A0F0;--cs:#281F38}}
+  :root:not([data-theme="light"]) .g4{--c:#C0A0F0;--cs:#281F38}
+  :root:not([data-theme="light"]) .g5{--c:#5FC4CF;--cs:#15303A}}
 :root[data-theme="dark"] .g1{--c:#7DB8F0;--cs:#172636}
 :root[data-theme="dark"] .g2{--c:#4FBF93;--cs:#163328}
 :root[data-theme="dark"] .g3{--c:#F0A060;--cs:#352418}
 :root[data-theme="dark"] .g4{--c:#C0A0F0;--cs:#281F38}
+:root[data-theme="dark"] .g5{--c:#5FC4CF;--cs:#15303A}
 
 
 /* ===== 工具頁改版（2026-12-13）：分類色標題區、黏性本頁導覽、雙欄試算、結果卡、進場與互動效果 ===== */

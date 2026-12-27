@@ -550,6 +550,7 @@ button.d[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent);position:relati
   .months{grid-template-columns:repeat(3,minmax(0,1fr))}
   .mjump{position:static;margin-inline:0;padding-inline:0;background:none}
   .tool-groups{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start} /* 每類一欄 */
+  .tool-wide{grid-column:1/-1}.tool-wide .tool-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .posts{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (min-width:1280px){.months{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -864,7 +865,7 @@ button.d[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent);position:relati
     <div class="sec-head">
       <div class="eyebrow">LIFE TOOLS</div>
       <h2 id="toolsTitle">免費生活試算工具</h2>
-      <p>報稅、薪水、退休、貸款等生活大小事，輸入數字就能快速算出結果，每頁都附計算依據和 Excel 公式。<a class="more" href="/tools/">看全部工具 →</a></p>
+      <p>報稅、薪水、退休、貸款等生活大小事，輸入數字就能快速算出結果，還有郵遞區號、油價、抽籤等日常小工具，每頁都附說明。<a class="more" href="/tools/">看全部工具 →</a></p>
     </div>
     <div class="tool-groups">
       <div class="tool-group">
@@ -901,7 +902,22 @@ button.d[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent);position:relati
           <a class="tool-card" href="/tools/split-bill/"><span class="ti" aria-hidden="true">分</span><b>分帳計算機</b><small>聚餐均分、服務費、旅遊代墊誰該付誰</small></a>
           <a class="tool-card" href="/tools/currency/"><span class="ti" aria-hidden="true">匯</span><b>匯率換算</b><small>日圓、美元、韓元換台幣多少</small></a>
           <a class="tool-card" href="/tools/unit/"><span class="ti" aria-hidden="true">量</span><b>單位換算</b><small>坪、台斤、吋等台灣常用單位</small></a>
-          <a class="tool-card tool-all" href="/tools/"><span class="ti" aria-hidden="true">＋</span><b>全部 21 個工具</b><small>還有免費 Excel 試算範本可以下載</small></a>
+        </div>
+      </div>
+      <div class="tool-group tool-wide">
+        <div class="tg-head"><h3>日常小工具</h3><a class="more" href="/tools/" aria-label="查看全部生活試算工具">查看全部 →</a></div>
+        <div class="tool-grid">
+          <a class="tool-card" href="/tools/zip-code/"><span class="ti" aria-hidden="true">郵</span><b>郵遞區號查詢</b><small>貼上地址查區號，附英文地名</small></a>
+          <a class="tool-card" href="/tools/oil-price/"><span class="ti" aria-hidden="true">油</span><b>油價與油錢計算</b><small>中油牌價、加滿和出遊要多少錢</small></a>
+          <a class="tool-card" href="/tools/calculator/"><span class="ti" aria-hidden="true">算</span><b>線上計算機</b><small>可改算式、含稅未稅、折扣</small></a>
+          <a class="tool-card" href="/tools/speed-test/"><span class="ti" aria-hidden="true">速</span><b>網速測試</b><small>下載、上傳、延遲，看 4K 夠不夠</small></a>
+          <a class="tool-card" href="/tools/lucky-draw/"><span class="ti" aria-hidden="true">抽</span><b>線上抽籤</b><small>轉盤、尾牙抽獎、分組、排順序</small></a>
+          <a class="tool-card" href="/tools/qr-code/"><span class="ti" aria-hidden="true">碼</span><b>QR code 產生器</b><small>網址、Wi-Fi、電話，不會過期</small></a>
+          <a class="tool-card" href="/tools/bmi/"><span class="ti" aria-hidden="true">身</span><b>BMI 計算機</b><small>台灣標準、健康體重是幾公斤</small></a>
+          <a class="tool-card" href="/tools/time-zone/"><span class="ti" aria-hidden="true">時</span><b>時差換算</b><small>世界時間、日光節約、兩地換算</small></a>
+          <a class="tool-card" href="/tools/symbols/"><span class="ti" aria-hidden="true">符</span><b>顏文字與特殊符號</b><small>打勾、箭頭、注音，點一下複製</small></a>
+          <a class="tool-card" href="/tools/pdf/"><span class="ti" aria-hidden="true">檔</span><b>PDF 合併、圖片轉 PDF</b><small>檔案不上傳、沒有浮水印</small></a>
+          <a class="tool-card tool-all" href="/tools/"><span class="ti" aria-hidden="true">＋</span><b>全部 31 個工具</b><small>還有免費 Excel 試算範本可以下載</small></a>
         </div>
       </div>
     </div>

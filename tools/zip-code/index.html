@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1876699539464325">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>郵遞區號查詢｜貼上地址就查到 3 碼，附各縣市區號表與英文地名｜放假日曆</title>
+<meta name="description" content="輸入地址、鄉鎮市區或舊縣市名稱，馬上查到 3 碼郵遞區號和英文地名，也能用區號反查地區。附全台 22 縣市郵遞區號一覽表、同名行政區對照和英文地址寫法。">
+<link rel="canonical" href="https://fangjiatw.com/tools/zip-code/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="郵遞區號查詢｜貼上地址就查到 3 碼，附各縣市區號表與英文地名">
+<meta property="og:description" content="輸入地址、鄉鎮市區或舊縣市名稱，馬上查到 3 碼郵遞區號和英文地名，也能用區號反查地區。附全台 22 縣市郵遞區號一覽表、同名行政區對照和英文地址寫法。">
+<meta property="og:url" content="https://fangjiatw.com/tools/zip-code/">
+<meta property="og:image" content="https://fangjiatw.com/assets/og/tools-zip-code.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..900&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/site.css?v=13">
+<link rel="stylesheet" href="/assets/tools/tools.css?v=15">
+<link rel="stylesheet" href="/assets/tools/daily.css?v=1">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "name": "郵遞區號查詢｜貼上地址就查到 3 碼，附各縣市區號表與英文地名",
+   "url": "https://fangjiatw.com/tools/zip-code/",
+   "inLanguage": "zh-Hant-TW",
+   "dateModified": "2026-12-27",
+   "publisher": {
+    "@type": "Organization",
+    "name": "放假日曆",
+    "url": "https://fangjiatw.com/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "郵遞區號查詢",
+   "url": "https://fangjiatw.com/tools/zip-code/",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "inLanguage": "zh-Hant-TW",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "TWD"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "放假日曆",
+     "item": "https://fangjiatw.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "試算工具",
+     "item": "https://fangjiatw.com/tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "郵遞區號查詢",
+     "item": "https://fangjiatw.com/tools/zip-code/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "寄信只寫 3 碼郵遞區號可以嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以。前 3 碼代表縣市和鄉鎮市區，一般信件寫 3 碼就能寄。中華郵政鼓勵寫完整 6 碼，因為機器可以直接分到投遞區段，大量寄件時差別比較明顯。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "郵遞區號到底是 3 碼、5 碼還是 6 碼？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "現在的完整格式是 3+3，共 6 碼，2020 年 3 月 3 日開始實施。以前的 5 碼是 3+2 舊制，前 3 碼和現在相同。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "完整 6 碼要去哪裡查？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "後 3 碼要用路名和門牌號碼查，請用中華郵政官網的 3+3 郵遞區號查詢，本頁「3 碼和 6 碼差在哪」有連結。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "新竹市、嘉義市為什麼整個城市只有一個區號？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "新竹市的東區、北區、香山區都是 300，嘉義市的東區、西區都是 600。這兩個城市沒有再依行政區分開編號。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "國外網站的 ZIP code 欄位要填什麼？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "填 3 碼或 6 碼都可以，照欄位要求的長度填。如果欄位強制要 5 碼，常見做法是在 3 碼後面補兩個 0，例如 11000。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+<header class="site-head">
+  <div class="head-in">
+    <a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#176B50"/><rect x="6.5" y="9.5" width="19" height="16" rx="2.5" fill="#FFFFFF"/><rect x="6.5" y="9.5" width="19" height="4.5" rx="2" fill="#A8E6CC"/><rect x="10.5" y="6.5" width="3" height="6" rx="1.5" fill="#FFFFFF"/><rect x="18.5" y="6.5" width="3" height="6" rx="1.5" fill="#FFFFFF"/><rect x="9.6" y="16.2" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="14.4" y="16.2" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="19.2" y="16.2" width="3.2" height="3.2" rx=".8" fill="#C8102E"/><rect x="9.6" y="20.6" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="14.4" y="20.6" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="19.2" y="20.6" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/></svg><span class="lt">放假<span>日曆</span><small>台灣生活資訊與免費試算工具</small></span></a>
+    <a class="head-island" href="https://fangjiatw-island.holiday-island-multiplayer.workers.dev/chill/?room=breeze" aria-label="等放假小島：一起釣魚、跑圈等放假"><span class="hi-ico" aria-hidden="true">🏝️</span><span class="hi-txt"><span class="hi-pre">等放假</span>小島</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="開啟選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="site-nav" id="siteNav" aria-label="主選單">
+      <a href="/#calendar">行事曆</a><div class="nav-dd"><button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="navHoliday">連假攻略<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-dd-menu" id="navHoliday"><div class="nav-dd-grid"><a href="/2027/qingjia/">2027 請假總攻略<small>9 大連假</small></a><a href="/#long">全年連假一覽<small>首頁</small></a></div><div class="nav-dd-h">各連假攻略</div><div class="nav-dd-grid"><a href="/2026/xingxian/">2026 聖誕節<small>12/25–27</small></a><a href="/2027/yuandan/">跨年元旦<small>1/1–3</small></a><a href="/2027/hanjia/">寒假<small>1/21–2/10</small></a><a href="/2027/chunjie/">春節<small>2/4–10</small></a><a href="/2027/228/">228 連假<small>2/27–3/1</small></a><a href="/2027/qingming/">清明兒童節<small>4/3–6</small></a><a href="/2027/laodong/">勞動節<small>4/30–5/2</small></a><a href="/2027/duanwu/">端午節<small>6/9</small></a><a href="/2027/zhongqiu/">中秋節<small>9/15</small></a><a href="/2027/guoqing/">國慶日<small>10/9–11</small></a><a href="/2027/guangfu/">光復節<small>10/23–25</small></a><a href="/2027/xingxian/">2027 行憲紀念日<small>12/24–26</small></a></div><div class="nav-dd-h">春節周邊</div><div class="nav-dd-grid"><a href="/2027/chunjie-stay/">春節國內住宿<small>訂房</small></a><a href="/2027/chunjie-services/">過年銀行郵局股市<small>封關</small></a></div></div></div><a href="/tools/">生活工具</a><a href="/news/">生活時事</a><a href="/concert/">演唱會住宿</a><a href="/#faq">常見問題</a>
+    </nav>
+  </div>
+</header>
+<nav class="bottom-nav" aria-label="快速導覽"><a href="/" data-bn="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>首頁</span></a><a href="/#calendar" data-bn="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>行事曆</span></a><a href="/#planner" data-bn="planner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>計算器</span></a><a href="/tools/" data-bn="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>生活工具</span></a></nav>
+<script src="/assets/nav.js?v=4" defer></script>
+
+<main class="article tool-page g5">
+  <header class="tool-hero">
+    <div class="crumb"><a href="/">放假日曆</a> › <a href="/tools/">試算工具</a> › 郵遞區號查詢</div>
+    <div class="th-main">
+      <span class="th-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75H20"/></svg></span>
+      <div>
+        <h1><span class="th-k">郵遞區號查詢</span>貼上地址，直接看到區號</h1>
+        <div class="meta">更新日期：2026 年 12 月 27 日</div>
+      </div>
+    </div>
+    <ul class="th-badges"><li>免費・免註冊</li><li>在你的瀏覽器裡計算</li><li>附 Excel 公式</li></ul>
+    <span class="th-bg" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75H20"/></svg></span>
+  </header>
+  <nav class="tool-nav" aria-label="本頁導覽"><div class="tn-in"><a href="#calculator">開始使用</a><a href="#sec-1">最容易寫錯：同名的行政區</a><a href="#sec-2">全台郵遞區號一覽表</a><a href="#sec-3">英文地址怎麼寫？</a><a href="#sec-4">資料來源與更新紀錄</a><a href="#faq">常見問題</a></div></nav>
+
+  <div class="answer">在下面貼上<b>地址</b>、<b>行政區</b>或<b>區號</b>就會自動查詢，不用選選單。一般信件寫前 <b>3 碼</b>就可以寄；想查完整 6 碼，請看下方的中華郵政連結。</div>
+
+  <section class="calc-sec">
+    <h2 id="calculator">查郵遞區號</h2>
+    <form class="tool" data-tool="zip" autocomplete="off">
+      <fieldset>
+        <legend>輸入地址，或從選單挑</legend>
+        <label class="field">地址、行政區或區號<input name="q" type="search" placeholder="例如：台北市信義區市府路 1 號、板橋、110" enterkeyhint="search"></label>
+        <div class="fields"><label class="field">縣市<select name="county"><option value="">選縣市</option></select></label><label class="field">鄉鎮市區<select name="dist"></select></label></div>
+      </fieldset>
+      <div class="result dy-out" id="zipOut" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section>
+    <h2 id="sec-1">最容易寫錯：同名的行政區</h2>
+    <p>台灣有好幾個「中正區」和「東區」。地址沒寫縣市時，區號一錯，信就可能先繞到別的城市。</p>
+    <div class="tbl"><table>
+      <thead><tr><th>行政區</th><th>各縣市的郵遞區號</th></tr></thead>
+      <tbody>
+        <tr><td>中正區</td><td>臺北市 <b>100</b>、基隆市 <b>202</b></td></tr>
+        <tr><td>信義區</td><td>臺北市 <b>110</b>、基隆市 <b>201</b></td></tr>
+        <tr><td>中山區</td><td>臺北市 <b>104</b>、基隆市 <b>203</b></td></tr>
+        <tr><td>大安區</td><td>臺北市 <b>106</b>、臺中市 <b>439</b></td></tr>
+        <tr><td>東區</td><td>新竹市 <b>300</b>、臺中市 <b>401</b>、嘉義市 <b>600</b>、臺南市 <b>701</b></td></tr>
+        <tr><td>北區</td><td>新竹市 <b>300</b>、臺中市 <b>404</b>、臺南市 <b>704</b></td></tr>
+      </tbody>
+    </table></div>
+    
+    <div class="read-card">
+      <div><h3>3 碼和 6 碼差在哪</h3><p>前 3 碼是縣市和鄉鎮市區，後 3 碼細到某條路的某一段門牌。要查 6 碼，請到<a href="https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=208">中華郵政 3+3 郵遞區號查詢</a>輸入路名。</p></div>
+      <div><h3>填寫時注意</h3><ul><li>舊資料寫的「台北縣板橋市」就是現在的新北市板橋區，本頁可以直接用舊地名查。</li><li>大型機關和公司有專用的區號，和同一條路上的其他門牌不同，以對方提供的為準。</li><li>「台」和「臺」都可以寄到，本頁兩種寫法都查得到。</li></ul></div>
+    </div>
+    <div class="next-card">
+      <h3>也許你還需要</h3>
+      <div class="next-links"><a href="/tools/unit/"><b>單位換算器 →</b><small>寄包裹前換算公斤、公分和英吋</small></a><a href="/tools/qr-code/"><b>QR code 產生器 →</b><small>把地圖連結做成 QR code 印在邀請卡上</small></a></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="sec-2">全台郵遞區號一覽表</h2>
+    <p>點縣市名稱展開。英文是中華郵政使用的拼法，國外寄包裹回台灣可以直接抄。</p>
+    <details class="dy-fold"><summary>臺北市<small>100～116</small></summary><div class="tbl"><table>
+      <thead><tr><th>區號</th><th>鄉鎮市區</th><th>英文</th></tr></thead>
+      <tbody>
+        <tr><td><b>100</b></td><td>中正區</td><td>Zhongzheng Dist., Taipei City</td></tr>
+        <tr><td><b>103</b></td><td>大同區</td><td>Datong Dist., Taipei City</td></tr>
+        <tr><td><b>104</b></td><td>中山區</td><td>Zhongshan Dist., Taipei City</td></tr>
+        <tr><td><b>105</b></td><td>松山區</td><td>Songshan Dist., Taipei City</td></tr>
+        <tr><td><b>106</b></td><td>大安區</td><td>Da’an Dist., Taipei City</td></tr>
+        <tr><td><b>108</b></td><td>萬華區</td><td>Wanhua Dist., Taipei City</td></tr>
+        <tr><td><b>110</b></td><td>信義區</td><td>Xinyi Dist., Taipei City</td></tr>
+        <tr><td><b>111</b></td><td>士林區</td><td>Shilin Dist., Taipei City</td></tr>
+        <tr><td><b>112</b></td><td>北投區</td><td>Beitou Dist., Taipei City</td></tr>
+        <tr><td><b>114</b></td><td>內湖區</td><td>Neihu Dist., Taipei City</td></tr>
+        <tr><td><b>115</b></td><td>南港區</td><td>Nangang Dist., Taipei City</td></tr>
+        <tr><td><b>116</b></td><td>文山區</td><td>Wenshan Dist., Taipei City</td></tr>
+      </tbody>
+    </table></div></details>
+    <details class="dy-fold"><summary>基隆市<small>200～206</small></summary><div class="tbl"><table>
+      <thead><tr><th>區號</th><th>鄉鎮市區</th><th>英文</th></tr></thead>
+      <tbody>
+        <tr><td><b>200</b></td><td>仁愛區</td><td>Ren’ai Dist., Keelung City</td></tr>
+        <tr><td><b>201</b></td><td>信義區</td><td>Xinyi Dist., Keelung City</td></tr>
+        <tr><td><b>202</b></td><td>中正區</td><td>Zhongzheng Dist., Keelung City</td></tr>
+        <tr><td><b>203</b></td><td>中山區</td><td>Zhongshan Dist., Keelung City</td></tr>
+        <tr><td><b>204</b></td><td>安樂區</td><td>Anle Dist., Keelung City</td></tr>
+        <tr><td><b>205</b></td><td>暖暖區</td><td>Nuannuan Dist., Keelung City</td></tr>
+        <tr><td><b>206</b></td><td>七堵區</td><td>Qidu Dist., Keelung City</td></tr>
+      </tbody>
+    </table></div></details>
+    <details class="dy-fold"><summary>新北市<small>207～253</small></summary><div class="tbl"><table>
+      <thead><tr><th>區號</th><th>鄉鎮市區</th><th>英文</th></tr></thead>
+      <tbody>
+        <tr><td><b>207</b></td><td>萬里區</td><td>Wanli Dist., New Taipei City</td></tr>
+        <tr><td><b>208</b></td><td>金山區</td><td>Jinshan Dist., New Taipei City</td></tr>
+        <tr><td><b>220</b></td><td>板橋區</td><td>Banqiao Dist., New Taipei City</td></tr>
+        <tr><td><b>221</b></td><td>汐止區</td><td>Xizhi Dist., New Taipei City</td></tr>
+        <tr><td><b>222</b></td><td>深坑區</td><td>Shenkeng Dist., New Taipei City</td></tr>
+        <tr><td><b>223</b></td><td>石碇區</td><td>Shiding Dist., New Taipei City</td></tr>
+        <tr><td><b>224</b></td><td>瑞芳區</td><td>Ruifang Dist., New Taipei City</td></tr>
+        <tr><td><b>226</b></td><td>平溪區</td><td>Pingxi Dist., New Taipei City</td></tr>
+        <tr><td><b>227</b></td><td>雙溪區</td><td>Shuangxi Dist., New Taipei City</td></tr>
+        <tr><td><b>228</b></td><td>貢寮區</td><td>Gongliao Dist., New Taipei City</td></tr>
+        <tr><td><b>231</b></td><td>新店區</td><td>Xindian Dist., New Taipei City</td></tr>
+        <tr><td><b>232</b></td><td>坪林區</td><td>Pinglin Dist., New Taipei City</td></tr>
+        <tr><td><b>233</b></td><td>烏來區</td><td>Wulai Dist., New Taipei City</td></tr>
+        <tr><td><b>234</b></td><td>永和區</td><td>Yonghe Dist., New Taipei City</td></tr>
+        <tr><td><b>235</b></td><td>中和區</td><td>Zhonghe Dist., New Taipei City</td></tr>
+        <tr><td><b>236</b></td><td>土城區</td><td>Tucheng Dist., New Taipei City</td></tr>
+        <tr><td><b>237</b></td><td>三峽區</td><td>Sanxia Dist., New Taipei City</td></tr>
+        <tr><td><b>238</b></td><td>樹林區</td><td>Shulin Dist., New Taipei City</td></tr>
+        <tr><td><b>239</b></td><td>鶯歌區</td><td>Yingge Dist., New Taipei City</td></tr>
+        <tr><td><b>241</b></td><td>三重區</td><td>Sanchong Dist., New Taipei City</td></tr>
+        <tr><td><b>242</b></td><td>新莊區</td><td>Xinzhuang Dist., New Taipei City</td></tr>
+        <tr><td><b>243</b></td><td>泰山區</td><td>Taishan Dist., New Taipei City</td></tr>
+        <tr><td><b>244</b></td><td>林口區</td><td>Linkou Dist., New Taipei City</td></tr>
+        <tr><td><b>247</b></td><td>蘆洲區</td><td>Luzhou Dist., New Taipei City</td></tr>
+        <tr><td><b>248</b></td><td>五股區</td><td>Wugu Dist., New Taipei City</td></tr>
+        <tr><td><b>249</b></td><td>八里區</td><td>Bali Dist., New Taipei City</td></tr>
+        <tr><td><b>251</b></td><td>淡水區</td><td>Tamsui Dist., New Taipei City</td></tr>
+        <tr><td><b>252</b></td><td>三芝區</td><td>Sanzhi Dist., New Taipei City</td></tr>
+        <tr><td><b>253</b></td><td>石門區</td><td>Shimen Dist., New Taipei City</td></tr>
+      </tbody>
+    </table></div></details>
+    <details class="dy-fold"><summary>連江縣<small>209～212</small></summary><div class="tbl"><table>
+      <thead><tr><th>區號</th><th>鄉鎮市區</th><th>英文</th></tr></thead>
+      <tbody>
+        <tr><td><b>209</b></td><td>南竿鄉</td><td>Nangan Township, Lienchiang County</td></tr>
+        <tr><td><b>210</b></td><td>北竿鄉</td><td>Beigan Township, Lienchiang County</td></tr>
+        <tr><td><b>211</b></td><td>莒光鄉</td><td>Juguang Township, Lienchiang County</td></tr>
+        <tr><td><b>212</b></td><td>東引鄉</td><td>Dongyin Township, Lienchiang County</td></tr>
+      </tbody>
+    </table></div></details>
+    <details class="dy-fold"><summary>宜蘭縣<small>260～272</small></summary><div class="tbl"><table>
+      <thead><tr><th>區號</th><th>鄉鎮市區</th><th>英文</th></tr></thead>
+      <tbody>
+        <tr><td><b>260</b></td><td>宜蘭市</td><td>Yilan City, Yilan County</td></tr>
+        <tr><td><b>261</b></td><td>頭城鎮</td><td>Toucheng Township, Yilan County</td></tr>
+        <tr><td><b>262</b></td><td>礁溪鄉</td><td>Jiaoxi Township, Yilan County</td></tr>
+        <tr><td><b>263</b></td><td>壯圍鄉</td><td>Zhuangwei Township, Yilan County</td></tr>
+        <tr><td><b>264</b></td><td>員山鄉</td><td>Yuanshan Township, Yilan County</td></tr>
+        <tr><td><b>265</b></td><td>羅東鎮</td><td>Luodong Township, Yilan County</td></tr>
+        <tr><td><b>266</b></td><td>三星鄉</td><td>Sanxing Township, Yilan County</td></tr>
+        <tr><td><b>267</b></td><td>大同鄉</td><td>Datong Township, Yilan County</td></tr>
+        <tr><td><b>268</b></td><td>五結鄉</td><td>Wujie Township, Yilan County</td></tr>
+        <tr><td><b>269</b></td><td>冬山鄉</td><td>Dongshan Township, Yilan County</td></tr>
+        <tr><td><b>270</b></td><td>蘇澳鎮</td><td>Su’ao Township, Yilan County</td></tr>
+        <tr><td><b>272</b></td><td>南澳鄉</td><td>Nan’ao Township, Yilan County</td></tr>
+      </tbody>
+    </table></div></details>
+    <details class="dy-fold"><summary>新竹市<small>300～300</small></summary><div class="tbl"><table>
+      <thead><tr><th>區號</th><th>鄉鎮市區</th><th>英文</th></tr></thead>
+      <tbody>
+        <tr><td><b>300</b></td><td>東區</td><td>East Dist., Hsinchu City</td></tr>
+        <tr><td><b>300</b></td><td>北區</td><td>North Dist., Hsinchu City</td></tr>
+        <tr><td><b>300</b></td><td>香山區</td><td>Xiangshan Dist., Hsinchu City</td></tr>
+      </tbody>
+    </table></div></details>
+    <details class="dy-fold"><summary>新竹縣<small>302～315</small></summary><div class="tbl"><table>
+      <thead><tr><th>區號</th><th>鄉鎮市區</th><th>英文</th></tr></thead>
+      <tbody>
+        <tr><td><b>302</b></td><td>竹北市</td><td>Zhubei City, Hsinchu County</td></tr>
+        <tr><td><b>303</b></td><td>湖口鄉</td><td>Hukou Township, Hsinchu County</td></tr>
+        <tr><td><b>304</b></td><td>新豐鄉</td><td>Xinfeng Township, Hsinchu County</td></tr>
+        <tr><td><b>305</b></td><td>新埔鎮</td><td>Xinpu Township, Hsinchu County</td></tr>
+        <tr><td><b>306</b></td><td>關西鎮</td><td>Guanxi Township, Hsinchu County</td></tr>
+        <tr><td><b>307</b></td><td>芎林鄉</td><td>Qionglin Township, Hsinchu County</td></tr>
+        <tr><td><b>308</b></td><td>寶山鄉</td><td>Baoshan Township, Hsinchu County</td></tr>
+        <tr><td><b>310</b></td><td>竹東鎮</td><td>Zhudong Township, Hsinchu County</td></tr>
+        <tr><td><b>311</b></td><td>五峰鄉</td><td>Wufeng Township, Hsinchu County</td></tr>
+        <tr><td><b>312</b></td><td>橫山鄉</td><td>Hengshan Township, Hsinchu County</td></tr>
+        <tr><td><b>313</b></td><td>尖石鄉</td><td>Jianshi Township, Hsinchu County</td></tr>
+        <tr><td><b>314</b></td><td>北埔鄉</td><td>Beipu Township, Hsinchu County</td></tr>
+        <tr><td><b>315</b></td><td>峨眉鄉</td><td>Emei Township, Hsinchu County</td></tr>
+      </tbody>
+    </table></div></details>
+    <details class="dy-fold"><summary>桃園市<small>320～338</small></summary><div class="tbl"><table>
+      <thead><tr><th>區號</th><th>鄉鎮市區</th><th>英文</th></tr></thead>
+      <tbody>
+        <tr><td><b>320</b></td><td>中壢區</td><td>Zhongli Dist., Taoyuan City</td></tr>
+        <tr><td><b>324</b></td><td>平鎮區</td><td>Pingzhen Dist., Taoyuan City</td></tr>
+        <tr><td><b>325</b></td><td>龍潭區</td><td>Longtan Dist., Taoyuan City</td></tr>
+        <tr><td><b>326</b></td><td>楊梅區</td><td>Yangmei Dist., Taoyuan City</td></tr>
+        <tr><td><b>327</b></td><td>新屋區</td><td>Xinwu Dist., Taoyuan City</td></tr>
+        <tr><td><b>328</b></td><td>觀音區</td><td>Guanyin Dist., Taoyuan City</td></tr>
+        <tr><td><b>330</b></td><td>桃園區</td><td>Taoyuan Dist., Taoyuan City</td></tr>
+        <tr><td><b>333</b></td><td>龜山區</td><td>Guishan Dist., Taoyuan City</td></tr>
+        <tr><td><b>334</b></td><td>八德區</td><td>Bade Dist., Taoyuan City</td></tr>
+        <tr><td><b>335</b></td><td>大溪區</td><td>Daxi Dist., Taoyuan City</td></tr>
+        <tr><td><b>336</b></td><td>復興區</td><td>Fuxing Dist., Taoyuan City</td></tr>
+        <tr><td><b>337</b></td><td>大園區</td><td>Dayuan Dist., Taoyuan City</td></tr>
+        <tr><td><b>338</b></td><td>蘆竹區</td><td>Luzhu Dist., Taoyuan City</td></tr>
+      </tbody>
+    </table></div></details>
+    <details class="dy-fold"><summary>苗栗縣<small>350～369</small></summary><div class="tbl"><table>
+      <thead><tr><th>區號</th><th>鄉鎮市區</th><th>英文</th></tr></thead>
+      <tbody>
+        <tr><td><b>350</b></td><td>竹南鎮</td><td>Zhunan Township, Miaoli County</td></tr>
+        <tr><td><b>351</b></td><td>頭份市</td><td>Toufen City, Miaoli County</td></tr>
+        <tr><td><b>352</b></td><td>三灣鄉</td><td>Sanwan Township, Miaoli County</td></tr>
+        <tr><td><b>353</b></td><td>南庄鄉</td><td>Nanzhuang Township, Miaoli County</td></tr>
+        <tr><td><b>354</b></td><td>獅潭鄉</td><td>Shitan Township, Miaoli County</td></tr>
+        <tr><td><b>356</b></td><td>後龍鎮</td><td>Houlong Township, Miaoli County</td></tr>
+        <tr><td><b>357</b></td><td>通霄鎮</td><td>Tongxiao Township, Miaoli County</td></tr>
+        <tr><td><b>358</b></td><td>苑裡鎮</td><td>Yuanli Township, Miaoli County</td></tr>
+        <tr><td><b>360</b></td><td>苗栗市</td><td>Miaoli City, Miaoli County</td></tr>
+        <tr><td><b>361</b></td><td>造橋鄉</td><td>Zaoqiao Township, Miaoli County</td></tr>
+        <tr><td><b>362</b></td><td>頭屋鄉</td><td>Touwu Township, Miaoli County</td></tr>
+        <tr><td><b>363</b></td><td>公館鄉</td><td>Gongguan Township, Miaoli County</td></tr>
+        <tr><td><b>364</b></td><td>大湖鄉</td><td>Dahu Township, Miaoli County</td></tr>
+        <tr><td><b>365</b></td><td>泰安鄉</td><td>Tai’an Township, Miaoli County</td></tr>
+        <tr><td><b>366</b></td><td>銅鑼鄉</td><td>Tongluo Township, Miaoli County</td></tr>
+        <tr><td><b>367</b></td><td>三義鄉</td><td>Sanyi Township, Miaoli County</td></tr>
+        <tr><td><b>368</b></td><td>西湖鄉</td><td>Xihu Township, Miaoli County</td></tr>
+        <tr><td><b>369</b></td><td>卓蘭鎮</td><td>Zhuolan Township, Miaoli County</td></tr>
+      </tbody>
+    </table></div></details>
+    <details class="dy-fold"><summary>臺中市<small>400～439</small></summary><div class="tbl"><table>
+      <thead><tr><th>區號</th><th>鄉鎮市區</th><th>英文</th></tr></thead>
+      <tbody>
+        <tr><td><b>400</b></td><td>中區</td><td>Central Dist., Taichung City</td></tr>
+        <tr><td><b>401</b></td><td>東區</td><td>East Dist., Taichung City</td></tr>
+        <tr><td><b>402</b></td><td>南區</td><td>South Dist., Taichung City</td></tr>
+        <tr><td><b>403</b></td><td>西區</td><td>West Dist., Taichung City</td></tr>
+        <tr><td><b>404</b></td><td>北區</td><td>North Dist., Taichung City</td></tr>
+        <tr><td><b>406</b></td><td>北屯區</td><td>Beitun Dist., Taichung City</td></tr>
+        <tr><td><b>407</b></td><td>西屯區</td><td>Xitun Dist., Taichung City</td></tr>
+        <tr><td><b>408</b></td><td>南屯區</td><td>Nantun Dist., Taichung City</td></tr>
+        <tr><td><b>411</b></td><td>太平區</td><td>Taiping Dist., Taichung City</td></tr>
+        <tr><td><b>412</b></td><td>大里區</td><td>Dali Dist., Taichung City</td></tr>
+        <tr><td><b>413</b></td><td>霧峰區</td><td>Wufeng Dist., Taichung City</td></tr>
+        <tr><td><b>414</b></td><td>烏日區</td><td>Wuri Dist., Taichung City</td></tr>
+        <tr><td><b>420</b></td><td>豐原區</td><td>Fengyuan Dist., Taichung City</td></tr>
+        <tr><td><b>421</b></td><td>后里區</td><td>Houli Dist., Taichung City</td></tr>
+        <tr><td><b>422</b></td><td>石岡區</td><td>Shigang Dist., Taichung City</td></tr>
+        <tr><td><b>423</b></td><td>東勢區</td><td>Dongshi Dist., Taichung City</td></tr>
+        <tr><td><b>424</b></td><td>和平區</td><td>Heping Dist., Taichung City</td></tr>
+        <tr><td><b>426</b></td><td>新社區</td><td>Xinshe Dist., Taichung City</td></tr>
+        <tr><td><b>427</b></td><td>潭子區</td><td>Tanzi Dist., Taichung City</td></tr>
+        <tr><td><b>428</b></td><td>大雅區</td><td>Daya Dist., Taichung City</td></tr>
+        <tr><td><b>429</b></td><td>神岡區</td><td>Shengang Dist., Taichung City</td></tr>
+        <tr><td><b>432</b></td><td>大肚區</td><td>Dadu Dist., Taichung City</td></tr>
+        <tr><td><b>433</b></td><td>沙鹿區</td><td>Shalu Dist., Taichung City</td></tr>
+        <tr><td><b>434</b></td><td>龍井區</td><td>Longjing Dist., Taichung City</td></tr>
+        <tr><td><b>435</b></td><td>梧棲區</td><td>Wuqi Dist., Taichung City</td></tr>
+        <tr><td><b>436</b></td><td>清水區</td><td>Qingshui Dist., Taichung City</td></tr>
+        <tr><td><b>437</b></td><td>大甲區</td><td>Dajia Dist., Taichung City</td></tr>
+        <tr><td><b>438</b></td><td>外埔區</td><td>Waipu Dist., Taichung City</td></tr>
+        <tr><td><b>439</b></td><td>大安區</td><td>Da’an Dist., Taichung City</td></tr>
+      </tbody>
+    </table></div></details>
+    <details class="dy-fold"><summary>彰化縣<small>500～530</small></summary><div class="tbl"><table>
+      <thead><tr><th>區號</th><th>鄉鎮市區</th><th>英文</th></tr></thead>
+      <tbody>
+        <tr><td><b>500</b></td><td>彰化市</td><td>Changhua City, Changhua County</td></tr>
+        <tr><td><b>502</b></td><td>芬園鄉</td><td>Fenyuan Township, Changhua County</td></tr>
+        <tr><td><b>503</b></td><td>花壇鄉</td><td>Huatan Township, Changhua County</td></tr>
+        <tr><td><b>504</b></td><td>秀水鄉</td><td>Xiushui Township, Changhua County</td></tr>
+        <tr><td><b>505</b></td><td>鹿港鎮</td><td>Lukang Township, Changhua County</td></tr>
+        <tr><td><b>506</b></td><td>福興鄉</td><td>Fuxing Township, Changhua County</td></tr>
+        <tr><td><b>507</b></td><td>線西鄉</td><td>Xianxi Township, Changhua County</td></tr>
+        <tr><td><b>508</b></td><td>和美鎮</td><td>Hemei Township, Changhua County</td></tr>
+        <tr><td><b>509</b></td><td>伸港鄉</td><td>Shengang Township, Changhua County</td></tr>
+        <tr><td><b>510</b></td><td>員林市</td><td>Yuanlin City, Changhua County</td></tr>
+        <tr><td><b>511</b></td><td>社頭鄉</td><td>Shetou Township, Changhua County</td></tr>
+        <tr><td><b>512</b></td><td>永靖鄉</td><td>Yongjing Township, Changhua County</td></tr>
+        <tr><td><b>513</b></td><td>埔心鄉</td><td>Puxin Township, Changhua County</td></tr>
+        <tr><td><b>514</b></td><td>溪湖鎮</td><td>Xihu Township, Changhua County</td></tr>
+        <tr><td><b>515</b></td><td>大村鄉</td><td>Dacun Township, Changhua County</td></tr>
+        <tr><td><b>516</b></td><td>埔鹽鄉</td><td>Puyan Township, Changhua County</td></tr>
+        <tr><td><b>520</b></td><td>田中鎮</td><td>Tianzhong Township, Changhua County</td></tr>
+        <tr><td><b>521</b></td><td>北斗鎮</td><td>Beidou Township, Changhua County</td></tr>
+        <tr><td><b>522</b></td><td>田尾鄉</td><td>Tianwei Township, Changhua County</td></tr>
+        <tr><td><b>523</b></td><td>埤頭鄉</td><td>Pitou Township, Changhua County</td></tr>
+        <tr><td><b>524</b></td><td>溪州鄉</td><td>Xizhou Township, Changhua County</td></tr>
+        <tr><td><b>525</b></td><td>竹塘鄉</td><td>Zhutang Township, Changhua County</td></tr>
+        <tr><td><b>526</b></td><td>二林鎮</td><td>Erlin Township, Changhua County</td></tr>
+        <tr><td><b>527</b></td><td>大城鄉</td><td>Dacheng Township, Changhua County</td></tr>
+        <tr><td><b>528</b></td><td>芳苑鄉</td><td>Fangyuan Township, Changhua County</td></tr>
+        <tr><td><b>530</b></td><td>二水鄉</td><td>Ershui Township, Changhua County</td></tr>
+      </tbody>
+    </table></div></details>
+    <details class="dy-fold"><summary>南投縣<small>540～558</small></summary><div class="tbl"><table>
+      <thead><tr><th>區號</th><th>鄉鎮市區</th><th>英文</th></tr></thead>
+      <tbody>
+        <tr><td><b>540</b></td><td>南投市</td><td>Nantou City, Nantou County</td></tr>
+        <tr><td><b>541</b></td><td>中寮鄉</td><td>Zhongliao Township, Nantou County</td></tr>
+        <tr><td><b>542</b></td><td>草屯鎮</td><td>Caotun Township, Nantou County</td></tr>
+        <tr><td><b>544</b></td><td>國姓鄉</td><td>Guoxing Township, Nantou County</td></tr>
+        <tr><td><b>545</b></td><td>埔里鎮</td><td>Puli Township, Nantou County</td></tr>
+        <tr><td><b>546</b></td><td>仁愛鄉</td><td>Ren’ai Township, Nantou County</td></tr>
+        <tr><td><b>551</b></td><td>名間鄉</td><td>Mingjian Township, Nantou County</td></tr>
+        <tr><td><b>552</b></td><td>集集鎮</td><td>Jiji Township, Nantou County</td></tr>
+        <tr><td><b>553</b></td><td>水里鄉</td><td>Shuili Township, Nantou County</td></tr>
+        <tr><td><b>555</b></td><td>魚池鄉</td><td>Yuchi Township, Nantou County</td></tr>
+        <tr><td><b>556</b></td><td>信義鄉</td><td>Xinyi Township, Nantou County</td></tr>
+        <tr><td><b>557</b></td><td>竹山鎮</td><td>Zhushan Township, Nantou County</td></tr>
+        <tr><td><b>558</b></td><td>鹿谷鄉</td><td>Lugu Township, Nantou County</td></tr>
+      </tbody>
+    </table></div></details>
+    <details class="dy-fold"><summary>嘉義市<small>600～600</small></summary><div class="tbl"><table>
+      <thead><tr><th>區號</th><th>鄉鎮市區</th><th>英文</th></tr></thead>
+      <tbody>
+        <tr><td><b>600</b></td><td>東區</td><td>East Dist., Chiayi City</td></tr>
+        <tr><td><b>600</b></td><td>西區</td><td>West Dist., Chiayi City</td></tr>
+      </tbody>
+    </table></div></details>
+    <details class="dy-fold"><summary>嘉義縣<small>602～625</small></summary><div class="tbl"><table>
+      <thead><tr><th>區號</th><th>鄉鎮市區</th><th>英文</th></tr></thead>
+      <tbody>
+        <tr><td><b>602</b></td><td>番路鄉</td><td>Fanlu Township, Chiayi County</td></tr>
+        <tr><td><b>603</b></td><td>梅山鄉</td><td>Meishan Township, Chiayi County</td></tr>
+        <tr><td><b>604</b></td><td>竹崎鄉</td><td>Zhuqi Township, Chiayi County</td></tr>
+        <tr><td><b>605</b></td><td>阿里山鄉</td><td>Alishan Township, Chiayi County</td></tr>
+        <tr><td><b>606</b></td><td>中埔鄉</td><td>Zhongpu Township, Chiayi County</td></tr>
+        <tr><td><b>607</b></td><td>大埔鄉</td><td>Dapu Township, Chiayi County</td></tr>
+        <tr><td><b>608</b></td><td>水上鄉</td><td>Shuishang Township, Chiayi County</td></tr>
+        <tr><td><b>611</b></td><td>鹿草鄉</td><td>Lucao Township, Chiayi County</td></tr>
+        <tr><td><b>612</b></td><td>太保市</td><td>Taibao City, Chiayi County</td></tr>
+        <tr><td><b>613</b></td><td>朴子市</td><td>Puzi City, Chiayi County</td></tr>
+        <tr><td><b>614</b></td><td>東石鄉</td><td>Dongshi Township, Chiayi County</td></tr>
+        <tr><td><b>615</b></td><td>六腳鄉</td><td>Liujiao Township, Chiayi County</td></tr>
+        <tr><td><b>616</b></td><td>新港鄉</td><td>Xingang Township, Chiayi County</td></tr>
+        <tr><td><b>621</b></td><td>民雄鄉</td><td>Minxiong Township, Chiayi County</td></tr>
+        <tr><td><b>622</b></td><td>大林鎮</td><td>Dalin Township, Chiayi County</td></tr>
+        <tr><td><b>623</b></td><td>溪口鄉</td><td>Xikou Township, Chiayi County</td></tr>
+        <tr><td><b>624</b></td><td>義竹鄉</td><td>Yizhu Township, Chiayi County</td></tr>
+        <tr><td><b>625</b></td><td>布袋鎮</td><td>Budai Township, Chiayi County</td></tr>
+      </tbody>
+    </table></div></details>
+    <details class="dy-fold"><summary>雲林縣<small>630～655</small></summary><div class="tbl"><table>
+      <thead><tr><th>區號</th><th>鄉鎮市區</th><th>英文</th></tr></thead>
+      <tbody>
+        <tr><td><b>630</b></td><td>斗南鎮</td><td>Dounan Township, Yunlin County</td></tr>
+        <tr><td><b>631</b></td><td>大埤鄉</td><td>Dapi Township, Yunlin County</td></tr>
+        <tr><td><b>632</b></td><td>虎尾鎮</td><td>Huwei Township, Yunlin County</td></tr>
+        <tr><td><b>633</b></td><td>土庫鎮</td><td>Tuku Township, Yunlin County</td></tr>
+        <tr><td><b>634</b></td><td>褒忠鄉</td><td>Baozhong Township, Yunlin County</td></tr>
+        <tr><td><b>635</b></td><td>東勢鄉</td><td>Dongshi Township, Yunlin County</td></tr>
+        <tr><td><b>636</b></td><td>臺西鄉</td><td>Taixi Township, Yunlin County</td></tr>
+        <tr><td><b>637</b></td><td>崙背鄉</td><td>Lunbei Township, Yunlin County</td></tr>
+        <tr><td><b>638</b></td><td>麥寮鄉</td><td>Mailiao Township, Yunlin County</td></tr>
+        <tr><td><b>640</b></td><td>斗六市</td><td>Douliu City, Yunlin County</td></tr>
+        <tr><td><b>643</b></td><td>林內鄉</td><td>Linnei Township, Yunlin County</td></tr>
+        <tr><td><b>646</b></td><td>古坑鄉</td><td>Gukeng Township, Yunlin County</td></tr>
+        <tr><td><b>647</b></td><td>莿桐鄉</td><td>Citong Township, Yunlin County</td></tr>
+        <tr><td><b>648</b></td><td>西螺鎮</td><td>Xiluo Township, Yunlin County</td></tr>
+        <tr><td><b>649</b></td><td>二崙鄉</td><td>Erlun Township, Yunlin County</td></tr>
+        <tr><td><b>651</b></td><td>北港鎮</td><td>Beigang Township, Yunlin County</td></tr>
+        <tr><td><b>652</b></td><td>水林鄉</td><td>Shuilin Township, Yunlin County</td></tr>
+        <tr><td><b>653</b></td><td>口湖鄉</td><td>Kouhu Township, Yunlin County</td></tr>
+        <tr><td><b>654</b></td><td>四湖鄉</td><td>Sihu Township, Yunlin County</td></tr>
+        <tr><td><b>655</b></td><td>元長鄉</td><td>Yuanzhang Township, Yunlin County</td></tr>
+      </tbody>
+    </table></div></details>
+    <details class="dy-fold"><summary>臺南市<small>700～745</small></summary><div class="tbl"><table>
+      <thead><tr><th>區號</th><th>鄉鎮市區</th><th>英文</th></tr></thead>
+      <tbody>
+        <tr><td><b>700</b></td><td>中西區</td><td>West Central Dist., Tainan City</td></tr>
+        <tr><td><b>701</b></td><td>東區</td><td>East Dist., Tainan City</td></tr>
+        <tr><td><b>702</b></td><td>南區</td><td>South Dist., Tainan City</td></tr>
+        <tr><td><b>704</b></td><td>北區</td><td>North Dist., Tainan City</td></tr>
+        <tr><td><b>708</b></td><td>安平區</td><td>Anping Dist., Tainan City</td></tr>
+        <tr><td><b>709</b></td><td>安南區</td><td>Annan Dist., Tainan City</td></tr>
+        <tr><td><b>710</b></td><td>永康區</td><td>Yongkang Dist., Tainan City</td></tr>
+        <tr><td><b>711</b></td><td>歸仁區</td><td>Guiren Dist., Tainan City</td></tr>
+        <tr><td><b>712</b></td><td>新化區</td><td>Xinhua Dist., Tainan City</td></tr>
+        <tr><td><b>713</b></td><td>左鎮區</td><td>Zuozhen Dist., Tainan City</td></tr>
+        <tr><td><b>714</b></td><td>玉井區</td><td>Yujing Dist., Tainan City</td></tr>
+        <tr><td><b>715</b></td><td>楠西區</td><td>Nanxi Dist., Tainan City</td></tr>
+        <tr><td><b>716</b></td><td>南化區</td><td>Nanhua Dist., Tainan City</td></tr>
+        <tr><td><b>717</b></td><td>仁德區</td><td>Rende Dist., Tainan City</td></tr>
+        <tr><td><b>718</b></td><td>關廟區</td><td>Guanmiao Dist., Tainan City</td></tr>
+        <tr><td><b>719</b></td><td>龍崎區</td><td>Longqi Dist., Tainan City</td></tr>
+        <tr><td><b>720</b></td><td>官田區</td><td>Guantian Dist., Tainan City</td></tr>
+        <tr><td><b>721</b></td><td>麻豆區</td><td>Madou Dist., Tainan City</td></tr>
+        <tr><td><b>722</b></td><td>佳里區</td><td>Jiali Dist., Tainan City</td></tr>
+        <tr><td><b>723</b></td><td>西港區</td><td>Xigang Dist., Tainan City</td></tr>
+        <tr><td><b>724</b></td><td>七股區</td><td>Qigu Dist., Tainan City</td></tr>
+        <tr><td><b>725</b></td><td>將軍區</td><td>Jiangjun Dist., Tainan City</td></tr>
+        <tr><td><b>726</b></td><td>學甲區</td><td>Xuejia Dist., Tainan City</td></tr>
+        <tr><td><b>727</b></td><td>北門區</td><td>Beimen Dist., Tainan City</td></tr>
+        <tr><td><b>730</b></td><td>新營區</td><td>Xinying Dist., Tainan City</td></tr>
+        <tr><td><b>731</b></td><td>後壁區</td><td>Houbi Dist., Tainan City</td></tr>
+        <tr><td><b>732</b></td><td>白河區</td><td>Baihe Dist., Tainan City</td></tr>
+        <tr><td><b>733</b></td><td>東山區</td><td>Dongshan Dist., Tainan City</td></tr>
+        <tr><td><b>734</b></td><td>六甲區</td><td>Liujia Dist., Tainan City</td></tr>
+        <tr><td><b>735</b></td><td>下營區</td><td>Xiaying Dist., Tainan City</td></tr>
+        <tr><td><b>736</b></td><td>柳營區</td><td>Liuying Dist., Tainan City</td></tr>
+        <tr><td><b>737</b></td><td>鹽水區</td><td>Yanshui Dist., Tainan City</td></tr>
+        <tr><td><b>741</b></td><td>善化區</td><td>Shanhua Dist., Tainan City</td></tr>
+        <tr><td><b>742</b></td><td>大內區</td><td>Danei Dist., Tainan City</td></tr>
+        <tr><td><b>743</b></td><td>山上區</td><td>Shanshang Dist., Tainan City</td></tr>
+        <tr><td><b>744</b></td><td>新市區</td><td>Xinshi Dist., Tainan City</td></tr>
+        <tr><td><b>745</b></td><td>安定區</td><td>Anding Dist., Tainan City</td></tr>
+      </tbody>
+    </table></div></details>
+    <details class="dy-fold"><summary>高雄市<small>800～852</small></summary><div class="tbl"><table>
+      <thead><tr><th>區號</th><th>鄉鎮市區</th><th>英文</th></tr></thead>
+      <tbody>
+        <tr><td><b>800</b></td><td>新興區</td><td>Xinxing Dist., Kaohsiung City</td></tr>
+        <tr><td><b>801</b></td><td>前金區</td><td>Qianjin Dist., Kaohsiung City</td></tr>
+        <tr><td><b>802</b></td><td>苓雅區</td><td>Lingya Dist., Kaohsiung City</td></tr>
+        <tr><td><b>803</b></td><td>鹽埕區</td><td>Yancheng Dist., Kaohsiung City</td></tr>
+        <tr><td><b>804</b></td><td>鼓山區</td><td>Gushan Dist., Kaohsiung City</td></tr>
+        <tr><td><b>805</b></td><td>旗津區</td><td>Qijin Dist., Kaohsiung City</td></tr>
+        <tr><td><b>806</b></td><td>前鎮區</td><td>Qianzhen Dist., Kaohsiung City</td></tr>
+        <tr><td><b>807</b></td><td>三民區</td><td>Sanmin Dist., Kaohsiung City</td></tr>
+        <tr><td><b>811</b></td><td>楠梓區</td><td>Nanzi Dist., Kaohsiung City</td></tr>
+        <tr><td><b>812</b></td><td>小港區</td><td>Xiaogang Dist., Kaohsiung City</td></tr>
+        <tr><td><b>813</b></td><td>左營區</td><td>Zuoying Dist., Kaohsiung City</td></tr>
+        <tr><td><b>814</b></td><td>仁武區</td><td>Renwu Dist., Kaohsiung City</td></tr>
+        <tr><td><b>815</b></td><td>大社區</td><td>Dashe Dist., Kaohsiung City</td></tr>
+        <tr><td><b>817</b></td><td>東沙群島</td><td>Dongsha Islands, Nanhai Islands</td></tr>
+        <tr><td><b>819</b></td><td>南沙群島</td><td>Nansha Islands, Nanhai Islands</td></tr>
+        <tr><td><b>820</b></td><td>岡山區</td><td>Gangshan Dist., Kaohsiung City</td></tr>
+        <tr><td><b>821</b></td><td>路竹區</td><td>Luzhu Dist., Kaohsiung City</td></tr>
+        <tr><td><b>822</b></td><td>阿蓮區</td><td>Alian Dist., Kaohsiung City</td></tr>
+        <tr><td><b>823</b></td><td>田寮區</td><td>Tianliao Dist., Kaohsiung City</td></tr>
+        <tr><td><b>824</b></td><td>燕巢區</td><td>Yanchao Dist., Kaohsiung City</td></tr>
+        <tr><td><b>825</b></td><td>橋頭區</td><td>Qiaotou Dist., Kaohsiung City</td></tr>
+        <tr><td><b>826</b></td><td>梓官區</td><td>Ziguan Dist., Kaohsiung City</td></tr>
+        <tr><td><b>827</b></td><td>彌陀區</td><td>Mituo Dist., Kaohsiung City</td></tr>
+        <tr><td><b>828</b></td><td>永安區</td><td>Yong’an Dist., Kaohsiung City</td></tr>
+        <tr><td><b>829</b></td><td>湖內區</td><td>Hunei Dist., Kaohsiung City</td></tr>
+        <tr><td><b>830</b></td><td>鳳山區</td><td>Fengshan Dist., Kaohsiung City</td></tr>
+        <tr><td><b>831</b></td><td>大寮區</td><td>Daliao Dist., Kaohsiung City</td></tr>
+        <tr><td><b>832</b></td><td>林園區</td><td>Linyuan Dist., Kaohsiung City</td></tr>
+        <tr><td><b>833</b></td><td>鳥松區</td><td>Niaosong Dist., Kaohsiung City</td></tr>
+        <tr><td><b>840</b></td><td>大樹區</td><td>Dashu Dist., Kaohsiung City</td></tr>
+        <tr><td><b>842</b></td><td>旗山區</td><td>Qishan Dist., Kaohsiung City</td></tr>
+        <tr><td><b>843</b></td><td>美濃區</td><td>Meinong Dist., Kaohsiung City</td></tr>
+        <tr><td><b>844</b></td><td>六龜區</td><td>Liugui Dist., Kaohsiung City</td></tr>
+        <tr><td><b>845</b></td><td>內門區</td><td>Neimen Dist., Kaohsiung City</td></tr>
+        <tr><td><b>846</b></td><td>杉林區</td><td>Shanlin Dist., Kaohsiung City</td></tr>
+        <tr><td><b>847</b></td><td>甲仙區</td><td>Jiaxian Dist., Kaohsiung City</td></tr>
+        <tr><td><b>848</b></td><td>桃源區</td><td>Taoyuan Dist., Kaohsiung City</td></tr>
+        <tr><td><b>849</b></td><td>那瑪夏區</td><td>Namaxia Dist., Kaohsiung City</td></tr>
+        <tr><td><b>851</b></td><td>茂林區</td><td>Maolin Dist., Kaohsiung City</td></tr>
+        <tr><td><b>852</b></td><td>茄萣區</td><td>Qieding Dist., Kaohsiung City</td></tr>
+      </tbody>
+    </table></div></details>
+    <details class="dy-fold"><summary>澎湖縣<small>880～885</small></summary><div class="tbl"><table>
+      <thead><tr><th>區號</th><th>鄉鎮市區</th><th>英文</th></tr></thead>
+      <tbody>
+        <tr><td><b>880</b></td><td>馬公市</td><td>Magong City, Penghu County</td></tr>
+        <tr><td><b>881</b></td><td>西嶼鄉</td><td>Xiyu Township, Penghu County</td></tr>
+        <tr><td><b>882</b></td><td>望安鄉</td><td>Wang’an Township, Penghu County</td></tr>
+        <tr><td><b>883</b></td><td>七美鄉</td><td>Qimei Township, Penghu County</td></tr>
+        <tr><td><b>884</b></td><td>白沙鄉</td><td>Baisha Township, Penghu County</td></tr>
+        <tr><td><b>885</b></td><td>湖西鄉</td><td>Huxi Township, Penghu County</td></tr>
+      </tbody>
+    </table></div></details>
+    <details class="dy-fold"><summary>金門縣<small>890～896</small></summary><div class="tbl"><table>
+      <thead><tr><th>區號</th><th>鄉鎮市區</th><th>英文</th></tr></thead>
+      <tbody>
+        <tr><td><b>890</b></td><td>金沙鎮</td><td>Jinsha Township, Kinmen County</td></tr>
+        <tr><td><b>891</b></td><td>金湖鎮</td><td>Jinhu Township, Kinmen County</td></tr>
+        <tr><td><b>892</b></td><td>金寧鄉</td><td>Jinning Township, Kinmen County</td></tr>
+        <tr><td><b>893</b></td><td>金城鎮</td><td>Jincheng Township, Kinmen County</td></tr>
+        <tr><td><b>894</b></td><td>烈嶼鄉</td><td>Lieyu Township, Kinmen County</td></tr>
+        <tr><td><b>896</b></td><td>烏坵鄉</td><td>Wuqiu Township, Kinmen County</td></tr>
+      </tbody>
+    </table></div></details>
+    <details class="dy-fold"><summary>屏東縣<small>900～947</small></summary><div class="tbl"><table>
+      <thead><tr><th>區號</th><th>鄉鎮市區</th><th>英文</th></tr></thead>
+      <tbody>
+        <tr><td><b>900</b></td><td>屏東市</td><td>Pingtung City, Pingtung County</td></tr>
+        <tr><td><b>901</b></td><td>三地門鄉</td><td>Sandimen Township, Pingtung County</td></tr>
+        <tr><td><b>902</b></td><td>霧臺鄉</td><td>Wutai Township, Pingtung County</td></tr>
+        <tr><td><b>903</b></td><td>瑪家鄉</td><td>Majia Township, Pingtung County</td></tr>
+        <tr><td><b>904</b></td><td>九如鄉</td><td>Jiuru Township, Pingtung County</td></tr>
+        <tr><td><b>905</b></td><td>里港鄉</td><td>Ligang Township, Pingtung County</td></tr>
+        <tr><td><b>906</b></td><td>高樹鄉</td><td>Gaoshu Township, Pingtung County</td></tr>
+        <tr><td><b>907</b></td><td>鹽埔鄉</td><td>Yanpu Township, Pingtung County</td></tr>
+        <tr><td><b>908</b></td><td>長治鄉</td><td>Changzhi Township, Pingtung County</td></tr>
+        <tr><td><b>909</b></td><td>麟洛鄉</td><td>Linluo Township, Pingtung County</td></tr>
+        <tr><td><b>911</b></td><td>竹田鄉</td><td>Zhutian Township, Pingtung County</td></tr>
+        <tr><td><b>912</b></td><td>內埔鄉</td><td>Neipu Township, Pingtung County</td></tr>
+        <tr><td><b>913</b></td><td>萬丹鄉</td><td>Wandan Township, Pingtung County</td></tr>
+        <tr><td><b>920</b></td><td>潮州鎮</td><td>Chaozhou Township, Pingtung County</td></tr>
+        <tr><td><b>921</b></td><td>泰武鄉</td><td>Taiwu Township, Pingtung County</td></tr>
+        <tr><td><b>922</b></td><td>來義鄉</td><td>Laiyi Township, Pingtung County</td></tr>
+        <tr><td><b>923</b></td><td>萬巒鄉</td><td>Wanluan Township, Pingtung County</td></tr>
+        <tr><td><b>924</b></td><td>崁頂鄉</td><td>Kanding Township, Pingtung County</td></tr>
+        <tr><td><b>925</b></td><td>新埤鄉</td><td>Xinpi Township, Pingtung County</td></tr>
+        <tr><td><b>926</b></td><td>南州鄉</td><td>Nanzhou Township, Pingtung County</td></tr>
+        <tr><td><b>927</b></td><td>林邊鄉</td><td>Linbian Township, Pingtung County</td></tr>
+        <tr><td><b>928</b></td><td>東港鎮</td><td>Donggang Township, Pingtung County</td></tr>
+        <tr><td><b>929</b></td><td>琉球鄉</td><td>Liuqiu Township, Pingtung County</td></tr>
+        <tr><td><b>931</b></td><td>佳冬鄉</td><td>Jiadong Township, Pingtung County</td></tr>
+        <tr><td><b>932</b></td><td>新園鄉</td><td>Xinyuan Township, Pingtung County</td></tr>
+        <tr><td><b>940</b></td><td>枋寮鄉</td><td>Fangliao Township, Pingtung County</td></tr>
+        <tr><td><b>941</b></td><td>枋山鄉</td><td>Fangshan Township, Pingtung County</td></tr>
+        <tr><td><b>942</b></td><td>春日鄉</td><td>Chunri Township, Pingtung County</td></tr>
+        <tr><td><b>943</b></td><td>獅子鄉</td><td>Shizi Township, Pingtung County</td></tr>
+        <tr><td><b>944</b></td><td>車城鄉</td><td>Checheng Township, Pingtung County</td></tr>
+        <tr><td><b>945</b></td><td>牡丹鄉</td><td>Mudan Township, Pingtung County</td></tr>
+        <tr><td><b>946</b></td><td>恆春鎮</td><td>Hengchun Township, Pingtung County</td></tr>
+        <tr><td><b>947</b></td><td>滿州鄉</td><td>Manzhou Township, Pingtung County</td></tr>
+      </tbody>
+    </table></div></details>
+    <details class="dy-fold"><summary>臺東縣<small>950～966</small></summary><div class="tbl"><table>
+      <thead><tr><th>區號</th><th>鄉鎮市區</th><th>英文</th></tr></thead>
+      <tbody>
+        <tr><td><b>950</b></td><td>臺東市</td><td>Taitung City, Taitung County</td></tr>
+        <tr><td><b>951</b></td><td>綠島鄉</td><td>Ludao Township, Taitung County</td></tr>
+        <tr><td><b>952</b></td><td>蘭嶼鄉</td><td>Lanyu Township, Taitung County</td></tr>
+        <tr><td><b>953</b></td><td>延平鄉</td><td>Yanping Township, Taitung County</td></tr>
+        <tr><td><b>954</b></td><td>卑南鄉</td><td>Beinan Township, Taitung County</td></tr>
+        <tr><td><b>955</b></td><td>鹿野鄉</td><td>Luye Township, Taitung County</td></tr>
+        <tr><td><b>956</b></td><td>關山鎮</td><td>Guanshan Township, Taitung County</td></tr>
+        <tr><td><b>957</b></td><td>海端鄉</td><td>Haiduan Township, Taitung County</td></tr>
+        <tr><td><b>958</b></td><td>池上鄉</td><td>Chishang Township, Taitung County</td></tr>
+        <tr><td><b>959</b></td><td>東河鄉</td><td>Donghe Township, Taitung County</td></tr>
+        <tr><td><b>961</b></td><td>成功鎮</td><td>Chenggong Township, Taitung County</td></tr>
+        <tr><td><b>962</b></td><td>長濱鄉</td><td>Changbin Township, Taitung County</td></tr>
+        <tr><td><b>963</b></td><td>太麻里鄉</td><td>Taimali Township, Taitung County</td></tr>
+        <tr><td><b>964</b></td><td>金峰鄉</td><td>Jinfeng Township, Taitung County</td></tr>
+        <tr><td><b>965</b></td><td>大武鄉</td><td>Dawu Township, Taitung County</td></tr>
+        <tr><td><b>966</b></td><td>達仁鄉</td><td>Daren Township, Taitung County</td></tr>
+      </tbody>
+    </table></div></details>
+    <details class="dy-fold"><summary>花蓮縣<small>970～983</small></summary><div class="tbl"><table>
+      <thead><tr><th>區號</th><th>鄉鎮市區</th><th>英文</th></tr></thead>
+      <tbody>
+        <tr><td><b>970</b></td><td>花蓮市</td><td>Hualien City, Hualien County</td></tr>
+        <tr><td><b>971</b></td><td>新城鄉</td><td>Xincheng Township, Hualien County</td></tr>
+        <tr><td><b>972</b></td><td>秀林鄉</td><td>Xiulin Township, Hualien County</td></tr>
+        <tr><td><b>973</b></td><td>吉安鄉</td><td>Ji’an Township, Hualien County</td></tr>
+        <tr><td><b>974</b></td><td>壽豐鄉</td><td>Shoufeng Township, Hualien County</td></tr>
+        <tr><td><b>975</b></td><td>鳳林鎮</td><td>Fenglin Township, Hualien County</td></tr>
+        <tr><td><b>976</b></td><td>光復鄉</td><td>Guangfu Township, Hualien County</td></tr>
+        <tr><td><b>977</b></td><td>豐濱鄉</td><td>Fengbin Township, Hualien County</td></tr>
+        <tr><td><b>978</b></td><td>瑞穗鄉</td><td>Ruisui Township, Hualien County</td></tr>
+        <tr><td><b>979</b></td><td>萬榮鄉</td><td>Wanrong Township, Hualien County</td></tr>
+        <tr><td><b>981</b></td><td>玉里鎮</td><td>Yuli Township, Hualien County</td></tr>
+        <tr><td><b>982</b></td><td>卓溪鄉</td><td>Zhuoxi Township, Hualien County</td></tr>
+        <tr><td><b>983</b></td><td>富里鄉</td><td>Fuli Township, Hualien County</td></tr>
+      </tbody>
+    </table></div></details>
+  </section>
+
+  <section>
+    <h2 id="sec-3">英文地址怎麼寫？</h2>
+    <p>順序和中文相反，從最小的單位寫到最大。以「臺北市信義區市府路 1 號 5 樓」為例：</p>
+    <div class="formula"><code>5F., No. 1, Shifu Rd., Xinyi Dist., Taipei City 110, Taiwan (R.O.C.)</code></div>
+    <div class="tbl"><table>
+      <thead><tr><th>中文</th><th>英文縮寫</th><th>例子</th></tr></thead>
+      <tbody>
+        <tr><td>樓</td><td>F.</td><td>5F.</td></tr>
+        <tr><td>之 1</td><td>-1</td><td>No. 10-1</td></tr>
+        <tr><td>號</td><td>No.</td><td>No. 1</td></tr>
+        <tr><td>弄</td><td>Aly.</td><td>Aly. 3</td></tr>
+        <tr><td>巷</td><td>Ln.</td><td>Ln. 20</td></tr>
+        <tr><td>段</td><td>Sec.</td><td>Sec. 2</td></tr>
+        <tr><td>路／街</td><td>Rd.／St.</td><td>Zhongshan Rd.</td></tr>
+        <tr><td>鄉、鎮、區</td><td>Township／Township／Dist.</td><td>看上面的一覽表</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2 id="sec-4">資料來源與更新紀錄</h2>
+    <ul>
+      <li>區號與英文地名：中華郵政<a href="https://data.gov.tw/dataset/5949">縣市鄉鎮中英對照檔</a>（政府資料開放授權條款第 1 版），共 371 筆。</li>
+      <li>3+3 新制上路時間：<a href="https://www.cna.com.tw/news/firstnews/202003020346.aspx">中央社 2020/3/2 報導</a>。</li>
+    </ul>
+    <div class="tbl"><table>
+      <thead><tr><th>日期</th><th>更新內容</th></tr></thead>
+      <tbody>
+        <tr><td>2026/12/27</td><td>上線：地址、舊地名、英文、區號反查，全台區號一覽表</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="faq">
+    <h2 id="faq">常見問題</h2>
+    <details open><summary>寄信只寫 3 碼郵遞區號可以嗎？</summary><p>可以。前 3 碼代表縣市和鄉鎮市區，一般信件寫 3 碼就能寄。中華郵政鼓勵寫完整 6 碼，因為機器可以直接分到投遞區段，大量寄件時差別比較明顯。</p></details>
+    <details><summary>郵遞區號到底是 3 碼、5 碼還是 6 碼？</summary><p>現在的完整格式是 3+3，共 6 碼，2020 年 3 月 3 日開始實施。以前的 5 碼是 3+2 舊制，前 3 碼和現在相同。</p></details>
+    <details><summary>完整 6 碼要去哪裡查？</summary><p>後 3 碼要用路名和門牌號碼查，請用中華郵政官網的 3+3 郵遞區號查詢，本頁「3 碼和 6 碼差在哪」有連結。</p></details>
+    <details><summary>新竹市、嘉義市為什麼整個城市只有一個區號？</summary><p>新竹市的東區、北區、香山區都是 300，嘉義市的東區、西區都是 600。這兩個城市沒有再依行政區分開編號。</p></details>
+    <details><summary>國外網站的 ZIP code 欄位要填什麼？</summary><p>填 3 碼或 6 碼都可以，照欄位要求的長度填。如果欄位強制要 5 碼，常見做法是在 3 碼後面補兩個 0，例如 11000。</p></details>
+  </section>
+
+  <section>
+    <h2>其他試算工具</h2>
+    <div class="tool-groups">
+      <div class="tool-group">
+        <h3>旅遊與排假規劃</h3>
+        <div class="tg-links">
+          <a href="/#planner">請假計算器<small>輸入特休天數，排出最長連休</small></a>
+          <a href="/2027/qingjia/">2027 全年請假攻略<small>9 個連假一次排好</small></a>
+          <a href="/tools/workdays/">工作天數計算<small>扣掉國定假日＋Excel NETWORKDAYS 公式</small></a>
+          <a href="/tools/date/">日期計算機<small>兩個日期差幾天、N 天／N 個工作天後是哪天</small></a>
+          <a href="/tools/roc-year/">民國西元換算<small>民國年次、年齡虛歲、生肖對照表</small></a>
+          <a href="/tools/lunar/">農曆國曆轉換<small>國曆農曆互查、農曆生日每年是哪天</small></a>
+          <a href="/tools/split-bill/">分帳計算機<small>聚餐均分、服務費、旅遊代墊誰該付誰</small></a>
+          <a href="/tools/currency/">匯率換算<small>日圓、美元、韓元換台幣多少</small></a>
+          <a href="/tools/unit/">單位換算<small>坪、台斤、吋等台灣常用單位</small></a>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>薪資與假別計算</h3>
+        <div class="tg-links">
+          <a href="/tools/annual-leave/">特休計算機<small>輸入到職日，算出今年有幾天特休</small></a>
+          <a href="/tools/maternity-leave/">產假計算機<small>產假 14 週休到哪天、陪產假期限</small></a>
+          <a href="/tools/overtime/">加班費計算機<small>平日、休息日、國定假日加班費</small></a>
+          <a href="/tools/insurance/">勞健保費計算機<small>勞保、健保、勞退每月扣多少</small></a>
+          <a href="/tools/take-home-pay/">薪資實領計算<small>月薪扣完勞健保、所得稅實際入帳多少</small></a>
+          <a href="/tools/year-end-bonus/">年終獎金計算<small>年終扣稅 5%、補充保費，實拿多少</small></a>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>退休與離職試算</h3>
+        <div class="tg-links">
+          <a href="/tools/severance/">資遣費計算<small>新制、舊制、新舊制併用資遣費</small></a>
+          <a href="/tools/pension/">勞退退休金試算<small>勞退專戶退休時累積多少、月領多少</small></a>
+          <a href="/tools/labor-insurance-pension/">勞保老年年金試算<small>勞保年金月領多少，加上勞退看退休月收入</small></a>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>稅務、帳單與存款</h3>
+        <div class="tg-links">
+          <a href="/tools/invoice/">統一發票對獎<small>輸入末 3 碼連續對獎、領獎期限</small></a>
+          <a href="/tools/electricity/">電費計算機<small>一度電多少錢、夏月、時間電價</small></a>
+          <a href="/tools/income-tax/">所得稅試算<small>115 年度綜所稅，2027 年 5 月報稅用</small></a>
+          <a href="/tools/loan/">房貸、信貸試算<small>每月還多少、總利息、寬限期</small></a>
+          <a href="/tools/interest/">存款利息計算<small>定存、存本取息、零存整付利息</small></a>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>日常小工具</h3>
+        <div class="tg-links">
+          <a href="/tools/oil-price/">油價與油錢計算<small>中油牌價、加滿和出遊要多少錢</small></a>
+          <a href="/tools/calculator/">線上計算機<small>可改算式、含稅未稅、折扣</small></a>
+          <a href="/tools/speed-test/">網速測試<small>下載、上傳、延遲，看 4K 夠不夠</small></a>
+          <a href="/tools/lucky-draw/">線上抽籤<small>轉盤、尾牙抽獎、分組、排順序</small></a>
+          <a href="/tools/qr-code/">QR code 產生器<small>網址、Wi-Fi、電話，不會過期</small></a>
+          <a href="/tools/bmi/">BMI 計算機<small>台灣標準、健康體重是幾公斤</small></a>
+          <a href="/tools/time-zone/">時差換算<small>世界時間、日光節約、兩地換算</small></a>
+          <a href="/tools/symbols/">顏文字與特殊符號<small>打勾、箭頭、注音，點一下複製</small></a>
+          <a href="/tools/pdf/">PDF 合併、圖片轉 PDF<small>檔案不上傳、沒有浮水印</small></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><a href="/about/">關於我們</a> · <a href="/privacy/">隱私權政策</a> · <a href="/disclosure/">聯盟連結揭露</a><br>放假日曆｜台灣生活資訊與免費試算工具。<br>郵遞區號與英文地名依中華郵政公開資料整理，實際以中華郵政公告為準。</footer>
+
+<script src="/assets/tools/fx.js?v=2" defer></script>
+<script src="/assets/tools/zip-data.js?v=1"></script>
+<script src="/assets/tools/daily.js?v=1"></script>
+<script src="/assets/tools/daily-ui.js?v=1"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

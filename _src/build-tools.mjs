@@ -2,6 +2,7 @@
 import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { lifePages } from "./tools-life.mjs";
+import { dailyPages } from "./tools-daily.mjs";
 const require_ = createRequire(import.meta.url);
 const { TW_HOL } = require_("../assets/tools/calc.js");
 
@@ -20,7 +21,7 @@ const pageJumps = {
   "/tools/labor-insurance-pension/": ["勞保老年年金試算", "計算依據與資料來源"],
 };
 
-function page({ path, title, h1, desc, crumb, faq = [], body, scripts = true, app, updated = UPDATED, disclaimer, mainClass = "", head = "", tail = "" }) {
+function page({ path, title, h1, desc, crumb, faq = [], body, scripts = true, app, updated = UPDATED, disclaimer, mainClass = "", head = "", tail = "", category = "FinanceApplication", start = "開始試算", badges = ["免費・免註冊", "在你的瀏覽器裡計算"] }) {
   const url = SITE + path;
   if (pageJumps[path]) {
     const [calculator, guide] = pageJumps[path];
@@ -50,7 +51,7 @@ function page({ path, title, h1, desc, crumb, faq = [], body, scripts = true, ap
     let n = 0;
     body = body.replace(/<h2>([^<]+)<\/h2>/g, (m, t) => `<h2 id="sec-${++n}">${t}</h2>`);
     const short = t => { t = t.replace(/（[^）]*）/g, "").replace(/？.*$/, "？").replace(/^用 Excel.*/, "Excel 公式").trim(); return t.length > 15 ? t.slice(0, 14) + "…" : t; };
-    const items = [...body.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)].map(([, id, t]) => [id, id === "calculator" ? "開始試算" : short(t)]);
+    const items = [...body.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)].map(([, id, t]) => [id, id === "calculator" ? start : short(t)]);
     if (faq.length) items.push(["faq", "常見問題"]);
     if ((TOOL_ART[path] || []).length) items.push(["related-reading", "相關文章"]);
     toolNav = `
@@ -67,7 +68,7 @@ function page({ path, title, h1, desc, crumb, faq = [], body, scripts = true, ap
         <div class="meta">更新日期：${(([y, m, d]) => `${+y} 年 ${+m} 月 ${+d} 日`)(updated.split("-"))}</div>
       </div>
     </div>
-    <ul class="th-badges"><li>免費・免註冊</li><li>在你的瀏覽器裡計算</li>${body.includes('class="formula"') ? "<li>附 Excel 公式</li>" : ""}${t.xls ? "<li>可下載 Excel 範本</li>" : ""}</ul>
+    <ul class="th-badges">${badges.map(x => `<li>${x}</li>`).join("")}${body.includes('class="formula"') ? "<li>附 Excel 公式</li>" : ""}${t.xls ? "<li>可下載 Excel 範本</li>" : ""}</ul>
     <span class="th-bg" aria-hidden="true">${HUB_ICON[gi]}</span>
   </header>`;
     mainClass = `tool-page g${gi + 1}${mainClass ? " " + mainClass : ""}`;
@@ -75,7 +76,7 @@ function page({ path, title, h1, desc, crumb, faq = [], body, scripts = true, ap
   const graph = [
     { "@type": "WebPage", name: title, url, inLanguage: "zh-Hant-TW", dateModified: updated,
       publisher: { "@type": "Organization", name: "放假日曆", url: SITE + "/" } },
-    ...(app ? [{ "@type": "WebApplication", name: app, url, applicationCategory: "FinanceApplication", operatingSystem: "Any",
+    ...(app ? [{ "@type": "WebApplication", name: app, url, applicationCategory: category, operatingSystem: "Any",
       inLanguage: "zh-Hant-TW", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "TWD" } }] : []),
     { "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "放假日曆", item: SITE + "/" },
@@ -111,7 +112,7 @@ ${faq.map(([q, a], i) => `    <details${i === 0 ? " open" : ""}><summary>${q}</s
 <meta name="twitter:card" content="summary_large_image">
 ${FONT_LINKS}
 <link rel="stylesheet" href="/assets/site.css?v=13">
-<link rel="stylesheet" href="/assets/tools/tools.css?v=14">${head ? "\n" + head : ""}
+<link rel="stylesheet" href="/assets/tools/tools.css?v=15">${head ? "\n" + head : ""}
 <script type="application/ld+json">
 ${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 1)}
 </script>
@@ -191,6 +192,26 @@ const TOOLS = [
     ask: "1 萬日圓是多少台幣？", cta: "換算匯率" },
   { path: "/tools/unit/", name: "單位換算", sub: "坪、台斤、吋等台灣常用單位", pill: "生活",
     ask: "30 坪是幾平方公尺？", cta: "換算單位" },
+  { path: "/tools/zip-code/", name: "郵遞區號查詢", sub: "貼上地址查區號，附英文地名", pill: "寄件",
+    ask: "這個地址的郵遞區號是多少？", cta: "查郵遞區號" },
+  { path: "/tools/oil-price/", name: "油價與油錢計算", sub: "中油牌價、加滿和出遊要多少錢", pill: "開車",
+    ask: "加滿一桶油要多少錢？", cta: "看油價、算油錢" },
+  { path: "/tools/calculator/", name: "線上計算機", sub: "可改算式、含稅未稅、折扣", pill: "計算",
+    ask: "含稅 1,050 元，未稅是多少？", cta: "打開計算機" },
+  { path: "/tools/speed-test/", name: "網速測試", sub: "下載、上傳、延遲，看 4K 夠不夠", pill: "網路",
+    ask: "家裡網路到底多快？", cta: "開始測速" },
+  { path: "/tools/lucky-draw/", name: "線上抽籤", sub: "轉盤、尾牙抽獎、分組、排順序", pill: "活動",
+    ask: "午餐吃什麼？尾牙誰中獎？", cta: "開始抽籤" },
+  { path: "/tools/qr-code/", name: "QR code 產生器", sub: "網址、Wi-Fi、電話，不會過期", pill: "製作",
+    ask: "想讓客人掃一下就連上 Wi-Fi？", cta: "製作 QR code" },
+  { path: "/tools/bmi/", name: "BMI 計算機", sub: "台灣標準、健康體重是幾公斤", pill: "健康",
+    ask: "我的身高，標準體重是幾公斤？", cta: "計算 BMI" },
+  { path: "/tools/time-zone/", name: "時差換算", sub: "世界時間、日光節約、兩地換算", pill: "旅遊",
+    ask: "美國現在幾點？和台灣差多久？", cta: "換算時差" },
+  { path: "/tools/symbols/", name: "顏文字與特殊符號", sub: "打勾、箭頭、注音，點一下複製", pill: "文字",
+    ask: "平方公尺和打勾符號怎麼打？", cta: "複製符號" },
+  { path: "/tools/pdf/", name: "PDF 合併、圖片轉 PDF", sub: "檔案不上傳、沒有浮水印", pill: "文件",
+    ask: "好幾個 PDF 怎麼合成一個？", cta: "處理 PDF" },
 ];
 // 工具頁 → 相關文章（文章也要連回工具，見 2026/、2027/ 各頁的延伸閱讀）
 const ART = {
@@ -260,6 +281,7 @@ const TOOL_GROUPS = [
   ["薪資與假別計算", ["/tools/annual-leave/", "/tools/maternity-leave/", "/tools/overtime/", "/tools/insurance/", "/tools/take-home-pay/", "/tools/year-end-bonus/"]],
   ["退休與離職試算", ["/tools/severance/", "/tools/pension/", "/tools/labor-insurance-pension/"]],
   ["稅務、帳單與存款", ["/tools/invoice/", "/tools/electricity/", "/tools/income-tax/", "/tools/loan/", "/tools/interest/"]],
+  ["日常小工具", ["/tools/zip-code/", "/tools/oil-price/", "/tools/calculator/", "/tools/speed-test/", "/tools/lucky-draw/", "/tools/qr-code/", "/tools/bmi/", "/tools/time-zone/", "/tools/symbols/", "/tools/pdf/"]],
 ];
 // 新增工具時忘了放進分組，就會在這裡擋下來，避免連結默默消失
 { const grouped = TOOL_GROUPS.flatMap(([, p]) => p);
@@ -287,20 +309,21 @@ const dl = (file, name, what) => `<div class="dl"><a href="/downloads/${file}" d
 const formula = (id, text) => `<div class="formula"><code id="${id}">${text}</code><button type="button" class="copy" data-copy="${id}">複製</button></div>`;
 
 // ---------------- 試算工具總覽 ----------------
-// 四個分類的小圖示（順序同 TOOL_GROUPS）：行李箱、錢包、時鐘、計算機
+// 五個分類的小圖示（順序同 TOOL_GROUPS）：行李箱、錢包、時鐘、計算機、小工具
 const HUB_ICON = [
   `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg>`,
   `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1z"/><path d="M4 7l11-3v3M16 13.5h.01"/></svg>`,
   `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>`,
   `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>`,
+  `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75H20"/></svg>`,
 ];
 const hub = page({
   path: "/tools/", crumb: "試算工具",
-  title: "生活計算工具｜報稅、薪資、退休金、房貸、利息、匯率一次搞定", updated: "2026-12-26",
+  title: "生活計算工具｜報稅、薪資、退休金、房貸、匯率、郵遞區號一次搞定", updated: "2026-12-27",
   h1: "生活計算工具<br>報稅、薪資、房貸、匯率一次搞定",
-  desc: "不用下載軟體、不用自己研究公式：綜所稅、特休、加班費、薪資實領、勞健保、資遣費、勞退與勞保年金、房貸、存款利息、匯率、單位換算、日期計算、統一發票對獎、電費、產假與聚餐旅遊分帳。每項工具附計算說明與 Excel 公式。",
+  desc: "不用下載軟體、不用自己研究公式：綜所稅、特休、加班費、薪資實領、勞健保、資遣費、勞退與勞保年金、房貸、存款利息、匯率、單位換算、日期計算、統一發票對獎、電費、產假、分帳，還有郵遞區號、油價、QR code、抽籤與 PDF 合併。每項工具都附說明。",
   body: `
-  <div class="answer">不用下載軟體、不用自己研究公式，<b>輸入資料就能快速算出結果</b>。每項工具都附計算說明與 Excel 公式，其中 9 項另提供<b>免費 Excel 範本</b>下載。</div>
+  <div class="answer">不用下載軟體、不用自己研究公式，<b>輸入資料就能快速算出結果</b>。每項工具都附說明，薪資、稅務類另附 Excel 公式，其中 9 項另提供<b>免費 Excel 範本</b>下載。</div>
 
   <h2 class="hub-h">你想算什麼？</h2>
   <div class="hub-bar">
@@ -336,7 +359,7 @@ ${TOOLS.filter(t => t.xls).map(t => `      <div class="xl-card">
   <section>
     <h2>資料來源與更新紀錄</h2>
     <p>稅額依財政部公告的 115 年度免稅額、扣除額及課稅級距；特休與加班費依勞動基準法；國定假日依人事行政總處公布的辦公日曆表；匯率換算使用每日更新的國際市場參考匯率。規定更新時，我們會同步修正工具與 Excel 範本，並在各工具頁的「法規更新紀錄」註明修法日期、適用年度和官方連結。</p>
-    <p class="note">所有計算都在你的瀏覽器裡完成，輸入的薪資、所得、存款等數字不會傳到本站或任何第三方（匯率換算頁只會下載公開的參考匯率）。試算結果僅供參考，個人情況較複雜（例如有股利、海外所得或特殊排班）時，請以官方系統或專業人士的計算為準。</p>
+    <p class="note">所有計算都在你的瀏覽器裡完成，輸入的薪資、所得、存款等數字和選取的檔案不會傳到本站或任何第三方。例外有兩項：匯率換算頁會下載公開的參考匯率，網速測試頁會連到 Cloudflare 的測速伺服器。試算結果僅供參考，個人情況較複雜（例如有股利、海外所得或特殊排班）時，請以官方系統或專業人士的計算為準。</p>
   </section>`,
   scripts: false,
   mainClass: "tools-hub",
@@ -2865,7 +2888,7 @@ const splitPage = page({
   </section>`,
 });
 
-const out = { ...lifePages({ page, scen, guide, field, formula }), "tools/split-bill/index.html": splitPage, "tools/year-end-bonus/index.html": bonusPage, "tools/loan/index.html": loanPage, "tools/interest/index.html": depositPage, "tools/currency/index.html": fxPage, "tools/unit/index.html": unitPage, "tools/labor-insurance-pension/index.html": laborInsPensionPage, "tools/index.html": hub, "tools/insurance/index.html": insurance, "tools/take-home-pay/index.html": takeHome, "tools/severance/index.html": severancePage, "tools/pension/index.html": pensionPage, "tools/income-tax/index.html": tax, "tools/annual-leave/index.html": leave, "tools/overtime/index.html": overtime, "tools/workdays/index.html": workdays, "tools/date/index.html": datePage, "tools/roc-year/index.html": rocPage, "tools/lunar/index.html": lunarPage };
+const out = { ...lifePages({ page, scen, guide, field, formula }), ...dailyPages({ page }), "tools/split-bill/index.html": splitPage, "tools/year-end-bonus/index.html": bonusPage, "tools/loan/index.html": loanPage, "tools/interest/index.html": depositPage, "tools/currency/index.html": fxPage, "tools/unit/index.html": unitPage, "tools/labor-insurance-pension/index.html": laborInsPensionPage, "tools/index.html": hub, "tools/insurance/index.html": insurance, "tools/take-home-pay/index.html": takeHome, "tools/severance/index.html": severancePage, "tools/pension/index.html": pensionPage, "tools/income-tax/index.html": tax, "tools/annual-leave/index.html": leave, "tools/overtime/index.html": overtime, "tools/workdays/index.html": workdays, "tools/date/index.html": datePage, "tools/roc-year/index.html": rocPage, "tools/lunar/index.html": lunarPage };
 for (const [f, html] of Object.entries(out)) {
   mkdirSync(f.replace(/\/[^/]+$/, ""), { recursive: true });
   writeFileSync(f, html);
@@ -2878,6 +2901,7 @@ const GROUPS = [
   ["薪資與勞工", ["/tools/take-home-pay/", "/tools/year-end-bonus/", "/tools/insurance/", "/tools/overtime/", "/tools/annual-leave/", "/tools/maternity-leave/", "/tools/severance/", "/tools/workdays/"]],
   ["退休與財務", ["/tools/labor-insurance-pension/", "/tools/pension/", "/tools/loan/", "/tools/interest/", "/tools/income-tax/"]],
   ["旅遊與生活", ["/tools/invoice/", "/tools/electricity/", "/tools/date/", "/tools/roc-year/", "/tools/lunar/", "/tools/split-bill/", "/tools/currency/", "/tools/unit/"]],
+  ["日常小工具", ["/tools/zip-code/", "/tools/oil-price/", "/tools/calculator/", "/tools/speed-test/", "/tools/lucky-draw/", "/tools/qr-code/", "/tools/bmi/", "/tools/time-zone/", "/tools/symbols/", "/tools/pdf/"]],
 ];
 {
   const byPath = Object.fromEntries(TOOLS.map(t => [t.path, t]));
@@ -2886,7 +2910,8 @@ const GROUPS = [
   // 首頁卡片的圖示字（每個工具一個字，放在綠色方塊裡）
   const GLYPH = { "/tools/take-home-pay/": "薪", "/tools/year-end-bonus/": "獎", "/tools/insurance/": "保", "/tools/overtime/": "加", "/tools/annual-leave/": "休", "/tools/severance/": "遣",
     "/tools/income-tax/": "稅", "/tools/workdays/": "日", "/tools/date/": "曆", "/tools/roc-year/": "歲", "/tools/lunar/": "農", "/tools/split-bill/": "分", "/tools/pension/": "退", "/tools/labor-insurance-pension/": "年", "/tools/loan/": "貸",
-    "/tools/interest/": "息", "/tools/currency/": "匯", "/tools/unit/": "量", "/tools/invoice/": "票", "/tools/electricity/": "電", "/tools/maternity-leave/": "孕" };
+    "/tools/interest/": "息", "/tools/currency/": "匯", "/tools/unit/": "量", "/tools/invoice/": "票", "/tools/electricity/": "電", "/tools/maternity-leave/": "孕",
+    "/tools/zip-code/": "郵", "/tools/oil-price/": "油", "/tools/calculator/": "算", "/tools/speed-test/": "速", "/tools/lucky-draw/": "抽", "/tools/qr-code/": "碼", "/tools/bmi/": "身", "/tools/time-zone/": "時", "/tools/symbols/": "符", "/tools/pdf/": "檔" };
   const noGlyph = TOOLS.filter(t => !GLYPH[t.path]);
   if (noGlyph.length) throw new Error("首頁工具圖示字缺少：" + noGlyph.map(t => t.path).join(", "));
   const block = `  <!-- tools:start -->
@@ -2894,10 +2919,10 @@ const GROUPS = [
     <div class="sec-head">
       <div class="eyebrow">LIFE TOOLS</div>
       <h2 id="toolsTitle">免費生活試算工具</h2>
-      <p>報稅、薪水、退休、貸款等生活大小事，輸入數字就能快速算出結果，每頁都附計算依據和 Excel 公式。<a class="more" href="/tools/">看全部工具 →</a></p>
+      <p>報稅、薪水、退休、貸款等生活大小事，輸入數字就能快速算出結果，還有郵遞區號、油價、抽籤等日常小工具，每頁都附說明。<a class="more" href="/tools/">看全部工具 →</a></p>
     </div>
     <div class="tool-groups">
-${GROUPS.map(([g, ps], gi) => `      <div class="tool-group">
+${GROUPS.map(([g, ps], gi) => `      <div class="tool-group${gi > 2 ? " tool-wide" : ""}">
         <div class="tg-head"><h3>${g}</h3><a class="more" href="/tools/" aria-label="查看全部生活試算工具">查看全部 →</a></div>
         <div class="tool-grid">
 ${ps.map(p => `          <a class="tool-card" href="${p}"><span class="ti" aria-hidden="true">${GLYPH[p]}</span><b>${byPath[p].name}</b><small>${byPath[p].sub}</small></a>`).join("\n")}${gi === GROUPS.length - 1 ? `

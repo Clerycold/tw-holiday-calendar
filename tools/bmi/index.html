@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-1876699539464325">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BMI 計算機｜台灣標準 18.5～24，附身高體重對照表與腰圍｜放假日曆</title>
+<meta name="description" content="輸入身高體重算出 BMI，依國民健康署標準判斷過輕、健康、過重或肥胖，並告訴你這個身高的健康體重範圍。例如 170 公分是 53.5～69.3 公斤。附腰圍判斷與對照表。">
+<link rel="canonical" href="https://fangjiatw.com/tools/bmi/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BMI 計算機｜台灣標準 18.5～24，附身高體重對照表與腰圍">
+<meta property="og:description" content="輸入身高體重算出 BMI，依國民健康署標準判斷過輕、健康、過重或肥胖，並告訴你這個身高的健康體重範圍。例如 170 公分是 53.5～69.3 公斤。附腰圍判斷與對照表。">
+<meta property="og:url" content="https://fangjiatw.com/tools/bmi/">
+<meta property="og:image" content="https://fangjiatw.com/assets/og/tools-bmi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..900&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/site.css?v=13">
+<link rel="stylesheet" href="/assets/tools/tools.css?v=15">
+<link rel="stylesheet" href="/assets/tools/daily.css?v=1">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "name": "BMI 計算機｜台灣標準 18.5～24，附身高體重對照表與腰圍",
+   "url": "https://fangjiatw.com/tools/bmi/",
+   "inLanguage": "zh-Hant-TW",
+   "dateModified": "2026-12-27",
+   "publisher": {
+    "@type": "Organization",
+    "name": "放假日曆",
+    "url": "https://fangjiatw.com/"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "name": "BMI 計算機",
+   "url": "https://fangjiatw.com/tools/bmi/",
+   "applicationCategory": "HealthApplication",
+   "operatingSystem": "Any",
+   "inLanguage": "zh-Hant-TW",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "TWD"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "放假日曆",
+     "item": "https://fangjiatw.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "試算工具",
+     "item": "https://fangjiatw.com/tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "BMI 計算機",
+     "item": "https://fangjiatw.com/tools/bmi/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "BMI 怎麼算？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "體重（公斤）除以身高（公尺）的平方。身高 170 公分、體重 65 公斤，就是 65 ÷ (1.7 × 1.7)，BMI 約 22.5。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "台灣的 BMI 標準是多少？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "18 歲以上，18.5 以上、未滿 24 是健康體重；24 以上是過重，27 以上是肥胖。世界衛生組織常見的過重標準是 25，台灣用的標準比較嚴。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "肌肉多的人 BMI 會不準嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "會。BMI 只看身高體重，分不出肌肉和脂肪。有重訓習慣的人可能被算成過重，年長者則可能體重正常但肌肉太少。加看腰圍比較準。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "小孩可以用這個標準嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不行。未滿 18 歲要對照同年齡、同性別的標準，不能直接看 24 或 27。家長可以對照兒童健康手冊的生長曲線，或請學校護理師、小兒科醫師判斷。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "基礎代謝率是什麼？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "整天躺著不動，身體維持呼吸、心跳需要的熱量。本頁用 Mifflin-St Jeor 公式估計，和實際值可能差一成左右，不能當作每天該吃多少的唯一依據。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+<header class="site-head">
+  <div class="head-in">
+    <a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#176B50"/><rect x="6.5" y="9.5" width="19" height="16" rx="2.5" fill="#FFFFFF"/><rect x="6.5" y="9.5" width="19" height="4.5" rx="2" fill="#A8E6CC"/><rect x="10.5" y="6.5" width="3" height="6" rx="1.5" fill="#FFFFFF"/><rect x="18.5" y="6.5" width="3" height="6" rx="1.5" fill="#FFFFFF"/><rect x="9.6" y="16.2" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="14.4" y="16.2" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="19.2" y="16.2" width="3.2" height="3.2" rx=".8" fill="#C8102E"/><rect x="9.6" y="20.6" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="14.4" y="20.6" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/><rect x="19.2" y="20.6" width="3.2" height="3.2" rx=".8" fill="#9DB8AB"/></svg><span class="lt">放假<span>日曆</span><small>台灣生活資訊與免費試算工具</small></span></a>
+    <a class="head-island" href="https://fangjiatw-island.holiday-island-multiplayer.workers.dev/chill/?room=breeze" aria-label="等放假小島：一起釣魚、跑圈等放假"><span class="hi-ico" aria-hidden="true">🏝️</span><span class="hi-txt"><span class="hi-pre">等放假</span>小島</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="開啟選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="site-nav" id="siteNav" aria-label="主選單">
+      <a href="/#calendar">行事曆</a><div class="nav-dd"><button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="navHoliday">連假攻略<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-dd-menu" id="navHoliday"><div class="nav-dd-grid"><a href="/2027/qingjia/">2027 請假總攻略<small>9 大連假</small></a><a href="/#long">全年連假一覽<small>首頁</small></a></div><div class="nav-dd-h">各連假攻略</div><div class="nav-dd-grid"><a href="/2026/xingxian/">2026 聖誕節<small>12/25–27</small></a><a href="/2027/yuandan/">跨年元旦<small>1/1–3</small></a><a href="/2027/hanjia/">寒假<small>1/21–2/10</small></a><a href="/2027/chunjie/">春節<small>2/4–10</small></a><a href="/2027/228/">228 連假<small>2/27–3/1</small></a><a href="/2027/qingming/">清明兒童節<small>4/3–6</small></a><a href="/2027/laodong/">勞動節<small>4/30–5/2</small></a><a href="/2027/duanwu/">端午節<small>6/9</small></a><a href="/2027/zhongqiu/">中秋節<small>9/15</small></a><a href="/2027/guoqing/">國慶日<small>10/9–11</small></a><a href="/2027/guangfu/">光復節<small>10/23–25</small></a><a href="/2027/xingxian/">2027 行憲紀念日<small>12/24–26</small></a></div><div class="nav-dd-h">春節周邊</div><div class="nav-dd-grid"><a href="/2027/chunjie-stay/">春節國內住宿<small>訂房</small></a><a href="/2027/chunjie-services/">過年銀行郵局股市<small>封關</small></a></div></div></div><a href="/tools/">生活工具</a><a href="/news/">生活時事</a><a href="/concert/">演唱會住宿</a><a href="/#faq">常見問題</a>
+    </nav>
+  </div>
+</header>
+<nav class="bottom-nav" aria-label="快速導覽"><a href="/" data-bn="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>首頁</span></a><a href="/#calendar" data-bn="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>行事曆</span></a><a href="/#planner" data-bn="planner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>計算器</span></a><a href="/tools/" data-bn="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>生活工具</span></a></nav>
+<script src="/assets/nav.js?v=4" defer></script>
+
+<main class="article tool-page g5">
+  <header class="tool-hero">
+    <div class="crumb"><a href="/">放假日曆</a> › <a href="/tools/">試算工具</a> › BMI 計算機</div>
+    <div class="th-main">
+      <span class="th-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75H20"/></svg></span>
+      <div>
+        <h1><span class="th-k">BMI 計算機</span>用台灣標準，看健康體重是幾公斤</h1>
+        <div class="meta">更新日期：2026 年 12 月 27 日</div>
+      </div>
+    </div>
+    <ul class="th-badges"><li>免費・免註冊</li><li>在你的瀏覽器裡計算</li></ul>
+    <span class="th-bg" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75H20"/></svg></span>
+  </header>
+  <nav class="tool-nav" aria-label="本頁導覽"><div class="tn-in"><a href="#calculator">算 BMI</a><a href="#sec-1">台灣成人 BMI 分級</a><a href="#sec-2">身高體重對照表</a><a href="#sec-3">計算依據與更新紀錄</a><a href="#faq">常見問題</a></div></nav>
+
+  <div class="answer">台灣成人的健康 BMI 是 <b>18.5 以上、未滿 24</b>。換成體重，160 公分是 <b>47.4～61.4</b> 公斤、165 公分是 <b>50.4～65.3</b> 公斤、170 公分是 <b>53.5～69.3</b> 公斤、175 公分是 <b>56.7～73.4</b> 公斤。</div>
+
+  <section class="calc-sec">
+    <h2 id="calculator">計算 BMI</h2>
+    <form class="tool two" data-tool="bmi" autocomplete="off">
+      <div class="tool-in">
+      <fieldset>
+        <legend>身高和體重</legend>
+        <div class="fields"><label class="field">身高（公分）<input name="cm" inputmode="decimal" value="170"></label><label class="field">體重（公斤）<input name="kg" inputmode="decimal" value="65"></label></div>
+        <div class="dy-inv">下面三項可以不填。填了會多判斷腰圍和基礎代謝率。</div>
+        <div class="fields"><label class="field">性別<select name="sex"><option value="">不填</option><option value="f">女</option><option value="m">男</option></select></label><label class="field">年齡<input name="age" inputmode="numeric"></label><label class="field">腰圍（公分）<input name="waist" inputmode="decimal"></label></div>
+      </fieldset>
+      </div>
+      <div class="result" id="bmiOut" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section>
+    <h2 id="sec-1">台灣成人 BMI 分級</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>分級</th><th>BMI</th><th>身高 170 公分時的體重</th></tr></thead>
+      <tbody>
+        <tr><td><b>體重過輕</b></td><td>未滿 18.5</td><td>未滿 53.5 公斤</td></tr>
+        <tr><td><b>健康體重</b></td><td>18.5 以上、未滿 24</td><td>53.5 以上、未滿 69.4 公斤</td></tr>
+        <tr><td><b>過重</b></td><td>24 以上、未滿 27</td><td>69.4 以上、未滿 78.0 公斤</td></tr>
+        <tr><td><b>輕度肥胖</b></td><td>27 以上、未滿 30</td><td>78.0 以上、未滿 86.7 公斤</td></tr>
+        <tr><td><b>中度肥胖</b></td><td>30 以上、未滿 35</td><td>86.7 以上、未滿 101.1 公斤</td></tr>
+        <tr><td><b>重度肥胖</b></td><td>35 以上</td><td>101.1 公斤以上</td></tr>
+      </tbody>
+    </table></div>
+    
+    <div class="read-card">
+      <div><h3>腰圍有時比體重重要</h3><p>腰圍反映內臟脂肪。男性 90 公分以上、女性 80 公分以上就算過大，就算 BMI 正常也要留意血壓、血糖和血脂。量的時候站直、自然吐氣，皮尺繞過肋骨下緣和骨盆上緣的中間。</p></div>
+      <div><h3>看結果時注意</h3><ul><li>同一天早晚體重可能差 1～2 公斤，固定在早上起床後量比較準。</li><li>孕婦、哺乳中的媽媽和運動員，不適合直接套用這個標準。</li><li>過輕也有風險。突然變瘦又找不到原因，應該就醫檢查。</li></ul></div>
+    </div>
+    <div class="next-card">
+      <h3>其他常用工具</h3>
+      <div class="next-links"><a href="/tools/unit/"><b>單位換算器 →</b><small>公斤、台斤、磅，公分、吋互換</small></a><a href="/tools/date/"><b>日期計算機 →</b><small>算算距離目標日還有幾週</small></a></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="sec-2">身高體重對照表</h2>
+    <p>找到自己的身高，體重落在中間那欄就是健康範圍。</p>
+    <div class="tbl"><table>
+      <thead><tr><th>身高</th><th>健康體重</th><th>過重從</th><th>肥胖從</th></tr></thead>
+      <tbody>
+        <tr><td>150 公分</td><td>41.7～53.9 公斤</td><td>54.0 公斤</td><td>60.8 公斤</td></tr>
+        <tr><td>155 公分</td><td>44.5～57.6 公斤</td><td>57.7 公斤</td><td>64.9 公斤</td></tr>
+        <tr><td>160 公分</td><td>47.4～61.4 公斤</td><td>61.5 公斤</td><td>69.2 公斤</td></tr>
+        <tr><td>165 公分</td><td>50.4～65.3 公斤</td><td>65.4 公斤</td><td>73.6 公斤</td></tr>
+        <tr><td>170 公分</td><td>53.5～69.3 公斤</td><td>69.4 公斤</td><td>78.1 公斤</td></tr>
+        <tr><td>175 公分</td><td>56.7～73.4 公斤</td><td>73.5 公斤</td><td>82.7 公斤</td></tr>
+        <tr><td>180 公分</td><td>60.0～77.7 公斤</td><td>77.8 公斤</td><td>87.5 公斤</td></tr>
+        <tr><td>185 公分</td><td>63.4～82.1 公斤</td><td>82.2 公斤</td><td>92.5 公斤</td></tr>
+        <tr><td>190 公分</td><td>66.8～86.6 公斤</td><td>86.7 公斤</td><td>97.5 公斤</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2 id="sec-3">計算依據與更新紀錄</h2>
+    <ul>
+      <li>成人 BMI 與腰圍標準：<a href="https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=542&amp;pid=9737">衛生福利部國民健康署</a>、<a href="https://www.mohw.gov.tw/cp-16-42429-1.html">衛生福利部</a>。</li>
+      <li>基礎代謝率：Mifflin-St Jeor 公式，10 × 體重 ＋ 6.25 × 身高 − 5 × 年齡，男性加 5、女性減 161。</li>
+      <li>身高、體重和年齡都在你的瀏覽器裡計算，不會傳到本站。</li>
+    </ul>
+    <div class="tbl"><table>
+      <thead><tr><th>日期</th><th>更新內容</th></tr></thead>
+      <tbody>
+        <tr><td>2026/12/27</td><td>上線：BMI、健康體重範圍、腰圍判斷、基礎代謝率估計</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="faq">
+    <h2 id="faq">常見問題</h2>
+    <details open><summary>BMI 怎麼算？</summary><p>體重（公斤）除以身高（公尺）的平方。身高 170 公分、體重 65 公斤，就是 65 ÷ (1.7 × 1.7)，BMI 約 22.5。</p></details>
+    <details><summary>台灣的 BMI 標準是多少？</summary><p>18 歲以上，18.5 以上、未滿 24 是健康體重；24 以上是過重，27 以上是肥胖。世界衛生組織常見的過重標準是 25，台灣用的標準比較嚴。</p></details>
+    <details><summary>肌肉多的人 BMI 會不準嗎？</summary><p>會。BMI 只看身高體重，分不出肌肉和脂肪。有重訓習慣的人可能被算成過重，年長者則可能體重正常但肌肉太少。加看腰圍比較準。</p></details>
+    <details><summary>小孩可以用這個標準嗎？</summary><p>不行。未滿 18 歲要對照同年齡、同性別的標準，不能直接看 24 或 27。家長可以對照兒童健康手冊的生長曲線，或請學校護理師、小兒科醫師判斷。</p></details>
+    <details><summary>基礎代謝率是什麼？</summary><p>整天躺著不動，身體維持呼吸、心跳需要的熱量。本頁用 Mifflin-St Jeor 公式估計，和實際值可能差一成左右，不能當作每天該吃多少的唯一依據。</p></details>
+  </section>
+
+  <section>
+    <h2>其他試算工具</h2>
+    <div class="tool-groups">
+      <div class="tool-group">
+        <h3>旅遊與排假規劃</h3>
+        <div class="tg-links">
+          <a href="/#planner">請假計算器<small>輸入特休天數，排出最長連休</small></a>
+          <a href="/2027/qingjia/">2027 全年請假攻略<small>9 個連假一次排好</small></a>
+          <a href="/tools/workdays/">工作天數計算<small>扣掉國定假日＋Excel NETWORKDAYS 公式</small></a>
+          <a href="/tools/date/">日期計算機<small>兩個日期差幾天、N 天／N 個工作天後是哪天</small></a>
+          <a href="/tools/roc-year/">民國西元換算<small>民國年次、年齡虛歲、生肖對照表</small></a>
+          <a href="/tools/lunar/">農曆國曆轉換<small>國曆農曆互查、農曆生日每年是哪天</small></a>
+          <a href="/tools/split-bill/">分帳計算機<small>聚餐均分、服務費、旅遊代墊誰該付誰</small></a>
+          <a href="/tools/currency/">匯率換算<small>日圓、美元、韓元換台幣多少</small></a>
+          <a href="/tools/unit/">單位換算<small>坪、台斤、吋等台灣常用單位</small></a>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>薪資與假別計算</h3>
+        <div class="tg-links">
+          <a href="/tools/annual-leave/">特休計算機<small>輸入到職日，算出今年有幾天特休</small></a>
+          <a href="/tools/maternity-leave/">產假計算機<small>產假 14 週休到哪天、陪產假期限</small></a>
+          <a href="/tools/overtime/">加班費計算機<small>平日、休息日、國定假日加班費</small></a>
+          <a href="/tools/insurance/">勞健保費計算機<small>勞保、健保、勞退每月扣多少</small></a>
+          <a href="/tools/take-home-pay/">薪資實領計算<small>月薪扣完勞健保、所得稅實際入帳多少</small></a>
+          <a href="/tools/year-end-bonus/">年終獎金計算<small>年終扣稅 5%、補充保費，實拿多少</small></a>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>退休與離職試算</h3>
+        <div class="tg-links">
+          <a href="/tools/severance/">資遣費計算<small>新制、舊制、新舊制併用資遣費</small></a>
+          <a href="/tools/pension/">勞退退休金試算<small>勞退專戶退休時累積多少、月領多少</small></a>
+          <a href="/tools/labor-insurance-pension/">勞保老年年金試算<small>勞保年金月領多少，加上勞退看退休月收入</small></a>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>稅務、帳單與存款</h3>
+        <div class="tg-links">
+          <a href="/tools/invoice/">統一發票對獎<small>輸入末 3 碼連續對獎、領獎期限</small></a>
+          <a href="/tools/electricity/">電費計算機<small>一度電多少錢、夏月、時間電價</small></a>
+          <a href="/tools/income-tax/">所得稅試算<small>115 年度綜所稅，2027 年 5 月報稅用</small></a>
+          <a href="/tools/loan/">房貸、信貸試算<small>每月還多少、總利息、寬限期</small></a>
+          <a href="/tools/interest/">存款利息計算<small>定存、存本取息、零存整付利息</small></a>
+        </div>
+      </div>
+      <div class="tool-group">
+        <h3>日常小工具</h3>
+        <div class="tg-links">
+          <a href="/tools/zip-code/">郵遞區號查詢<small>貼上地址查區號，附英文地名</small></a>
+          <a href="/tools/oil-price/">油價與油錢計算<small>中油牌價、加滿和出遊要多少錢</small></a>
+          <a href="/tools/calculator/">線上計算機<small>可改算式、含稅未稅、折扣</small></a>
+          <a href="/tools/speed-test/">網速測試<small>下載、上傳、延遲，看 4K 夠不夠</small></a>
+          <a href="/tools/lucky-draw/">線上抽籤<small>轉盤、尾牙抽獎、分組、排順序</small></a>
+          <a href="/tools/qr-code/">QR code 產生器<small>網址、Wi-Fi、電話，不會過期</small></a>
+          <a href="/tools/time-zone/">時差換算<small>世界時間、日光節約、兩地換算</small></a>
+          <a href="/tools/symbols/">顏文字與特殊符號<small>打勾、箭頭、注音，點一下複製</small></a>
+          <a href="/tools/pdf/">PDF 合併、圖片轉 PDF<small>檔案不上傳、沒有浮水印</small></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><a href="/about/">關於我們</a> · <a href="/privacy/">隱私權政策</a> · <a href="/disclosure/">聯盟連結揭露</a><br>放假日曆｜台灣生活資訊與免費試算工具。<br>本頁結果僅供一般健康參考，不能取代醫師診斷。有慢性病、懷孕或想大幅減重，請先諮詢醫師或營養師。</footer>
+
+<script src="/assets/tools/fx.js?v=2" defer></script>
+<script src="/assets/tools/daily.js?v=1"></script>
+<script src="/assets/tools/daily-ui.js?v=1"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c058fe6d8d047d290cd5fe7c73a3d15"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
