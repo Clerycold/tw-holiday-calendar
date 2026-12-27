@@ -95,8 +95,8 @@ ${counties.map(c => { const r = ZIP.filter(x => x[1] === c); return `    <detail
 
   // ================= 油價 =================
   const f0 = FUEL[0], f1 = FUEL[1], OIL = [["p92", "92 無鉛"], ["p95", "95 無鉛"], ["p98", "98 無鉛"], ["diesel", "超級柴油"]];
-  const chg = k => { if (!f1) return ""; const v = Math.round((f0[k] - f1[k]) * 10) / 10; return v ? `比上次${v > 0 ? "漲" : "降"} ${Math.abs(v).toFixed(1)} 元` : "和上週相同"; };
-  const flat = f1 && OIL.every(([k]) => f0[k] === f1[k]), fuelUpd = f0.from > "2026-12-28" ? f0.from : DAY;
+  const chg = k => { if (!f1) return ""; const v = Math.round((f0[k] - f1[k]) * 10) / 10; return v ? `比上次${v > 0 ? "漲" : "降"} ${Math.abs(v).toFixed(1)} 元` : week ? "和上週相同" : "和上次相同"; }, week = f1 && Date.parse(f0.from) - Date.parse(f1.from) === 6048e5;
+  const flat = f1 && OIL.every(([k]) => f0[k] === f1[k]), eve = new Date(Date.parse(f0.from) - 864e5).toISOString().slice(0, 10), fuelUpd = eve > DAY ? eve : DAY;   // 更新日＝生效前一天（週日公布）
   out.fuel = make({
     path: "/tools/oil-price/", crumb: "油價與油錢計算", app: "油錢計算機", updated: fuelUpd, start: "算油錢",
     title: `油價查詢與油錢計算｜${zd(f0.from).replace(/（.*/, "")} 起 95 無鉛 ${f0.p95} 元，加滿要多少錢`,
@@ -105,7 +105,7 @@ ${counties.map(c => { const r = ZIP.filter(x => x[1] === c); return `    <detail
     disclaimer: "油價依台灣中油公告牌價整理，各加油站實際售價與優惠以現場為準。",
     faq: [
       ["油價什麼時候調整？", "中油通常在星期日中午公布，星期一凌晨零時生效，一週調整一次。想趁漲價前加油，星期日晚上以前去最保險。"],
-      [`${zd(f0.from).replace(/（.*/, "")} 油價是漲還是跌？`, flat ? `沒有調整，92、95、98 和柴油都和前一週相同。` : `${OIL.map(([k, n]) => `${n}${chg(k)}`).join("、")}。`],
+      [`${zd(f0.from).replace(/（.*/, "")} 油價是漲還是跌？`, flat ? `沒有調整，92、95、98 和柴油都${week ? "和前一週" : "和上次公告"}相同。` : `${OIL.map(([k, n]) => `${n}${chg(k)}`).join("、")}。`],
       ["台塑石化的油價和中油一樣嗎？", "多數時候相同或只差幾角，但兩家各自公告。本頁用中油牌價，去台塑體系的加油站時，可以把上面的單價改成現場價格再算。"],
       ["怎麼知道自己的車油耗是多少？", "最準的方法是加滿油後把里程歸零，下次再加滿時，用行駛公里數除以加的公升數。例如開 420 公里加了 35 公升，就是每公升 12 公里。"],
       ["95 的車可以加 92 嗎？", "請照車主手冊或油箱蓋的標示加。標示數字是引擎要求的最低辛烷值，加比較低的可能爆震；加比較高的，一般車款也不會明顯更省油。"],
@@ -155,8 +155,7 @@ ${counties.map(c => { const r = ZIP.filter(x => x[1] === c); return `    <detail
     <h2>資料來源與更新紀錄</h2>
     <ul>
       <li>目前牌價：<a href="https://www.cpc.com.tw/">台灣中油</a>公開的產品牌價資料，由程式讀取。</li>
-      <li>2026/12/21 當週牌價：<a href="https://www.cna.com.tw/news/afe/202612190152.aspx">中央社 2026/12/19 報導</a>。</li>
-      <li>油錢＝（每公升油價 − 折扣）× 公升數，四捨五入到元。出遊用油量＝里程 ÷ 油耗。</li>
+${FUEL.some(x => x.from === "2026-12-21") ? `      <li>2026/12/21 當週牌價：<a href="https://www.cna.com.tw/news/afe/202612190152.aspx">中央社 2026/12/19 報導</a>。</li>\n` : ""}      <li>油錢＝（每公升油價 − 折扣）× 公升數，四捨五入到元。出遊用油量＝里程 ÷ 油耗。</li>
     </ul>
     ${tbl(["日期", "更新內容"], [["2026/12/27", "上線：中油牌價、加油金額、出遊油錢與多人平分"]])}
   </section>`,

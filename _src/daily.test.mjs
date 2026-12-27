@@ -52,7 +52,7 @@ test("時差：日光節約、半小時時區、換日", () => {
 test("油錢與牌價資料", () => {
   assert.equal(D.fuelFill(32.7, 40), 1308); assert.equal(D.fuelFill(32.7, 40, 1), 1268);
   const t = D.fuelTrip(32.7, 360, 12); assert.equal(t.litre, 30); assert.equal(t.cost, 981); assert.ok(Math.abs(t.perKm - 2.725) < 1e-9);
-  for (const x of F) { assert.match(x.from, /^\d{4}-\d\d-\d\d$/); assert.equal(new Date(x.from + "T00:00Z").getUTCDay(), 1); assert.ok(x.p92 < x.p95 && x.p95 < x.p98); }
+  for (const x of F) { assert.match(x.from, /^\d{4}-\d\d-\d\d$/); assert.ok(x.p92 < x.p95 && x.p95 < x.p98); }
   assert.deepEqual(F.map(x => x.from), F.map(x => x.from).sort().reverse());
 });
 test("QR code：版本容量符合標準，Wi-Fi 特殊字元有跳脫", () => {
