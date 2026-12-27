@@ -12,6 +12,8 @@ const FILES = ["assets/tools/fuel-data.js", "tools/oil-price/index.html", "sitem
 const run = (cwd, cmd, ...a) => execFileSync(cmd, a, { cwd, encoding: "utf8", timeout: 120000, stdio: ["ignore", "pipe", "pipe"] }).trim();
 const git = (cwd, ...a) => run(cwd, "git", ...a), node = (cwd, ...a) => run(cwd, process.execPath, ...a);
 const load = f => { const m = { exports: null }; new Function("module", readFileSync(f, "utf8"))(m); return m.exports; };
+// 錯誤訊息縮成一行，讓最後一行就看得到原因
+const why = e => { const s = String(e.stderr || e.stdout || e.message).trim(); return (/^\w*Error: .+$/m.exec(s)?.[0] || s).replace(/\s+/g, " ").slice(0, 400); };
 const need = (ok, msg) => { if (!ok) throw new Error(msg); };
 const day = (s, n) => new Date(Date.parse(s + "T00:00Z") + n * 864e5).toISOString().slice(0, 10);
 const today = new Date(Date.now() + 288e5).toISOString().slice(0, 10);   // 台灣日期
@@ -60,7 +62,7 @@ try {
     }
   }
 } catch (e) {
-  result = `失敗，${pushed ? "已推送但後續檢查出錯" : "網站沒有更動"}：${String(e.stderr || e.message).trim().slice(0, 600)}`; process.exitCode = 1;
+  result = `失敗，${pushed ? "已推送但後續檢查出錯" : "網站沒有更動"}：${why(e)}`; process.exitCode = 1;
 } finally {
   if (made) try { git(REPO, "worktree", "remove", "--force", hold); } catch {}
   rmSync(join(hold, ".."), { recursive: true, force: true });
